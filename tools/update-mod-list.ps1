@@ -13,6 +13,7 @@ if (-not (Test-Path -LiteralPath $lockPath)) {
 $lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
 $addons = @($lock.addons)
 $customMods = @($lock.customMods)
+$externalMods = @($lock.externalMods | Where-Object {$null -ne $_})
 
 function Escape-MarkdownCell([object]$Value) {
     if ($null -eq $Value) { return '' }
@@ -46,7 +47,8 @@ Add-Line $builder ("| Shader pack | {0} |" -f $shaderPackCount)
 Add-Line $builder ("| CurseForge toplamı | {0} |" -f $addons.Count)
 Add-Line $builder ("| Etkin / devre dışı | {0} / {1} |" -f $enabledCount, $disabledCount)
 Add-Line $builder ("| Projeye özel fork JAR'ı | {0} |" -f $customMods.Count)
-Add-Line $builder ("| Toplam paket girdisi | {0} |" -f ($addons.Count + $customMods.Count))
+Add-Line $builder ("| Modrinth mod girdisi | {0} |" -f $externalMods.Count)
+Add-Line $builder ("| Toplam paket girdisi | {0} |" -f ($addons.Count + $customMods.Count + $externalMods.Count))
 Add-Line $builder
 Add-Line $builder '## Projeye özel fork JAR dosyaları'
 Add-Line $builder
@@ -62,6 +64,16 @@ foreach ($custom in $customMods) {
         '[Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md)'
     }
     Add-Line $builder ('| `{0}` | {1} MiB | `{2}` | {3} |' -f (Escape-MarkdownCell $custom.fileName), $sizeMiB, $custom.sha256, $doc)
+}
+Add-Line $builder
+Add-Line $builder '## CurseForge dışından sabitlenen modlar'
+Add-Line $builder
+Add-Line $builder 'Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sürümü indirip SHA-512 ile doğrular; paket oluşturucu bunları overrides/mods içine ekler.'
+Add-Line $builder
+Add-Line $builder '| Ad | Dosya | Kaynak | Sürüm kimliği |'
+Add-Line $builder '|---|---|---|---|'
+foreach ($external in $externalMods) {
+    Add-Line $builder ('| {0} | `{1}` | [{2}](https://modrinth.com/mod/{3}/version/{4}) | `{4}` |' -f (Escape-MarkdownCell $external.name), (Escape-MarkdownCell $external.fileName), $external.source, $external.projectId, $external.versionId)
 }
 Add-Line $builder
 Add-Line $builder '## Durum açıklaması'

@@ -1,9 +1,9 @@
 # New World current handoff
 
-Updated: 2026-09-29
+Updated: 2026-11-30
 Machine: laptop
 Branch: main
-State: **Paused at user's request; documentation closeout, no new gameplay work.**
+State: **Bulk mod maintenance installed; startup accepted, world-level check open. No new gameplay feature build.**
 
 ## Current build
 
@@ -11,8 +11,16 @@ State: **Paused at user's request; documentation closeout, no new gameplay work.
 - SHA-256: `2cba0f04b92420d34cc1e66837c7a5256efd9fb96ebba5e897d05729439bf6c2`; 3701750 bytes.
 - Doctor: `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar`
 - SHA-256: `66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356`.
-- Minecraft 1.21.1 / NeoForge 21.1.235. Canonical clone: D:\Projects\Minecraft-Modpack-New-World. Runtime: C:\Users\suley\curseforge\minecraft\Instances\New World.
+- Minecraft 1.21.1 / NeoForge 21.1.268. Canonical clone: D:\Projects\Minecraft-Modpack-New-World. Runtime: C:\Users\suley\curseforge\minecraft\Instances\New World.
 - GitHub main is canonical; desktop is registered, not revalidated during this closeout.
+
+## Current maintenance
+
+- 30 Nov: 126 third-party mods updated (125 CF plus CC: Tweaked), 3 required libraries added. User-added CelesTech/Immersive Portals CE and GeckoLib/loader updates reconciled; SecurityCraft removed by user after camera/portal ChunkMap mixin collision. Exact pins in manifest/lock, full list in docs/maintenance/2026-11-30-mod-updates.md.
+- Sodium 0.8.12 and Forgified Fabric API 0.116.14 held. CC: Tweaked 1.122.0 is a Modrinth externalMods pin; tools restore/download it by SHA-512, never use CF ID -1. Resource/shader versions unchanged; REMI stays disabled.
+- Backup backups/mod-updates/2026-11-30-batch01 verified 5244 files including all four worlds. Custom hashes below unchanged. Client reached main menu (347 loaded mod IDs), then Quit Game without opening a world. KubeJS startup/client scripts 0 errors/warnings. JEI migrated configs with old files preserved; resource/model warnings remain.
+- Open: actual world load, CelesTech tablet, Portal round trip, basic ship interaction. Do not equate startup with these passes. No tablet integration implemented; Stage 12 status below retained.
+- Post-startup 4216 protected files matched backup hashes. PowerShell syntax/external pin checks and package generation/content/hash verification passed; no world/account/options/log data packaged.
 
 ## Accepted versus open
 
@@ -35,12 +43,12 @@ Structure Field Survey shared default is **20 tick / 1 second**, not historical 
 
 ## Preservation / handoff
 
-Existing JAR backups remain under runtime backups/custom-mods, including pre-unified-alerts-20260929-01. Prior deployment verified 31 protected save files unchanged. This closeout changes documentation only; no JAR/config value/world/save/cooldown mutation. Existing runtime documentation is backed up before its scoped refresh.
+Historical JAR backups remain under runtime backups/custom-mods, including pre-unified-alerts-20260929-01. The current 30 November maintenance backup is backups/mod-updates/2026-11-30-batch01 and contains all four worlds plus old mods/configs; third-party JARs and migrated config schemas changed, custom forks/worlds/cooldowns did not. Older documentation-only claims describe the September closeout, not this maintenance turn.
 
 Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; acceptance scope docs/15–18 and canonical roadmap docs/12.
 
-## Next executable step — only after user resumes
+## Next executable step
 
-Check clean branch/main and fast-forward synchronization, read project-memory, this handoff and newest conversation index record. Verify installed hashes before proposing runtime changes. Do not automatically install, reset cooldowns or repeat passed tests. Resume from **Stage 12 open scope**, keeping earlier extended gates explicit and grouping related work into 3–4 coherent items.
+Check clean main / fast-forward state and read the newest maintenance record. Group the four remaining world-level maintenance checks into one user session, retaining the verified world backups. Do not update the held renderer/network libraries or reset cooldowns automatically. After maintenance acceptance, resume **Stage 12 open scope** only when the user requests feature work; earlier accepted Navigation/Mining/Emergency tests remain accepted.
 
-Historical implementation evidence remains in project-memory, dated conversation records and Git history. Newest closeout: conversations/2026-09-29_laptop_documentation_closeout.md.
+Historical implementation evidence remains in project-memory, dated conversation records and Git history. Newest record: conversations/2026-11-30_laptop_mod_updates.md.

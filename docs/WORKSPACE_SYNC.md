@@ -13,7 +13,9 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 - `mods/NewWorldCore-*.jar` and `mods/DoctorWhoMod-*.jar`: the two project-owned fork builds.
 - `machines/`: non-secret connection records for each development computer.
 
-Third-party mod, resource-pack, and shader-pack binaries are not committed. CurseForge resolves their pinned versions from `manifest.json`.
+Third-party mod, resource-pack, and shader-pack binaries are not committed. CurseForge resolves its pinned versions from `manifest.json`. `pack-lock.json.externalMods` separately pins CC: Tweaked from the author's Modrinth channel with a version ID, URL, size and SHA-512; it must never become a fabricated CurseForge `projectID: -1` record. `tools/restore-external-mods.ps1 -ModsDirectory <mods path>` installs that exact pin. The package builder includes its verified JAR in `overrides/mods`; the instance apply tool also restores it. Existing mismatched/stale JARs must be backed up before replacement.
+
+The 30 November 2026 maintenance baseline is NeoForge 21.1.268, 271 CurseForge mod entries (one disabled), eight resource/shader entries, one Modrinth mod and two custom forks. Keep Sodium 0.8.12 and Forgified Fabric API 0.116.14 for the pending world-level Portal check; do not use Update all to overwrite those holds. See `docs/maintenance/2026-11-30-mod-updates.md`.
 
 ## Normal workflow
 

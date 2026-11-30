@@ -2,7 +2,17 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
-## 29 Eylül 2026 — güncel durum: 0.5.72.1
+## 30 Kasım 2026 — toplu mod bakımı
+
+- Minecraft 1.21.1 korunarak NeoForge 21.1.268 ve GeckoLib 4.9.5 kullanıcı güncellemeleri ortak kayda alındı.
+- 126 mod güncellendi; JEI/Replication eklentileri için MezzConfig, Iskandert's Library ve Another Config Manager eklendi. Advanced Peripherals ile CC: Tweaked birlikte yükseltildi.
+- CelesTech 0.1.12-alpha ve Immersive Portals CE 6.1.3.1 eklendi; SecurityCraft kullanıcı tarafından kaldırıldı. Tablet için NewWorldCore entegrasyonu yapılmadı.
+- Sodium 0.8.12 ve Forgified Fabric API 0.116.14 bu bakımda sabit tutuldu; kaynak ve shader paketleri değiştirilmedi.
+- Mevcut dört dünya ve eski JAR/config dosyaları hash doğrulamasıyla yedeklendi. NewWorldCore .72.1 ve DoctorWhoMod özel buildleri değişmedi.
+- Oyun ana menüye ulaştı ve normal biçimde kapatıldı. KubeJS startup/client betikleri sıfır hatayla yüklendi; dünya içi kabul henüz yapılmadı. İlk açılışta JEI eski ayarları yeni dizine taşıdı; eski dosyaları korudu.
+- Kesin sürümler, CC: Tweaked Modrinth pini ve kurulum/paketleme araçları güncellendi. [Tam sürüm değişimleri ve kalan kontrol](docs/maintenance/2026-11-30-mod-updates.md).
+
+## 29 Eylül 2026 — özellik durumu: 0.5.72.1
 
 ### Ship Alerts (.72.0 → .72.1)
 

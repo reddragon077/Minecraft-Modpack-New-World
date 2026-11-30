@@ -20,11 +20,6 @@
 	# Range: 1 ~ 100
 	abyssalMultiplier = 4
 
-#Dev / external scripts. Base path for rep_up external data (e.g. energy_mat.json).
-[dev]
-	#Directory for rep_up external scripts. Energy Materializer: <this>/energy_mat.json. Default: kubejs/external_scripts/rep_up
-	externalScriptsPath = "kubejs/external_scripts/rep_up"
-
 #Energy Materializer (energy_mat): RF to matter conversion.
 [energy_materializer]
 	#Energy storage capacity (RF) for the Energy Materializer. Default: 100000000.
@@ -35,3 +30,7 @@
 	# Default: 100
 	# Range: 1 ~ 100
 	maxProduction = 100
+	#Fallback RF cost per matter unit when the matter id is not listed in load JSON (or an entry omits rf). Default: 10000.
+	# Default: 10000
+	# Range: > 1
+	fallbackRf = 10000

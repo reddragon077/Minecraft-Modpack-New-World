@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "sourceMachine": "laptop",
   "minecraftVersion": "1.21.1",
-  "modLoader": "neoforge-21.1.235",
+  "modLoader": "neoforge-21.1.268",
   "addons": [
     {
       "name": "JourneyMap",
       "category": "mods",
-      "fileName": "journeymap-neoforge-1.21.1-6.0.0.jar",
+      "fileName": "journeymap-neoforge-1.21.1-6.0.10.jar",
       "projectID": 32274,
-      "fileID": 8325591,
+      "fileID": 9743701,
       "enabled": true,
-      "sha1": "40f8124b68c778b53d4037e604e9a29b8fe1be6d"
+      "sha1": "d2d9da5189ee0af363ae3e0a6e3438c6d816d363"
     },
     {
       "name": "Mouse Tweaks",
@@ -25,29 +25,20 @@
     {
       "name": "Ender IO",
       "category": "mods",
-      "fileName": "enderio-8.2.11-beta.jar",
+      "fileName": "enderio-8.2.14-beta.jar",
       "projectID": 64578,
-      "fileID": 8192838,
+      "fileID": 9636417,
       "enabled": true,
-      "sha1": "87b7218eed2e2f325ddcb8d3ce94a67aabaa17ca"
-    },
-    {
-      "name": "Security Craft",
-      "category": "mods",
-      "fileName": "[1.21.1] SecurityCraft v1.10.2.1.jar",
-      "projectID": 64760,
-      "fileID": 8336498,
-      "enabled": true,
-      "sha1": "8760079e80039f982f1a92d3ee9d60a2bcab3251"
+      "sha1": "bb72031e962402ba65dee7bf9e3083280c310b0a"
     },
     {
       "name": "Applied Energistics 2",
       "category": "mods",
-      "fileName": "appliedenergistics2-19.2.17.jar",
+      "fileName": "appliedenergistics2-19.2.20.jar",
       "projectID": 223794,
-      "fileID": 7027323,
+      "fileID": 9676922,
       "enabled": true,
-      "sha1": "49c18d6a4af487957d7e5a6ad5dcbf71090b8e14"
+      "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28"
     },
     {
       "name": "WorldEdit",
@@ -68,7 +59,7 @@
       "sha1": "a4e90c2df8009040f6d022433c5d76635944dd59"
     },
     {
-      "name": "AI Improvements",
+      "name": "AI Improvements: Performance Tuning",
       "category": "mods",
       "fileName": "AI-Improvements-1.21-0.5.3.jar",
       "projectID": 233019,
@@ -79,11 +70,11 @@
     {
       "name": "McJtyLib",
       "category": "mods",
-      "fileName": "mcjtylib-1.21-9.0.21.jar",
+      "fileName": "mcjtylib-1.21-9.0.23.jar",
       "projectID": 233105,
-      "fileID": 8256201,
+      "fileID": 9752889,
       "enabled": true,
-      "sha1": "ae0cadbb2c3f4fabc955e627f8bbefa281aa5d3f"
+      "sha1": "fc09f1f39684367808c9257800e5efde7654d727"
     },
     {
       "name": "TrashSlot",
@@ -97,38 +88,38 @@
     {
       "name": "KubeJS",
       "category": "mods",
-      "fileName": "kubejs-neoforge-2101.7.2-build.368.jar",
+      "fileName": "kubejs-neoforge-2101.7.2-build.381.jar",
       "projectID": 238086,
-      "fileID": 8083208,
+      "fileID": 9396059,
       "enabled": true,
-      "sha1": "cd8e1e392d642e4d0f1fbc099d93da105c263d0d"
+      "sha1": "c795402c73988ed0c03ce61767f9606aa1d606d8"
     },
     {
       "name": "Just Enough Items (JEI)",
       "category": "mods",
-      "fileName": "jei-1.21.1-neoforge-19.39.0.368.jar",
+      "fileName": "jei-1.21.1-neoforge-19.76.1.484.jar",
       "projectID": 238222,
-      "fileID": 8438425,
+      "fileID": 9882346,
       "enabled": true,
-      "sha1": "82a8ee647d81c40f149c444c5d37088f035cb773"
+      "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de"
     },
     {
       "name": "Just Enough Resources (JER)",
       "category": "mods",
-      "fileName": "JustEnoughResources-NeoForge-1.21.1-1.6.0.17.jar",
+      "fileName": "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar",
       "projectID": 240630,
-      "fileID": 6506298,
+      "fileID": 9452611,
       "enabled": true,
-      "sha1": "e739d69b2de31ca8c0cb4691ab08e823f153bc44"
+      "sha1": "a4a0014003c87eeed0e812088a9ecde76140b155"
     },
     {
       "name": "Quark",
       "category": "mods",
-      "fileName": "Quark-4.1-482.jar",
+      "fileName": "Quark-4.1-489.jar",
       "projectID": 243121,
-      "fileID": 8420966,
+      "fileID": 9804438,
       "enabled": true,
-      "sha1": "f73c3008321a9fb2da1151be9b49f0dfd006b6b5"
+      "sha1": "c23224423393312f5feaa25e8cd869fbb44b2f77"
     },
     {
       "name": "Flux Networks",
@@ -151,20 +142,20 @@
     {
       "name": "Modular Routers",
       "category": "mods",
-      "fileName": "modular-routers-13.2.6+mc1.21.1.jar",
+      "fileName": "modular-routers-13.2.7+mc1.21.1.jar",
       "projectID": 250294,
-      "fileID": 8429333,
+      "fileID": 9119568,
       "enabled": true,
-      "sha1": "67411990dbcd26da53d4845bceb3f16b730c0ad8"
+      "sha1": "d67d3df00b08ea5135326cf1a063ae3032a53114"
     },
     {
       "name": "Controlling",
       "category": "mods",
-      "fileName": "Controlling-neoforge-1.21.1-19.0.5.jar",
+      "fileName": "Controlling-neoforge-1.21.1-19.0.7.jar",
       "projectID": 250398,
-      "fileID": 6368976,
+      "fileID": 9874881,
       "enabled": true,
-      "sha1": "8a34424fc1428778be2fdbfa4da67b21b70bcbfe"
+      "sha1": "64b06920d5af018ae39f95fb32543e25f620e093"
     },
     {
       "name": "OpenBlocks Elevator",
@@ -178,20 +169,20 @@
     {
       "name": "Torchmaster",
       "category": "mods",
-      "fileName": "torchmaster-neoforge-1.21.1-21.1.9.jar",
+      "fileName": "torchmaster-neoforge-1.21.1-21.1.13.jar",
       "projectID": 254268,
-      "fileID": 7197218,
+      "fileID": 8949981,
       "enabled": true,
-      "sha1": "3f565ecc8560eba3ae3e15ff6542a3025d7377a2"
+      "sha1": "b139713195dc65bbe66dcdbde87a0d84aa407b5a"
     },
     {
       "name": "AmbientSounds 6",
       "category": "mods",
-      "fileName": "AmbientSounds_NEOFORGE_v6.3.8_mc1.21.1.jar",
+      "fileName": "AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
       "projectID": 254284,
-      "fileID": 8043019,
+      "fileID": 9254776,
       "enabled": true,
-      "sha1": "c79ab328b2c46068effebdcb3f26e98dc4404cb0"
+      "sha1": "9762244f9c116c85a6af3469da686650ed455bb1"
     },
     {
       "name": "Clumps",
@@ -205,20 +196,20 @@
     {
       "name": "CreativeCore",
       "category": "mods",
-      "fileName": "CreativeCore_NEOFORGE_v2.13.41_mc1.21.1.jar",
+      "fileName": "CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar",
       "projectID": 257814,
-      "fileID": 8190065,
+      "fileID": 9788664,
       "enabled": true,
-      "sha1": "4b666b4668b77fdc1ac34a183aae58a432999970"
+      "sha1": "820f9d39efac80b25feb72639dc35e21c748fe71"
     },
     {
       "name": "Industrial Foregoing",
       "category": "mods",
-      "fileName": "industrialforegoing-1.21-3.6.38.jar",
+      "fileName": "industrialforegoing-1.21-3.6.40.jar",
       "projectID": 266515,
-      "fileID": 7600395,
+      "fileID": 9917947,
       "enabled": true,
-      "sha1": "79019a59c8023f5883d7a6c2f2308c995f828aa3"
+      "sha1": "09c02a1bbc87dfce2d3672049a41492dc83cf7b7"
     },
     {
       "name": "ConnectedTexturesMod",
@@ -268,20 +259,20 @@
     {
       "name": "PneumaticCraft: Repressurized",
       "category": "mods",
-      "fileName": "pneumaticcraft-repressurized-8.2.20+mc1.21.1.jar",
+      "fileName": "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar",
       "projectID": 281849,
-      "fileID": 8062194,
+      "fileID": 9363728,
       "enabled": true,
-      "sha1": "19b3bdb7f2aa135b1d638ba2195968c443889ce5"
+      "sha1": "bced402c1224d948554b1e8fcca2aa002c00864f"
     },
     {
       "name": "Placebo",
       "category": "mods",
-      "fileName": "Placebo-1.21.1-9.9.1.jar",
+      "fileName": "Placebo-1.21.1-9.9.4.jar",
       "projectID": 283644,
-      "fileID": 6926281,
+      "fileID": 9153039,
       "enabled": true,
-      "sha1": "1c2b8c38066d6f36209c5dadee25c184ef65202e"
+      "sha1": "007d52a42020a331d5272495f6d676e0ad1a2c13"
     },
     {
       "name": "Clear Glass with Connected Textures! [16x]",
@@ -295,29 +286,29 @@
     {
       "name": "Titanium",
       "category": "mods",
-      "fileName": "titanium-1.21-4.0.43.jar",
+      "fileName": "titanium-1.21-4.0.56.jar",
       "projectID": 287342,
-      "fileID": 7951516,
+      "fileID": 9627555,
       "enabled": true,
-      "sha1": "e2f62d1bcdd38dd91679a2114e9946d9415746ee"
+      "sha1": "b7f6cb784d19ad35236b7aeba72b61d1fdab789e"
     },
     {
       "name": "FTB Quests (NeoForge)",
       "category": "mods",
-      "fileName": "ftb-quests-neoforge-2101.1.27.jar",
+      "fileName": "ftb-quests-neoforge-2101.1.39.jar",
       "projectID": 289412,
-      "fileID": 8253474,
+      "fileID": 9650792,
       "enabled": true,
-      "sha1": "baf3a7f173d09c2b9800626109cf6ca5a52a6c19"
+      "sha1": "d5a0de6ad0517fd843ea830b49b06287c0686906"
     },
     {
       "name": "Building Gadgets",
       "category": "mods",
-      "fileName": "buildinggadgets2-1.3.9.jar",
+      "fileName": "buildinggadgets2-21.1.1.jar",
       "projectID": 298187,
-      "fileID": 6850515,
+      "fileID": 9310471,
       "enabled": true,
-      "sha1": "666a155981e3cd231f67809b9e2a0238377bbbfc"
+      "sha1": "85512ea14d1b7cfd9709649568cda158f5bcdac8"
     },
     {
       "name": "Simply Light",
@@ -349,29 +340,29 @@
     {
       "name": "Curios API",
       "category": "mods",
-      "fileName": "curios-neoforge-9.5.1+1.21.1.jar",
+      "fileName": "curios-neoforge-9.6.1-1.21.1.jar",
       "projectID": 309927,
-      "fileID": 6529130,
+      "fileID": 9806453,
       "enabled": true,
-      "sha1": "418fcd42e3a7844c9bdc71c9b6401fdb3894e0c4"
+      "sha1": "0655348ff267e114dff016332ea7ed4527b43284"
     },
     {
       "name": "Artifacts",
       "category": "mods",
-      "fileName": "artifacts-neoforge-13.2.1.jar",
+      "fileName": "artifacts-neoforge-13.2.5.jar",
       "projectID": 312353,
-      "fileID": 7875426,
+      "fileID": 8791899,
       "enabled": true,
-      "sha1": "3fe4d52cc0b11d91c75005030e83e3f675e62383"
+      "sha1": "fb6cd3be2d034dde369ffd7558c95c6daa44189e"
     },
     {
       "name": "FTB Chunks (NeoForge)",
       "category": "mods",
-      "fileName": "ftb-chunks-neoforge-2101.1.20.jar",
+      "fileName": "ftb-chunks-neoforge-2101.1.24.jar",
       "projectID": 314906,
-      "fileID": 8317865,
+      "fileID": 9594476,
       "enabled": true,
-      "sha1": "f8fd8b158379015302f7aa234785f29a1353803d"
+      "sha1": "f0d48143cc80918cf632a4c14c3ca3e974ed0457"
     },
     {
       "name": "Shulker Box Tooltip [Fabric/Forge/NeoForge]",
@@ -385,29 +376,29 @@
     {
       "name": "Jade 🔍",
       "category": "mods",
-      "fileName": "Jade-1.21.1-NeoForge-15.10.5.jar",
+      "fileName": "Jade-1.21.1-NeoForge-15.10.6.jar",
       "projectID": 324717,
-      "fileID": 7545219,
+      "fileID": 8591319,
       "enabled": true,
-      "sha1": "d5bf134b3dbde9f5258666823900e21341dc0a50"
+      "sha1": "88ee316e68900080b017f60c12162e2731924cf8"
     },
     {
       "name": "RFTools Base",
       "category": "mods",
-      "fileName": "rftoolsbase-1.21-6.0.11.jar",
+      "fileName": "rftoolsbase-1.21-6.0.13.jar",
       "projectID": 326041,
-      "fileID": 8256204,
+      "fileID": 9869096,
       "enabled": true,
-      "sha1": "9614bdc12d6c633801b254a983d30dd4cbeb5aee"
+      "sha1": "220c27749dea01932948355c374adda2b5ede368"
     },
     {
       "name": "Cupboard",
       "category": "mods",
-      "fileName": "cupboard-1.21.1-3.8.jar",
+      "fileName": "cupboard-1.21.1-4.2.jar",
       "projectID": 326652,
-      "fileID": 8260590,
+      "fileID": 8889050,
       "enabled": true,
-      "sha1": "39df849e5a338dfe9ccb7632b1849c20357e597b"
+      "sha1": "6c2d786a161f49470dad92b2edaefdac38a1e79b"
     },
     {
       "name": "Create",
@@ -421,20 +412,20 @@
     {
       "name": "YUNG's Better Caves (Forge/NeoForge)",
       "category": "mods",
-      "fileName": "YungsBetterCaves-1.21.1-NeoForge-3.1.4.jar",
+      "fileName": "YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar",
       "projectID": 340583,
-      "fileID": 6939522,
+      "fileID": 8806071,
       "enabled": true,
-      "sha1": "c7eaa25a8734525d7085e730728344242a177990"
+      "sha1": "6420fdb345b5e33b3a51254799dc281c9c53d3c5"
     },
     {
       "name": "RFTools Utility",
       "category": "mods",
-      "fileName": "rftoolsutility-1.21-7.0.12.jar",
+      "fileName": "rftoolsutility-1.21-7.0.15.jar",
       "projectID": 342466,
-      "fileID": 8256212,
+      "fileID": 9807587,
       "enabled": true,
-      "sha1": "d82b4c55d7754176a59003098a0fe90667f0e52a"
+      "sha1": "bb54e5e7c7d161422074017f91521f5ed90dcd8f"
     },
     {
       "name": "Cloth Config API (Fabric/Forge/NeoForge)",
@@ -448,11 +439,11 @@
     {
       "name": "Kotlin for Forge",
       "category": "mods",
-      "fileName": "kotlinforforge-5.12.0-all.jar",
+      "fileName": "kotlinforforge-5.13.0-all.jar",
       "projectID": 351264,
-      "fileID": 8335665,
+      "fileID": 9641139,
       "enabled": true,
-      "sha1": "a2032c921e93a0ccb0db5d742167e3139c2de01b"
+      "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"
     },
     {
       "name": "Inventory HUD+",
@@ -466,11 +457,11 @@
     {
       "name": "Lootr (Forge & NeoForge)",
       "category": "mods",
-      "fileName": "lootr-neoforge-1.21.1-1.11.37.122.jar",
+      "fileName": "lootr-neoforge-1.21.1-1.11.38.127.jar",
       "projectID": 361276,
-      "fileID": 8428025,
+      "fileID": 8968561,
       "enabled": true,
-      "sha1": "a5dae941acc991df3f0de56bd8367f719824f131"
+      "sha1": "7a305b581abd90e1a8b7c1bb5eb4511d2653aa58"
     },
     {
       "name": "spark",
@@ -502,14 +493,14 @@
     {
       "name": "GeckoLib",
       "category": "mods",
-      "fileName": "geckolib-neoforge-1.21.1-4.9.2.jar",
+      "fileName": "geckolib-neoforge-1.21.1-4.9.5.jar",
       "projectID": 388172,
-      "fileID": 8350073,
+      "fileID": 9843659,
       "enabled": true,
-      "sha1": "14c64013cadee7d28f3685f94350f9a4d2ec6d86"
+      "sha1": "2fb214ad87ef129d260232f6786716b85e438d58"
     },
     {
-      "name": "Polymorph (Fabric/Forge/Quilt)",
+      "name": "Polymorph",
       "category": "mods",
       "fileName": "polymorph-neoforge-1.1.0+1.21.1.jar",
       "projectID": 388800,
@@ -538,29 +529,29 @@
     {
       "name": "Ars Nouveau",
       "category": "mods",
-      "fileName": "ars_nouveau-1.21.1-5.12.1.jar",
+      "fileName": "ars_nouveau-1.21.1-5.14.0.jar",
       "projectID": 401955,
-      "fileID": 8346406,
+      "fileID": 9924713,
       "enabled": true,
-      "sha1": "ca5800c6fa315bbf8fd8d833564f98a5f27b81bc"
+      "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d"
     },
     {
       "name": "FTB Library (NeoForge)",
       "category": "mods",
-      "fileName": "ftb-library-neoforge-2101.1.33.jar",
+      "fileName": "ftb-library-neoforge-2101.1.40.jar",
       "projectID": 404465,
-      "fileID": 8438216,
+      "fileID": 9650381,
       "enabled": true,
-      "sha1": "a653118630fa17ed37d67b0beddc5984c760fc72"
+      "sha1": "e5f24391a447754dbc6d37d866981f47d67bb664"
     },
     {
       "name": "FTB Teams (NeoForge)",
       "category": "mods",
-      "fileName": "ftb-teams-neoforge-2101.1.10.jar",
+      "fileName": "ftb-teams-neoforge-2101.1.12.jar",
       "projectID": 404468,
-      "fileID": 7878281,
+      "fileID": 9434081,
       "enabled": true,
-      "sha1": "363376ae0fb22cb0527170fdf6a066d1da9b0225"
+      "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306"
     },
     {
       "name": "AstraLex Shaders",
@@ -592,11 +583,11 @@
     {
       "name": "Supplementaries",
       "category": "mods",
-      "fileName": "supplementaries-neoforge-1.21.1-3.8.0.jar",
+      "fileName": "supplementaries-1.21.1-4.1.4-neoforge.jar",
       "projectID": 412082,
-      "fileID": 8419225,
+      "fileID": 9724360,
       "enabled": true,
-      "sha1": "6b84a1cdef90e5ac0b0e8487ce8fe84a47950216"
+      "sha1": "61932662ec2d95634a7685543a58b2cc99125e11"
     },
     {
       "name": "Rhino",
@@ -637,20 +628,20 @@
     {
       "name": "Architectury API",
       "category": "mods",
-      "fileName": "architectury-13.0.11-neoforge.jar",
+      "fileName": "architectury-13.0.12-neoforge.jar",
       "projectID": 419699,
-      "fileID": 8492726,
+      "fileID": 9608861,
       "enabled": true,
-      "sha1": "008656a0702801174b8ec245ed7aad1921d6e9f1"
+      "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2"
     },
     {
       "name": "Sophisticated Backpacks",
       "category": "mods",
-      "fileName": "sophisticatedbackpacks-1.21.1-3.25.70.1985.jar",
+      "fileName": "sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
       "projectID": 422301,
-      "fileID": 8434183,
+      "fileID": 9758733,
       "enabled": true,
-      "sha1": "e0a91194f3cf8c7c96b85a052a0580db42f00e5a"
+      "sha1": "f6ac97e9792aaa57c6988f12d45c8c06a44f7380"
     },
     {
       "name": "FerriteCore ((Neo)Forge)",
@@ -664,11 +655,11 @@
     {
       "name": "Advanced Peripherals",
       "category": "mods",
-      "fileName": "AdvancedPeripherals-1.21.1-0.7.57b.jar",
+      "fileName": "AdvancedPeripherals-1.21.1-0.7.62b.jar",
       "projectID": 431725,
-      "fileID": 7043026,
+      "fileID": 8228816,
       "enabled": true,
-      "sha1": "0eedc456d3bc8dc472c022f3989bc92c5b583bc6"
+      "sha1": "ca384e5439872d36b567b07e12d66a6b42e4894f"
     },
     {
       "name": "MC Connected CTM",
@@ -682,11 +673,11 @@
     {
       "name": "FramedBlocks",
       "category": "mods",
-      "fileName": "FramedBlocks-10.6.1.jar",
+      "fileName": "FramedBlocks-10.6.3.jar",
       "projectID": 441647,
-      "fileID": 8349218,
+      "fileID": 9137677,
       "enabled": true,
-      "sha1": "3007be0007d09c0225ca33b647461f342eac0503"
+      "sha1": "4e3d28804fdc2c0be4d71d444f18b85d2c863b01"
     },
     {
       "name": "Pipez",
@@ -709,20 +700,20 @@
     {
       "name": "Entity Culling Fabric/Forge",
       "category": "mods",
-      "fileName": "entityculling-neoforge-1.10.5-mc1.21.1.jar",
+      "fileName": "entityculling-neoforge-1.12.2-mc1.21.1.jar",
       "projectID": 448233,
-      "fileID": 8287097,
+      "fileID": 9752280,
       "enabled": true,
-      "sha1": "420d0006dbc0a20b1c2dd0b3c7c20ddb5cc51fcf"
+      "sha1": "c99da414f58cf75b97a9e6f0f688a12e3b6ae01b"
     },
     {
       "name": "SuperMartijn642's Core Lib",
       "category": "mods",
-      "fileName": "supermartijn642corelib-1.1.21-neoforge-mc1.21.jar",
+      "fileName": "supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
       "projectID": 454372,
-      "fileID": 7783425,
+      "fileID": 9689805,
       "enabled": true,
-      "sha1": "84802fbe1645de8caf61ccb07db6cf451e614f68"
+      "sha1": "ae2644cd4836e17b5ce8270d111b69e3c30c6035"
     },
     {
       "name": "Chipped",
@@ -736,11 +727,11 @@
     {
       "name": "Custom Machinery",
       "category": "mods",
-      "fileName": "CustomMachinery-neoforge-1.21.1-0.10.69.jar",
+      "fileName": "CustomMachinery-neoforge-1.21.1-0.10.78.jar",
       "projectID": 457017,
-      "fileID": 8266133,
+      "fileID": 9811335,
       "enabled": true,
-      "sha1": "386c3f6ec0fe6db80fe70a4218dd446717f600b2"
+      "sha1": "d884c7516ebf594581c2155fadeafe14c4767383"
     },
     {
       "name": "Configured",
@@ -754,38 +745,38 @@
     {
       "name": "Applied Energistics 2 Wireless Terminals",
       "category": "mods",
-      "fileName": "ae2wtlib-19.5.0.jar",
+      "fileName": "ae2wtlib-19.5.1.jar",
       "projectID": 459929,
-      "fileID": 8048692,
+      "fileID": 8450398,
       "enabled": true,
-      "sha1": "de72e7f4d8d9d29dbe7f8790644b32f6c5b9655f"
+      "sha1": "b1bee01393b15f1eb0f46d58862ef99234e1d337"
     },
     {
       "name": "Puzzles Lib",
       "category": "mods",
-      "fileName": "PuzzlesLib-v21.1.52-1.21.1-NeoForge.jar",
+      "fileName": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
       "projectID": 495476,
-      "fileID": 8251525,
+      "fileID": 9331322,
       "enabled": true,
-      "sha1": "66182c3affb9f99624d1d770ca168d2a63af83f6"
+      "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07"
     },
     {
       "name": "Moonlight Lib",
       "category": "mods",
-      "fileName": "moonlight-neoforge-1.21.1-3.1.1.jar",
+      "fileName": "moonlight-1.21.1-3.8.5-neoforge.jar",
       "projectID": 499980,
-      "fileID": 8426304,
+      "fileID": 9780727,
       "enabled": true,
-      "sha1": "05242edd767cd4b5a11c52f43dccd8013c8dbb68"
+      "sha1": "81ba27c2eb618870937ecb6b344e16931617914b"
     },
     {
       "name": "Visual Workbench",
       "category": "mods",
-      "fileName": "VisualWorkbench-v21.1.1-1.21.1-NeoForge.jar",
+      "fileName": "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
       "projectID": 500273,
-      "fileID": 6798196,
+      "fileID": 8793655,
       "enabled": true,
-      "sha1": "74941456944461f39b10504ec9aed8c1e0fb7276"
+      "sha1": "dd5b71bff42ce3f845afc9c3640d4f4f63ccdb1b"
     },
     {
       "name": "GeOre",
@@ -799,20 +790,20 @@
     {
       "name": "Balm",
       "category": "mods",
-      "fileName": "balm-neoforge-1.21.1-21.0.63.jar",
+      "fileName": "balm-neoforge-1.21.1-21.0.67.jar",
       "projectID": 531761,
-      "fileID": 8424824,
+      "fileID": 9406246,
       "enabled": true,
-      "sha1": "d452e71d4ff81a047f6e22f9a3ddb3c72632751e"
+      "sha1": "68c95ca8a6a87d26199d43ff6978bc94949329e3"
     },
     {
       "name": "Sound Physics Remastered",
       "category": "mods",
-      "fileName": "sound-physics-remastered-neoforge-1.21.1-1.5.1.jar",
+      "fileName": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
       "projectID": 535489,
-      "fileID": 7032247,
+      "fileID": 9279974,
       "enabled": true,
-      "sha1": "31cf754f9e5f62d1ca257f297e5dce394024696c"
+      "sha1": "f1903e867a71cbdc3078caf957372b9959482cfb"
     },
     {
       "name": "Forge Config API Port",
@@ -844,20 +835,20 @@
     {
       "name": "L_Ender 's Cataclysm",
       "category": "mods",
-      "fileName": "L_Ender's Cataclysm 1.21.1-3.32.jar",
+      "fileName": "L_Ender's Cataclysm 1.21.1-3.33.jar",
       "projectID": 551586,
-      "fileID": 8364209,
+      "fileID": 8931182,
       "enabled": true,
-      "sha1": "f16c6bf69232ebdf85cc861450a8dd5def310e5b"
+      "sha1": "f0310277167c82fd16a5c2bab220b5c5c262f133"
     },
     {
       "name": "Hostile Neural Networks",
       "category": "mods",
-      "fileName": "HostileNeuralNetworks-1.21.1-6.4.2.jar",
+      "fileName": "HostileNeuralNetworks-1.21.1-6.6.0.jar",
       "projectID": 552574,
-      "fileID": 8321864,
+      "fileID": 9712530,
       "enabled": true,
-      "sha1": "4bb0067c3a7bf3126da8b235cf607b69ad059c0d"
+      "sha1": "2297da34b6fd7591ecedb2894d38f77558f4538c"
     },
     {
       "name": "Modern Dynamics",
@@ -871,20 +862,20 @@
     {
       "name": "Functional Storage",
       "category": "mods",
-      "fileName": "functionalstorage-1.21.1-1.5.4.jar",
+      "fileName": "functionalstorage-1.21.1-1.5.8.jar",
       "projectID": 556861,
-      "fileID": 6930104,
+      "fileID": 8459097,
       "enabled": true,
-      "sha1": "d7b07de2388c94dc756e5d1f4b3551045bb0611e"
+      "sha1": "f5978bb49b71e94d7063502c0fad0202ebbefbcc"
     },
     {
       "name": "AEInfinityBooster",
       "category": "mods",
-      "fileName": "aeinfinitybooster-neoforge-1.21.1-1.0.0.58.jar",
+      "fileName": "aeinfinitybooster-neoforge-2.1.2-mc1.21.1.jar",
       "projectID": 559313,
-      "fileID": 8377914,
+      "fileID": 9483395,
       "enabled": true,
-      "sha1": "61756becbab62dd376378ceb74a3daa45b70562a"
+      "sha1": "8a4ba3b0cb8fedb499aa32f63d9e31077c934401"
     },
     {
       "name": "Resourceful Lib",
@@ -898,11 +889,11 @@
     {
       "name": "Ecologics",
       "category": "mods",
-      "fileName": "ecologics-1.21.1-2.3.7.jar",
+      "fileName": "Ecologics-NeoForge-1.21.1-2.3.12.jar",
       "projectID": 570463,
-      "fileID": 8415537,
+      "fileID": 9819144,
       "enabled": true,
-      "sha1": "3cf395ba5facd56917accc6563f7819f4e39c941"
+      "sha1": "b3ad68555801eb7d488cd4f9fff904f8e12bdf4f"
     },
     {
       "name": "LootJS: KubeJS Addon",
@@ -943,20 +934,20 @@
     {
       "name": "Loot Integrations",
       "category": "mods",
-      "fileName": "lootintegrations-1.21.1-4.7.jar",
+      "fileName": "lootintegrations-1.21.1-4.9.jar",
       "projectID": 580689,
-      "fileID": 6640970,
+      "fileID": 9600289,
       "enabled": true,
-      "sha1": "ba601fe630f444d974838bfd80a185a0e3e0309c"
+      "sha1": "6adc473d1b762c6e2ce65b7d246519ceadbf1eb6"
     },
     {
       "name": "Jade Addons (Neo/Forge)",
       "category": "mods",
-      "fileName": "JadeAddons-1.21.1-NeoForge-6.1.0.jar",
+      "fileName": "JadeAddons-1.21.1-NeoForge-6.1.2.jar",
       "projectID": 583345,
-      "fileID": 6315149,
+      "fileID": 9056575,
       "enabled": true,
-      "sha1": "d0aef07e67f9e2dd7ae68f9f27d845511d8eaff3"
+      "sha1": "479b327078f8f0091e2413675d1236c931f68cf4"
     },
     {
       "name": "AE2 Things [Forge]",
@@ -979,20 +970,20 @@
     {
       "name": "Sophisticated Core",
       "category": "mods",
-      "fileName": "sophisticatedcore-1.21.1-1.4.73.2151.jar",
+      "fileName": "sophisticatedcore-1.21.1-1.5.44.2506.jar",
       "projectID": 618298,
-      "fileID": 8434146,
+      "fileID": 9893448,
       "enabled": true,
-      "sha1": "0ec40901471e109332e352d636925b8c79811c59"
+      "sha1": "6dafe753af446add8477b294f6ae47cfbb9a70d0"
     },
     {
       "name": "Sophisticated Storage",
       "category": "mods",
-      "fileName": "sophisticatedstorage-1.21.1-1.5.76.1972.jar",
+      "fileName": "sophisticatedstorage-1.21.1-1.6.24.2256.jar",
       "projectID": 619320,
-      "fileID": 8434224,
+      "fileID": 9922514,
       "enabled": true,
-      "sha1": "fadc59b0e9655878cb4910d7ac5ff72534757ce3"
+      "sha1": "67fe110596f258bfb7c54908e1c6b8e05f48f23f"
     },
     {
       "name": "MEGA Cells",
@@ -1015,20 +1006,20 @@
     {
       "name": "ChoiceTheorem's Overhauled Village",
       "category": "mods",
-      "fileName": "[Neoforge]ctov-3.6.3.jar",
+      "fileName": "neoforge-ctov-1.21.1-3.6.4.jar",
       "projectID": 623908,
-      "fileID": 7788733,
+      "fileID": 9435193,
       "enabled": true,
-      "sha1": "c5fe733d743af20f84eb87dd75b5bb57684f3e05"
+      "sha1": "753b631f6cb258a448ac12b858e9a1cacbfefb6b"
     },
     {
       "name": "Towns and Towers",
       "category": "mods",
-      "fileName": "t_and_t-neoforge-fabric-1.13.9+1.21.1.jar",
+      "fileName": "t_and_t-fabric-neoforge-1.13.11.jar",
       "projectID": 626761,
-      "fileID": 8130049,
+      "fileID": 8657120,
       "enabled": true,
-      "sha1": "2390523f45dc5204e82cfb23ecf4f34dfcc25d1e"
+      "sha1": "8f00e36a11568c0b66bbdf5c0e9ee492e511b303"
     },
     {
       "name": "LaserIO",
@@ -1042,11 +1033,11 @@
     {
       "name": "Naturalist",
       "category": "mods",
-      "fileName": "naturalist-1.0.2-neoforge-1.21.1.jar",
+      "fileName": "naturalist-2.0.7-neoforge-1.21.1.jar",
       "projectID": 627986,
-      "fileID": 8007879,
+      "fileID": 9280587,
       "enabled": true,
-      "sha1": "d026c2c4ac66a9bc656e9b894683d1131054a80a"
+      "sha1": "a7f9f6d9991880c377d2248af5c1ea05a0aa1039"
     },
     {
       "name": "Powah! (Rearchitected)",
@@ -1078,11 +1069,11 @@
     {
       "name": "Replication",
       "category": "mods",
-      "fileName": "Replication-1.21.1-1.2.7.jar",
+      "fileName": "Replication-1.21.1-1.2.8.jar",
       "projectID": 638351,
-      "fileID": 7662870,
+      "fileID": 9629335,
       "enabled": true,
-      "sha1": "bb433ec94394e960ba26fc2e7fd5537fcb7fbe50"
+      "sha1": "59232e7ac1e970ee59acfcfe293e43d9e4dbbd98"
     },
     {
       "name": "playerAnimator",
@@ -1096,11 +1087,11 @@
     {
       "name": "Regions Unexplored",
       "category": "mods",
-      "fileName": "regions-unexplored-0.6.2-neoforge-21.1.jar",
+      "fileName": "regions-unexplored-0.6.3-neoforge-21.1.jar",
       "projectID": 659110,
-      "fileID": 8419667,
+      "fileID": 9252522,
       "enabled": true,
-      "sha1": "122586c147f0aa1efdc655792b6ef24aebbbba84"
+      "sha1": "adf717dbb032ccaf7d100c0ba71bdea0fb21755a"
     },
     {
       "name": "GeOre Nouveau",
@@ -1123,11 +1114,11 @@
     {
       "name": "EMI Loot",
       "category": "mods",
-      "fileName": "emi_loot-0.7.9+1.21+neoforge.jar",
+      "fileName": "emi_loot-0.7.10-1.21-neoforge.jar",
       "projectID": 681783,
-      "fileID": 7417271,
+      "fileID": 9429011,
       "enabled": true,
-      "sha1": "bd0326eeda721c87a29efd78f9a52f46d572392c"
+      "sha1": "cbf4d9c414835fcb9b33b41bcac2044a14d41372"
     },
     {
       "name": "Born in Chaos",
@@ -1141,29 +1132,29 @@
     {
       "name": "ImmediatelyFast",
       "category": "mods",
-      "fileName": "ImmediatelyFast-NeoForge-1.6.11+1.21.1.jar",
+      "fileName": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
       "projectID": 686911,
-      "fileID": 8348515,
+      "fileID": 9165518,
       "enabled": true,
-      "sha1": "6594ea2759455f4e135b9479f807bacf4b4b0b43"
+      "sha1": "f991166f7c82b493481c876e3c83c9fac4159671"
     },
     {
       "name": "ME Requester",
       "category": "mods",
-      "fileName": "merequester-neoforge-1.21.1-1.4.3.jar",
+      "fileName": "merequester-neoforge-1.21.1-1.5.1.jar",
       "projectID": 688367,
-      "fileID": 8285803,
+      "fileID": 9714170,
       "enabled": true,
-      "sha1": "b0a801e9b7af930da5f58176156d58c26f6232b1"
+      "sha1": "e3a7fdb4c931afd4f132b99e349c2c619d7b68e5"
     },
     {
       "name": "Explorify – Dungeons & Structures",
       "category": "mods",
-      "fileName": "Explorify v1.6.5.mod.jar",
+      "fileName": "Explorify-v1.6.6.mod.jar",
       "projectID": 698309,
-      "fileID": 8082824,
+      "fileID": 9509145,
       "enabled": true,
-      "sha1": "5fb28be29200a41b034e423d87823eb19ad651cd"
+      "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063"
     },
     {
       "name": "Resourceful Config",
@@ -1177,38 +1168,38 @@
     {
       "name": "Custom Machinery Mekanism",
       "category": "mods",
-      "fileName": "CustomMachineryMekanism-1.21.1-1.4.16.jar",
+      "fileName": "CustomMachineryMekanism-1.21.1-1.4.17.jar",
       "projectID": 721079,
-      "fileID": 8232476,
+      "fileID": 8946960,
       "enabled": true,
-      "sha1": "d1f8b6cf1845d3197542ad267750ed1c47c05809"
+      "sha1": "cc6c10c7120260b102edb6e924d6c71d043dc404"
     },
     {
       "name": "ModernFix",
       "category": "mods",
-      "fileName": "modernfix-neoforge-5.27.20+mc1.21.1.jar",
+      "fileName": "modernfix-neoforge-5.28.0-mc1.21.1.jar",
       "projectID": 790626,
-      "fileID": 8459650,
+      "fileID": 9861439,
       "enabled": true,
-      "sha1": "bc1a70e72e7dba8a3ff41404765fdd03a7ac6575"
+      "sha1": "394ceee6751bb4139972337828d6b2fb61272a85"
     },
     {
       "name": "Pufferfish's Skills [Fabric & Forge & NeoForge]",
       "category": "mods",
-      "fileName": "puffish_skills-0.18.1-1.21-neoforge.jar",
+      "fileName": "puffish_skills-0.19.2-1.21-neoforge.jar",
       "projectID": 835091,
-      "fileID": 8408176,
+      "fileID": 9101377,
       "enabled": true,
-      "sha1": "5873a4805c76f877ed40bcb20c5eedef67a6ccd2"
+      "sha1": "e7439fa56036bfacf228269b8b89f10cbbba13fd"
     },
     {
       "name": "Better Archeology",
       "category": "mods",
-      "fileName": "betterarcheology-neoforge-1.21.1-1.3.4.jar",
+      "fileName": "betterarcheology-neoforge-1.21.1-1.3.9.jar",
       "projectID": 835687,
-      "fileID": 7756575,
+      "fileID": 9099893,
       "enabled": true,
-      "sha1": "7bc67495d5d5ae9410189d94a5235c0ddc9a12f6"
+      "sha1": "c73d47ae658764ddd9977f509a317414d5faa1fa"
     },
     {
       "name": "Supplementaries Squared",
@@ -1231,20 +1222,20 @@
     {
       "name": "Fusion (Connected Textures)",
       "category": "mods",
-      "fileName": "fusion-1.3.5-neoforge-mc1.21.1.jar",
+      "fileName": "fusion-1.3.16-neoforge-mc1.21.1.jar",
       "projectID": 854949,
-      "fileID": 8355160,
+      "fileID": 9070353,
       "enabled": true,
-      "sha1": "7f352d351a1189cba2a7f8441006b7171574194e"
+      "sha1": "c3cd7c2718583aa5a12e8502c6b92e050bad0c19"
     },
     {
       "name": "Iron's Spells 'n Spellbooks",
       "category": "mods",
-      "fileName": "irons_spellbooks-1.21.1-3.16.2.jar",
+      "fileName": "irons_spellbooks-1.21.1-3.16.4.jar",
       "projectID": 855414,
-      "fileID": 8364935,
+      "fileID": 9702219,
       "enabled": true,
-      "sha1": "09907e3b4bfdabd7f1f44bfd25aa6432183f39bb"
+      "sha1": "6a3758ab1861176cebe5fb0b3b536a0b3f678213"
     },
     {
       "name": "Cristel Lib",
@@ -1285,11 +1276,11 @@
     {
       "name": "FTB XMod Compat",
       "category": "mods",
-      "fileName": "ftb-xmod-compat-neoforge-21.1.9.jar",
+      "fileName": "ftb-xmod-compat-neoforge-21.1.14.jar",
       "projectID": 889915,
-      "fileID": 8438602,
+      "fileID": 9344504,
       "enabled": true,
-      "sha1": "0c8caa1d5e6954d71aa114f377bbc79ba83e1faf"
+      "sha1": "8dc3db7b8aa93eabac54237c5d53bfea15f92ba5"
     },
     {
       "name": "Just Enough Archaeology",
@@ -1303,38 +1294,38 @@
     {
       "name": "ExtendedAE",
       "category": "mods",
-      "fileName": "ExtendedAE-1.21-2.2.35-neoforge.jar",
+      "fileName": "ExtendedAE-1.21-2.2.44-neoforge.jar",
       "projectID": 892005,
-      "fileID": 8511901,
+      "fileID": 9884657,
       "enabled": true,
-      "sha1": "e3521ca2567fabe0f0131cc923ec94dd99d6fa7b"
+      "sha1": "485283ea4dfa3b202f2ebd753df01a0f844799a3"
     },
     {
       "name": "Just Enough Mekanism Multiblocks",
       "category": "mods",
-      "fileName": "JustEnoughMekanismMultiblocks-1.21.1-7.15.jar",
+      "fileName": "JustEnoughMekanismMultiblocks-1.21.1-7.23.jar",
       "projectID": 898746,
-      "fileID": 7921149,
+      "fileID": 9068212,
       "enabled": true,
-      "sha1": "160c5d10059c5f98bac91f46ef9cc287fa12a964"
+      "sha1": "b991df7554af8532d507eeccdef3797bec78f958"
     },
     {
       "name": "Apothic Attributes",
       "category": "mods",
-      "fileName": "ApothicAttributes-1.21.1-2.9.1.jar",
+      "fileName": "ApothicAttributes-1.21.1-2.11.0.jar",
       "projectID": 898963,
-      "fileID": 7445079,
+      "fileID": 9006294,
       "enabled": true,
-      "sha1": "e7f669e1b45d75076200436f37c40a6dd3b6a6ff"
+      "sha1": "7ff0e452e10cb582c188626a413037e63db9ca04"
     },
     {
       "name": "Just Enough Breeding (JEBr)",
       "category": "mods",
-      "fileName": "justenoughbreeding-neoforge-1.21.1-3.1.0.jar",
+      "fileName": "justenoughbreeding-neoforge-1.21.1-3.3.1.jar",
       "projectID": 899386,
-      "fileID": 8138627,
+      "fileID": 9037421,
       "enabled": true,
-      "sha1": "e8d4564ea93a3d6c2004e7bf1501b754af377f87"
+      "sha1": "f75b1bc60dcdc6045b01e1f37746320a8c8ade67"
     },
     {
       "name": "Industrial Foregoing Souls",
@@ -1366,11 +1357,11 @@
     {
       "name": "ShatterLib | OctoLib",
       "category": "mods",
-      "fileName": "OctoLib-NEOFORGE-0.6.2+1.21.jar",
+      "fileName": "OctoLib-NEOFORGE-0.6.3.3-1.21.jar",
       "projectID": 916747,
-      "fileID": 8040848,
+      "fileID": 9809320,
       "enabled": true,
-      "sha1": "f4f66d677b104c6af7f5c0f7e3c08d8e4370ecad"
+      "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67"
     },
     {
       "name": "(Sodium) Chloride",
@@ -1384,11 +1375,11 @@
     {
       "name": "Lithostitched",
       "category": "mods",
-      "fileName": "lithostitched-1.7.13-neoforge-21.1.jar",
+      "fileName": "lithostitched-1.8.1-neoforge-21.1.jar",
       "projectID": 936015,
-      "fileID": 8378498,
+      "fileID": 9170709,
       "enabled": true,
-      "sha1": "771a104dde071e16e67c7cd3149f7c3015375483"
+      "sha1": "88cdded5b617e19b4d2676948b5550699de23578"
     },
     {
       "name": "EMI Enchanting",
@@ -1420,20 +1411,20 @@
     {
       "name": "FTB Filter System",
       "category": "mods",
-      "fileName": "ftb-filter-system-neoforge-21.1.4.jar",
+      "fileName": "ftb-filter-system-neoforge-21.1.5.jar",
       "projectID": 943925,
-      "fileID": 7429011,
+      "fileID": 9698388,
       "enabled": true,
-      "sha1": "a48e54edeacc59aaba29a1b627799c052112ee0b"
+      "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73"
     },
     {
       "name": "BadOptimizations",
       "category": "mods",
-      "fileName": "BadOptimizations-2.4.1-1.21.1.jar",
+      "fileName": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
       "projectID": 949555,
-      "fileID": 7338300,
+      "fileID": 9858852,
       "enabled": true,
-      "sha1": "1461d8e46391efd32a3085150e86094c9f6f5c9d"
+      "sha1": "80bcb46057b0f7b8c0e4995f5408d894af994257"
     },
     {
       "name": "Glodium",
@@ -1447,38 +1438,38 @@
     {
       "name": "ExtraQuests [FTB Quests]",
       "category": "mods",
-      "fileName": "ExtraQuests-1.7.0-1.21.1-NeoForge.jar",
+      "fileName": "ExtraQuests-2.0.2-1.21.1-NeoForge.jar",
       "projectID": 964194,
-      "fileID": 8004488,
+      "fileID": 9704008,
       "enabled": true,
-      "sha1": "f8e0c0b83010430216428052b6bf436d92f3d1a3"
+      "sha1": "b2fb56e79101e4481c09c42077ffdeaddf369d36"
     },
     {
       "name": "Applied Flux",
       "category": "mods",
-      "fileName": "AppliedFlux-1.21-2.1.5-neoforge.jar",
+      "fileName": "AppliedFlux-1.21-2.1.7-neoforge.jar",
       "projectID": 965012,
-      "fileID": 8204513,
+      "fileID": 9288549,
       "enabled": true,
-      "sha1": "a98eeadf414e6b3f6878324a3fbdee3fa5fcdadf"
+      "sha1": "46080cef7d9cbf6d2bf6356d97838df03ff1e40c"
     },
     {
       "name": "Zeta",
       "category": "mods",
-      "fileName": "Zeta-1.1-40.jar",
+      "fileName": "Zeta-1.1-41.jar",
       "projectID": 968868,
-      "fileID": 7980010,
+      "fileID": 9804404,
       "enabled": true,
-      "sha1": "72f6efe421cfc0547c774ae8241d727b7d996754"
+      "sha1": "494fda38fd83341e5b72d026e79218e61c2d9212"
     },
     {
       "name": "Custom Machinery Ars Nouveau",
       "category": "mods",
-      "fileName": "custom_machinery_ars-1.2.5.jar",
+      "fileName": "custom_machinery_ars-1.2.6.jar",
       "projectID": 969074,
-      "fileID": 7723811,
+      "fileID": 8967045,
       "enabled": true,
-      "sha1": "22aeb38ab2459acc4f63d87b888637887b045eea"
+      "sha1": "f962465b7dd4e9b9a88a6974c8d4b59d00eed6cb"
     },
     {
       "name": "Chisel Chipped Integration",
@@ -1501,11 +1492,11 @@
     {
       "name": "Pufferfish's Attributes [Fabric & Forge & NeoForge]",
       "category": "mods",
-      "fileName": "puffish_attributes-0.8.2-1.21-neoforge.jar",
+      "fileName": "puffish_attributes-0.8.4-1.21-neoforge.jar",
       "projectID": 991341,
-      "fileID": 7551339,
+      "fileID": 9780058,
       "enabled": true,
-      "sha1": "f4b67aa8da294203203bc8e6cd4b0cbf0a99d9dc"
+      "sha1": "73d9a053e2644a8a9ded88376599771777673dc5"
     },
     {
       "name": "BBL Rooms",
@@ -1537,11 +1528,11 @@
     {
       "name": "Fzzy Config",
       "category": "mods",
-      "fileName": "fzzy_config-0.7.6+1.21+neoforge.jar",
+      "fileName": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
       "projectID": 1005914,
-      "fileID": 7568897,
+      "fileID": 9326327,
       "enabled": true,
-      "sha1": "c0910f9b975aaab8545ce950539748fb33d704d1"
+      "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472"
     },
     {
       "name": "YUNG's Better Mineshafts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
@@ -1555,11 +1546,11 @@
     {
       "name": "YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY]",
       "category": "mods",
-      "fileName": "YungsApi-1.21.1-NeoForge-5.1.6.jar",
+      "fileName": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
       "projectID": 1015100,
-      "fileID": 6715463,
+      "fileID": 8894736,
       "enabled": true,
-      "sha1": "e1c394779fb9e038e4f7a1b4558d0432607d263b"
+      "sha1": "2c4b740c8ad27bbcb2a21b85b64f011b809aed91"
     },
     {
       "name": "YUNG's Better Strongholds (NeoForge) [1.20.4 - 1.21.1 ONLY]",
@@ -1654,29 +1645,29 @@
     {
       "name": "Oritech",
       "category": "mods",
-      "fileName": "oritech-neoforge-1.21.1-1.2.9.jar",
+      "fileName": "oritech-neoforge-1.21.1-1.2.14.jar",
       "projectID": 1030830,
-      "fileID": 8426648,
+      "fileID": 9872030,
       "enabled": true,
-      "sha1": "3aa2fdd7c165f08a5efcb374ed45a9fe26409158"
+      "sha1": "f597244b7bfe23820f4b2ed9efc50fe3c32921eb"
     },
     {
       "name": "Nature's Spirit",
       "category": "mods",
-      "fileName": "natures_spirit-2.2.5-1.21.1.jar",
+      "fileName": "natures_spirit-2.3.2-1.21.1.jar",
       "projectID": 1044992,
-      "fileID": 6962784,
+      "fileID": 9326605,
       "enabled": true,
-      "sha1": "153679dc2dd4601b40beed834799ba1d7c05b08a"
+      "sha1": "df178fbd03d204a69f355f9b613dd4f18639ec78"
     },
     {
       "name": "Tesseract API (NeoForge)",
       "category": "mods",
-      "fileName": "tesseract-api-neoforge-1.12.8-1.21.1.jar",
+      "fileName": "tesseract-api-neoforge-1.12.23-1.21.1.jar",
       "projectID": 1067672,
-      "fileID": 8421703,
+      "fileID": 9920446,
       "enabled": true,
-      "sha1": "bcd46fbddc8d8648d7c3762f798eed766018eb3d"
+      "sha1": "dc507b6889728e5027342a2df7cc64488d3afb75"
     },
     {
       "name": "AE2 JEI Integration",
@@ -1690,20 +1681,20 @@
     {
       "name": "ExtraLib",
       "category": "mods",
-      "fileName": "ExtraLib-3.0.11-1.21.1-NeoForge.jar",
+      "fileName": "ExtraLib-3.3.1-1.21.1-NeoForge.jar",
       "projectID": 1083780,
-      "fileID": 8322611,
+      "fileID": 9340488,
       "enabled": true,
-      "sha1": "1d9ff168bc22b6022ca12f7bca4bca465bbb5018"
+      "sha1": "ce1828a4716bf939a46d6ae49bfacaa4b64a8d1a"
     },
     {
       "name": "AdvancedAE",
       "category": "mods",
-      "fileName": "AdvancedAE-1.6.11-1.21.1.jar",
+      "fileName": "AdvancedAE-1.6.12-1.21.1.jar",
       "projectID": 1084104,
-      "fileID": 7849217,
+      "fileID": 8564177,
       "enabled": true,
-      "sha1": "0af8033f7291b9f5062b229053e16b439a906db9"
+      "sha1": "9358ccfa5477c7ab1c5ffab6c831e105fe46ecc3"
     },
     {
       "name": "More Industrial Foregoing Addons (MIFA)",
@@ -1717,11 +1708,11 @@
     {
       "name": "AllTheLeaks (Memory Leak Fix)",
       "category": "mods",
-      "fileName": "alltheleaks-1.1.10+1.21.1-neoforge.jar",
+      "fileName": "alltheleaks-1.1.16-1.21.1-neoforge.jar",
       "projectID": 1091339,
-      "fileID": 8409394,
+      "fileID": 9498307,
       "enabled": true,
-      "sha1": "00bf99e3a09204a555dc219a9648423c93f529d4"
+      "sha1": "216772b6278e0d99208517a9207721318903f1e5"
     },
     {
       "name": "Custom Machinery PneumaticCraft",
@@ -1771,20 +1762,20 @@
     {
       "name": "AStages",
       "category": "mods",
-      "fileName": "astages-2.4.1-1.21.1.jar",
+      "fileName": "astages-2.5.3-1.21.1.jar",
       "projectID": 1120180,
-      "fileID": 8473386,
+      "fileID": 8846327,
       "enabled": true,
-      "sha1": "be30dfaf2a8a695bb8910a8dd2a8e93e4524cd90"
+      "sha1": "ff4db0f6623ecb76175601a87ced18927fce2793"
     },
     {
       "name": "Loot Integrations: Better Archeology",
       "category": "mods",
-      "fileName": "lootintegrations_betterarcheology-1.2.jar",
+      "fileName": "lootintegrations_betterarcheology-1.4.jar",
       "projectID": 1130800,
-      "fileID": 6168609,
+      "fileID": 8921058,
       "enabled": true,
-      "sha1": "3f4b21264d80964e94d58c5d39133b4381792d89"
+      "sha1": "dc7c3fddd61c29a8d0000dc480771d8788fd897c"
     },
     {
       "name": "Smithing Template Viewer for JEI/EMI",
@@ -1807,11 +1798,11 @@
     {
       "name": "Loot Integrations: ChoiceTheorem's Overhauled Village & Immersive Structures",
       "category": "mods",
-      "fileName": "lootintegrations_ctov-1.4.jar",
+      "fileName": "lootintegrations_ctov-1.6.jar",
       "projectID": 1135500,
-      "fileID": 6510009,
+      "fileID": 8922088,
       "enabled": true,
-      "sha1": "4d24044f3757946ded3cf507e2fc5733635c5dba"
+      "sha1": "72a941618b0296597c238fc9d3397a9e21b98c1c"
     },
     {
       "name": "Loot Integrations: When Dungeons Arise & Co",
@@ -1852,20 +1843,20 @@
     {
       "name": "KubeJS Oritech",
       "category": "mods",
-      "fileName": "kubejs_oritech-neoforge-1.21.1-0.4.4.jar",
+      "fileName": "kubejs_oritech-neoforge-1.21.1-0.4.6.jar",
       "projectID": 1153301,
-      "fileID": 8056459,
+      "fileID": 9698606,
       "enabled": true,
-      "sha1": "1c3ebb5409e11be575dc018ac9799bdf6ac54535"
+      "sha1": "5b518ea975c400e50ae8c2a844608773c91f6139"
     },
     {
       "name": "Construction Sticks",
       "category": "mods",
-      "fileName": "ConstructionSticks-1.21.1-1.4.1.jar",
+      "fileName": "ConstructionSticks-1.21.1-1.5.0.jar",
       "projectID": 1156098,
-      "fileID": 8287281,
+      "fileID": 8763707,
       "enabled": true,
-      "sha1": "05286f794c9b14d43259c41aaa0aa544a70dd7d7"
+      "sha1": "acd28b0d7147f55ec8590cef3d58add764543498"
     },
     {
       "name": "ExperienceLib",
@@ -1879,11 +1870,11 @@
     {
       "name": "Applied Experienced",
       "category": "mods",
-      "fileName": "applied-experienced-1.21.1-1.3.2.jar",
+      "fileName": "applied-experienced-1.21.1-1.4.0-build-15.jar",
       "projectID": 1157608,
-      "fileID": 7705498,
+      "fileID": 9666597,
       "enabled": true,
-      "sha1": "751aceaca3309b5618e7ee435a133ec245180ea3"
+      "sha1": "fdce0823f633f9ffc9f0ba00b4f7dc92c8aaeb9d"
     },
     {
       "name": "Distraction Free Recipes (EMI / REI / JEI)",
@@ -1897,47 +1888,47 @@
     {
       "name": "GuideME",
       "category": "mods",
-      "fileName": "guideme-21.1.17.jar",
+      "fileName": "guideme-21.1.22.jar",
       "projectID": 1173950,
-      "fileID": 8420861,
+      "fileID": 9366366,
       "enabled": true,
-      "sha1": "060e374f578db694a0b8f3ad409bd424cae86359"
+      "sha1": "eb2f531c91566a0f119b4b3a3acd927b48b6b27e"
     },
     {
       "name": "Little Big Redstone",
       "category": "mods",
-      "fileName": "little-big-redstone-1.9.4-1.21.1.jar",
+      "fileName": "little-big-redstone-1.9.15-1.21.1.jar",
       "projectID": 1180560,
-      "fileID": 8397033,
+      "fileID": 9882878,
       "enabled": true,
-      "sha1": "a444ce296275b674b3a3a722a64b4afd5ff6cab4"
+      "sha1": "2d5822f19230619ea850d7c734abcf5f685e879d"
     },
     {
       "name": "Productive Metalworks",
       "category": "mods",
-      "fileName": "productivemetalworks-1.21.1-1.15.0.jar",
+      "fileName": "productivemetalworks-1.21.1-1.15.1.jar",
       "projectID": 1184570,
-      "fileID": 7884786,
+      "fileID": 8558526,
       "enabled": true,
-      "sha1": "994781120d75e17c21851d1d3c5a2789a006eb49"
+      "sha1": "56fb61c28d5a1d053ae26abb3042bbfd75110c79"
     },
     {
       "name": "GTBC's SpellLib/API",
       "category": "mods",
-      "fileName": "gtbcs_spell_lib-1.5.0-1.21.1.jar",
+      "fileName": "gtbcs_spell_lib-3.1.0-1.21.1.jar",
       "projectID": 1194714,
-      "fileID": 7584985,
+      "fileID": 9914962,
       "enabled": true,
-      "sha1": "6cd001c4142d51bf455bf1af029a3755779b8c85"
+      "sha1": "62ccdaf72ed7944b726571c3e9fd493e332f70dd"
     },
     {
       "name": "FTB Stuff & Things",
       "category": "mods",
-      "fileName": "ftb-stuff-things-21.1.18.jar",
+      "fileName": "ftb-stuff-things-21.1.19.jar",
       "projectID": 1197860,
-      "fileID": 8265322,
+      "fileID": 8478945,
       "enabled": true,
-      "sha1": "b434b704696f4bc8ea706dbd0005f107e4bc845d"
+      "sha1": "4d3ba732bbdc6af5bca477b49633ec9345a17bd0"
     },
     {
       "name": "BBL Colors",
@@ -1969,11 +1960,11 @@
     {
       "name": "Replication AE2 Bridge",
       "category": "mods",
-      "fileName": "rep_ae2_bridge-1.8.0.0.0-neoforge-1.21.1.jar",
+      "fileName": "rep_ae2_bridge-3.2.0.3.0-neoforge-1.21.1.jar",
       "projectID": 1264781,
-      "fileID": 7742278,
+      "fileID": 9693392,
       "enabled": true,
-      "sha1": "1e283931ab2401d09a9f114f791d63b684e14e8f"
+      "sha1": "694f2929ef8ebe5d1ca61c63d3d7c79762041cc2"
     },
     {
       "name": "Krypton Reno",
@@ -1996,11 +1987,11 @@
     {
       "name": "Industrial Hellscape",
       "category": "mods",
-      "fileName": "industrialhellscape-1.0.3.jar",
+      "fileName": "industrialhellscape-1.3.06.jar",
       "projectID": 1302110,
-      "fileID": 8175736,
+      "fileID": 9563619,
       "enabled": true,
-      "sha1": "8c776a466c49c8a37335e2e3aad72c8830aca65f"
+      "sha1": "6a89972da2cdff120e9fe58960082c7d2aed31aa"
     },
     {
       "name": "AStages Curios",
@@ -2032,11 +2023,11 @@
     {
       "name": "Growth Accelerator Tiers",
       "category": "mods",
-      "fileName": "growthacceleratortiers-1.0.4_neoforge_1.21.1.jar",
+      "fileName": "growthacceleratortiers-2.0.1+1.21.1.jar",
       "projectID": 1316818,
-      "fileID": 7092792,
+      "fileID": 9212851,
       "enabled": true,
-      "sha1": "c1b449c50b755204b120cce44e885868da85d80d"
+      "sha1": "355ffb2af8a07f1f58f2647a85a7994380266a13"
     },
     {
       "name": "Create:  Chipped",
@@ -2050,11 +2041,11 @@
     {
       "name": "Applied Soul",
       "category": "mods",
-      "fileName": "appliedsoul-1.21.1-2.0.3.jar",
+      "fileName": "appliedsoul-1.21.1-2.1.0-hotfix.jar",
       "projectID": 1337114,
-      "fileID": 7653184,
+      "fileID": 8711537,
       "enabled": true,
-      "sha1": "e8de7576611f6885a0d45dce41ca15bb6645a3f5"
+      "sha1": "85c112b0029384db308ff84a74900364c90199bc"
     },
     {
       "name": "Angel Extra Utilities",
@@ -2086,11 +2077,11 @@
     {
       "name": "Applied Pneumatics",
       "category": "mods",
-      "fileName": "appliedpneumatics-1.21.1-neoforge-1.0.8.jar",
+      "fileName": "appliedpneumatics-1.21.1-neoforge-1.0.9.jar",
       "projectID": 1355087,
-      "fileID": 7723695,
+      "fileID": 8812885,
       "enabled": true,
-      "sha1": "e80ccfc7a14f8aa16a61bb37d0aa38d49a0e2f28"
+      "sha1": "44e46bc3aac260d594837d4d0fc13ac35d9ca558"
     },
     {
       "name": "Falling Leaves",
@@ -2140,11 +2131,11 @@
     {
       "name": "MekaJadeUpgrades (Mekanism addon)",
       "category": "mods",
-      "fileName": "mekajadeupgrade-1.3.jar",
+      "fileName": "mekajadeupgrade-1.5-21.1.jar",
       "projectID": 1400118,
-      "fileID": 7588752,
+      "fileID": 9809497,
       "enabled": true,
-      "sha1": "5ae42c638c56fd0f29437c26a1be5faa76f3b172"
+      "sha1": "fe1429326c3335ff25cd625032de3b2ba43719c8"
     },
     {
       "name": "Reliable EMI (REMI)",
@@ -2194,11 +2185,11 @@
     {
       "name": "Loot Integrations: Born in Chaos",
       "category": "mods",
-      "fileName": "lootintegrations_borninchaos-1.0.jar",
+      "fileName": "lootintegrations_borninchaos-1.1.jar",
       "projectID": 1420691,
-      "fileID": 7417334,
+      "fileID": 8922017,
       "enabled": true,
-      "sha1": "79c2c4098a69c0b0d3ec0208fd1bfa169cc21371"
+      "sha1": "631b5f757af480fb204dedddbcae6fbddafffa56"
     },
     {
       "name": "Replication Matter Editor",
@@ -2212,20 +2203,20 @@
     {
       "name": "Create JEI Compat",
       "category": "mods",
-      "fileName": "createjeicompat-1.0.2.jar",
+      "fileName": "createjeicompat-1.0.3.jar",
       "projectID": 1422344,
-      "fileID": 7431839,
+      "fileID": 8534122,
       "enabled": true,
-      "sha1": "a9465e87a603f2c7d356197b797411ececd4f71a"
+      "sha1": "3435d67651913cf2105a4994d9a6af2873df37ac"
     },
     {
       "name": "Applied Replicatics",
       "category": "mods",
-      "fileName": "Applied-Replicatics-21.1-1.1.0.jar",
+      "fileName": "Applied-Replicatics-21.1-1.2.3.jar",
       "projectID": 1440118,
-      "fileID": 8467737,
+      "fileID": 9813111,
       "enabled": true,
-      "sha1": "b5f10e633ac403d1c1e007d6927ce004e2e57ac4"
+      "sha1": "d678cd7e05592467b2a5ad4564a2ad94983cfc1b"
     },
     {
       "name": "Replication Tanks",
@@ -2248,11 +2239,11 @@
     {
       "name": "Logistics Network",
       "category": "mods",
-      "fileName": "logisticsnetworks-1.21.1-1.10.1.jar",
+      "fileName": "logisticsnetworks-1.21.1-1.18.1.jar",
       "projectID": 1448257,
-      "fileID": 8381956,
+      "fileID": 9806879,
       "enabled": true,
-      "sha1": "57f685c27f64042be1d18e42bbecae5dc12477d3"
+      "sha1": "1b1587be5b7f242e127cb9a0991a2aa69015db95"
     },
     {
       "name": "Tardis Remote",
@@ -2266,11 +2257,11 @@
     {
       "name": "Replication Upgrade",
       "category": "mods",
-      "fileName": "rep_up-1.0.0.0.1-neoforge-1.21.1.jar",
+      "fileName": "rep_up-1.0.0.1.0-neoforge-1.21.1.jar",
       "projectID": 1476058,
-      "fileID": 8214061,
+      "fileID": 9279576,
       "enabled": true,
-      "sha1": "f1ddbdfd330c76ffc5560238a98af3aceff8fedf"
+      "sha1": "4ac3c775e7072ff800e5e55ecfaa68e9f103d945"
     },
     {
       "name": "KubeJS JEI",
@@ -2284,20 +2275,20 @@
     {
       "name": "Sophisticated JEI Index",
       "category": "mods",
-      "fileName": "sophisticated_jei_index-1.1.0-neoforge-1.21.1.jar",
+      "fileName": "sophisticated_jei_index-1.2.4+1.21.1.jar",
       "projectID": 1482785,
-      "fileID": 8406786,
+      "fileID": 9089418,
       "enabled": true,
-      "sha1": "8ce6cb13a29aecf46d925c93a9cfcccda467dab6"
+      "sha1": "b9c50151b382d90998e96a5d7027bab4443f6cff"
     },
     {
       "name": "Iron's Lib",
       "category": "mods",
-      "fileName": "irons_lib-1.21.1-2.1.0.jar",
+      "fileName": "irons_lib-1.21.1-2.4.0.jar",
       "projectID": 1492763,
-      "fileID": 8364894,
+      "fileID": 9687938,
       "enabled": true,
-      "sha1": "70fba64d12b6ff9553580e52101d989c89297797"
+      "sha1": "de1eda4fd210ac622ef8df8e3245366ca0da5491"
     },
     {
       "name": "KubeJS In Game Recipe Maker",
@@ -2311,29 +2302,38 @@
     {
       "name": "JEI / REI / EMI WorldGen",
       "category": "mods",
-      "fileName": "jeiworldgen-neoforge-1.21.1-1.4.0.jar",
+      "fileName": "jeiworldgen-neoforge-1.21.1-1.4.5.jar",
       "projectID": 1509527,
-      "fileID": 8440581,
+      "fileID": 8897773,
       "enabled": true,
-      "sha1": "78a7f2f7ade1f32ab471238a22136429a93b23c2"
+      "sha1": "7a0e726a9ee2882c0d80f8c2554938f84f6b2e54"
+    },
+    {
+      "name": "Iskandert's Library",
+      "category": "mods",
+      "fileName": "iska_lib-1.14.0.2.0-neoforge-1.21.1.jar",
+      "projectID": 1516512,
+      "fileID": 9693049,
+      "enabled": true,
+      "sha1": "f4342fa351da41d7396d914bd79735807e628710"
     },
     {
       "name": "JEI QuickCraft",
       "category": "mods",
-      "fileName": "jei-quickcraft-1.21.1-neoforge-1.0.jar",
+      "fileName": "jei-quickcraft-1.21.1-neoforge-1.1.jar",
       "projectID": 1520978,
-      "fileID": 8429819,
+      "fileID": 9016974,
       "enabled": true,
-      "sha1": "1fc9dd416be78b868636ee119b89816525b1c746"
+      "sha1": "f10db9cf1b640e51804fc20b865bbaf0e752f0a2"
     },
     {
       "name": "NeoSync",
       "category": "mods",
-      "fileName": "NeoSync-1.21.1-1.2.1.jar",
+      "fileName": "NeoSync-1.21.1-1.7.8.jar",
       "projectID": 1521718,
-      "fileID": 8233799,
+      "fileID": 9763484,
       "enabled": true,
-      "sha1": "0cfd2c004f4789db18b0d29b0af39aa14994908a"
+      "sha1": "ea6cdae4bb9efad41fad4e2c2d2164d7f98e3fcc"
     },
     {
       "name": "JEMI",
@@ -2356,14 +2356,14 @@
     {
       "name": "EMILink",
       "category": "mods",
-      "fileName": "emilink-1.1.13.jar",
+      "fileName": "emilink-21.1.16.jar",
       "projectID": 1542052,
-      "fileID": 8443320,
+      "fileID": 8755537,
       "enabled": true,
-      "sha1": "576c90729ad35a67f07d57f48eb7b4f920d47a3d"
+      "sha1": "3ee5f0f94ebfae6a3d622d830c86e486b1d2b79f"
     },
     {
-      "name": "EMIAccelerator",
+      "name": "project-1542062",
       "category": "mods",
       "fileName": "emi_accelerator-1.1.4.jar",
       "projectID": 1542062,
@@ -2374,11 +2374,11 @@
     {
       "name": "JEI Gateways",
       "category": "mods",
-      "fileName": "jei_gateways-1.1.2+mc1.21.1.jar",
+      "fileName": "jei_gateways-1.2-mc1.21.1.jar",
       "projectID": 1556744,
-      "fileID": 8245265,
+      "fileID": 9401267,
       "enabled": true,
-      "sha1": "5c86101938e7bb5cef5dd6d1a7b4e24472b87cef"
+      "sha1": "2eed03d3d00e06540f1ec1c429afda93cfdae932"
     },
     {
       "name": "AppliedJS",
@@ -2392,11 +2392,11 @@
     {
       "name": "ReplicateMekanism",
       "category": "mods",
-      "fileName": "replicatemekanism-1.0.7 - release.jar",
+      "fileName": "replicatemekanism-neoforge-1.21.1-1.5.6.jar",
       "projectID": 1562720,
-      "fileID": 8322354,
+      "fileID": 9625473,
       "enabled": true,
-      "sha1": "18352e24026cdde11c901f209ce0cea43def69d3"
+      "sha1": "0553c222ff4a6c326175cdf56a1633f0b19fce4b"
     },
     {
       "name": "Framed Block + Building Gadgets Implementation",
@@ -2419,11 +2419,11 @@
     {
       "name": "JEI Structures(EMI/JEI)",
       "category": "mods",
-      "fileName": "jei_structures-1.21.1-1.4.jar",
+      "fileName": "jei_structures-1.21.1-3.1fix.jar",
       "projectID": 1568462,
-      "fileID": 8410238,
+      "fileID": 9406070,
       "enabled": true,
-      "sha1": "79ac8ffb6853004adebab26c70e17ca423af9731"
+      "sha1": "2327562307cd985ad3b5a6da6b698387e98894c9"
     },
     {
       "name": "Connected Textures By Blond",
@@ -2437,11 +2437,11 @@
     {
       "name": "AE2 Useful Utilities",
       "category": "mods",
-      "fileName": "AE2 Useful Utilities-1.21.1-1.0.1-NeoForge.jar",
+      "fileName": "AE2-Useful-Utilities-1.21.1-1.0.3-NeoForge.jar",
       "projectID": 1577237,
-      "fileID": 8308764,
+      "fileID": 9364587,
       "enabled": true,
-      "sha1": "a58e9d063efdd17431c74ed123b94b0ba7b6d7f3"
+      "sha1": "eda4bed853567ceb02dea5c47f15c60b9a630538"
     },
     {
       "name": "KubeJS Metalworks (KubeJS Addon for Productive Metalworks)",
@@ -2473,11 +2473,47 @@
     {
       "name": "Ender IO: Pressure Conduits",
       "category": "mods",
-      "fileName": "eio_pressure_conduits-1.0.2-1.21.1.jar",
+      "fileName": "eio_pressure_conduits-1.0.3-1.21.1.jar",
       "projectID": 1598070,
-      "fileID": 8425634,
+      "fileID": 9101695,
       "enabled": true,
-      "sha1": "12065c7bd7b0a091750207b0dd8dbe3f278ee160"
+      "sha1": "ee0af4166b88b56b6e1bf2ba2a7bba8381586d06"
+    },
+    {
+      "name": "Immersive Portal - CE",
+      "category": "mods",
+      "fileName": "immersive_portals-6.1.3.1.jar",
+      "projectID": 1672810,
+      "fileID": 9189677,
+      "enabled": true,
+      "sha1": "952c49a498b1ebe9d2048a8f1419ebf5b8cb7d16"
+    },
+    {
+      "name": "MezzConfig",
+      "category": "mods",
+      "fileName": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "projectID": 1689768,
+      "fileID": 9527937,
+      "enabled": true,
+      "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60"
+    },
+    {
+      "name": "Another Config Manager",
+      "category": "mods",
+      "fileName": "another_config_manager-1.1.0.0.0-neoforge-1.21.1.jar",
+      "projectID": 1719301,
+      "fileID": 9838143,
+      "enabled": true,
+      "sha1": "1ebb9a9c857e66159046c4d15d2bc0edb612c88d"
+    },
+    {
+      "name": "CelesTech",
+      "category": "mods",
+      "fileName": "celestech-0.1.12-alpha-1.21.1-neoforge.jar",
+      "projectID": 1797008,
+      "fileID": 9921040,
+      "enabled": true,
+      "sha1": "7bdf747cdfa30ebb7628cae5d7d82bc2fdf13be1"
     }
   ],
   "customMods": [
@@ -2490,6 +2526,23 @@
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar",
       "sha256": "66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356",
       "size": 4782531
+    }
+  ],
+  "externalMods": [
+    {
+      "name": "CC: Tweaked",
+      "source": "modrinth",
+      "projectId": "gu7yAYhd",
+      "versionId": "2jhB1Ii4",
+      "fileName": "cc-tweaked-1.21.1-forge-1.122.0.jar",
+      "filePattern": "cc-tweaked-*.jar",
+      "version": "1.122.0",
+      "releaseType": "beta",
+      "enabled": true,
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/2jhB1Ii4/cc-tweaked-1.21.1-forge-1.122.0.jar",
+      "size": 3220921,
+      "sha1": "19fcf36b45d5927c8e5785bbf08c8a58fac4ee6a",
+      "sha512": "a111e0afd652843051017149517e8d3b24c17264a8484b50958a9ce108a83991c281e5080c7ae4ad56451b87eb16df52874bfef784ec8b4270d2c57e2d0b84e1"
     }
   ]
 }

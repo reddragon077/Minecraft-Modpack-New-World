@@ -32,6 +32,9 @@ try {
         }
         Copy-Item -LiteralPath $matches[0].FullName -Destination $overrideMods
     }
+    # CC: Tweaked is published on Modrinth, so it cannot be represented by a
+    # fabricated CurseForge project/file pair. Include the verified pin instead.
+    & (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $overrideMods
 
     New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
     $outputRoot = (Resolve-Path -LiteralPath $OutputDirectory).Path
@@ -41,6 +44,11 @@ try {
 }
 finally {
     if (Test-Path -LiteralPath $staging) {
+        $resolvedStaging = [IO.Path]::GetFullPath($staging)
+        $expectedParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)
+        if ((Split-Path $resolvedStaging -Parent) -ne $expectedParent -or (Split-Path $resolvedStaging -Leaf) -notmatch '^new-world-pack-[0-9a-f]{32}$') {
+            throw "Refusing to remove unexpected staging path: $resolvedStaging"
+        }
         Remove-Item -LiteralPath $staging -Recurse -Force
     }
 }

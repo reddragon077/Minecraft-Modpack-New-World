@@ -30,6 +30,10 @@
 	# Default: 16
 	# Range: 0 ~ 1000
 	shellStorageConsumption = 16
+	#How fast shells are built. The constructor needs shellConstructorCapacity divided by this many FE to finish a shell, so 2.0 builds twice as fast as 1.0
+	# Default: 2.5
+	# Range: 0.01 ~ 1000.0
+	shellConstructionSpeed = 2.5
 
 #Shell Storage settings
 [shellStorage]
@@ -53,6 +57,8 @@
 	syncPriority = ["NATURAL"]
 	#If enabled, all shells share the same origins
 	preserveOrigins = false
+	#If enabled, dying in an artificial body automatically syncs into another finished shell
+	autoSyncOnDeath = true
 
 #Tool settings
 [tools]

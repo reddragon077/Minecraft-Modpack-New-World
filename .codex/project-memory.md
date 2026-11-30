@@ -1,6 +1,6 @@
 # New World project memory
 
-Last synchronized: 2026-09-29
+Last synchronized: 2026-11-30
 
 ## Canonical workflow
 
@@ -15,9 +15,19 @@ Last synchronized: 2026-09-29
 ## Platform
 
 - Minecraft 1.21.1
-- NeoForge 21.1.235
+- NeoForge 21.1.268
 - Third-party addons are pinned in `manifest.json` and audited in `pack-lock.json`.
 - Only the two project-owned fork JARs are stored directly in Git: NewWorldCore and DoctorWhoMod.
+- CC: Tweaked 1.122.0 is pinned separately in pack-lock.json.externalMods (Modrinth gu7yAYhd / 2jhB1Ii4, SHA-512); never export unmanaged addon ID -1 into the CurseForge manifest. Restore/package tools handle it without tracking a third-party binary.
+
+## 2026-11-30 maintenance continuation
+
+- User resumed for third-party compatibility/updates, not new gameplay features. They installed CelesTech 0.1.12-alpha (embedded mod version 0.601.5), Immersive Portals CE 6.1.3.1, NeoForge 21.1.268 and GeckoLib 4.9.5. Startup crashed on SecurityCraft camera ChunkMapMixin versus ImmPtl MixinChunkMap_C, both priority 1100; AllTheLeaks was a trigger, not the root collision. User then removed SecurityCraft.
+- Authorized bulk update applied: 125 CurseForge mod upgrades plus CC: Tweaked 1.116.1 -> 1.122.0; three required libraries added (MezzConfig 0.7.1, Iskandert's Library 1.14.0.2.0, Another Config Manager 1.1.0.0.0). Installed root JARs: 273. CF lock: 271 mods + 4 resources + 4 shaders; 278 enabled / 1 disabled; external CC and two forks separate. REMI remains deliberately disabled.
+- Sodium 0.8.12 and Forgified Fabric API 0.116.14+2.3.0 held, not blanket-updated. CE/renderer/network interoperability still requires actual portal-world testing. No CelesTech tablet/NewWorldCore extension has been implemented or promised.
+- Verified backup: runtime backups/mod-updates/2026-11-30-batch01, 5244 files / 1261498016 bytes; all four worlds, original mods/config/defaultconfigs/kubejs and launcher metadata preserved. Each old/new CF update size/SHA-1 checked; CC SHA-512 pinned. Custom fork hashes unchanged (.72.1 Core 2cba0f04..., Doctor 66c1c5e2...). No world opened, cooldown reset, custom build or accepted-feature retest.
+- First updated client reached the main menu on 30 Nov 09:54 (NeoForge 21.1.268, 347 loaded IDs including nested mods); clean Quit Game 09:54:39. KubeJS startup/client: 0 errors, 0 warnings. No recurrence of SecurityCraft startup crash. Legacy JEI config keys generated migration messages, with original sources/backups preserved and new config/jei/client files created; model/resource warnings remain. This is startup acceptance only, not world/server/portal/gameplay acceptance.
+- Feature work remains at the September .72.1 acceptance below / Stage 12 partial. First remaining maintenance check: one grouped world load, CelesTech tablet, normal/ImmPtl portal round trip, and existing ship UI check; do not reopen completed feature tests as undone. Full update list and decisions: docs/maintenance/2026-11-30-mod-updates.md; newest record 2026-11-30_laptop_mod_updates.md.
 
 ## NewWorldCore continuation point
 

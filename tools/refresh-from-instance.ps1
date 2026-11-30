@@ -66,7 +66,19 @@ foreach ($pattern in $customPatterns) {
 }
 
 $instance = Get-Content -LiteralPath $instanceMetadata -Raw | ConvertFrom-Json
-$addons = @($instance.installedAddons | Sort-Object addonID, { $_.installedFile.id })
+$previousLock = Get-Content (Join-Path $repoRoot 'pack-lock.json') -Raw | ConvertFrom-Json
+$externalMods = @($previousLock.externalMods | Where-Object {$null -ne $_})
+& (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $modsSource -VerifyOnly
+$unmanaged = @($instance.installedAddons | Where-Object {
+    $_.addonID -le 0 -and $_.fileNameOnDisk -notlike 'NewWorldCore-*.jar' -and
+    $_.fileNameOnDisk -notlike 'DoctorWhoMod-*.jar' -and $_.fileNameOnDisk -notin $externalMods.fileName
+})
+if ($unmanaged.Count) { throw ('Unpinned unmanaged mods: ' + ($unmanaged.fileNameOnDisk -join ', ')) }
+$addons = @($instance.installedAddons | Where-Object {$_.addonID -gt 0 -and $_.installedFile.id -gt 0} | Sort-Object addonID, { $_.installedFile.id })
+foreach ($addon in $addons) {
+    $file = Join-Path (Join-Path $instanceRootResolved $addon.categorySection.path) $addon.fileNameOnDisk
+    if (!(Test-Path -LiteralPath $file)) { throw "Pinned addon file is missing: $file" }
+}
 
 $manifestFiles = @($addons | ForEach-Object {
     [ordered]@{
@@ -96,7 +108,8 @@ $manifest = [ordered]@{
 $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $repoRoot 'manifest.json') -Encoding utf8
 
 $lockAddons = @($addons | ForEach-Object {
-    $sha1 = @($_.installedFile.hashes | Where-Object type -eq 1 | Select-Object -First 1).value
+    $file = Join-Path (Join-Path $instanceRootResolved $_.categorySection.path) $_.fileNameOnDisk
+    $sha1 = (Get-FileHash -LiteralPath $file -Algorithm SHA1).Hash.ToLowerInvariant()
     [ordered]@{
         name = $_.name
         category = $_.categorySection.path
@@ -124,6 +137,7 @@ $lock = [ordered]@{
     modLoader = $instance.baseModLoader.name
     addons = $lockAddons
     customMods = $customMods
+    externalMods = $externalMods
 }
 
 $lock | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $repoRoot 'pack-lock.json') -Encoding utf8

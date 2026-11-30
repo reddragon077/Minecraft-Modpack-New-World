@@ -56,6 +56,7 @@ foreach ($repositoryMod in $repositoryMods.Values) {
     Copy-Item -LiteralPath $repositoryMod.FullName -Destination $modsDestination -Force
 }
 
-Write-Host "Shared files and custom mods applied to $instanceRootResolved"
+& (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $modsDestination
+Write-Host "Shared files, custom mods and pinned external mods applied to $instanceRootResolved"
 Write-Host 'CurseForge-managed addons remain pinned by manifest.json.'
 

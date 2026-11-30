@@ -3,7 +3,7 @@
 > Bilgi, bu evrendeki en değerli kaynaktır.
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-brightgreen)
-![NeoForge](https://img.shields.io/badge/NeoForge-21.1.235-blue)
+![NeoForge](https://img.shields.io/badge/NeoForge-21.1.268-blue)
 ![Durum](https://img.shields.io/badge/Durum-Alpha-orange)
 ![Ana%20Dal](https://img.shields.io/badge/GitHub-main-black)
 
@@ -12,15 +12,17 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 ## Güncel teknik temel
 
 - Minecraft `1.21.1`
-- NeoForge `21.1.235`
-- 267 CurseForge modu, 4 kaynak paketi ve 4 shader paketi
-- 274 etkin, 1 bilinçli olarak devre dışı bırakılmış CurseForge öğesi
+- NeoForge `21.1.268`
+- 271 CurseForge modu, 4 kaynak paketi ve 4 shader paketi
+- 278 etkin, 1 bilinçli olarak devre dışı bırakılmış CurseForge öğesi; ayrıca Modrinth üzerinden sabitlenen CC: Tweaked
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
 - Güncel alpha: `0.5.72.1-alpha-unified-ship-alerts` (29 Eylül 2026). Düşük FE uyarısı/geçmiş/çözülme ekranla, HUD bildirimi ve arayüzü kapatıp açınca geçmişin korunması kullanıcı testiyle doğrulandı. Bu temel kabul, tüm uyarı türleri ve çok oyunculu durumların tamamının test edildiği anlamına gelmez. [Kabul kapsamı](docs/18_Ship_Alerts_Runtime_Kabul.md).
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
 - Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap`
 
-Kesin eklenti sürümleri [`manifest.json`](manifest.json) ve [`pack-lock.json`](pack-lock.json) içinde tutulur. Üçüncü taraf JAR dosyaları GitHub’a eklenmez; yalnızca projeye ait iki fork JAR’ı repoda saklanır.
+30 Kasım 2026 bakımında 126 mod güncellendi, üç zorunlu kütüphane eklendi. Kullanıcının eklediği CelesTech ve Immersive Portals CE kayda alındı; SecurityCraft kaldırıldı. Güncel paket ana menüye ulaştı; dünya içi Portal/tablet/gemi kontrolleri henüz yapılmadı. Sodium 0.8.12 ve Forgified Fabric API 0.116.14 sürümleri bu turda korundu. [Ayrıntılı bakım kaydı](docs/maintenance/2026-11-30-mod-updates.md).
+
+Kesin eklenti sürümleri [`manifest.json`](manifest.json) ve [`pack-lock.json`](pack-lock.json) içinde tutulur. CC: Tweaked, CurseForge yayını sonlandığı için lock dosyasının `externalMods` bölümünden Modrinth sürüm kimliği ve SHA-512 ile kurulur; paket oluşturucu bunu `overrides/mods` içine ekler. Üçüncü taraf JAR dosyaları GitHub’a eklenmez; yalnızca projeye ait iki fork JAR’ı repoda saklanır.
 
 NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/) altında sistemlere ayrılmıştır. Radar hızı dahil çalışan denge ve performans değerleri bu dizinden yönetilir; her ayarın birimi, etkisi ve artırıp azaltmanın sonucu dosya içindeki Türkçe yorumlarda açıklanır.
 

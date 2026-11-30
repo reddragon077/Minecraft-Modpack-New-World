@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-11-30 — laptop — Bulk mod maintenance](2026-11-30_laptop_mod_updates.md) — 126 upgrades + 3 libraries; SecurityCraft removed, CelesTech/ImmPtl CE reconciled; startup passed, worlds untouched; four grouped world-level checks pending.
+
 - [2026-09-29 — laptop — Public documentation closeout](2026-09-29_laptop_documentation_closeout.md) — basic .72.1 FE/history/recovery/HUD/reopen accepted; public guide and status reconciled; development paused, extended Stage 12 scope open.
 
 - [2026-09-29 — laptop — All Overview warnings in Ship Alerts](2026-09-29_laptop_unified_ship_alerts.md) — .72.1, shared FE/WE thresholds and complete raw warning coverage; automatic tests and subsequent basic FE/history/recovery/HUD/reopen acceptance passed; extended cases open.

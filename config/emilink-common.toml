@@ -11,13 +11,9 @@
 	# Default: 10000
 	# Range: 100 ~ 120000
 	negativeCacheTTLMs = 10000
-	#Hover debounce time in milliseconds (50-5000)
-	# Default: 250
-	# Range: 50 ~ 5000
-	debounceMs = 250
-	#Batch query flush interval in milliseconds (200-10000). How often pending AE queries are batched and sent to the server.
-	# Default: 5000
-	# Range: 200 ~ 10000
+	#Batch query flush interval in milliseconds (100-10000). How often pending AE queries are batched and sent to the server.
+	# Default: 1000
+	# Range: 100 ~ 10000
 	batchFlushMs = 5000
 
 [emi_ui]
@@ -32,29 +28,55 @@
 	# Default: 5
 	# Range: 1 ~ 50
 	favoritePageCount = 5
+	#Move mob-related EMI index entries to a separated section. Disable by default because it can be expensive in very large modpacks.
+	enableMobSeparator = false
+	#EMI search history overlay position. OFF disables it; AUTO keeps the adaptive default; ABOVE, LEFT, and RIGHT force a side of the search box.
+	#Allowed Values: OFF, AUTO, ABOVE, LEFT, RIGHT
+	searchHistoryPosition = "AUTO"
+	#Copy the hovered EMI stack id to clipboard with Ctrl+C. Disabled by default to avoid conflicting with normal text copy.
+	enableCopyHoveredStackId = false
+	#Drag-select over EMI sidebars while holding the modifier key to batch-favorite stacks and protect them from being unfavorited by the A key
+	enableFavoriteDragSelect = true
+	#Modifier for favorite drag-select. Any key or mouse button; OFF disables. Left-drag favorites and protects, right-drag unprotects.
+	favoriteDragSelectModifier = "ALT"
+	#RGB hex color for protected favorite borders, for example FFD700 or #FFD700
+	favoriteProtectionBorderColor = "FFD700"
+	#Opacity of protected favorite borders, from 0 to 255
+	# Default: 230
+	# Range: 0 ~ 255
+	favoriteProtectionBorderOpacity = 230
+	#RGB hex color for the active favorite drag-selection background, for example FFD700 or #FFD700
+	favoriteProtectionBackgroundColor = "FFD700"
+	#Opacity of the active favorite drag-selection background, from 0 to 255
+	# Default: 36
+	# Range: 0 ~ 255
+	favoriteProtectionBackgroundOpacity = 36
 
 [ae_network]
 	#Read AE network stored and craftable item counts for EMI tooltips, badges, and quick craft
 	enableAeNetworkLookup = true
-	#Show AE network status corner badges on EMI item icons (green=in stock, yellow=craftable only)
+	#Show AE network overlays on EMI item icons: bottom text (count or 'craft') and top-right craftable cross
 	enableNetworkBadges = false
-	#Badge rendering style when network badges are enabled: 1 = bottom-right 6x6 filled square, 2 = top-left 6x6 hollow border
-	# Default: 1
-	# Range: 1 ~ 2
-	networkBadgeStyle = 1
-	#Modifier for Click-to-extract from AE/BD network. SHIFT=Shift+Click, CONTROL=Ctrl+Click, ALT=Alt+Click, or OFF to disable
-	#Allowed Values: SHIFT, CONTROL, ALT, OFF
+	#Modifier for Click-to-extract from AE/BD network. Any key or mouse button; OFF disables.
 	extractModifier = "SHIFT"
 	#Click on the EMI sidebar with a carried item to deposit into AE. Requires a wireless terminal or an open AE2 terminal.
 	enableAeDeposit = true
-	#Allowed Values: SHIFT, CONTROL, ALT, OFF
+	#Modifier for depositing all matching items. Any key or mouse button; OFF disables.
 	depositBatchModifier = "SHIFT"
+	#Also query AE craftability for the craftable cross and 'craft' label. Disable this on large AE networks to show only stock counts.
+	enableCraftableNetworkBadges = false
+	#Maximum EMI sidebar items queried immediately when an AE terminal opens. Set to 0 to disable the initial badge scan.
+	# Default: 24
+	# Range: 0 ~ 512
+	initialBadgeScanLimit = 24
 
 [quick_craft]
+	#Enable recursive BOM automatic workbench crafting
 	enableQuickCraftTab = true
-	#Allowed Values: SHIFT, CONTROL, ALT, OFF
-	quickCraftModifier = "SHIFT"
-	quickCraftKey = "C"
+	#Maximum BOM crafting batches processed in one client tick (1-256)
+	# Default: 64
+	# Range: 1 ~ 256
+	batchesPerTick = 64
 
 [inventory]
 	#Enable Space+Click bulk transfer for regular containers (non-AE, non-BD). Disable if it conflicts with other mods' Space+Click handlers.

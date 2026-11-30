@@ -137,7 +137,32 @@
 		# Show entity heads on minimap
 		# Default: true
 		entity_heads: true
-		entity_icon: { }
+		entity_icon: {
+			"alexsmobs:flutter": true
+			"minecraft:cat": true
+			"minecraft:tropical_fish": false
+			"artifacts:mimic": true
+			"alexsmobs:crow": true
+			"minecraft:iron_golem": true
+			"naturalist:snail": true
+			"minecraft:villager": true
+			"alexsmobs:skunk": true
+			"minecraft:axolotl": true
+			"alexsmobs:blue_jay": true
+			"alexsmobs:raccoon": true
+			"alexsmobs:cockroach": true
+			"naturalist:firefly": true
+			"ars_nouveau:whirlisprig": true
+			"naturalist:bear": true
+			"minecraft:cow": true
+			"ars_nouveau:starbuncle": true
+			"minecraft:bat": true
+			"minecraft:trader_llama": true
+			"minecraft:dolphin": true
+			"minecraft:squid": true
+			"minecraft:glow_squid": true
+			"alexsmobs:seal": true
+		}
 		
 		# Minimap font scaling (values not a multiple of 0.5 may look bad)
 		# Default: 0.5
