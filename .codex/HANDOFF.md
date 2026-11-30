@@ -3,7 +3,7 @@
 Updated: 2026-11-30
 Machine: laptop
 Branch: main
-State: **World entry/tablet HOME observed; portal view black. CelesTech smoothing disabled as a candidate fix; restart/portal retest pending.**
+State: **Longer portal view accepted in single player. Both ship room links worked in both directions. FPS tuning remains open.**
 
 ## Current build
 
@@ -16,12 +16,13 @@ State: **World entry/tablet HOME observed; portal view black. CelesTech smoothin
 
 ## Current maintenance
 
-- Latest follow-up: user world/tablet HOME screenshots accepted only for those observations. Portal-facing scene goes black while HUD/held item render; Portal test FAILED. Set only CelesTech [suavizado] activo=false after game exit; backup backups/config-tests/portal-postprocess-20261130-01. Inspected community diagnostic addon performs this same bypass but was not installed. Candidate requires a fresh-launch portal retest; no resolved claim yet. Server KubeJS loaded 2/2 / 82 recipes without KubeJS errors; other EMI/JEI recipe diagnostics remain open.
+- User screenshots show the corridor rendering after CelesTech smoothing was disabled. User accepted the increased portal range and reported a small FPS drop. Log 10:37–10:39 records travel both ways for each internal room link and the normal exterior entrance. Settings in config/immersive_portals.json are reducedPortalRendering=false and indirectLoadingRadiusCap=6, with pre-change backup at backups/config-tests/portal-range-20261130-01.
+- CelesTech tablet HOME was observed. Server KubeJS loaded 2/2 scripts and added 82 recipes without KubeJS errors. Other EMI/JEI recipe diagnostics remain open.
 
 - 30 Nov: 126 third-party mods updated (125 CF plus CC: Tweaked), 3 required libraries added. User-added CelesTech/Immersive Portals CE and GeckoLib/loader updates reconciled; SecurityCraft removed by user after camera/portal ChunkMap mixin collision. Exact pins in manifest/lock, full list in docs/maintenance/2026-11-30-mod-updates.md.
 - Sodium 0.8.12 and Forgified Fabric API 0.116.14 held. CC: Tweaked 1.122.0 is a Modrinth externalMods pin; tools restore/download it by SHA-512, never use CF ID -1. Resource/shader versions unchanged; REMI stays disabled.
 - Backup backups/mod-updates/2026-11-30-batch01 verified 5244 files including all four worlds. Custom hashes below unchanged. Client reached main menu (347 loaded mod IDs), then Quit Game without opening a world. KubeJS startup/client scripts 0 errors/warnings. JEI migrated configs with old files preserved; resource/model warnings remain.
-- Open: portal visibility after smoothing bypass, portal round trip, tablet applications and basic ship interaction. World entry and tablet HOME are observed; no blanket registry/save/gameplay acceptance. No tablet integration implemented; Stage 12 status below retained.
+- Open: portal performance tuning, tablet applications and basic ship interaction. Single-player portal acceptance covers the links in the laptop test world. The user plans to reserve see-through portals for the two room arms. Review the normal ship entrance and other portal paths separately before applying that policy.
 - Post-startup 4216 protected files matched backup hashes. PowerShell syntax/external pin checks and package generation/content/hash verification passed; no world/account/options/log data packaged.
 
 ## Accepted versus open
@@ -51,6 +52,6 @@ Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; accep
 
 ## Next executable step
 
-Check clean main / fast-forward state and read the newest portal diagnostic record. First relaunch and look at the same portal with CelesTech smoothing off; user feedback is pending. If clear, check crossing/return and tablet usability together. If still black, record that negative result before isolating another renderer path. Retain backups; do not blanket-update Sodium/FFA or reset cooldowns. Resume **Stage 12 open scope** only when the user requests feature work; prior accepted core tests remain accepted.
+When tuning portal performance, compare the accepted cap of 6 against a lower cap from the same viewing position. Check corridor visibility and measure FPS before choosing the cap. For the portal scope change, identify the two ship room links and confirm the desired ship entrance behavior before disabling other portal paths. Resume **Stage 12 open scope** when the user requests feature work.
 
-Historical implementation evidence remains in project-memory, dated conversation records and Git history. Newest record: conversations/2026-11-30_laptop_portal_black_screen.md.
+Historical evidence remains in project-memory, dated conversation records and Git history. The latest record is conversations/2026-11-30_laptop_portal_range.md.

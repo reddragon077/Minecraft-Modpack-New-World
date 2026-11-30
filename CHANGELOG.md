@@ -4,7 +4,7 @@ Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test r
 
 ## 30 Kasım 2026 — toplu mod bakımı
 
-- Sonraki dünya testinde CelesTech tablet ana ekranı açıldı, portal görünümü ise dünyayı siyaha çevirdi. Olası CelesTech post-process çakışması için yalnız kenar yumuşatma kapatıldı; yeniden başlatma/portal testi henüz sonuçlanmadı. Ek bir uyumluluk JAR'ı kurulmadı.
+- CelesTech kenar yumuşatması kapatıldıktan sonra gemi koridoru yeniden görünür oldu. Portalın azaltılmış çizimi kapatıldı ve hedef chunk yükleme tavanı 3’ten 6’ya çıkarıldı. Kullanıcı yeni görüşü doğruladı. Logda her iki oda portalından gidiş ve dönüş var. Gözlenen hafif FPS düşüşü sonraki ayar turunda ölçülecek.
 
 - Minecraft 1.21.1 korunarak NeoForge 21.1.268 ve GeckoLib 4.9.5 kullanıcı güncellemeleri ortak kayda alındı.
 - 126 mod güncellendi; JEI/Replication eklentileri için MezzConfig, Iskandert's Library ve Another Config Manager eklendi. Advanced Peripherals ile CC: Tweaked birlikte yükseltildi.

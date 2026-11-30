@@ -4,7 +4,9 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
-- [2026-11-30 — laptop — Portal black-screen diagnosis](2026-11-30_laptop_portal_black_screen.md) — world entry/tablet HOME observed, portal view failed; CelesTech edge smoothing disabled via existing config, fresh-launch visual retest pending; no diagnostic addon installed.
+- [2026-11-30 — laptop — Portal range accepted](2026-11-30_laptop_portal_range.md) — user accepted longer visibility, both ship room links passed round trips, FPS tuning remains open.
+
+- [2026-11-30 — laptop — Portal black-screen diagnosis](2026-11-30_laptop_portal_black_screen.md) — initial blackout and CelesTech edge smoothing bypass. The range acceptance record above captures the later visual and travel checks.
 
 - [2026-11-30 — laptop — Bulk mod maintenance](2026-11-30_laptop_mod_updates.md) — 126 upgrades + 3 libraries; SecurityCraft removed, CelesTech/ImmPtl CE reconciled; startup passed, worlds untouched; four grouped world-level checks pending.
 

@@ -31,20 +31,11 @@ Envanter: 271 CF mod girdisi, 4 resource pack, 4 shader pack; 278 etkin / 1 devr
 
 Son doğrulamada save dosyaları, NewWorldCore ayarları ve iki özel JAR'ı kapsayan 4.216 korunan dosya yedekle aynı hash'i verdi. Kurulum aracı mevcut CC: Tweaked SHA-512 pinini doğruladı; paket oluşturucu dosyayı yeniden indirerek ZIP üretti. Arşiv manifesti ve içindeki üç JAR'ın hash'leri ayrıca kontrol edildi; dünyalar, launcher metadata, seçenekler, loglar ve yedekler arşive alınmadı. PowerShell araçlarının sözdizimi kontrolü geçti. Yeni özellik testleri bu bakımda tekrar çalıştırılmadı.
 
-## Sıradaki tek toplu kontrol
+## Dünya ve portal testi
 
-### Aynı gün portal takibi
+Kullanıcı dünyaya girdi ve CelesTech tabletinin ana ekranını açtı. İlk denemede portal görünürken dünya görüntüsü karardı. CelesTech kenar yumuşatması `[suavizado] activo=false` yapıldıktan sonra koridor görünür oldu. Artırılan mesafe için Immersive Portals CE ayarlarında `reducedPortalRendering=false` ve `indirectLoadingRadiusCap=6` kullanıldı. Kullanıcı yeni görüşü doğruladı ve hafif bir FPS düşüşü bildirdi. Logda her iki oda portalı ve dış giriş için gidiş ve dönüş var. Önceki portal ayarı `backups/config-tests/portal-range-20261130-01` içinde.
 
-Kullanıcı dünyaya girdi ve CelesTech tabletinin ana ekranını açtı. Portal görünürken dünya görüntüsü tamamen karardı; HUD ve eldeki eşya görünmeye devam etti. Bu nedenle portal kabulü başarısızdır. CelesTech'in main framebuffer üzerinde çalışan kenar yumuşatması olası neden olarak ayrıştırıldı: yalnız `config/celestech-client.toml` içindeki `[suavizado] activo=false` uygulandı. Oyun editten önce kapalıydı; yeniden açılışta aynı portalın görüntüsü **henüz doğrulanmadı**.
-
-Bu sorunu hedefleyen [topluluk yaması](https://www.curseforge.com/minecraft/mc-mods/celestech-immersive-portals-aeronautics) indirildi ve incelendi; gerçek 0.3.1 kodu yalnız CelesTech post-process efektini kapatıyor. JAR kurulmadı. Mevcut ayar aynı tanı denemesini sağlar. Config/log yedeği `backups/config-tests/portal-postprocess-20261130-01` içinde. Dünya/tablet ana ekranı gözlemi tüm tablet uygulamalarını, registry geçişini veya portal yolculuğunu doğrulamaz. Mod sürümleri ve önceki yedekler korundu.
-
-1. Yeni açılışta aynı portala bakıp kenar yumuşatma kapalıyken siyah ekranın devam edip etmediğini kaydetme. Registry/missing-content uyarısı çıkarsa devam etmeden kaydetmeden çıkış ve log incelemesi.
-2. Görüntü düzelirse CelesTech tabletinin uygulama ekranlarını kontrol etme; ana ekran zaten gözlendi.
-3. Görüntü düzelirse normal TARDIS/ImmPtl portalından gidiş–dönüş ve boyut geçişi.
-4. Gemi oyuncu arayüzünü ve bir temel terminal etkileşimini açma; önceki Navigation/Mining/Emergency test paketlerini tekrarlamama.
-
-Bu dört kontrol tamamlanınca bakım dünya kabulü kayda alınır; yeni özellik çalışmaları daha önceki Aşama 12 açık kapsamından sürdürülür.
+Kalan işler portal FPS ayarı, tablet uygulamaları ve gemi arayüzünün temel etkileşim kontrolü. Planlanan kapsam değişikliği şeffaf portalları iki oda koluna ayırmak. Dış giriş ve diğer portal türleri bu değişiklikten önce ayrıca değerlendirilecek.
 
 ## Uygulanan dosya değişimleri
 
