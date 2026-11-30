@@ -18,7 +18,7 @@
 #Edge smoothing (removes the jagged edge of models without needing shaders; with a shader pack on it turns itself off, since the pack has its own)
 [suavizado]
 	#Turns edge smoothing on. It can be toggled in game with the key under Controls > CelesTech.
-	activo = true
+	activo = false
 	#How much thin details (cables, bars, one-pixel edges) are smoothed, in %. Higher is smoother and a bit blurrier.
 	# Default: 75
 	# Range: 0 ~ 100

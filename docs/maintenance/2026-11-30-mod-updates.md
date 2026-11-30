@@ -33,9 +33,15 @@ Son doğrulamada save dosyaları, NewWorldCore ayarları ve iki özel JAR'ı kap
 
 ## Sıradaki tek toplu kontrol
 
-1. Yedek korunurken mevcut dünyaya giriş; registry/missing-content uyarısı çıkarsa devam etmeden kaydetmeden çıkış ve log incelemesi.
-2. CelesTech tabletini açıp ekran/geçişlerini kontrol etme.
-3. Normal TARDIS/ImmPtl portalından gidiş–dönüş ve boyut geçişi.
+### Aynı gün portal takibi
+
+Kullanıcı dünyaya girdi ve CelesTech tabletinin ana ekranını açtı. Portal görünürken dünya görüntüsü tamamen karardı; HUD ve eldeki eşya görünmeye devam etti. Bu nedenle portal kabulü başarısızdır. CelesTech'in main framebuffer üzerinde çalışan kenar yumuşatması olası neden olarak ayrıştırıldı: yalnız `config/celestech-client.toml` içindeki `[suavizado] activo=false` uygulandı. Oyun editten önce kapalıydı; yeniden açılışta aynı portalın görüntüsü **henüz doğrulanmadı**.
+
+Bu sorunu hedefleyen [topluluk yaması](https://www.curseforge.com/minecraft/mc-mods/celestech-immersive-portals-aeronautics) indirildi ve incelendi; gerçek 0.3.1 kodu yalnız CelesTech post-process efektini kapatıyor. JAR kurulmadı. Mevcut ayar aynı tanı denemesini sağlar. Config/log yedeği `backups/config-tests/portal-postprocess-20261130-01` içinde. Dünya/tablet ana ekranı gözlemi tüm tablet uygulamalarını, registry geçişini veya portal yolculuğunu doğrulamaz. Mod sürümleri ve önceki yedekler korundu.
+
+1. Yeni açılışta aynı portala bakıp kenar yumuşatma kapalıyken siyah ekranın devam edip etmediğini kaydetme. Registry/missing-content uyarısı çıkarsa devam etmeden kaydetmeden çıkış ve log incelemesi.
+2. Görüntü düzelirse CelesTech tabletinin uygulama ekranlarını kontrol etme; ana ekran zaten gözlendi.
+3. Görüntü düzelirse normal TARDIS/ImmPtl portalından gidiş–dönüş ve boyut geçişi.
 4. Gemi oyuncu arayüzünü ve bir temel terminal etkileşimini açma; önceki Navigation/Mining/Emergency test paketlerini tekrarlamama.
 
 Bu dört kontrol tamamlanınca bakım dünya kabulü kayda alınır; yeni özellik çalışmaları daha önceki Aşama 12 açık kapsamından sürdürülür.

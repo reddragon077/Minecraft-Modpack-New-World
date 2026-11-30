@@ -3,7 +3,7 @@
 Updated: 2026-11-30
 Machine: laptop
 Branch: main
-State: **Bulk mod maintenance installed; startup accepted, world-level check open. No new gameplay feature build.**
+State: **World entry/tablet HOME observed; portal view black. CelesTech smoothing disabled as a candidate fix; restart/portal retest pending.**
 
 ## Current build
 
@@ -16,10 +16,12 @@ State: **Bulk mod maintenance installed; startup accepted, world-level check ope
 
 ## Current maintenance
 
+- Latest follow-up: user world/tablet HOME screenshots accepted only for those observations. Portal-facing scene goes black while HUD/held item render; Portal test FAILED. Set only CelesTech [suavizado] activo=false after game exit; backup backups/config-tests/portal-postprocess-20261130-01. Inspected community diagnostic addon performs this same bypass but was not installed. Candidate requires a fresh-launch portal retest; no resolved claim yet. Server KubeJS loaded 2/2 / 82 recipes without KubeJS errors; other EMI/JEI recipe diagnostics remain open.
+
 - 30 Nov: 126 third-party mods updated (125 CF plus CC: Tweaked), 3 required libraries added. User-added CelesTech/Immersive Portals CE and GeckoLib/loader updates reconciled; SecurityCraft removed by user after camera/portal ChunkMap mixin collision. Exact pins in manifest/lock, full list in docs/maintenance/2026-11-30-mod-updates.md.
 - Sodium 0.8.12 and Forgified Fabric API 0.116.14 held. CC: Tweaked 1.122.0 is a Modrinth externalMods pin; tools restore/download it by SHA-512, never use CF ID -1. Resource/shader versions unchanged; REMI stays disabled.
 - Backup backups/mod-updates/2026-11-30-batch01 verified 5244 files including all four worlds. Custom hashes below unchanged. Client reached main menu (347 loaded mod IDs), then Quit Game without opening a world. KubeJS startup/client scripts 0 errors/warnings. JEI migrated configs with old files preserved; resource/model warnings remain.
-- Open: actual world load, CelesTech tablet, Portal round trip, basic ship interaction. Do not equate startup with these passes. No tablet integration implemented; Stage 12 status below retained.
+- Open: portal visibility after smoothing bypass, portal round trip, tablet applications and basic ship interaction. World entry and tablet HOME are observed; no blanket registry/save/gameplay acceptance. No tablet integration implemented; Stage 12 status below retained.
 - Post-startup 4216 protected files matched backup hashes. PowerShell syntax/external pin checks and package generation/content/hash verification passed; no world/account/options/log data packaged.
 
 ## Accepted versus open
@@ -49,6 +51,6 @@ Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; accep
 
 ## Next executable step
 
-Check clean main / fast-forward state and read the newest maintenance record. Group the four remaining world-level maintenance checks into one user session, retaining the verified world backups. Do not update the held renderer/network libraries or reset cooldowns automatically. After maintenance acceptance, resume **Stage 12 open scope** only when the user requests feature work; earlier accepted Navigation/Mining/Emergency tests remain accepted.
+Check clean main / fast-forward state and read the newest portal diagnostic record. First relaunch and look at the same portal with CelesTech smoothing off; user feedback is pending. If clear, check crossing/return and tablet usability together. If still black, record that negative result before isolating another renderer path. Retain backups; do not blanket-update Sodium/FFA or reset cooldowns. Resume **Stage 12 open scope** only when the user requests feature work; prior accepted core tests remain accepted.
 
-Historical implementation evidence remains in project-memory, dated conversation records and Git history. Newest record: conversations/2026-11-30_laptop_mod_updates.md.
+Historical implementation evidence remains in project-memory, dated conversation records and Git history. Newest record: conversations/2026-11-30_laptop_portal_black_screen.md.

@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-11-30 — laptop — Portal black-screen diagnosis](2026-11-30_laptop_portal_black_screen.md) — world entry/tablet HOME observed, portal view failed; CelesTech edge smoothing disabled via existing config, fresh-launch visual retest pending; no diagnostic addon installed.
+
 - [2026-11-30 — laptop — Bulk mod maintenance](2026-11-30_laptop_mod_updates.md) — 126 upgrades + 3 libraries; SecurityCraft removed, CelesTech/ImmPtl CE reconciled; startup passed, worlds untouched; four grouped world-level checks pending.
 
 - [2026-09-29 — laptop — Public documentation closeout](2026-09-29_laptop_documentation_closeout.md) — basic .72.1 FE/history/recovery/HUD/reopen accepted; public guide and status reconciled; development paused, extended Stage 12 scope open.

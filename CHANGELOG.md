@@ -4,6 +4,8 @@ Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test r
 
 ## 30 Kasım 2026 — toplu mod bakımı
 
+- Sonraki dünya testinde CelesTech tablet ana ekranı açıldı, portal görünümü ise dünyayı siyaha çevirdi. Olası CelesTech post-process çakışması için yalnız kenar yumuşatma kapatıldı; yeniden başlatma/portal testi henüz sonuçlanmadı. Ek bir uyumluluk JAR'ı kurulmadı.
+
 - Minecraft 1.21.1 korunarak NeoForge 21.1.268 ve GeckoLib 4.9.5 kullanıcı güncellemeleri ortak kayda alındı.
 - 126 mod güncellendi; JEI/Replication eklentileri için MezzConfig, Iskandert's Library ve Another Config Manager eklendi. Advanced Peripherals ile CC: Tweaked birlikte yükseltildi.
 - CelesTech 0.1.12-alpha ve Immersive Portals CE 6.1.3.1 eklendi; SecurityCraft kullanıcı tarafından kaldırıldı. Tablet için NewWorldCore entegrasyonu yapılmadı.
