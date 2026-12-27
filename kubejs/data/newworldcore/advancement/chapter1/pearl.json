@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Uzaklık katlanıyor"
+    },
+    "description": {
+      "text": "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir."
+    },
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ender_pearl"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/gold"
+}

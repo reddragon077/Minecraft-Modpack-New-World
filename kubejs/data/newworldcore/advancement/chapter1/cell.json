@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk veri hücresi"
+    },
+    "description": {
+      "text": "1k ME Item Storage Cell yap, sürücüde bir eşya depola ve geri al. Finalde aynı hücreyi arşive göstereceksin. Sıvı hücresi çalışmaz."
+    },
+    "icon": {
+      "id": "ae2:item_storage_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:item_storage_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/terminal"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yıldız haritası"
+    },
+    "description": {
+      "text": "Başlangıç Holotablet’ini sakla. Kaybolursa kitap, bakır, cam ve kızıltaşla yenisini üret. Gök cismi verilerini incele. Bu tableti Stellar Fabricator tarifinde kullanabilirsin."
+    },
+    "icon": {
+      "id": "celestech:holotablet"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "celestech:holotablet"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

@@ -1,6 +1,6 @@
 # Temel mekanikler
 
-Güncel alpha: NewWorldCore `0.5.72.1-alpha-unified-ship-alerts` — 29 Eylül 2026. Discovery, Overview/Ship Link, Navigation konum/favori, Mining kaynak/durdurma ve Emergency kapı önü dönüşünün temel tek oyunculu kabulleri geçti. Son FE uyarı geçmişi/çözülme, HUD ve arayüz kapat-aç kontrolü de kabul edildi. Bütün sistemlerin genişletilmiş testi tamamlanmış değildir. [Oyuncu rehberi](19_Oyuncu_Rehberi.md) · [Kabul sınırları](Known%20Issues.md).
+Güncel sürüm NewWorldCore `0.5.76.0-alpha-chapter-one` • 27 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
 
 | Mekanik | Durum | Uygulama |
 |---|---|---|
@@ -16,8 +16,8 @@ Güncel alpha: NewWorldCore `0.5.72.1-alpha-unified-ship-alerts` — 29 Eylül 2
 | Ship Alerts | Temel FE/geçmiş/HUD kabulü geçti | Ortak Overview uyarıları ve sınırlı oturum geçmişi; veri bilinmiyorken arıza sahte biçimde çözülmez |
 | Replikasyon | Alpha | Doğal kaynak bilgisi, Matter değerleri ve tarama kısıtları |
 | Warp/engine | Deneysel | Oda bileşenleri, Engine Matrix ve DoctorWhoMod seyahat bağlantıları |
-| Araştırma | Prototip | Stage/skill/quest altyapısı var; nihai içerik ağacı eksik |
-| Production Chamber | Prototip | Custom Machinery entegrasyonları var; oda kataloğu ve progression eksik |
+| Araştırma | Chapter 1 | Altı laboratuvar işlemi, FIELD yapıları için L2 ve L3, FTB Quests ile 67 başarım |
+| Production Chamber | Chapter 1 | ARS dökümhanesi veya elle inşa edilen oda, 11 metal, üç kademe |
 | Genetik | Tasarım | Oynanabilir uygulama henüz tamamlanmadı |
 
 ## Sistem bağlantıları

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yükleme halkası"
+    },
+    "description": {
+      "text": "Powah için dielektrik macun hazırla. Energizing Orb yap ve FE verdiğin Energizing Rod ile eşleştir. İlk jeneratör araştırma gerektirmez."
+    },
+    "icon": {
+      "id": "powah:energizing_orb"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:energizing_orb"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

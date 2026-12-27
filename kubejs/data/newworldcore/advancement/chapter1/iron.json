@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sinyalin kaynağı"
+    },
+    "description": {
+      "text": "Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla."
+    },
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stone"
+}

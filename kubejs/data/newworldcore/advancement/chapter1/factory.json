@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Üretim hattı"
+    },
+    "description": {
+      "text": "Bir otomasyon kartıyla Pity Machine Frame yap. Fluid Extractor ve Latex Processing Unit üretim hattını buradan genişletebilirsin."
+    },
+    "icon": {
+      "id": "industrialforegoing:machine_frame_pity"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialforegoing:machine_frame_pity"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

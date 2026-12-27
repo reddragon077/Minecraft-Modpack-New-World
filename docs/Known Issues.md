@@ -1,15 +1,16 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-27 Aralık 2026 • NewWorldCore .75.0
+27 Aralık 2026 • NewWorldCore .76.0
 
 ## Güncel açık sınırlar
 
 - Alpha sürüm; genişletilmiş çok oyunculu, koruma modu, yük/gecikme, config ve bağlantı uç durum kabulü tamamlanmış değil.
-- Yeni keşif olayları otomatik testten geçti. Kalan HUD, Collection full, drive, bağlantı kaybı ve logout senaryoları açık.
+- Kapsül kurmadan önce günlükte “no owned ship” mesajı görülebilir. Gemi kurulduktan sonra sürerse Ship Link durumuna bak.
+- Yeni keşif olayları ve dolu Collection Buffer ile son blok davranışı otomatik testten geçti. HUD, drive, bağlantı kaybı ve logout uç durumları açık.
 - Navigation/Mining/Emergency temel akışları kabul edildi. Deneme dünyasında tek atlamalı rota, hedef ve 4.321 WE acil dönüşte değişmedi. Çok oyunculu ve özel izin kombinasyonları açık.
 - Eski veya bazı parçaları henüz oluşmamış yataklarda güvenilir ilk blok sayısı yok. EST RESERVE tahmindir. Oyuncu veya başka makinelerin yaptığı değişiklikler yükleme ya da ölçüm sırasında doğrulanır.
 - Radar placement sonucu adaydır; yanlış pozitif olabilir. UNKNOWN STRUCTURE tek başına hata değildir; yerinde Survey kanıtı gerekir.
-- İleri araştırma ağacı, ek odalar, otomatik üretim, çok oyunculu izinler ve uzun oyun dengesi açık. Create içerikleri dönüştürülmez. Eski dünyalar yerine yeni kayıt önerilir.
+- [01 • Kurtarma](20_Chapter_1_Kurtarma.md) entegre sunucuda kurulan test senaryolarıyla doğrulandı. Baştan sona yardımsız oyun süresi ve denge ölçülmedi. Eşya görevleri edinmeyi izler. Odaya ait araştırmalar sunucuda, FTB ilerlemesi takım düzeyinde izlenir. Konsollar gemi sahibine bağlıdır. Eski Create dünyasını ayrı tut.
 - REMI kapalı. EMI/JEI tarif, Smithing Template Viewer ve model uyarıları, Wares ve SCGuns ganimet tablosu hataları gözlendi. Neo ECO rehber sayfasında biçim sorunu ve Better P2P için eksik isteğe bağlı Modern AE2 desteği var. Türkçe JVM ile FTB Stuff başlangıç hatası için [profil ayarları](maintenance/2026-12-27-ae2.md).
 - NewWorldCore'un tam tarihsel kaynak ağacı eksiktir; yeniden üretilebilir geliştirmeler src-patches altında tutulur.
 

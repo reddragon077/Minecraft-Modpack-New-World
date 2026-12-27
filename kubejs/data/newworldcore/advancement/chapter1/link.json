@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk bağlantı"
+    },
+    "description": {
+      "text": "Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap."
+    },
+    "icon": {
+      "id": "newworldcore:ship_computer_link"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "newworldcore:ship_computer_link"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/quartz"
+}

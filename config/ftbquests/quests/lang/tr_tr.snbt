@@ -1,0 +1,204 @@
+{
+	chapter.36AC010000000001.title: "01 • Kurtarma"
+	quest.12066A6447D83EA2.title: "Kurtarma • Yabancı bir gökyüzü"
+	quest.12066A6447D83EA2.quest_subtitle: "Seyir kaydı kesilmiş. Kaçıştan geriye bir kapsülün devre şeması kalmış."
+	quest.12066A6447D83EA2.quest_desc: [ "Odunu tahtaya çevir, dört tahtadan çalışma masası yap. Envanterdeki görev simgesiyle bu günlüğü aç. /nw1 araştırma durumunu gösterir." ]
+	quest.18CA03A46B0378D8.title: "İlk gece"
+	quest.18CA03A46B0378D8.quest_subtitle: "Kapsülün gövdesini şu anda taşıyamazsın. Önce güvenli bir çalışma alanı kur."
+	quest.18CA03A46B0378D8.quest_desc: [ "Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak." ]
+	quest.169436D4A52D740D.title: "Sinyalin kaynağı"
+	quest.169436D4A52D740D.quest_subtitle: "Gövdeyi tutan eski bir perçinin bileşimi tanıdık."
+	quest.169436D4A52D740D.quest_desc: [ "Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla." ]
+	quest.16C26F17E2A9B096.title: "İletken damar"
+	quest.16C26F17E2A9B096.quest_subtitle: "Bakır, ana devrenin ilk katmanını oluşturacak."
+	quest.16C26F17E2A9B096.quest_desc: [ "Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç." ]
+	quest.142F938FFE643E60.title: "Sönen işaret"
+	quest.142F938FFE643E60.quest_subtitle: "Sinyal yalnızca birkaç saniye sürüyor."
+	quest.142F938FFE643E60.quest_desc: [ "Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır." ]
+	quest.19B3F8BE4E9E3962.title: "Sahiplik izi"
+	quest.19B3F8BE4E9E3962.quest_subtitle: "Kilit bir imza bekliyor."
+	quest.19B3F8BE4E9E3962.quest_desc: [ "Altın erit. Bir külçe boş anahtara, bir külçe gerekirse inci sentezine gidecek." ]
+	quest.1C4DB27D09E1E659.title: "Mor yankı"
+	quest.1C4DB27D09E1E659.quest_subtitle: "Kalsit tabakasının ardında çınlayan bir boşluk var."
+	quest.1C4DB27D09E1E659.quest_desc: [ "Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla." ]
+	quest.10EC3DC79399C124.title: "Gözlem penceresi"
+	quest.10EC3DC79399C124.quest_subtitle: "Yüzeydeki kum, eksik kuvarsı tamamlayabilir."
+	quest.10EC3DC79399C124.quest_desc: [ "Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir." ]
+	quest.1CEE170C8AF64218.title: "Keskin frekans"
+	quest.1CEE170C8AF64218.quest_subtitle: "Sinyalde iki ayrı saat darbesi var."
+	quest.1CEE170C8AF64218.quest_desc: [ "Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır." ]
+	quest.1915356E35628E1D.title: "Uzaklık katlanıyor"
+	quest.1915356E35628E1D.quest_subtitle: "İç mekân, dış gövdenin hacmine sığmıyor."
+	quest.1915356E35628E1D.quest_desc: [ "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir." ]
+	quest.17845B17FBA8F07A.title: "İlk bağlantı"
+	quest.17845B17FBA8F07A.quest_subtitle: "Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi."
+	quest.17845B17FBA8F07A.quest_desc: [ "Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap." ]
+	quest.19E114ADA00E10AC.title: "Boş anahtar"
+	quest.19E114ADA00E10AC.quest_subtitle: "Kilitte henüz bir gemi numarası yok."
+	quest.19E114ADA00E10AC.quest_desc: [ "Altın, iki demir ve kızıltaştan boş anahtar yap. İlk eşleştirme için kapsülün yanında tut." ]
+	quest.193922366B7E8DAB.title: "Kayıp kapsül"
+	quest.193922366B7E8DAB.quest_subtitle: "Kayıtta kendi sesini duyuyorsun. Kapıyı açmadan önce koordinatları not et."
+	quest.193922366B7E8DAB.quest_desc: [ "Dört demir, iki cam, bir gözlemci, bir Ship Computer Link ve inci kullan. Açık havada sağlam zemine yerleştir. Kapı önünü boş bırak." ]
+	quest.183040ECB7F7D8C1.title: "Köprüye dönüş"
+	quest.183040ECB7F7D8C1.quest_subtitle: "Kapının arkasında hasarlı bir araştırma gemisi var."
+	quest.183040ECB7F7D8C1.quest_desc: [ "Kapsül sabitlenince anahtarla sağ tıkla. Gerekirse kilidi açıp boş elle kapıyı aç. Kendi gemine gir ve birkaç saniye bekle. FE, Warp ve motor alt katta. Radar ve Mining köprüde." ]
+	quest.1A8B291899C200FF.title: "Optik hizalama"
+	quest.1A8B291899C200FF.quest_subtitle: "Optik yuva sağlam. Lens eksik."
+	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Saha laboratuvarının merceği olacak." ]
+	quest.1E10F67F8B323E9F.title: "İlk oda"
+	quest.1E10F67F8B323E9F.quest_subtitle: "Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor."
+	quest.1E10F67F8B323E9F.quest_desc: [ "Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler." ]
+	quest.12C267AFB02AAEDB.title: "Basınç testi"
+	quest.12C267AFB02AAEDB.quest_subtitle: "Lambanın altında bir enerji hattı var."
+	quest.12C267AFB02AAEDB.quest_desc: [ "Demir kapıyı düğmeyle aç. İçeride zeminin ortasındaki ışığa konsolu koy. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı." ]
+	quest.123A8098D99CAF1A.title: "Araştırma I • Güç"
+	quest.123A8098D99CAF1A.quest_subtitle: "İlk dört baskı için bin FE yeterli."
+	quest.123A8098D99CAF1A.quest_desc: [ "Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et." ]
+	quest.1B5E3243B905F392.title: "Isı kaynağı"
+	quest.1B5E3243B905F392.quest_subtitle: "Kömürle elle şarj, uzun süreli üretime yetmeyecek."
+	quest.1B5E3243B905F392.quest_desc: [ "Osmiyum erit. Heat Generator yap. Yakıtla veya yanlarına lav koyarak çalıştır. FE çıkışını önce Infuser'a doğrudan bağla." ]
+	quest.1702F582EDE3CEE2.title: "Metalurji"
+	quest.1702F582EDE3CEE2.quest_subtitle: "Alaşımlar, kayıp bilgisayarın yeni devrelerine dönüşecek."
+	quest.1702F582EDE3CEE2.quest_desc: [ "Güç devresiyle Metallurgic Infuser üret. Yan ayarlarda enerji girişini jeneratöre çevir. Kızıltaş haznesi ile malzeme girişini ayır." ]
+	quest.16EA6DAA3D4552AB.title: "İki ayrı hat"
+	quest.16EA6DAA3D4552AB.quest_subtitle: "Osmiyum devreyi, demir alaşımı veriyor."
+	quest.16EA6DAA3D4552AB.quest_desc: [ "Kızıltaşla osmiyum işle. Ayrı bir işlemde kızıltaşla demirden Infused Alloy yap. Sonra hazneyi boşaltıp kömürle demiri iki kez işle ve çelik tozunu erit." ]
+	quest.1DEEAA3E57B486AA.title: "Kablo güzergâhı"
+	quest.1DEEAA3E57B486AA.quest_subtitle: "Gemi ve dış makineler ayrı enerji depoları kullanıyor."
+	quest.1DEEAA3E57B486AA.quest_desc: [ "Çelik ve kızıltaştan temel kablo yap. Bir FE Node Module ve Ship Network Configurator ile gemi ağını kurabilirsin. İlk makineler için jeneratör yeterli." ]
+	quest.11803AC7A9425E72.title: "Servis noktası"
+	quest.11803AC7A9425E72.quest_subtitle: "Aynı kanaldaki düğümler bir hat oluşturur."
+	quest.11803AC7A9425E72.quest_desc: [ "FE Node Module üret. Giriş, çıkış ve yüz seçimini Ship Network Configurator ile yap. Bir dış makinenin FE portuna bağlanmadan önce yönü kontrol et." ]
+	quest.13D157F6B18A09CA.title: "Mavi oda"
+	quest.13D157F6B18A09CA.quest_subtitle: "Ekranda ikinci bir veri türü belirdi. Yapı izleri."
+	quest.13D157F6B18A09CA.quest_desc: [ "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Keşif için kontrollere girip Player Ship Interface tuşunu ata." ]
+	quest.12FDE0BABE81277A.title: "Saha notları • L2"
+	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
+	quest.12FDE0BABE81277A.quest_desc: [ "Radar ile aday bul. Yapıya 48 blok yaklaş. STRUCTURE SURVEY yap. DISCOVERIES listesinden aynı FIELD yapısına TARGET ver. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE." ]
+	quest.1B5DDF8D8AFFD0C5.title: "Derin analiz • L3"
+	quest.1B5DDF8D8AFFD0C5.quest_subtitle: "Ametist, işaretin son yankısını ayırdı."
+	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Aynı L2 yapısını hedefte tut. Arşivde ametist parçası kullan. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
+	quest.1AC5EDEB920B0912.title: "Araştırma II • Metal"
+	quest.1AC5EDEB920B0912.quest_subtitle: "Radar bir olasılık veriyor. Saha ölçümü bu olasılığı kayda çevirir."
+	quest.1AC5EDEB920B0912.quest_desc: [ "Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Geological Survey yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas." ]
+	quest.1A27EE44567AC66C.title: "Turuncu oda"
+	quest.1A27EE44567AC66C.quest_subtitle: "Kayıtlı metal artık kontrollü ortamda işlenebilir."
+	quest.1A27EE44567AC66C.quest_desc: [ "ARS → Kurtarma → Dökümhane ekle. Bir kalıp, iki yüksek fırın ve FE I/O ile kontrolcüyü üret. Ortaya yerleştir, arkaya ayrıca bir yüksek fırın koy. Kapı önünü kapatma." ]
+	quest.14172ECFF6E3EA34.title: "İlk döküm"
+	quest.14172ECFF6E3EA34.quest_subtitle: "İki külçe ve ısı kaybı. İlk üretim döngüsü kararlı."
+	quest.14172ECFF6E3EA34.quest_desc: [ "Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar." ]
+	quest.1CFCDA5AF31F3D89.title: "Araştırma III • ME"
+	quest.1CFCDA5AF31F3D89.quest_subtitle: "Gemi artık veri ve malzemeyi ayrı hatlarda taşıyabilir."
+	quest.1CFCDA5AF31F3D89.quest_desc: [ "Laboratuvara Basic Control Circuit ver. 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse aynı işlemi tekrarla." ]
+	quest.1D76032351F6EAA6.title: "Yüklü kristal"
+	quest.1D76032351F6EAA6.quest_subtitle: "Bir pusula göktaşı arayabilir. Aynı makine kristalleri de yükler."
+	quest.1D76032351F6EAA6.quest_desc: [ "Charger yap ve FE bağla. Pusulayı şarj edip göktaşı bul. Certus için alternatif olarak kuvars, ametist ve ME kartı kullanabilirsin." ]
+	quest.14D831797004B1A2.title: "Suda birleşme"
+	quest.14D831797004B1A2.quest_subtitle: "Suyun dibinde mor bir kristal büyüyor."
+	quest.14D831797004B1A2.quest_desc: [ "Yüklenmiş Certus, kızıltaş ve Nether kuvarsını aynı suya at. Kristallerden birkaçını kablo ve sentez için sakla." ]
+	quest.12388CECF32BF75B.title: "İlk baskı"
+	quest.12388CECF32BF75B.quest_subtitle: "Kalıplar göktaşındaki çekirdekte saklı."
+	quest.12388CECF32BF75B.quest_desc: [ "ME kartı, Infused Alloy ve pistonlarla Inscriber yap. Dört baskı kalıbını göktaşından bulabilir veya ME kartı, demir ve ilgili malzemeyle üretebilirsin. Certus tozunu eriterek silikon elde et." ]
+	quest.14D1D6A74F960371.title: "Mantık katmanı"
+	quest.14D1D6A74F960371.quest_subtitle: "Yazıcıda iki yüzü iletken bir devre belirdi."
+	quest.14D1D6A74F960371.quest_desc: [ "Logic Press ile altını, Silicon Press ile silikonu bas. Üstte basılı mantık, ortada kızıltaş, altta basılı silikon. Birden fazla üret." ]
+	quest.1A017398912EE5B3.title: "Bellek rafı"
+	quest.1A017398912EE5B3.quest_subtitle: "Bir ağın çalışması için büyük kontrolcü şart değil."
+	quest.1A017398912EE5B3.quest_desc: [ "Elmasla Engineering Processor bas. ME Drive üret. Energy Acceptor, Fluix Glass Cable ve terminali bağla. Küçük ağı sekiz kanal içinde tut." ]
+	quest.17683C43C7975892.title: "Ortak ekran"
+	quest.17683C43C7975892.quest_subtitle: "İki çekirdek veri akışının yönünü belirliyor."
+	quest.17683C43C7975892.quest_desc: [ "Formation Core ve Annihilation Core, iki mantık işlemcisi ve kartla ME Terminal yap. Kabloya tak. İlk testi yapana kadar Crafting Terminal yükseltmesini beklet." ]
+	quest.1B995FDFCA3115FB.title: "İlk veri hücresi"
+	quest.1B995FDFCA3115FB.quest_subtitle: "Bu hücre günlüklerin taşınabilir bir kopyasını tutabilir."
+	quest.1B995FDFCA3115FB.quest_desc: [ "1k ME Item Storage Cell yap, sürücüde bir eşya depola ve geri al. Finalde aynı hücreyi arşive göstereceksin. Sıvı hücresi çalışmaz." ]
+	quest.108396A033DB7890.title: "Araştırma IV • Örüntü"
+	quest.108396A033DB7890.quest_subtitle: "Madenci, bellekte karşılığı bulunmayan cevheri atlar."
+	quest.108396A033DB7890.quest_desc: [ "Laboratuvarda kızıltaş kullan. Dört tanımlama kartı 3.000 FE tutar. İlk örüntü için ham demir veya bakır ayır." ]
+	quest.1C7D5D776C1CF898.title: "Mor damar"
+	quest.1C7D5D776C1CF898.quest_subtitle: "Derin kayada farklı bir cevher var."
+	quest.1C7D5D776C1CF898.quest_desc: [ "Deepslate Replica Ore bul veya döküm kalıbı, bakır ve kızıltaşla Raw Replica yap. Erit. Kalıpları aynı saha kaydıyla tekrar basabilirsin." ]
+	quest.1A32435BD56DF7AD.title: "Boş bellek"
+	quest.1A32435BD56DF7AD.quest_subtitle: "Tanımlama odası öğrendiklerini bu çipte saklıyor."
+	quest.1A32435BD56DF7AD.quest_desc: [ "Memory Chip üret. Chip Storage'ı köprüde Mining Module yakınında kur. ARS odaları uzakta olduğundan madenci oradaki bellekleri okuyamaz." ]
+	quest.1E4E4B18BACF6A84.title: "Çipi bağla"
+	quest.1E4E4B18BACF6A84.quest_subtitle: "Bir örüntü, doğru yerde saklanırsa geminin bilgisine dönüşür."
+	quest.1E4E4B18BACF6A84.quest_desc: [ "Chip Storage üret ve çipi içine koy. Modülün 64 blok yatay ve 24 blok dikey sınırında kal. Matter Network Pipe ile Replication makinelerini birbirine bağla." ]
+	quest.109E18ADEBAC4284.title: "Adını öğren"
+	quest.109E18ADEBAC4284.quest_subtitle: "Örüntü yalnızca doğal kaynaklara kaydedilebiliyor."
+	quest.109E18ADEBAC4284.quest_desc: [ "Identification Chamber üret. FE sağla. Çip deposuna bağla. Ham demir veya bakır örneğini tarat. Gerekirse aynı maddeden ekle. Örüntüyü ağda görmeden kazıma başlama." ]
+	quest.12B626599270764C.title: "Birinci kazım"
+	quest.12B626599270764C.quest_subtitle: "Kayıt defteri ilk başarılı blok çıkarımını bekliyor."
+	quest.12B626599270764C.quest_desc: [ "Dış gövdeyi tanınan cevherin bulunduğu bölgeye getir. El frenini çek. Köprüde Mining Terminal ile tarama ve kazımı başlat. Collection Buffer'da yer bırak. MINED RESOURCES artınca gemide birkaç saniye bekle." ]
+	quest.186B99531D38D7BD.title: "Araştırma V • Otomasyon"
+	quest.186B99531D38D7BD.quest_subtitle: "Döküm ve mantık devreleri aynı plan üzerinde birleşti."
+	quest.186B99531D38D7BD.quest_desc: [ "Laboratuvarda Logic Processor kullan. 8.000 FE karşılığında altı otomasyon kartı al. Bu kartla ileri makineleri ve ME Controller'ı kurabilirsin." ]
+	quest.1077C9DAC1B816E1.title: "Üretim hattı"
+	quest.1077C9DAC1B816E1.quest_subtitle: "Basit bir şasi, el işçiliğini azaltacak ilk adım."
+	quest.1077C9DAC1B816E1.quest_desc: [ "Bir otomasyon kartıyla Pity Machine Frame yap. Fluid Extractor ve Latex Processing Unit üretim hattını buradan genişletebilirsin." ]
+	quest.14F5E4AE950E030F.title: "Yıldız haritası"
+	quest.14F5E4AE950E030F.quest_subtitle: "Kayıp yıldızların koordinatları hasarlı."
+	quest.14F5E4AE950E030F.quest_desc: [ "Başlangıç Holotablet’ini sakla. Kaybolursa kitap, bakır, cam ve kızıltaşla yenisini üret. Gök cismi verilerini incele. Bu tableti Stellar Fabricator tarifinde kullanabilirsin." ]
+	quest.1186C62C9FCACB28.title: "Yörünge atölyesi"
+	quest.1186C62C9FCACB28.quest_subtitle: "Gelecek sefer için gerekli parçalar bu atölyede hazırlanacak."
+	quest.1186C62C9FCACB28.quest_desc: [ "Stellar Fabricator üret. Çelik, piston, Logic Processor ve otomasyon kartı kullanılır. İleri uzay görevleri sonraki bölüme ait." ]
+	quest.1FE4236CEE2EE45B.title: "Araştırma VI • Sentez"
+	quest.1FE4236CEE2EE45B.quest_subtitle: "Artık gemi, çıkardığı maddeyi yeniden üretebilecek."
+	quest.1FE4236CEE2EE45B.quest_desc: [ "Laboratuvarda bir Fluix Crystal işle. 10.000 FE ile dört sentez kartı alırsın. Birini Replicator için ayır." ]
+	quest.1B2C67AB604040D2.title: "Madde hesabı"
+	quest.1B2C67AB604040D2.quest_subtitle: "Ham madde stoğu sınırsız değil."
+	quest.1B2C67AB604040D2.quest_desc: [ "Disintegrator ve Matter Tank üret. Boru ağına bağla. Matter değeri olan fazla ham maddeleri ayrıştır. İhtiyacın olan türü terminalde kontrol et." ]
+	quest.1D831FD9F65F902B.title: "Örüntüden maddeye"
+	quest.1D831FD9F65F902B.quest_subtitle: "Motor ve sentez kartı kullanıma hazır."
+	quest.1D831FD9F65F902B.quest_desc: [ "Replicator Motor ve Replicator üret. Aynı ağa Chip Storage, Matter Tank ve Replication Terminal bağla. FE ve uygun Matter sağla. Çipteki ham metali iste." ]
+	quest.1E648FDC1262528D.title: "01 • İlk sinyal"
+	quest.1E648FDC1262528D.quest_subtitle: "Bozuk kaydın son satırı çözüldü. Bu koordinatlar yıldız haritamızda yok."
+	quest.1E648FDC1262528D.quest_desc: [ "Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır." ]
+	quest.1ED74ADFDB0BA002.title: "Köprü bilgisayarı"
+	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • Bir ekran, gemi verisini yerinde okumayı kolaylaştırır."
+	quest.1ED74ADFDB0BA002.quest_desc: [ "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin." ]
+	quest.1E0A2B754CAE2031.title: "Yükleme halkası"
+	quest.1E0A2B754CAE2031.quest_subtitle: "Yan görev • Enerjiyi bir malzemenin içine yönlendir."
+	quest.1E0A2B754CAE2031.quest_desc: [ "Powah için dielektrik macun hazırla. Energizing Orb yap ve FE verdiğin Energizing Rod ile eşleştir. İlk jeneratör araştırma gerektirmez." ]
+	quest.10D16919C7074B97.title: "Mühendislik tezgâhı"
+	quest.10D16919C7074B97.quest_subtitle: "Yan görev • Bir yüzey atölyesi, gemi kapalıyken de çalışabilir."
+	quest.10D16919C7074B97.quest_desc: [ "Kok fırınından çıkan kreozotla işlenmiş tahta yap. İşlenmiş ahşap basamak, çit ve Immersive Engineering üretim masasını devreyle birleştir." ]
+	quest.12FB32AE425C6939.title: "Basınç hattı"
+	quest.12FB32AE425C6939.quest_subtitle: "Yan görev • İlk kompresör, havayı taşınabilir bir kaynağa dönüştürür."
+	quest.12FB32AE425C6939.quest_desc: [ "PneumaticCraft ile sıkıştırılmış demir elde et, basınç borusu ve güçlendirilmiş tuğla hazırla. Kompresörün çıkışına bir manometre ekle. Basıncı takip et." ]
+	quest.1574B02EB1189CDE.title: "Modüler çekirdek"
+	quest.1574B02EB1189CDE.quest_subtitle: "Yan görev • Her yeni kademe önceki şasiyi kullanır."
+	quest.1574B02EB1189CDE.quest_desc: [ "Tahta, bakır ve güç devresiyle Oritech Machine Core 1 üret. İkinci kademe bakır veya demirle yükselir." ]
+	quest.15D877D9B7E2B46F.title: "Ağı yönlendir"
+	quest.15D877D9B7E2B46F.quest_subtitle: "Yan görev • Bir kanalın iki ucu farklı görevler üstlenir."
+	quest.15D877D9B7E2B46F.quest_desc: [ "Ship Network Configurator üret. Bağlantı yüzünü, kanalı ve aktarım yönünü test et. Ortak bir kanalda iki çıkış tek başına güç üretemez." ]
+	quest.1F6FACEAE97F07A7.title: "Kanal tanısı"
+	quest.1F6FACEAE97F07A7.quest_subtitle: "Yan görev • Hatların doluluğunu izle."
+	quest.1F6FACEAE97F07A7.quest_desc: [ "ME Network Analyser üret. Depolama ve terminalden sonra kanalları kontrol et. Sky Dust için göktaşı malzemesini işle." ]
+	quest.1E0962571A0889A0.title: "Kimya bölmesi"
+	quest.1E0962571A0889A0.quest_subtitle: "Yan görev • Mekanism kimyasallarını ayrı bir hücrede tutabilirsin."
+	quest.1E0962571A0889A0.quest_desc: [ "Osmiyum, Quartz Glass ve kızıltaşla Chemical Cell Housing yap. 1k bileşenle Applied Mekanistics hücresini tamamla." ]
+	quest.1BAF306E7032A06E.title: "Madde bölmesi"
+	quest.1BAF306E7032A06E.quest_subtitle: "Yan görev • İki ağ arasında madde depolama kapasitesi açılıyor."
+	quest.1BAF306E7032A06E.quest_desc: [ "Applied Replicatics için Replica Ingot, Quartz Glass, kızıltaş ve 1k bileşen kullan. Bu hücre eşya hücresinin yerine geçmez." ]
+	quest.1AC491A386CEA536.title: "Hava bölmesi"
+	quest.1AC491A386CEA536.quest_subtitle: "Yan görev • Basınçlı hava için de bir ME hücresi var."
+	quest.1AC491A386CEA536.quest_desc: [ "Applied Pneumatics Air Cell Shell için basınç odasında iki boru, üç basınç camı, iki sıkıştırılmış demir ve manometre kullan. 4 bar tarifini görüntüleyicide kontrol et. Kabuğu 1k bileşenle birleştir." ]
+	quest.1732C1E25C9F21A6.title: "İş emri"
+	quest.1732C1E25C9F21A6.quest_subtitle: "Yan görev • Siparişleri depolamak için bir işlem birimi gerekir."
+	quest.1732C1E25C9F21A6.quest_desc: [ "Otomasyon kartı ile Crafting Unit yap. Ardından 1k Crafting Storage üret. İşlemciyi ME ağına bağla." ]
+	quest.1BF83F5A2FA04E60.title: "İlk otomatik tarif"
+	quest.1BF83F5A2FA04E60.quest_subtitle: "Yan görev • Yazılmış bir tarif, ME ağına üretim yeteneği kazandırır."
+	quest.1BF83F5A2FA04E60.quest_desc: [ "Molecular Assembler üret. Yanına Pattern Provider koy. Basit bir örüntü kodla, malzemeleri sürücüye yerleştir ve terminalden iste." ]
+	quest.1B3B634B8A9B3EC4.title: "Kablosuz erişim"
+	quest.1B3B634B8A9B3EC4.quest_subtitle: "Yan görev • Terminali taşıyabilmek köprüde alan kazandırır."
+	quest.1B3B634B8A9B3EC4.quest_desc: [ "Wireless Access Point üret. Önce ME ağının gücünü ve boş kanal sayısını kontrol et, sonra kablosuz terminalini eşleştir." ]
+	quest.10D84339293EBEB0.title: "Sekiz kanalın ötesi"
+	quest.10D84339293EBEB0.quest_subtitle: "Yan görev • Büyük ağlarda enerji ve kanal yönü birlikte planlanır."
+	quest.10D84339293EBEB0.quest_desc: [ "Göktaşından Sky Stone topla, düz blokları hazırla. Steel Casing, mühendislik işlemcisi ve otomasyon kartıyla Controller üret." ]
+	quest.184E5624DDEBF76F.title: "İkinci atölye"
+	quest.184E5624DDEBF76F.quest_subtitle: "Yan görev • Köprü ile dış atölye arasında yeni bir üretim yolu var."
+	quest.184E5624DDEBF76F.quest_desc: [ "Adamant, iki motor ve Machine Plating hazırlayıp Oritech Assembler yap. Eklentileri yerleştirmeden önce makine çevresinde boşluk bırak." ]
+	quest.1D7D09A99548C819.title: "Uzak saha"
+	quest.1D7D09A99548C819.quest_subtitle: "Yan görev • Artık sabit bir endüstriyel madenci de kurabilirsin."
+	quest.1D7D09A99548C819.quest_desc: [ "İlk gemi kazımından sonra Robit, atomik alaşım, lojistik sıralayıcı, ışınlanma çekirdeği ve sentez kartıyla Digital Miner yap." ]
+}

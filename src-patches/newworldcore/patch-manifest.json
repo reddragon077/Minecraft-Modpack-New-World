@@ -1,9 +1,11 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.75.0-alpha-deposit-reserves",
-  "marker": "NewWorldDepositsV1",
+  "version": "0.5.76.0-alpha-chapter-one",
+  "marker": "NewWorldChapterOne",
   "fixes": [
+    "Chapter 1 owner-operated laboratory, archive, analysis L2/L3, integrated chamber, real extraction and ship research milestones",
+    "Refresh template-bound bridge matrices inside the owning dimension before normal use",
     "Ship Alerts consumes all untruncated Overview warnings from the shared production sampler: FE/WE, matrices/engine, mining energy/wait/buffer and telemetry failures; one set of thresholds/severities, unknown operational states never resolve and extended known-mask schema2",
     "Read-only owner/link-scoped Ship Alerts poll outside the GUI: low WE, Collection type-slot pressure/BUFFER_FULL, offline matrices, broken engine and required destination drive; unknown data never fabricates recovery",
     "Session alerts for newly discovered structures and geological deposits, with repeated observations suppressed",

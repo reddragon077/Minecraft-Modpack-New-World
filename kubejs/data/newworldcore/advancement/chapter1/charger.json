@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yüklü kristal"
+    },
+    "description": {
+      "text": "Charger yap ve FE bağla. Pusulayı şarj edip göktaşı bul. Certus için alternatif olarak kuvars, ametist ve ME kartı kullanabilirsin."
+    },
+    "icon": {
+      "id": "ae2:charger"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:charger"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/network"
+}

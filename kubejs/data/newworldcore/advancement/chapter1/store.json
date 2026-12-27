@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Çipi bağla"
+    },
+    "description": {
+      "text": "Chip Storage üret ve çipi içine koy. Modülün 64 blok yatay ve 24 blok dikey sınırında kal. Matter Network Pipe ile Replication makinelerini birbirine bağla."
+    },
+    "icon": {
+      "id": "replication:chip_storage"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:chip_storage"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/chip"
+}

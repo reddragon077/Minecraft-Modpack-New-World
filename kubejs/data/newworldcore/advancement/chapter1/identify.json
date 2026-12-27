@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Adını öğren"
+    },
+    "description": {
+      "text": "Identification Chamber üret. FE sağla. Çip deposuna bağla. Ham demir veya bakır örneğini tarat. Gerekirse aynı maddeden ekle. Örüntüyü ağda görmeden kazıma başlama."
+    },
+    "icon": {
+      "id": "replication:identification_chamber"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:identification_chamber"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/store"
+}

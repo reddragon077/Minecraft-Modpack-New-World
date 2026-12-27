@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Madde hesabı"
+    },
+    "description": {
+      "text": "Disintegrator ve Matter Tank üret. Boru ağına bağla. Matter değeri olan fazla ham maddeleri ayrıştır. İhtiyacın olan türü terminalde kontrol et."
+    },
+    "icon": {
+      "id": "replication:disintegrator"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:disintegrator"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/synthesis"
+}

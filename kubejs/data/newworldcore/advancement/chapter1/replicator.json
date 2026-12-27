@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Örüntüden maddeye"
+    },
+    "description": {
+      "text": "Replicator Motor ve Replicator üret. Aynı ağa Chip Storage, Matter Tank ve Replication Terminal bağla. FE ve uygun Matter sağla. Çipteki ham metali iste."
+    },
+    "icon": {
+      "id": "replication:replicator"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:replicator"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/recycle"
+}

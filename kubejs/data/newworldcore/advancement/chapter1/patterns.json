@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Araştırma IV • Örüntü"
+    },
+    "description": {
+      "text": "Laboratuvarda kızıltaş kullan. Dört tanımlama kartı 3.000 FE tutar. İlk örüntü için ham demir veya bakır ayır."
+    },
+    "icon": {
+      "id": "kubejs:pattern_board"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

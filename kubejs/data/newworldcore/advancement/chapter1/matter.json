@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Madde bölmesi"
+    },
+    "description": {
+      "text": "Applied Replicatics için Replica Ingot, Quartz Glass, kızıltaş ve 1k bileşen kullan. Bu hücre eşya hücresinin yerine geçmez."
+    },
+    "icon": {
+      "id": "apprep:matter_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "apprep:matter_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cell"
+}

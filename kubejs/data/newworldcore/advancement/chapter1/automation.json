@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Araştırma V • Otomasyon"
+    },
+    "description": {
+      "text": "Laboratuvarda Logic Processor kullan. 8.000 FE karşılığında altı otomasyon kartı al. Bu kartla ileri makineleri ve ME Controller'ı kurabilirsin."
+    },
+    "icon": {
+      "id": "kubejs:automation_board"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/casting"
+}

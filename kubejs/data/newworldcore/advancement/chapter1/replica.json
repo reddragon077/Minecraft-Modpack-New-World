@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mor damar"
+    },
+    "description": {
+      "text": "Deepslate Replica Ore bul veya döküm kalıbı, bakır ve kızıltaşla Raw Replica yap. Erit. Kalıpları aynı saha kaydıyla tekrar basabilirsin."
+    },
+    "icon": {
+      "id": "replication:replica_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:replica_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/patterns"
+}

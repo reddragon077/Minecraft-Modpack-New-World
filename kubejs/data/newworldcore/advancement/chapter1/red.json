@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sönen işaret"
+    },
+    "description": {
+      "text": "Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır."
+    },
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:redstone"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/iron"
+}

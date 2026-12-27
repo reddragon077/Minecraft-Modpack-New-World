@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İletken damar"
+    },
+    "description": {
+      "text": "Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç."
+    },
+    "icon": {
+      "id": "minecraft:copper_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:copper_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stone"
+}

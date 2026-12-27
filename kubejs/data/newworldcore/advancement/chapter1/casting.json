@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk döküm"
+    },
+    "description": {
+      "text": "Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar."
+    },
+    "icon": {
+      "id": "kubejs:production_controller"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/kiln"
+}

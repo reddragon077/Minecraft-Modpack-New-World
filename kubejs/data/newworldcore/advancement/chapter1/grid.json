@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Araştırma I • Güç"
+    },
+    "description": {
+      "text": "Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et."
+    },
+    "icon": {
+      "id": "kubejs:grid_board"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/lab"
+}

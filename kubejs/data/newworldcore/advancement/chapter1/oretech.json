@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci atölye"
+    },
+    "description": {
+      "text": "Adamant, iki motor ve Machine Plating hazırlayıp Oritech Assembler yap. Eklentileri yerleştirmeden önce makine çevresinde boşluk bırak."
+    },
+    "icon": {
+      "id": "oritech:assembler_block"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "oritech:assembler_block"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/core"
+}

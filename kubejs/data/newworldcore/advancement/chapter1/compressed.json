@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Hava bölmesi"
+    },
+    "description": {
+      "text": "Applied Pneumatics Air Cell Shell için basınç odasında iki boru, üç basınç camı, iki sıkıştırılmış demir ve manometre kullan. 4 bar tarifini görüntüleyicide kontrol et. Kabuğu 1k bileşenle birleştir."
+    },
+    "icon": {
+      "id": "appliedpneumatics:air_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "appliedpneumatics:air_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cell"
+}

@@ -15,6 +15,23 @@ if (-not (Test-Path -LiteralPath (Join-Path $instanceRootResolved 'minecraftinst
     throw "The target is not a CurseForge instance: $instanceRootResolved"
 }
 
+# Only retire the exact two-quest development fixture, never an edited player chapter.
+$fixture = Join-Path $instanceRootResolved 'config\ftbquests\quests\chapters\1111.snbt'
+if (Test-Path -LiteralPath $fixture) {
+    $sourceText = [IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $digest = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($sourceText))).Replace('-','')
+    } finally { $sha.Dispose() }
+    if ($digest -ne 'fb4a0a245087a6947dbfb957ac0c9eb957f460efca82ba99b36d861fa51df618') {
+        throw 'Existing chapter 1111 contains local edits. Preserve those edits before migration.'
+    }
+    $questBackup = Join-Path $instanceRootResolved ('backups\quests\pre-chapter1-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    New-Item -ItemType Directory -Path $questBackup | Out-Null
+    Copy-Item -LiteralPath (Join-Path $instanceRootResolved 'config\ftbquests\quests') -Destination $questBackup -Recurse
+    Move-Item -LiteralPath $fixture -Destination (Join-Path $questBackup '1111.snbt')
+}
+
 foreach ($folder in @('config', 'defaultconfigs', 'kubejs')) {
     $source = Join-Path $repoRoot $folder
     $destination = Join-Path $instanceRootResolved $folder

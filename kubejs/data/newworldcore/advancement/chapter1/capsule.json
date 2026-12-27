@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kayıp kapsül"
+    },
+    "description": {
+      "text": "Dört demir, iki cam, bir gözlemci, bir Ship Computer Link ve inci kullan. Açık havada sağlam zemine yerleştir. Kapı önünü boş bırak."
+    },
+    "icon": {
+      "id": "dwm:tardis_exterior_capsule"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dwm:tardis_exterior_capsule"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/link"
+}

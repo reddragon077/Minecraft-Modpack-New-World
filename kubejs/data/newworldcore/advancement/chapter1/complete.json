@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "01 • İlk sinyal"
+    },
+    "description": {
+      "text": "Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır."
+    },
+    "icon": {
+      "id": "ae2:item_storage_cell_1k"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/replicator"
+}

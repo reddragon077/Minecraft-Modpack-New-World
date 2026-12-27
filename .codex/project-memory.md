@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-27
 
-## Current desktop state • 27 December 2026
+## Current desktop state • Chapter 1 • 27 December 2026
+
+- `NewWorldCore-1.21.1-NeoForge-0.5.76.0-alpha-chapter-one.jar` SHA-256 `35afc2d4582868da4751622456ac568eeb488004ec07a787a067cc35db9b3326` installed with matching quests, advancements, room templates and KubeJS on desktop. [Record](conversations/2026-12-27_desktop_chapter1.md). 285 active JARs, 292 pins. No Create. New world required for a clean start. Use /nw1 and [guide](../docs/20_Chapter_1_Kurtarma.md).
+- 51 required and 16 side quests, six lab operations, three ARS rooms, 156 craftable project items, 33 checked gates. Keep quest IDs stable. FTB handles the quest graph, persistent advancements record evidence and physical cards gate crafting.
+- 67 staged completions, room setup, L3, one-block extraction, full buffer boundary and reload passed. Long unaided survival, permissions, HUD edge cases and balance are still open in docs/12. Backups, ZIP and saves are machine-local.
+
+## Previous desktop state • 27 December 2026
 
 - User resumed work, approved removing Create + its three add-ons and limited Project Infinity integrations to the current tech stack. No new major systems.
 - `NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar` SHA-256 `e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a` installed. Doctor stays unchanged. 292 CF records, 285 active jars. Backup and launcher recheck in [session](conversations/2026-12-27_desktop_playable.md).

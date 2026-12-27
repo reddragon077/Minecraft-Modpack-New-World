@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Ortak ekran"
+    },
+    "description": {
+      "text": "Formation Core ve Annihilation Core, iki mantık işlemcisi ve kartla ME Terminal yap. Kabloya tak. İlk testi yapana kadar Crafting Terminal yükseltmesini beklet."
+    },
+    "icon": {
+      "id": "ae2:terminal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:terminal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/drive"
+}

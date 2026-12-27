@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kablo güzergâhı"
+    },
+    "description": {
+      "text": "Çelik ve kızıltaştan temel kablo yap. Bir FE Node Module ve Ship Network Configurator ile gemi ağını kurabilirsin. İlk makineler için jeneratör yeterli."
+    },
+    "icon": {
+      "id": "mekanism:basic_universal_cable"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:basic_universal_cable"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/circuit"
+}

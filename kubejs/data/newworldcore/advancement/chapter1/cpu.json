@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İş emri"
+    },
+    "description": {
+      "text": "Otomasyon kartı ile Crafting Unit yap. Ardından 1k Crafting Storage üret. İşlemciyi ME ağına bağla."
+    },
+    "icon": {
+      "id": "ae2:crafting_unit"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:crafting_unit"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

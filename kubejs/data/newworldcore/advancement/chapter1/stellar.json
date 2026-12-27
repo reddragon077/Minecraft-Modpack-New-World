@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yörünge atölyesi"
+    },
+    "description": {
+      "text": "Stellar Fabricator üret. Çelik, piston, Logic Processor ve otomasyon kartı kullanılır. İleri uzay görevleri sonraki bölüme ait."
+    },
+    "icon": {
+      "id": "celestech:stellar_fabricator"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "celestech:stellar_fabricator"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/tablet"
+}

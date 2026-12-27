@@ -1,0 +1,132 @@
+"""Validate generated progression against a real server's item and recipe exports."""
+import argparse
+import json
+import re
+from pathlib import Path
+from collections import defaultdict
+from quests import ROOT, FTB, ADV, ROWS, NS, OPTIONAL, node, uid, full
+from rooms import ROOMS, build
+
+def check():
+    graph=(FTB/"chapters/01_kurtarma.snbt").read_text("utf8")
+    assert not (FTB/"chapters/1111.snbt").exists()
+    en=(FTB/"lang/en_us.snbt").read_bytes()
+    assert en==(FTB/"lang/tr_tr.snbt").read_bytes()
+    keys=set()
+    rows=set()
+    ids=re.findall(r'\bid: "([0-9A-F]{16})"',graph)
+    assert len(ids)==len(set(ids))
+    assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
+    for k, parents, x,y, icon, title, log, helptext, reward in ROWS:
+        assert not set(parents.split())-keys and (x,y) not in rows
+        rows.add((x,y))
+        keys.add(k)
+        adv=json.loads((ADV/(node(k)+".json")).read_bytes())
+        assert adv["display"]["icon"]["id"]==full(icon.lstrip("!"))
+        assert (adv["criteria"]["verified"]["trigger"]=="minecraft:impossible")==icon.startswith("!")
+        assert title.encode() in en and log.encode() in en and helptext.encode() in en
+        line=next(line for line in graph.splitlines() if f'advancement: "{NS+node(k)}"' in line)
+        assert uid(k) in line and all(uid(d) in line for d in parents.split())
+        assert ("optional: true" in line)==(k in OPTIONAL)
+        if k not in OPTIONAL:
+            assert not OPTIONAL.intersection(parents.split())
+        if parents:
+            assert adv["parent"]==NS+node(parents.split()[0])
+    for name,(_,color,_) in ROOMS.items():
+        path=ROOT/"kubejs/data/dwm/structure/tardis/ars/rooms/new_world/recovery"/(name+".nbt")
+        import gzip
+        assert gzip.decompress(path.read_bytes())==gzip.decompress(build(name,color))
+    print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} ARS structures checked")
+
+def audit(folder):
+    items=set((folder/"items.txt").read_text("utf8").splitlines())
+    recipes=defaultdict(list)
+    for line in (folder/"recipes.txt").read_text("utf8").splitlines():
+        out, rid, kind, *ingredients=line.split()
+        recipes[out].append((rid,kind,ingredients))
+    parts={it for it in items if it.startswith(("newworldcore:","newworldnetwork:","newworldmatrix:","newworldshipdecor:"))}
+    assert len(parts)==156 and not parts-recipes.keys(), sorted(parts-recipes.keys())
+    for _,_,_,_, icon,_,_,_, reward in ROWS:
+        it=full(icon.lstrip("!"))
+        assert it in items,it
+        if not icon.startswith("!"):
+            assert recipes.get(it), f"Missing acquisition recipe for {it}"
+        if reward:
+            assert full(reward.split()[0]) in items,reward
+    for output, entries in recipes.items():
+        for rid,kind,ingredients in entries:
+            if rid.startswith("newworldcore:"):
+                assert output in items and not set(ingredients)-items-{"_"},(rid,ingredients)
+    cards={
+        "grid_board":"mekanism:metallurgic_infuser mekanism:steel_casing oritech:machine_core_1 oritech:machine_core_2 oritech:machine_core_3 powah:energizing_orb pneumaticcraft:air_compressor immersiveengineering:workbench computercraft:computer_normal computercraft:computer_advanced",
+        "network_board":"ae2:drive ae2:terminal ae2:inscriber",
+        "pattern_board":"replication:disintegrator replication:identification_chamber replication:replication_terminal newworldcore:mining_module",
+        "automation_board":"industrialforegoing:machine_frame_pity oritech:assembler_block ae2:controller celestech:stellar_fabricator replication:replicator_motor oritech:machine_core_4 oritech:machine_core_5 ae2:crafting_unit ae2:molecular_assembler ae2:wireless_access_point",
+        "synthesis_board":"replication:replicator oritech:machine_core_6 oritech:machine_core_7 mekanism:digital_miner industrialforegoing:ore_laser_base",
+        "metal_die":"kubejs:production_controller"
+    }
+    for card, outputs in cards.items():
+        assert "kubejs:"+card in items and not recipes.get("kubejs:"+card)
+        for out in outputs.split():
+            count=2 if out in {"oritech:machine_core_2","oritech:machine_core_3","computercraft:computer_advanced"} else 1
+            assert len(recipes[out])==count,(out,recipes[out])
+            for rid,kind,slots in recipes[out]:
+                if rid=="computercraft:computer_advanced_upgrade":
+                    assert "computercraft:computer_normal" in slots
+                else:
+                    assert "kubejs:"+card in slots,(out,recipes[out])
+                if out.startswith("oritech:machine_core_") and out[-1]!="1":
+                    assert out[:-1]+str(int(out[-1])-1) in slots
+    # Material closure. Only natural inputs and explicitly modeled machine transformations
+    # may bootstrap a tier. Imported mod recipes with dynamic outputs are excluded.
+    got={"minecraft:"+s for s in ("iron_ingot copper_ingot gold_ingot redstone amethyst_shard glass sand lapis_lazuli "
+          "crafting_table furnace spyglass compass blast_furnace observer comparator piston book glass_pane chest hopper "
+          "diamond redstone_block dark_oak_log oak_log stone smooth_stone oak_planks iron_trapdoor raw_iron").split()}
+    got.update({"mekanism:ingot_osmium","oritech:adamant_ingot"})
+    def resolve():
+        old=-1
+        while len(got)!=old:
+            old=len(got)
+            for out,choices in recipes.items():
+                if any((r.startswith("newworldcore:") or (t=="crafting" and
+                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech"}))
+                        and set(i)-{"_"} and set(i)-{"_"}<=got for r,t,i in choices):
+                    got.add(out)
+    def need(*targets):
+        resolve()
+        assert not set(targets)-got, sorted(set(targets)-got)
+    need("kubejs:research_console","dwm:tardis_key_1","dwm:tardis_exterior_capsule")
+    need("mekanismgenerators:heat_generator")
+    got.add("kubejs:grid_board")
+    need("mekanism:metallurgic_infuser","kubejs:archive_console")
+    got.update({"mekanism:basic_control_circuit","mekanism:alloy_infused","mekanism:ingot_steel","kubejs:metal_die"})
+    need("replication:raw_replica","mekanism:steel_casing","kubejs:production_controller")
+    got.update({"replication:replica_ingot","kubejs:network_board","kubejs:pattern_board"})
+    need("replication:identification_chamber","replication:matter_tank","replication:chip_storage",
+         "replication:memory_chip","replication:replication_terminal","replication:disintegrator",
+         "replication:matter_network_pipe","mekanism:basic_universal_cable","newworldnetwork:fe_node_module")
+    need("ae2:inscriber","ae2:certus_quartz_crystal","ae2:charger")
+    # Only grant machine intermediates once their input, machine and press are available.
+    for out, kind in [("charged_certus_quartz_crystal","charger"),("certus_quartz_dust","inscriber"),
+                      ("fluix_crystal","transform"),("fluix_dust","inscriber"),("silicon","smelting"),
+                      ("logic_processor","inscriber"),("engineering_processor","inscriber")]:
+        assert any(t==("ae2:"+kind if kind!="smelting" else kind) for _,t,_ in recipes["ae2:"+out]),out
+    got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon"})
+    need("ae2:logic_processor_press","ae2:engineering_processor_press","ae2:silicon_press",
+         "ae2:calculation_processor_press","ae2:energy_acceptor","ae2:fluix_glass_cable")
+    got.update({"ae2:logic_processor","ae2:engineering_processor"})
+    need("ae2:terminal","ae2:drive","ae2:item_storage_cell_1k","celestech:holotablet")
+    got.add("kubejs:automation_board")
+    need("industrialforegoing:machine_frame_pity","celestech:stellar_fabricator","replication:replicator_motor")
+    got.add("kubejs:synthesis_board")
+    need("replication:replicator")
+    need(*(full(icon) for k,_,_,_,icon,*_ in ROWS if k not in OPTIONAL and not icon.startswith("!")))
+    print(f"{len(parts)} project items, {sum(len(s.split()) for s in cards.values())} gated outputs, starter material closure checked")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--export",type=Path)
+    args=parser.parse_args()
+    check()
+    if args.export:
+        audit(args.export)

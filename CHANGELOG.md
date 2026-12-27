@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 27 Aralık 2026 — 0.5.76.0 • Kurtarma
+
+- Yeni dünya için [başlangıç rehberi](docs/20_Chapter_1_Kurtarma.md), 51 ana görev, 16 yan görev, başarımlar ve `/nw1` eklendi.
+- ARS üzerinden saha laboratuvarı, seyir arşivi ve dökümhane kurulabiliyor. Köprü şablonundaki eski FE, Warp ve motor bağlantıları yeni gemiyle eşleşiyor.
+- Altı araştırma, farklı modların önemli parçalarını birbirine bağlıyor. Kuvars, inci, Replica, Certus ve dört baskı kalıbının alternatifleri var. 156 proje eşyasının tamamının üretim yolu kontrol edildi.
+- FIELD yapıları arşivde L2 ve L3'e yükselir. Döküm ve ilk kazım, otomasyon ile senteze bağlanır. İlk bölümün son hedefi arşive bir 1k ME eşya hücresi göstermektir.
+- Yeni dünyada başla. Önceki sürümde kaldırılan Create ve eklentilerinin eşyaları dönüştürülmez.
+
 ## 27 Aralık 2026 — Oynanabilir alpha 0.5.75.0
 
 - Create ve üç eklentisi kaldırıldı. Çinko artık paketin kendi cevheri. Yeni kayıt önerilir.

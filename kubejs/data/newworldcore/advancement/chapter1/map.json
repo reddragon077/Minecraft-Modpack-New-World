@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Saha notları • L2"
+    },
+    "description": {
+      "text": "Radar ile aday bul. Yapıya 48 blok yaklaş. STRUCTURE SURVEY yap. DISCOVERIES listesinden aynı FIELD yapısına TARGET ver. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE."
+    },
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/archive_room"
+}

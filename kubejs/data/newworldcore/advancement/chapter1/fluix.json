@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Suda birleşme"
+    },
+    "description": {
+      "text": "Yüklenmiş Certus, kızıltaş ve Nether kuvarsını aynı suya at. Kristallerden birkaçını kablo ve sentez için sakla."
+    },
+    "icon": {
+      "id": "ae2:fluix_crystal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:fluix_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/charger"
+}

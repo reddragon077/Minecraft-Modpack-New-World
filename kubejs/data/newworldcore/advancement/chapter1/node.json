@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Servis noktası"
+    },
+    "description": {
+      "text": "FE Node Module üret. Giriş, çıkış ve yüz seçimini Ship Network Configurator ile yap. Bir dış makinenin FE portuna bağlanmadan önce yönü kontrol et."
+    },
+    "icon": {
+      "id": "newworldnetwork:fe_node_module"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "newworldnetwork:fe_node_module"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/bus"
+}

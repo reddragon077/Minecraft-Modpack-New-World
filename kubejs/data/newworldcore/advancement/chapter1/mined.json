@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Birinci kazım"
+    },
+    "description": {
+      "text": "Dış gövdeyi tanınan cevherin bulunduğu bölgeye getir. El frenini çek. Köprüde Mining Terminal ile tarama ve kazımı başlat. Collection Buffer'da yer bırak. MINED RESOURCES artınca gemide birkaç saniye bekle."
+    },
+    "icon": {
+      "id": "newworldcore:mining_module"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/identify"
+}

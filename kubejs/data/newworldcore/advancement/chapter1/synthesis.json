@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Araştırma VI • Sentez"
+    },
+    "description": {
+      "text": "Laboratuvarda bir Fluix Crystal işle. 10.000 FE ile dört sentez kartı alırsın. Birini Replicator için ayır."
+    },
+    "icon": {
+      "id": "kubejs:synthesis_board"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

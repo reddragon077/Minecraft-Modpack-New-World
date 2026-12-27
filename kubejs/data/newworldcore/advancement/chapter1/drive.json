@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Bellek rafı"
+    },
+    "description": {
+      "text": "Elmasla Engineering Processor bas. ME Drive üret. Energy Acceptor, Fluix Glass Cable ve terminali bağla. Küçük ağı sekiz kanal içinde tut."
+    },
+    "icon": {
+      "id": "ae2:drive"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:drive"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/logic"
+}

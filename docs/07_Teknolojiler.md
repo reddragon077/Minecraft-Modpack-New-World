@@ -11,8 +11,8 @@ Durum: aktif paket mimarisi
 | Depolama | AE2 ve eklentileri | Gemi verisi, eşya ağı ve üretim entegrasyonu |
 | Madencilik ve jeoloji | Mining M1, Geological Radar | Fiziksel deposit tarama ve çıkarma |
 | Replikasyon | Replication ailesi + KubeJS | Bilgi ve Matter tabanlı ham kaynak üretimi |
-| Üretim | Create, Mekanism, Oritech, IE, Custom Machinery | Uzmanlaşmış işleme ve Production Chamber tabanı |
-| Araştırma | AStages, Pufferfish Skills, FTB Quests | Erişim kapıları, beceri ve anlatı progression’ı |
+| Üretim | Mekanism, Oritech, Industrial Foregoing, IE ve NewWorldCore | Kartlı üretim ve dökümhane |
+| Araştırma | FTB Quests, başarımlar, NewWorldCore ve KubeJS | Eşya, deney, saha kaydı ve tarif bağımlılıkları |
 | Bilgisayarlar | CC:Tweaked | Gemi, mining ve navigation telemetrisi |
 | İnşa | Building Gadgets 2, WorldEdit | Gemi odaları, şemalar ve geliştirme araçları |
 

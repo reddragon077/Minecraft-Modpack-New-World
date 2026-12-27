@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mantık katmanı"
+    },
+    "description": {
+      "text": "Logic Press ile altını, Silicon Press ile silikonu bas. Üstte basılı mantık, ortada kızıltaş, altta basılı silikon. Birden fazla üret."
+    },
+    "icon": {
+      "id": "ae2:logic_processor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:logic_processor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/press"
+}

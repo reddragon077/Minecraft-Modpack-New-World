@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Boş bellek"
+    },
+    "description": {
+      "text": "Memory Chip üret. Chip Storage'ı köprüde Mining Module yakınında kur. ARS odaları uzakta olduğundan madenci oradaki bellekleri okuyamaz."
+    },
+    "icon": {
+      "id": "replication:memory_chip"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:memory_chip"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/replica"
+}

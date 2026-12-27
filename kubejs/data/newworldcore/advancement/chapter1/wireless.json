@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kablosuz erişim"
+    },
+    "description": {
+      "text": "Wireless Access Point üret. Önce ME ağının gücünü ve boş kanal sayısını kontrol et, sonra kablosuz terminalini eşleştir."
+    },
+    "icon": {
+      "id": "ae2:wireless_access_point"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:wireless_access_point"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

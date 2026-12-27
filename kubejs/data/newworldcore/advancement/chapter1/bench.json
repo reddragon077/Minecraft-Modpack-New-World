@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kurtarma • Yabancı bir gökyüzü"
+    },
+    "description": {
+      "text": "Odunu tahtaya çevir, dört tahtadan çalışma masası yap. Envanterdeki görev simgesiyle bu günlüğü aç. /nw1 araştırma durumunu gösterir."
+    },
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafting_table"
+          }
+        ]
+      }
+    }
+  }
+}

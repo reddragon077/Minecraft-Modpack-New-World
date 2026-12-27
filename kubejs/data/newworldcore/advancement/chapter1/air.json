@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Basınç hattı"
+    },
+    "description": {
+      "text": "PneumaticCraft ile sıkıştırılmış demir elde et, basınç borusu ve güçlendirilmiş tuğla hazırla. Kompresörün çıkışına bir manometre ekle. Basıncı takip et."
+    },
+    "icon": {
+      "id": "pneumaticcraft:air_compressor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:air_compressor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

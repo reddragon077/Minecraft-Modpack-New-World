@@ -2635,9 +2635,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar",
-      "sha256": "e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a",
-      "size": 3720809
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.76.0-alpha-chapter-one.jar",
+      "sha256": "35afc2d4582868da4751622456ac568eeb488004ec07a787a067cc35db9b3326",
+      "size": 3730464
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar",

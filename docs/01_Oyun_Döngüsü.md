@@ -18,7 +18,7 @@ Her bulunan öğe hemen tam bilgiyle gösterilmez. Radar sonuçları, ziyaret du
 
 ## 3. Araştırma
 
-Tanımlanan veri ilerleme kaydına dönüşür. AStages, Pufferfish Skills ve FTB Quests bu katmanın altyapısını sağlar; nihai araştırma ağacı halen geliştirilmektedir.
+Araştırma sonuçları başarım olarak kaydedilir. FTB Quests bağımlılıkları gösterir. Laboratuvardan alınan kartlar ve kalıplar üretim tariflerinde kullanılır.
 
 ## 4. Kaynak edinme
 
@@ -47,6 +47,6 @@ Başarısız tarama, yetersiz enerji veya güvenli olmayan rota; veri kaybı ya 
 
 ## Güncel geliştirme odağı
 
-29 Eylül 2026 itibarıyla Player Ship Interface üzerinden keşif/favori/konum, temel Navigation ve Mining takibi, onaylı kazım durdurma, geminin iç kapısına acil dönüş ve uyarı geçmişi kullanılabilir. [Günlük kullanım rehberi](19_Oyuncu_Rehberi.md).
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) çalışma masasından başlayıp seyir arşivindeki ilk sinyale kadar ilerler. [Günlük kullanım rehberi](19_Oyuncu_Rehberi.md).
 
-Ship Alerts'in kalan uyarı/keşif bildirimi kapsamı ve genişletilmiş kabul kontrolleri açıktır. Deposit kimliğine bağlı gerçek çıkarma/rezerv/tükenme zinciri tamamlanmadan araştırma ve görev katmanı bitmiş gibi sunulmaz. Sıra [14 aşamalı yol haritasında](12_Gelistirme_Yol_Haritasi.md) tutulur.
+Fiziksel rezerv, tükenme, oda ve araştırma ana akışları entegre sunucuda sınandı. Uzun oyun ve açık görsel kontroller [yol haritasında](12_Gelistirme_Yol_Haritasi.md).

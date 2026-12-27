@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Uzak saha"
+    },
+    "description": {
+      "text": "İlk gemi kazımından sonra Robit, atomik alaşım, lojistik sıralayıcı, ışınlanma çekirdeği ve sentez kartıyla Digital Miner yap."
+    },
+    "icon": {
+      "id": "mekanism:digital_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:digital_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/synthesis"
+}

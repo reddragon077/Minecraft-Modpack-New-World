@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Isı kaynağı"
+    },
+    "description": {
+      "text": "Osmiyum erit. Heat Generator yap. Yakıtla veya yanlarına lav koyarak çalıştır. FE çıkışını önce Infuser'a doğrudan bağla."
+    },
+    "icon": {
+      "id": "mekanismgenerators:heat_generator"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanismgenerators:heat_generator"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

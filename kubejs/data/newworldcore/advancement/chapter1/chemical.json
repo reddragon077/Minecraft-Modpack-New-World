@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kimya bölmesi"
+    },
+    "description": {
+      "text": "Osmiyum, Quartz Glass ve kızıltaşla Chemical Cell Housing yap. 1k bileşenle Applied Mekanistics hücresini tamamla."
+    },
+    "icon": {
+      "id": "appmek:chemical_storage_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "appmek:chemical_storage_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cell"
+}

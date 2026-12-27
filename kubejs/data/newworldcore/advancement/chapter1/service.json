@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Ağı yönlendir"
+    },
+    "description": {
+      "text": "Ship Network Configurator üret. Bağlantı yüzünü, kanalı ve aktarım yönünü test et. Ortak bir kanalda iki çıkış tek başına güç üretemez."
+    },
+    "icon": {
+      "id": "newworldnetwork:ship_network_configurator"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "newworldnetwork:ship_network_configurator"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/node"
+}

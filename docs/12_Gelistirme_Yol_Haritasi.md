@@ -2,9 +2,9 @@
 
 Son kayıt 27 Aralık 2026
 
-Kurulu NewWorldCore `0.5.75.0-alpha-deposit-reserves`. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Kurulu NewWorldCore `0.5.76.0-alpha-chapter-one`. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
-Kullanıcı tüm kalan işler ve oynanabilir bir paket istedi. Aşama 12–14 kodu ile hayatta kalma başlangıcı aynı sürümde hazırlandı. [Oyuncu rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-27-ae2.md).
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) ilk gece, gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-27-ae2.md).
 
 Kabul kapsamı oyun kanıtıyla sınırlıdır. Araştırma ve üretim için bu sürümdeki ilk uygulama, önceki açık testlerin kabul edildiği anlamına gelmez.
 
@@ -109,13 +109,13 @@ Kapanış testi: `0.5.62.0` laptop testinde ilk boş alan taraması temiz biçim
 
 ## Aşama 7 — Discovery Analysis seviyesi
 
-Durum: **kısmi.** Kalıcı 0-3 model, yükseltme/event yolu, Accuracy tabanlı jeolojik çözümleme, aile bazlı config eşikleri ve Field kanıtının düşürülememesi oyun içinde geçti; ileri Structure analiz seviyeleri Research aşamasını bekliyor.
+Durum: **kısmi.** Kalıcı 0-3 model, yükseltme/event yolu, Accuracy tabanlı jeolojik çözümleme, aile bazlı config eşikleri ve Field kanıtının düşürülememesi oyun içinde geçti; arşivde L2 ve L3 geçişi doğrulandı. Uzak adayların maskelenmesi için genişletilmiş kontrol açık.
 
 - [~] Ziyaret edilmemiş structure sonuçları `UNKNOWN STRUCTURE` olarak maskeleniyor.
 - [x] Kalıcı analysis level modeli
 - [x] Geological tanımlama zinciri: anomaly → metallic → resource-rich → gerçek deposit family
 - [x] Accuracy ve Field Survey kalitesinin analysis level’a etkisi
-- [~] Structure analysis seviyesi: Radar adayı 0, Field doğrulaması 1 olarak çalışıyor; ileri Research seviyeleri bekliyor.
+- [x] Radar 0 → yerinde FIELD 1 → seçili yapıda arşiv ve kâğıt 2 → ametist 3. Göktaşı kaydı L3 olarak yeniden yüklendi. Aynı basamakta ikinci harcama olmadı.
 - [x] Eski kaydın daha iyi analizle upgrade edilmesi; seviye, FIELD kanıtı ve visited durumu sonraki düşük seviye Radar kaydıyla düşürülemiyor.
 
 Kapanış testi: `0.5.64.0` ile Accuracy `0/1/2/3` taramaları sırasıyla `24/32/40/48` sonuç kapasitesinde ve yaklaşık dokuzar saniyede tamamlandı. Kullanıcı her kademedeki maskeli/exact yazıları ve temiz foreground filtre panelini görsel olarak doğruladı. Son save denetiminde 47 Radar sonucu L3 exact, daha önce Field Survey ile doğrulanan bir TIN kaydı da `FIELD/L3` olarak korundu; kalan 66 eski/taranmamış Radar kaydı L0 kaldı. İlgili NewWorldCore hatası görülmedi.
@@ -168,7 +168,7 @@ Routing, priority, Keep ve upgrade yönetimi fiziksel Mining Terminal’de kalac
 
 ## Aşama 11 — Emergency panel
 
-Durum: **temel kapı önü dönüş, 30 dakika bekleme başlangıcı, geri sayım ve dünya çıkış/giriş kalıcılığı kabul edildi; genişletilmiş vakalar açık.** Kullanıcı, 25:51 ekranı ve 15:21 varış / 15:24–15:25 kayıt-yeniden giriş logları bunu doğruladı. Hedef/rota/WE gerçek oyun karşılaştırması ayrıca açık.
+Durum: **temel kapı önü dönüş, 30 dakika bekleme başlangıcı, geri sayım ve dünya çıkış/giriş kalıcılığı kabul edildi; genişletilmiş vakalar açık.** Kullanıcı, 25:51 ekranı ve 15:21 varış / 15:24–15:25 kayıt-yeniden giriş logları bunu doğruladı. Hazırlanmış tek atlamalı rotayla hedef, rota ve 4.321 WE korundu.
 
 Beacon iptal edildi. .71.2 chunk kontrol hatası .71.3 ile onarıldı; ayrı Teleporter Room hedefi kullanıcı isteğiyle .71.4'te normal portalın ana iç kapı önü konumu/yönüne değişti. Eski hedef ve bekleyen temel kabul notları artık geçerli değildir. [Güncel Emergency kabulü](17_Player_Emergency_Runtime_Kabul.md).
 
@@ -226,7 +226,7 @@ Altı parçalı demir yatağında 1.333 blok, ilk çıkarım sonrası 1.332, tek
 - [x] Discovery Database → Deposit kaydı
 - [x] Navigation → Deposit hedefi
 - [x] TARDIS → Deposit bölgesine seyahat
-- [~] Mining Module başarı dalı ile fiziksel rezerv bağlı. Gerçek makineyle son blok ve dolu buffer senaryosu açık.
+- [x] Mining Module çıkarımında son demir bloğu, 256 dolu tür yuvasında yerinde kaldı. Bir yuva açılınca tek çıkarım, 5.000 FE ve rezerv 1 → 0. Sonraki tick tekrar tüketmedi. Test için sıra, örüntü ve tampon hazırlandı.
 - [~] Mining GUI → seçili yatakta gerçek kalan yüzde ve sayı. Eksik ölçümde UNMEASURED. Görsel kontrol açık.
 - [x] Boyut, aile, merkez ve blok konumları ile kalıcı tükenme defteri. Kayıt yeniden açıldı.
 - [~] Seçili yatak için sunucu Mining özetinde DEPLETED 0% doğrulandı. Discoveries ve Mining görüntü kontrolü açık.
@@ -241,21 +241,19 @@ Hedef koordinat ile fiziksel yatak eşleşmiştir ve NewWorldCore kaynaklı hata
 
 `0.5.62.0` Geological Field Survey kabulünde fiziksel `TIN-RICH DEPOSIT`, `[-2696, 32, -728]` konumunda gerçek şablon bloklarıyla doğrulandı ve ortak veritabanına `GEOLOGY/FIELD` kanıtı olarak kaydedildi.
 
-## Yol haritası sonrası
+## Chapter 1 • Kurtarma • 27 Aralık 2026
 
-Oynanabilirlik talebiyle tarifler ve ilk üretim odası bu sürüme alındı. Nihai denge çalışması devam ediyor.
+Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özellikleri tek akışta birleştiriyor. Diğer aşamaların açık kabul sınırları saklıdır. [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Test kapsamı](../.codex/conversations/2026-12-27_desktop_chapter1.md)
 
-- [x] 93 NewWorldCore öğesinin her biri için oyun içinde kayıtlı üretim tarifi. Kapsül, anahtar, oda ve 6 çinko tarifiyle 102 tarif.
-- [x] 10 yükseltme ile FE ve Warp için 8 seride Mk II–VIII tarifleri.
-- [~] Ziyaret edilmiş ve analizli 1/3/6 metal ailesiyle oda kademeleri. Genel araştırma ağacı açık.
-- [~] Temel kaynaklar → ilk gemi ve FE → AE2 işlemcileri → ileri boyut malzemeleri.
-- [~] Üretim için FE ve acil rezerv politikası. Seyahat WE değişmedi, uzun oyun dengesi açık.
-- [~] Başlangıç olasılıkları ve gerçek blok ölçümleri var. Farklı tohumlarda uzun oyun dengelemesi açık.
-- [~] İnşa edilebilir gemi üretim odası. Otomatik hazır oda şablonu ve ek oda aileleri açık.
-- [~] [Üretim odası](08_Production_Chamber.md) için 11 metal ve üç kademe. Tam katalog açık.
+- [x] İlk kapsül ve anahtar, çinko, kuvars, inci, Replica, Certus, baskı kalıpları, 10 yükseltme ve Mk II–VIII parçaları. 93 Core, 21 Network, 30 Matrix ve 12 dekor eşyasının üretim yolu kayıtlı.
+- [x] 51 ana ve 16 isteğe bağlı Türkçe görev, 67 başarım, 13 sunucu işlemi ve `/nw1`. Hazırlanmış envanterlerle 67 görev kapandı ve yeniden girişte tamamlanmış kaldı.
+- [x] Üç ARS şablonu zincir halinde kuruldu. Altı düğme ve üç konsol çalıştı. Bozuk kabuk ve açık kapı malzeme tüketmedi. Köprü FE, Warp ve motor kontrolcüleri yeni gemiye bağlandı.
+- [x] Altı araştırma başlığı, arşiv L2/L3, FE üretim ve rezerv kontrolü, kart maliyetleri, ilk kazım ve hücreyi tüketmeyen final. Kayıtlı tariflerde 33 kritik çıktının kart veya önceki makine şartı denetlendi.
+- [x] [Dökümhane](08_Production_Chamber.md) için 11 metal tanımı, 1/3/6 saha kaydı ve üç kademe. Demirle üç kademe .75.0 testinde, ilk kademe yeni saha ve ARS ile .76.0 testinde çalıştı.
+- [~] Diğer metalleri tek tek işleme, her yan makinenin çalışma koşulları, farklı tohumlarda uzun oyun ve doğal malzeme dengesi açık.
 
 ## Şu anki çalışma kapısı
 
-1. Yeni hayatta kalma dünyasında kapsül → saha araştırması → seçili yatak → Mining Module akışını ekranla kontrol et. İlk keşif için tek uyarı bekle.
-2. Dolu buffer ve son blok sınırında sayacı karşılaştır. Acil dönüşün ek izin ve ölüm senaryolarını takip et.
-3. Uzun oyun, multiplayer, koruma ve portal FPS kontrollerini ayrı tut. Önceden kabul edilen temel akışları tekrar isteme.
+1. Yeni kayıtta normal malzeme toplayarak oynarken ilk geceden arşive kadar darboğazları ölç. Entegre sunucu testlerinde envanter, konum, çip ve kazım sırası kısmen hazırlandı.
+2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
+3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

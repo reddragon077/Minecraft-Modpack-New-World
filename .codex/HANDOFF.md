@@ -3,17 +3,24 @@
 Updated: 2026-12-27
 Machine: desktop
 Branch: main
-State: **Desktop playable alpha installed, launcher reopened and all 292 pins verified. Use a new world. The old desktop saves are backed up.**
+State: **Chapter 1 • Kurtarma installed on desktop. Start a new world. The first task is a crafting table.**
 
 ## Current build
 
-- NewWorldCore: `NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar`
-- SHA-256: `e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a` (3720809 bytes).
+- NewWorldCore: `NewWorldCore-1.21.1-NeoForge-0.5.76.0-alpha-chapter-one.jar`
+- SHA-256: `35afc2d4582868da4751622456ac568eeb488004ec07a787a067cc35db9b3326` (3730464 bytes).
 - Doctor: `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar`
 - SHA-256: `66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356`.
 - Minecraft 1.21.1 / NeoForge 21.1.268. GitHub main is canonical. The two local clone and instance paths are in `machines/`.
 
-## Desktop playable alpha, 27 December
+## Desktop Chapter 1, 27 December
+
+- [Kurtarma](../docs/20_Chapter_1_Kurtarma.md) includes 51 main and 16 optional quests, six investigations, three ARS rooms, a field archive, foundry, Mining proof, recipe gates and a non-consuming final check. The graph is under `tools/chapter1`. Keep IDs stable.
+- Desktop backup at Minecraft root `Backups/NewWorld-chapter1-20261227` with 5,316 verified files. Retired .75.0 and untouched 1111 fixture. Desktop profile verified against 292 pinned entries and 285 active JARs. Four local worlds and personal options stayed unchanged. The earlier pre-Create-removal backup is separate.
+- Test profiles loaded a new world and a copy. Saved L3, exhausted reserve, room consoles and all 67 quest completions survived. Some evidence used setup items and direct server calls. Full unassisted playthrough, HUD edge cases and multiplayer remain open. Read the [session](conversations/2026-12-27_desktop_chapter1.md) first.
+- On a laptop already matching the third-party pins, use the backed-up profile with `tools/apply-to-instance.ps1`, then `tools/test-newworld-instance.ps1`. A laptop still on the Create list needs the full import. Keep Java 21, English JVM locale and the 6 portal cap. Game language can be Turkish.
+
+## Previous desktop playable alpha, 27 December
 
 - Create and three dependents removed. Added 14 AE2-related mods, two libraries and optional Blackout resource pack from compatible releases. No new magic/EMC systems. See [file list](../docs/maintenance/2026-12-27-ae2.md).
 - Backup at Minecraft root `Backups/NewWorld-playable-20261227`, 5301 files verified. Do not open an original save with the reduced mod list. Active desktop has 285 jars. Profile uses Java 21, 10240 MB and English JVM locale to avoid FTB Stuff registration failure.
@@ -47,8 +54,8 @@ State: **Desktop playable alpha installed, launcher reopened and all 292 pins ve
 - Emergency .71.4 normal portal arrival **inside main entrance**, successful 30-real-minute cooldown, countdown and world re-entry persistence accepted by user/screenshots/log. Beacon is canceled; separate Teleporter Room destination superseded. No automatic cooldown reset.
 - Ship Alerts .72.1 **basic FE/history/recovery accepted** by screenshot: FE LOW and telemetry/matrix warnings appear RESOLVED, 0 ACTIVE / 0 UNKNOWN, history pagination. User subsequently confirmed HUD notification and GUI close/reopen were fixed. Do not request these basic tests again.
 - Current build passed 18 smoke suites plus the Doctor engine fixture. Stage 12 discovery alert tests cover deduplication and grouping. Actual HUD presentation, full-buffer and drive warnings, logout, multiplayer/protection and load acceptance remain open.
-- New geological placement and per-world reserve tracking only apply to fresh terrain. Confirm final-block extraction and the two GUI views on an owned ship.
-- Production Chamber, recipe costs and the partial study tree are alpha. Test multiplayer, longer survival balance and portal FPS separately.
+- New geological placement and per-world reserve tracking only apply to fresh terrain. The last block and BUFFER_FULL were tested in a staged integrated server world. The two GUI views remain open.
+- The Chapter 1 tree and production chambers passed the staged tests above. Test multiplayer, longer survival balance and portal FPS separately.
 
 ## Behavior to preserve
 
@@ -62,12 +69,12 @@ Structure Field Survey shared default is **20 tick / 1 second**, not historical 
 
 Historical JAR backups remain under runtime backups/custom-mods, including pre-unified-alerts-20260929-01. The older 30 November maintenance backup is backups/mod-updates/2026-11-30-batch01 and contains all four worlds plus old mods/configs; third-party JARs and migrated config schemas changed, custom forks/worlds/cooldowns did not. Older documentation-only claims describe the September closeout, not this maintenance turn.
 
-Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; acceptance scope docs/15–18 and canonical roadmap docs/12.
+See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.md. Acceptance scope is in docs/15–18 and the canonical roadmap docs/12.
 
 ## Next executable step
 
-On laptop, clean main + fast-forward first. Back up the local worlds and old profile. Verify NeoForge 21.1.268 and install the complete mod list using the import archive or verified pins. Never mix the old Create set with this build. Then use a fresh world for the grouped acceptance in docs/12. Avoid Update All.
+On laptop, clean main + fast-forward first. Back up the local worlds and profile. Fully exit CurseForge, including the tray. Check NeoForge 21.1.268, the English JVM locale and pins after restarting. Then use a fresh world for Chapter 1. Avoid Update All.
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [playable desktop](conversations/2026-12-27_desktop_playable.md).
+Latest record: [Chapter 1](conversations/2026-12-27_desktop_chapter1.md).

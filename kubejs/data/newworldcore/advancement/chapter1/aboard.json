@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Köprüye dönüş"
+    },
+    "description": {
+      "text": "Kapsül sabitlenince anahtarla sağ tıkla. Gerekirse kilidi açıp boş elle kapıyı aç. Kendi gemine gir ve birkaç saniye bekle. FE, Warp ve motor alt katta. Radar ve Mining köprüde."
+    },
+    "icon": {
+      "id": "dwm:tardis_exterior_capsule"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/capsule"
+}

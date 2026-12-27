@@ -27,7 +27,7 @@ import net.newworld.navigation.NavigationDiscoverySavedData.Discovery;
 public final class ProductionChamber {
     private ProductionChamber() {}
     private static final ResourceLocation ID = ResourceLocation.parse("kubejs:production_controller");
-    private static final Map<String,String> PRODUCTS = Map.ofEntries(
+    static final Map<String,String> PRODUCTS = Map.ofEntries(
             Map.entry("minecraft:raw_iron","minecraft:iron_ingot"),
             Map.entry("minecraft:raw_copper","minecraft:copper_ingot"),
             Map.entry("minecraft:raw_gold","minecraft:gold_ingot"),
@@ -76,6 +76,7 @@ public final class ProductionChamber {
                     && ((Number)PlayerOverview0670.field(d,"analysisLevel")).intValue()>0) studies.add(d.primaryResource);
         }
         if (!studies.contains(input)) return "RESEARCH // VISIT AND ANALYZE " + input;
+        if (!ChapterOne.done(p,"metals")) return "Önce laboratuvarda ham metali araştır.";
         int tier=Math.min(machines, studies.size()>=6 ? 3 : studies.size()>=3 ? 2 : 1);
         int batch=Math.min(p.getMainHandItem().getCount(),1 << (tier-1));
         var product=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(output));
@@ -89,12 +90,18 @@ public final class ProductionChamber {
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "CHAMBER // POWER LOST";
         p.getMainHandItem().shrink(batch);
         if (!p.addItem(stack)) p.drop(stack,false);
+        ChapterOne.award(p,"casting");
         return "CHAMBER MK "+tier+" // "+count+" INGOTS / "+cost+" FE / "+studies.size()+" STUDIES";
     }
 
     /** Interior is 3x2x3. The controller is the center of the lower interior layer. */
     static int room(ServerLevel level,BlockPos pos) {
+        return checkRoom(level,pos,true);
+    }
+
+    static int checkRoom(ServerLevel level,BlockPos pos,boolean production) {
         int furnaces=0, doors=0;
+        BlockPos entrance=null;
         for(int y=-1;y<=2;y++) for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
             BlockPos at=pos.offset(x,y,z);
             if (!level.hasChunkAt(at)) return 0;
@@ -104,13 +111,17 @@ public final class ProductionChamber {
                 if (wall && (y==0 || y==1) && state.is(Blocks.IRON_DOOR) && (x==0 || z==0)) {
                     if (state.getValue(DoorBlock.HALF)!=(y==0 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER)
                             || state.getValue(DoorBlock.OPEN)) return 0;
+                    if (y==0) entrance=at;
+                    else if (!at.below().equals(entrance)) return 0;
                     doors++;
                 } else if (!state.isCollisionShapeFullBlock(level,at)) return 0;
             } else if (x!=0 || y!=0 || z!=0) {
-                if (state.is(Blocks.BLAST_FURNACE) && y==0) furnaces++;
+                if (production && state.is(Blocks.BLAST_FURNACE) && y==0) furnaces++;
                 else if (!state.isAir() && !state.is(Blocks.STONE_BUTTON)) return 0;
             }
         }
-        return doors==2 && furnaces>=1 && furnaces<=3 ? furnaces : 0;
+        if (doors!=2) return 0;
+        if (!production) return 1;
+        return furnaces>=1 && furnaces<=3 ? furnaces : 0;
     }
 }

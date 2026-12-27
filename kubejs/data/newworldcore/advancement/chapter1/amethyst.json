@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mor yankı"
+    },
+    "description": {
+      "text": "Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla."
+    },
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:amethyst_shard"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/iron"
+}

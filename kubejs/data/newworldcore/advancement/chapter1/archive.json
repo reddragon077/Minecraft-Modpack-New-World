@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Derin analiz • L3"
+    },
+    "description": {
+      "text": "Aynı L2 yapısını hedefte tut. Arşivde ametist parçası kullan. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz."
+    },
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/map"
+}

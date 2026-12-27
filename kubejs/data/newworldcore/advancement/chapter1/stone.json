@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk gece"
+    },
+    "description": {
+      "text": "Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak."
+    },
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:furnace"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/bench"
+}

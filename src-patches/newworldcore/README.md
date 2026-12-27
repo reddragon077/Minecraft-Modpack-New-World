@@ -4,8 +4,10 @@ The complete historical NewWorldCore source tree is not currently available in t
 
 ## Current build
 
-For .75.0 use Java 21 and ASM 9.10.1. The build tool accepts `-MinecraftInstall` pointing to the local CurseForge Minecraft Install directory. It reads 1.21.1 and the NeoForge version pinned by pack-lock, with client artifacts already installed. Only the patch classes and resources are overlaid on the verified baseline.
+For .76.0 use Java 21 and ASM 9.10.1. The build tool accepts `-MinecraftInstall` pointing to the local CurseForge Minecraft Install directory. It reads 1.21.1 and the NeoForge version pinned by pack-lock, with client artifacts already installed. Only the patch classes and resources are overlaid on the verified baseline.
 
+- `ChapterOne` handles lab and archive interactions, non-operator `/nw1`, progression evidence, and rebinds the three original bridge sockets when needed. Ship ownership and chapter data are required. Keep the matching KubeJS, FTB Quests and advancement files with this JAR.
+- See [chapter generation and tests](../../tools/chapter1/README.md) and [desktop record](../../.codex/conversations/2026-12-27_desktop_chapter1.md).
 - `DepositRuntime` replaces the three legacy chunk-load passes with one server-side generator, saved block positions, and a hook after the mining success branch. The generator never requests neighboring chunks. Missing slices or legacy terrain keep estimates. Use the matching zinc registrations and loot tables under KubeJS.
 - `ProductionChamber` registers a server-side interaction on the KubeJS controller. Recipe and room setup are documented in [the room guide](../../docs/08_Production_Chamber.md).
 - `PlayerAlerts0720` subscribes to discoveries in linked sessions. Two additional suites cover grouped events and deposit variations. Build checks are separate from runtime acceptance.

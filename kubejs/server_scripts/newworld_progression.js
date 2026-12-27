@@ -17,15 +17,21 @@ ServerEvents.recipes(event => {
     G: gold, I: iron, R: red
   }).id(nw + 'blank_key')
 
-  event.shaped('kubejs:production_controller', ['III', 'BCB', 'RFR'], {
-    I: iron, B: 'minecraft:blast_furnace', C: nw + 'ship_computer_link', R: red, F: nw + 'fe_io_module'
+  event.shaped('kubejs:production_controller', ['IDI', 'BCB', 'RFR'], {
+    D: 'kubejs:metal_die', I: iron, B: 'minecraft:blast_furnace', C: nw + 'ship_computer_link', R: red, F: nw + 'fe_io_module'
   }).id(nw + 'production_controller')
 
   // Each machine has a unique center plus a pair of functional components.
   function build(id, frame, circuit, component, core) {
-    event.shaped(nw + id, ['ABA', 'CDC', 'ABA'], {
-      A: frame, B: circuit, C: component, D: core
-    }).id(nw + id)
+    const gates = {
+      mining_module: 'pattern_board', ae_transfer_buffer: 'network_board',
+      replication_feed_buffer: 'pattern_board', engine_dimensional_drive: 'automation_board',
+      engine_universal_drive: 'synthesis_board', navigation_cpu_speed_upgrade: 'network_board',
+      mining_vein_upgrade: 'automation_board', mining_fortune_upgrade: 'metal_die'
+    }
+    const key = { A: frame, B: circuit, C: component, D: core }
+    if (gates[id]) key.X = 'kubejs:' + gates[id]
+    event.shaped(nw + id, [gates[id] ? 'XBA' : 'ABA', 'CDC', 'ABA'], key).id(nw + id)
   }
   const parts = [
     ['fe_provider', iron, red, copper, 'minecraft:furnace'],

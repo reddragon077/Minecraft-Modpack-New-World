@@ -1,0 +1,28 @@
+# Chapter 1 development
+
+Run from the repository root with Python 3.12. All generated paths are repository relative. The checked-in files go directly into a pack, so players need no Python installation.
+
+```powershell
+python -B -X utf8 tools/chapter1/quests.py
+python -B -X utf8 tools/chapter1/rooms.py
+python -B -X utf8 tools/chapter1/check.py
+```
+
+- Edit the graph in `quests.py`. Keep keys and chapter ID stable. Each key names an advancement and generates stable FTB quest, task and reward IDs. The first parent determines the advancement display. FTB dependencies enforce **all** parents. Optional branches must stay outside the ancestors of `end`. A leading `!` on an icon requires an event in `ChapterOne` or `ProductionChamber`. The two locale files intentionally carry the same Turkish story for Turkish and fallback clients.
+- Edit the ARS rooms in `rooms.py`. The two buttons share a solid backing beside the iron door. Each template must have an ARS entry, onward panel and empty controller position. No saved-world data belongs here.
+- Generate new sprites only when changing artwork with `tools/chapter1/sprites.ps1` on Windows. Keep the generated PNGs. Avoid changing binary files when editing text.
+- KubeJS startup registration, assets, data, recipes, quests and the custom JAR form one release. Close the game before updating the instance. A data reload alone cannot replace the startup items or the server classes.
+
+## Audit a live registry
+
+`ChapterAudit.java` is a development helper. Compile it with Java 21 in a NeoForge 21.1.268 test harness, adding the package declaration for the harness as needed. After the server and datapacks are ready in a disposable world, call `ChapterAudit.export(server, Path.of("audit"))` on the server thread. This returns the number of sampled shaped recipes which resolve to their own ID. Keep the helper, client harness and exports out of the player profile.
+
+```powershell
+python -B -X utf8 tools/chapter1/check.py --export <path-to-audit-directory>
+```
+
+The export records one item ID per line in `items.txt`. In `recipes.txt` each row has the result item, recipe ID and type, followed by representative slot IDs. Empty slots use `_`. The check requires 156 registered project items to have outputs, validates quest and reward IDs and checks 33 gated outputs. Material reachability assumes natural resources and specific intermediate products from machines. Sampling the first member of a tag cannot prove every possible combination or all dynamic recipes.
+
+After changing the quest graph, load a fresh test world. Confirm the first task is visible, a completed reward can be collected once, the archive and mining proofs still work and the saved chapter loads. FTB Quests adds calendar defaults and normalizes SNBT. If this changes a hash in `tools/test-newworld-instance.ps1`, review the differences between generated and rewritten files before recording the new LF-normalized pair. Never accept an arbitrary chapter from a runtime directory.
+
+[Player guide](../../docs/20_Chapter_1_Kurtarma.md) · [Acceptance scope](../../.codex/conversations/2026-12-27_desktop_chapter1.md)

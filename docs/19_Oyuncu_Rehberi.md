@@ -1,17 +1,17 @@
 # New World — Oyuncu rehberi
 
-27 Aralık 2026 • NewWorldCore `0.5.75.0-alpha-deposit-reserves` • Minecraft 1.21.1 / NeoForge 21.1.268
+27 Aralık 2026 • NewWorldCore `0.5.76.0-alpha-chapter-one` • Minecraft 1.21.1 / NeoForge 21.1.268
 
-New World deneysel bir alpha modpack'tir. Aşağıdaki temel akışlar laptopta tek oyunculu oyun testleriyle doğrulandı; bu, bütün mod etkileşimlerinin veya çok oyunculu kullanımın sorunsuz olduğu anlamına gelmez. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
+New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 ## İlk dünyanı kur
 
 Create ve üç eklentisi kaldırıldı. **Yeni bir dünyada başla.** Mevcut dünyanı açmadan önce ayrı bir kopyasını sakla. Masaüstü yedekleri laptopa taşınmaz.
 
-1. Demir, bakır, kızıltaş, altın ve Nether kuvarsı topla. Tarif görüntüleyicide `@newworldcore` ile parçaları bul. Önce Ship Computer Link ve Structure Radar üret.
-2. TARDIS kapsülü için dört demir, bir gözlemci, iki cam, bir Ship Computer Link ve bir ender incisi kullan. `dwm:tardis_key_1` için boş anahtar tarifi de var. Açık alana kapsülü yerleştir. Ship Link durumunu kontrol et.
-3. FE ile başlayıp Navigation ve Mining terminallerine ilerle. Mk II–VIII tariflerinde önceki parça gerekir. Mk III için çinko, sonraki seviyelerde AE2 işlemcileri ve ileri boyut malzemeleri kullanılır.
-4. Metal yatağını yerinde Survey ile analiz et. [Üretim odası](08_Production_Chamber.md) araştırmayı ve gemi enerjisini kullanarak ham metal işler. [AE2 eklentileri](maintenance/2026-12-27-ae2.md) ayrı listelenir.
+1. Çalışma masası yap, envanterden FTB Quests'i aç. [01 • Kurtarma](20_Chapter_1_Kurtarma.md) ilk geceden arşiv finaline kadar bütün ana adımları gösterir. `/nw1` araştırma özetidir.
+2. Ship Computer Link, boş anahtar ve kapsül yap. Kuvars ve inci için yüzey tarifleri var. Kapsülü açık alana yerleştir, anahtarla eşleştir ve gemiye gir.
+3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Kontrolcüleri merkezdeki ışığa yerleştir. Demir kapı kapandıktan sonra laboratuvara bakır külçesi ver.
+4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-27-ae2.md) ayrı listelenir.
 
 ## Oyuncu panelini açma
 
@@ -66,4 +66,4 @@ Normal Ship Link menzili dışında da kurtarma isteği yapılabilir; ancak sahi
 
 ## Henüz tamamlanmayanlar
 
-Yeni keşif HUD bildirimleri, ileri depozit çeşitliliği ve gerçek rezerv/tükenme defteri sonraki işlerdir. Multiplayer, koruma modları, yük/gecikme ve bazı bağlantı/config sınır testleri ayrıca açıktır. [Yol haritası](12_Gelistirme_Yol_Haritasi.md), kabul edilen temel akışları ve kalan kontrolleri ayrı gösterir.
+Gerçek rezerv ve tükenme kaydı yeni arazide çalışır. HUD, Mining yüzdesi ve görev ekranlarının farklı ölçeklerde okunabilirliği, uzun oyun dengesi, multiplayer ve koruma izinleri için açık kontroller [yol haritasında](12_Gelistirme_Yol_Haritasi.md) tutulur.

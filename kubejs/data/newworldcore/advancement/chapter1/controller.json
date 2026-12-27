@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sekiz kanalın ötesi"
+    },
+    "description": {
+      "text": "Göktaşından Sky Stone topla, düz blokları hazırla. Steel Casing, mühendislik işlemcisi ve otomasyon kartıyla Controller üret."
+    },
+    "icon": {
+      "id": "ae2:controller"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:controller"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

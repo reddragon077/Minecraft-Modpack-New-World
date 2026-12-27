@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Metalurji"
+    },
+    "description": {
+      "text": "Güç devresiyle Metallurgic Infuser üret. Yan ayarlarda enerji girişini jeneratöre çevir. Kızıltaş haznesi ile malzeme girişini ayır."
+    },
+    "icon": {
+      "id": "mekanism:metallurgic_infuser"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:metallurgic_infuser"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/power"
+}

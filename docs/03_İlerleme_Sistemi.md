@@ -1,6 +1,6 @@
 # İlerleme sistemi
 
-0.5.75.0 ile gemi parçalarının 93 tarifi, ilk kapsül ve anahtar, çinko ve [Production Chamber](08_Production_Chamber.md) kullanıma açıldı. Oda araştırması geminin analiz ve ziyaret kayıtlarına dayanır. Diğer bölümler uzun vadeli tasarımı anlatır.
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) 51 ana ve 16 isteğe bağlı görev içerir. Altı karar noktası güç → metal → ME ve örüntü → otomasyon → sentez sırasını izler. ME ve örüntü paralel çalışır. İlk kazım sentez, ilk döküm otomasyon için gerekir. Arşivde L3 yapı analizi ve ana teknoloji dalları tamamlandığında bir 1k ME eşya hücresi gösterilir. Aşağıdaki uzun vadeli tasarım aşamaları görev kitabındaki bölüm numaralarından bağımsızdır.
 
 ## İlerleme eksenleri
 
@@ -43,8 +43,8 @@ Genetik, implantlar, gelişmiş warp ve nihai eve dönüş teknolojileri uzun va
 
 ## Açılım araçları
 
-- AStages: tarif, eşya ve sistem erişim kapıları
-- Pufferfish Skills: oyuncu beceri ilerlemesi
+- AStages ve Pufferfish Skills gelecek beceri çalışmaları için hazır. Chapter 1 üretim kapılarında fiziksel kartlar kullanılır.
+- Minecraft başarımları oyuncunun edindiği eşyaları ve sunucunun doğruladığı araştırma işlemlerini kaydeder.
 - FTB Quests: görev, anlatı ve yönlendirme
 - NewWorldCore kalıcı verisi: gemi, radar, navigasyon ve deposit durumu
 - KubeJS: replikasyon ve paket düzeyi kurallar

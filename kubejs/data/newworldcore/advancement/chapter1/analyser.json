@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kanal tanısı"
+    },
+    "description": {
+      "text": "ME Network Analyser üret. Depolama ve terminalden sonra kanalları kontrol et. Sky Dust için göktaşı malzemesini işle."
+    },
+    "icon": {
+      "id": "ae2netanalyser:network_analyser"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2netanalyser:network_analyser"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/drive"
+}

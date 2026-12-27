@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Basınç testi"
+    },
+    "description": {
+      "text": "Demir kapıyı düğmeyle aç. İçeride zeminin ortasındaki ışığa konsolu koy. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı."
+    },
+    "icon": {
+      "id": "kubejs:research_console"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/console"
+}

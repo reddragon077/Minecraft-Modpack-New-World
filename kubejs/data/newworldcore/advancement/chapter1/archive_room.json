@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mavi oda"
+    },
+    "description": {
+      "text": "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Keşif için kontrollere girip Player Ship Interface tuşunu ata."
+    },
+    "icon": {
+      "id": "kubejs:archive_console"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:archive_console"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

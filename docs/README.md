@@ -2,7 +2,7 @@
 
 Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konuşma kararları bağlam sağlar; çalışan özellikler yalnızca mevcut dosya ve testlerle doğrulanır.
 
-29 Eylül 2026 güncellemesi — güncel alpha `.72.1`. Oyuncular için başlangıç: [Player Ship Interface rehberi](19_Oyuncu_Rehberi.md). Yenilikler: [değişiklik özeti](../CHANGELOG.md). Aşağıdaki kabul belgeleri, oyun içinde doğrulanan kapsamı otomatik testlerden ve açık kontrollerden ayırır.
+27 Aralık 2026 • 0.5.76.0 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
 | Belge | Konu | Güncel durum |
 |---|---|---|
@@ -14,7 +14,7 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 | [05_LORE.md](05_LORE.md) | Evren kuralları | Taslak |
 | [06_Gezegenler.md](06_Gezegenler.md) | Dünya ve boyut planı | Tasarım |
 | [07_Teknolojiler.md](07_Teknolojiler.md) | Teknoloji katmanları ve mod rolleri | Aktif tasarım |
-| [08_Production_Chamber.md](08_Production_Chamber.md) | Modüler üretim odaları | Prototip |
+| [08_Production_Chamber.md](08_Production_Chamber.md) | Dökümhane ve üretim kademeleri | Chapter 1 |
 | [09_Replikatör.md](09_Replikat%C3%B6r.md) | Matter ve bilgi tabanlı üretim | Alpha |
 | [10_Genetik.md](10_Genetik.md) | Biyolojik gelişim | Gelecek tasarımı |
 | [11_Warp.md](11_Warp.md) | Seyahat, motor ve rota sistemi | Deneysel alpha |
@@ -25,7 +25,8 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 | [16_Player_Mining_Runtime_Kabul.md](16_Player_Mining_Runtime_Kabul.md) | Tarama, kaynak sayacı ve onaylı durdurma | Temel kabul geçti; rezerv entegrasyonu ayrı |
 | [17_Player_Emergency_Runtime_Kabul.md](17_Player_Emergency_Runtime_Kabul.md) | İç kapıya dönüş ve 30 dakika bekleme | Temel dönüş/yeniden giriş kabulü geçti |
 | [18_Ship_Alerts_Runtime_Kabul.md](18_Ship_Alerts_Runtime_Kabul.md) | Uyarı geçmişi ve HUD | FE/çözülme/HUD/kapat-aç temel kabulü geçti |
-| [19_Oyuncu_Rehberi.md](19_Oyuncu_Rehberi.md) | Sekmeler, düğmeler ve günlük kullanım | Güncel `.72.1` oyuncu rehberi |
+| [19_Oyuncu_Rehberi.md](19_Oyuncu_Rehberi.md) | Sekmeler ve günlük kullanım | Güncel |
+| [01 • Kurtarma](20_Chapter_1_Kurtarma.md) | Yeni dünya, görev ağacı, oda yerleşimi, maliyetler ve final | Chapter 1 |
 | [Known Issues.md](Known%20Issues.md) | Bilinen riskler ve doğrulama ihtiyaçları | Aktif |
 | [WORKSPACE_SYNC.md](WORKSPACE_SYNC.md) | GitHub ve iki bilgisayar iş akışı | Aktif |
 

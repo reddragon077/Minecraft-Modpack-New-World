@@ -26,7 +26,7 @@ New World, teknoloji modlarını tek tek sergileyen bir paket değil; keşif, bi
 
 ## Bugünkü uygulama karşılığı
 
-Vizyon artık yalnızca fikir değildir. Oda/matrix, gemi ağı, Mining M1, jeolojik depositler, yapı radarı, navigasyon, rota geçmişi, replikasyon bilgisi ve deneysel TARDIS seyahati alpha buildlerinde bulunur. Araştırma içerik zinciri, Production Chamber’lar, genetik gelişim ve nihai hikâye akışı ise henüz tamamlanmamıştır.
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) ile araştırma, görevler, jeoloji, madencilik ve gemi üretimi aynı oynanış döngüsüne bağlandı. Genetik, ileri dönüşüm ve sonraki hikâye bölümleri tasarım aşamasında.
 
 ## Başarı ölçütü
 

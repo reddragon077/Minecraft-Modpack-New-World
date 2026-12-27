@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk oda"
+    },
+    "description": {
+      "text": "Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler."
+    },
+    "icon": {
+      "id": "kubejs:research_console"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:research_console"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/aboard"
+}

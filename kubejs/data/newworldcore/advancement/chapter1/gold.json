@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sahiplik izi"
+    },
+    "description": {
+      "text": "Altın erit. Bir külçe boş anahtara, bir külçe gerekirse inci sentezine gidecek."
+    },
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/iron"
+}

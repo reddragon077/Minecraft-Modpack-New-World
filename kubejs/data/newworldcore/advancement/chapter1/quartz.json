@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Keskin frekans"
+    },
+    "description": {
+      "text": "Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır."
+    },
+    "icon": {
+      "id": "minecraft:quartz"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:quartz"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/red"
+}

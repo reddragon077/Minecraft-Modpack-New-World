@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Turuncu oda"
+    },
+    "description": {
+      "text": "ARS → Kurtarma → Dökümhane ekle. Bir kalıp, iki yüksek fırın ve FE I/O ile kontrolcüyü üret. Ortaya yerleştir, arkaya ayrıca bir yüksek fırın koy. Kapı önünü kapatma."
+    },
+    "icon": {
+      "id": "kubejs:production_controller"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:production_controller"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İki ayrı hat"
+    },
+    "description": {
+      "text": "Kızıltaşla osmiyum işle. Ayrı bir işlemde kızıltaşla demirden Infused Alloy yap. Sonra hazneyi boşaltıp kömürle demiri iki kez işle ve çelik tozunu erit."
+    },
+    "icon": {
+      "id": "mekanism:basic_control_circuit"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:basic_control_circuit"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/infuser"
+}

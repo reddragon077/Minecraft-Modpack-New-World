@@ -1,6 +1,6 @@
 # Hikâye
 
-Durum: ana çerçeve korunuyor; görev metinleri ve bölüm akışı henüz tamamlanmadı
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) görev günlüğünde işlenir. Kapsüle dönen oyuncu güç hattını ve üretimi kurar. Arşive götürdüğü ilk veri hücresi başka bir dünyadan gelen sinyali açığa çıkarır. Sonraki bölümler tasarımdır.
 
 ## Başlangıç
 

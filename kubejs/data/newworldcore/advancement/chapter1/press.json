@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk baskı"
+    },
+    "description": {
+      "text": "ME kartı, Infused Alloy ve pistonlarla Inscriber yap. Dört baskı kalıbını göktaşından bulabilir veya ME kartı, demir ve ilgili malzemeyle üretebilirsin. Certus tozunu eriterek silikon elde et."
+    },
+    "icon": {
+      "id": "ae2:inscriber"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:inscriber"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/network"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mühendislik tezgâhı"
+    },
+    "description": {
+      "text": "Kok fırınından çıkan kreozotla işlenmiş tahta yap. İşlenmiş ahşap basamak, çit ve Immersive Engineering üretim masasını devreyle birleştir."
+    },
+    "icon": {
+      "id": "immersiveengineering:workbench"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:workbench"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

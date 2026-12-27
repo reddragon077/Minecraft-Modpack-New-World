@@ -2,6 +2,10 @@
 
 ## İlk odayı kurma
 
+Önce [01 • Kurtarma](20_Chapter_1_Kurtarma.md) içinde laboratuvara bakır külçesi ver. Ziyaret ettiğin ve analiz ettiğin yatağın ham metaliyle üç kalıp bas. Kontrolcü bir kalıp ve iki yüksek fırın tüketir. İçeri koyacağın en az bir fırını ayrıca üret.
+
+**Hazır şablon** için ARS → Rooms → New World → 01 • Kurtarma → Dökümhane seç. Kapalı bölüm hazır gelir. Aşağıdaki üçüncü adımdan devam et. Alternatif olarak elle kurabilirsin.
+
 1. Kendi TARDIS’inde dıştan **5 × 4 × 5** ölçülerinde tam bloklardan duvar, tavan ve taban yap. İç boşluk 3 × 2 × 3 olmalı.
 2. Bir duvarın tam ortasında tek bir demir kapı bırak. İçeri girdikten sonra kapı kapalı olmalı. İçeride taş düğme kullanabilirsin.
 3. Zeminin üstündeki orta kareye `kubejs:production_controller` yerleştir. Aynı iç katın kalan karelerine 1–3 adet yüksek fırın koy. Üst kat boş kalmalı.
@@ -18,6 +22,8 @@ En düşük karşılanan sınır geçerlidir. Örneğin üç fırının ve bir a
 İlk katalog demir, bakır, altın, çinko, osmiyum, kalay, kurşun, uranyum, alüminyum, nikel ve gümüş içerir. Modların ham madde kimlikleri, cevher ailesindeki birincil kaynakla eşleşmelidir. Otomatik girdi/çıktı ve ek işlem aileleri gelecekte değerlendirilecek.
 
 ## Doğrulama
+
+0.5.76.0 testinde ARS ile yerleştirilen odada FIELD demir kaydı ve metal araştırması sonrası bir ham demir 4.000 FE karşılığı iki külçe verdi. Laboratuvardaki otomasyon deneyi dökümden önce reddedildi, sonrasında açıldı.
 
 27 Aralık 2026 tarihinde geçici istemci testi gemi içindeki kontrolcü işlevini hazırlanan araştırma kayıtlarıyla çalıştırdı. Demir girdisi 10 → 9 → 7 → 3 oldu. FE farkları tabloda gösterilen toplam 4.000, 6.000 ve 8.000 değerleriyle eşleşti. Araştırma veya enerji eksik olduğunda 10 ham demir korundu. Diğer metallerin tek tek üretimi ve çok oyunculu etkileşimler açık.
 

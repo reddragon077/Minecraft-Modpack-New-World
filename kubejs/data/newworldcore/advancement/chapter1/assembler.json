@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk otomatik tarif"
+    },
+    "description": {
+      "text": "Molecular Assembler üret. Yanına Pattern Provider koy. Basit bir örüntü kodla, malzemeleri sürücüye yerleştir ve terminalden iste."
+    },
+    "icon": {
+      "id": "ae2:molecular_assembler"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:molecular_assembler"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cpu"
+}
