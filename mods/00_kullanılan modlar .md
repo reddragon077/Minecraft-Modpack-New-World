@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 271 |
-| Resource pack | 4 |
+| CurseForge mod girdisi | 283 |
+| Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 279 |
-| Etkin / devre dışı | 278 / 1 |
+| CurseForge toplamı | 292 |
+| Etkin / devre dışı | 291 / 1 |
 | Projeye özel fork JAR'ı | 2 |
 | Modrinth mod girdisi | 1 |
-| Toplam paket girdisi | 282 |
+| Toplam paket girdisi | 295 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,7 +23,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.72.1-alpha-unified-ship-alerts.jar` | 3,53 MiB | `2cba0f04b92420d34cc1e66837c7a5256efd9fb96ebba5e897d05729439bf6c2` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar` | 3,55 MiB | `e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
 | `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar` | 4,56 MiB | `66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## CurseForge dışından sabitlenen modlar
@@ -40,7 +40,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (271)
+## Modlar (283)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
@@ -48,11 +48,18 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | Advanced Peripherals | `AdvancedPeripherals-1.21.1-0.7.62b.jar` | 431725 | 8228816 | Etkin |
 | AdvancedAE | `AdvancedAE-1.6.12-1.21.1.jar` | 1084104 | 8564177 | Etkin |
 | Adventurer Skills [Pufferfish's Skills] | `adventurerskills-EN-1.3-1.21.1-neoforge.jar` | 1397003 | 8010921 | Etkin |
+| AE All Pattern \| AE 全样板 | `aeallpattern-1.21.1-neoforge-0.2.8.jar` | 1680054 | 9352704 | Etkin |
+| AE2 Crafting Core | `ae2-crafting-core-1.0.4-neoforge-1.21.1.jar` | 1891504 | 10644648 | Etkin |
+| AE2 Crafting Time | `ae2-crafting-time-2.0.3-neoforge-1.21.1.jar` | 1591476 | 10644655 | Etkin |
+| AE2 Import Export Card | `ae2importexportcard-1.21.1-1.9.1.jar` | 982512 | 8961599 | Etkin |
 | AE2 Jade Tooltip Fix | `ae2tooltipfix-neoforge-1.0.0+1.21.1.jar` | 1595044 | 8355546 | Etkin |
 | AE2 JEI Integration | `ae2jeiintegration-1.2.1.jar` | 1074338 | 7727898 | Etkin |
 | AE2 MEGA Things | `AE2MEGAThings-1.21.1-2.0.4.jar` | 1150075 | 6203833 | Etkin |
+| AE2 Network Analyser | `AE2NetworkAnalyzer-1.21-2.1.6-neoforge.jar` | 961856 | 9845453 | Etkin |
 | AE2 Things [Forge] | `AE2-Things-1.4.2-beta.jar` | 609977 | 5637783 | Etkin |
 | AE2 Useful Utilities | `AE2-Useful-Utilities-1.21.1-1.0.3-NeoForge.jar` | 1577237 | 9364587 | Etkin |
+| AE2 WCWT | `wcwt-1.4.1.jar` | 1546802 | 10091262 | Etkin |
+| AE2: Crafting Tree | `ae2ct-1.21.1-1.1.1.jar` | 1086241 | 7182163 | Etkin |
 | AEInfinityBooster | `aeinfinitybooster-neoforge-2.1.2-mc1.21.1.jar` | 559313 | 9483395 | Etkin |
 | AI Improvements: Performance Tuning | `AI-Improvements-1.21-0.5.3.jar` | 233019 | 5426792 | Etkin |
 | Alex's Mobs (Unofficial Port) | `alexsmobs-1.22.17.jar` | 1415721 | 7528193 | Etkin |
@@ -65,6 +72,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | AppleSkin | `appleskin-neoforge-mc1.21-3.0.9.jar` | 248787 | 7854442 | Etkin |
 | Applied Energistics 2 | `appliedenergistics2-19.2.20.jar` | 223794 | 9676922 | Etkin |
 | Applied Energistics 2 Wireless Terminals | `ae2wtlib-19.5.1.jar` | 459929 | 8450398 | Etkin |
+| Applied Enhancements | `appliedenhancements-1.2.4.jar` | 1665696 | 10441491 | Etkin |
 | Applied Experienced | `applied-experienced-1.21.1-1.4.0-build-15.jar` | 1157608 | 9666597 | Etkin |
 | Applied Flux | `AppliedFlux-1.21-2.1.7-neoforge.jar` | 965012 | 9288549 | Etkin |
 | Applied Mekanistics | `Applied-Mekanistics-1.6.3.jar` | 574300 | 7096962 | Etkin |
@@ -88,6 +96,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | BBL Rooms | `roomopolis-1.21.1-2.8.3.jar` | 1000075 | 7709555 | Etkin |
 | Better Advancements | `BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar` | 272515 | 5850587 | Etkin |
 | Better Archeology | `betterarcheology-neoforge-1.21.1-1.3.9.jar` | 835687 | 9099893 | Etkin |
+| Better P2P | `betterp2p-1.6.0.jar` | 538092 | 10210254 | Etkin |
 | Born in Chaos | `born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar` | 686437 | 8268280 | Etkin |
 | Building Gadgets | `buildinggadgets2-21.1.1.jar` | 298187 | 9310471 | Etkin |
 | BuildingGadgets2GUI | `buildinggadgets2gui-0.2.0-beta.1.jar` | 1418443 | 7548215 | Etkin |
@@ -102,16 +111,12 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | ConnectedTexturesMod | `CTM-1.21-1.2.1+3.jar` | 267602 | 5587515 | Etkin |
 | Construction Sticks | `ConstructionSticks-1.21.1-1.5.0.jar` | 1156098 | 8763707 | Etkin |
 | Controlling | `Controlling-neoforge-1.21.1-19.0.7.jar` | 250398 | 9874881 | Etkin |
-| Create | `create-1.21.1-6.0.10.jar` | 328085 | 7963363 | Etkin |
-| Create JEI Compat | `createjeicompat-1.0.3.jar` | 1422344 | 8534122 | Etkin |
-| Create:  Chipped | `create_chipped-1.2.0-neoforge-1.21.1.jar` | 1321045 | 7985040 | Etkin |
 | CreativeCore | `CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar` | 257814 | 9788664 | Etkin |
 | Cristel Lib | `cristellib-neoforge-1.21.1-3.1.7.jar` | 856996 | 8241767 | Etkin |
 | Cupboard | `cupboard-1.21.1-4.2.jar` | 326652 | 8889050 | Etkin |
 | Curios API | `curios-neoforge-9.6.1-1.21.1.jar` | 309927 | 9806453 | Etkin |
 | Custom Machinery | `CustomMachinery-neoforge-1.21.1-0.10.78.jar` | 457017 | 9811335 | Etkin |
 | Custom Machinery Ars Nouveau | `custom_machinery_ars-1.2.6.jar` | 969074 | 8967045 | Etkin |
-| Custom Machinery Create | `CustomMachineryCreate-1.21.1-1.2.7.jar` | 860747 | 8236695 | Etkin |
 | Custom Machinery EMI | `custom_machinery_emi-1.0.0.jar` | 1376990 | 7176525 | Etkin |
 | Custom Machinery Mekanism | `CustomMachineryMekanism-1.21.1-1.4.17.jar` | 721079 | 8946960 | Etkin |
 | Custom Machinery PneumaticCraft | `CustomMachineryPneumaticCraft-1.21.1-1.0.7.jar` | 1093049 | 8232332 | Etkin |
@@ -128,6 +133,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | ExperienceLib | `experiencelib-1.21.1-1.2.1.jar` | 1156551 | 7705470 | Etkin |
 | Explorify – Dungeons & Structures | `Explorify-v1.6.6.mod.jar` | 698309 | 9509145 | Etkin |
 | ExtendedAE | `ExtendedAE-1.21-2.2.44-neoforge.jar` | 892005 | 9884657 | Etkin |
+| ExtendedAE-Plus | `extendedae_plus-1.6.4.2.jar` | 1337639 | 9677920 | Etkin |
 | ExtraLib | `ExtraLib-3.3.1-1.21.1-NeoForge.jar` | 1083780 | 9340488 | Etkin |
 | ExtraQuests [FTB Quests] | `ExtraQuests-2.0.2-1.21.1-NeoForge.jar` | 964194 | 9704008 | Etkin |
 | Falling Leaves | `Falling Leaves-1.0.jar` | 1359282 | 7068613 | Etkin |
@@ -206,6 +212,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | KubeJS Oritech | `kubejs_oritech-neoforge-1.21.1-0.4.6.jar` | 1153301 | 9698606 | Etkin |
 | L_Ender 's Cataclysm | `L_Ender's Cataclysm 1.21.1-3.33.jar` | 551586 | 8931182 | Etkin |
 | LaserIO | `laserio-1.9.11.jar` | 626839 | 5730007 | Etkin |
+| LDLib 2 | `ldlib2-neoforge-1.21.1-2.2.53-all.jar` | 626676 | 10641470 | Etkin |
 | libIPN | `libIPN-neoforge-1.21.1-6.6.3.jar` | 679177 | 7810552 | Etkin |
 | Lionfish API | `lionfishapi-3.1.jar` | 1001614 | 8345326 | Etkin |
 | Lithostitched | `lithostitched-1.8.1-neoforge-21.1.jar` | 936015 | 9170709 | Etkin |
@@ -238,9 +245,13 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | Mouse Tweaks | `MouseTweaks-neoforge-mc1.21-2.26.1.jar` | 60089 | 5637846 | Etkin |
 | Naturalist | `naturalist-2.0.7-neoforge-1.21.1.jar` | 627986 | 9280587 | Etkin |
 | Nature's Spirit | `natures_spirit-2.3.2-1.21.1.jar` | 1044992 | 9326605 | Etkin |
+| Neo ECO AE Extension | `neoecoae-21.3.2.jar` | 1460639 | 10484920 | Etkin |
 | NeoSync | `NeoSync-1.21.1-1.7.8.jar` | 1521718 | 9763484 | Etkin |
+| OMNI Cells | `ae2omnicells-1.21.1-neoforge-1.1.8.jar` | 1359517 | 10568970 | Etkin |
+| OmniSequence: Transfinite | `omnisequence-transfinite-21.3.1.3.jar` | 1624558 | 10437731 | Etkin |
 | OpenBlocks Elevator | `elevatorid-neoforge-1.21.1-1.11.4.jar` | 250832 | 6199696 | Etkin |
 | Oritech | `oritech-neoforge-1.21.1-1.2.14.jar` | 1030830 | 9872030 | Etkin |
+| PackagedAuto | `PackagedAuto-1.21.1-4.0.8.23.jar` | 308380 | 9690543 | Etkin |
 | Pipez | `pipez-neoforge-1.21.1-1.2.31.jar` | 443900 | 8351631 | Etkin |
 | Placebo | `Placebo-1.21.1-9.9.4.jar` | 283644 | 9153039 | Etkin |
 | Placers - Immersive Engineering | `placers-1.21.1-1.3.1.jar` | 1262089 | 7883778 | Etkin |
@@ -299,6 +310,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | Towns and Towers | `t_and_t-fabric-neoforge-1.13.11.jar` | 626761 | 8657120 | Etkin |
 | TrashSlot | `trashslot-neoforge-1.21.1-21.1.11.jar` | 235577 | 8163135 | Etkin |
 | TxniLib | `txnilib-neoforge-1.0.24-1.21.1.jar` | 1104882 | 6533725 | Etkin |
+| Universal Bulk Storage Cell | `universalbulkcell-1.1.0-1.21.1.jar` | 1657375 | 8942690 | Etkin |
 | Visual Workbench | `VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar` | 500273 | 8793655 | Etkin |
 | WorldEdit | `worldedit-mod-7.3.8.jar` | 225608 | 5830452 | Etkin |
 | YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY] | `YungsApi-1.21.1-NeoForge-5.1.9.jar` | 1015100 | 8894736 | Etkin |
@@ -316,10 +328,11 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | YUNG's Extras (NeoForge) [1.20.4 - 1.21.1 ONLY] | `YungsExtras-1.21.1-NeoForge-5.1.1.jar` | 1015146 | 5812546 | Etkin |
 | Zeta | `Zeta-1.1-41.jar` | 968868 | 9804404 | Etkin |
 
-## Resource pack dosyaları (4)
+## Resource pack dosyaları (5)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
+| AE2 Blackout | `AE2Blackout-V1.3.2.zip` | 1060372 | 10084316 | Etkin |
 | BBL Colors - Connected Textures | `BBL-Colors-Connected-Textures_2.0.zip` | 1271095 | 7441335 | Etkin |
 | Clear Glass with Connected Textures! [16x] | `Clear Glass Pack 1.21.zip` | 286633 | 5431060 | Etkin |
 | Connected Textures By Blond | `Connected Textures By Blond 26.2 - 1.14 - 1.0.0.zip` | 1572682 | 8238804 | Etkin |

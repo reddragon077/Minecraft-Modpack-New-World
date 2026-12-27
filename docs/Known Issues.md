@@ -1,16 +1,16 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-Son güncelleme: 29 Eylül 2026 • NewWorldCore .72.1
+27 Aralık 2026 • NewWorldCore .75.0
 
 ## Güncel açık sınırlar
 
 - Alpha sürüm; genişletilmiş çok oyunculu, koruma modu, yük/gecikme, config ve bağlantı uç durum kabulü tamamlanmış değil.
-- Ship Alerts düşük FE/geçmiş/çözülme ve HUD/GUI yeniden açılışı temel kabulü geçti. Bütün uyarı türleri, Collection full, drive, bağlantı kaybı ve logout geçmiş sıfırlaması oyun içinde topluca doğrulandı sayılmaz. Yeni keşif bildirimleri henüz yok.
-- Navigation/Mining/Emergency temel akışları kabul edildi. Emergency hedef/rota/WE değişmezliğinin gerçek oyun karşılaştırması ve genişletilmiş koşulları açık; kaynak/otomatik test kanıtı ayrı tutulur.
-- EST RESERVE tahmindir; gerçek deposit kalan rezervi, tükenme defteri ve DEPLETED işaretleme henüz yok. Mining yüzdeleri yalnız tarama alanını anlatır.
+- Yeni keşif olayları otomatik testten geçti. Kalan HUD, Collection full, drive, bağlantı kaybı ve logout senaryoları açık.
+- Navigation/Mining/Emergency temel akışları kabul edildi. Deneme dünyasında tek atlamalı rota, hedef ve 4.321 WE acil dönüşte değişmedi. Çok oyunculu ve özel izin kombinasyonları açık.
+- Eski veya bazı parçaları henüz oluşmamış yataklarda güvenilir ilk blok sayısı yok. EST RESERVE tahmindir. Oyuncu veya başka makinelerin yaptığı değişiklikler yükleme ya da ölçüm sırasında doğrulanır.
 - Radar placement sonucu adaydır; yanlış pozitif olabilir. UNKNOWN STRUCTURE tek başına hata değildir; yerinde Survey kanıtı gerekir.
-- Yeni keşif HUD uyarıları, ileri deposit çeşitliliği, Research/Production/genetik ve tam progression tamamlanmadı.
-- Reliable EMI bilinçli devre dışıdır. Daha önce gözlenen SCGuns tarif ve EMI/JEI ingredient uyumluluk kayıtlarının bu sürümle çözüldüğü iddia edilmez.
+- İleri araştırma ağacı, ek odalar, otomatik üretim, çok oyunculu izinler ve uzun oyun dengesi açık. Create içerikleri dönüştürülmez. Eski dünyalar yerine yeni kayıt önerilir.
+- REMI kapalı. EMI/JEI tarif, Smithing Template Viewer ve model uyarıları, Wares ve SCGuns ganimet tablosu hataları gözlendi. Neo ECO rehber sayfasında biçim sorunu ve Better P2P için eksik isteğe bağlı Modern AE2 desteği var. Türkçe JVM ile FTB Stuff başlangıç hatası için [profil ayarları](maintenance/2026-12-27-ae2.md).
 - NewWorldCore'un tam tarihsel kaynak ağacı eksiktir; yeniden üretilebilir geliştirmeler src-patches altında tutulur.
 
 [Oyuncu rehberi](19_Oyuncu_Rehberi.md) · [Aşama/kabul ayrıntıları](12_Gelistirme_Yol_Haritasi.md)
@@ -27,7 +27,7 @@ Aşağıdaki sürüm notları geçmiş kanıttır, güncel iş listesi değildir
 - `0.5.59.2` taraması 128 sonuç korumasına ulaştığında ilerleme indeksini artırmadığı için tarama tamamlanmıyordu. `0.5.59.3`, taramayı sonuna kadar ilerletirken yalnızca mesafe olarak en yakın 128 sonucu tutar.
 - `0.5.59.3` bitiş filtresi eski 13 vanilla etiketi dışında kalan modlu aileleri sildi ve legacy vanilla locate döngüsü bazı tick'lerde 8–13 saniyelik gecikme üretti. `0.5.59.4`, modlu aileleri bitişte korur ve vanilla yapıları da random-spread/concentric-rings placement verisinden hesaplar.
 - `0.5.56.0-alpha-radar-navigation-mining-recovery` konuşma geçmişinde bilinen iyi geri dönüş noktası olarak geçer; yerel binary/source bulunmadan otomatik geri dönüş yapılmamalıdır.
-- Reliable EMI (`emixx-neoforge-1.21.1-3.1.2.jar.disabled`) bilinçli olarak devre dışıdır.
+- REMI kapalı. EMI/JEI tarif, Smithing Template Viewer ve model uyarıları, Wares ve SCGuns ganimet tablosu hataları gözlendi. Neo ECO rehber sayfasında biçim sorunu ve Better P2P için eksik isteğe bağlı Modern AE2 desteği var. Türkçe JVM ile FTB Stuff başlangıç hatası için [profil ayarları](maintenance/2026-12-27-ae2.md).
 - Araştırma, Production Chamber, genetik ve tam hikâye progression’ı henüz tamamlanmış oynanış sistemi değildir.
 - NewWorldCore'un tam tarihsel kaynak ağacı henüz bulunamadı. `src-patches/newworldcore/` genişletilmiş jeoloji değişikliğini yeniden üretilebilir tutar; ileride tam kaynak projeye katlanmalıdır.
 

@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-27 — desktop — playable alpha, Create removal and AE2](2026-12-27_desktop_playable.md) — .75.0, verified profile reload, 285 JARs and survival tests.
+
 - [2026-12-27 — desktop — GitHub and CurseForge sync](2026-12-27_desktop_github_sync.md) — verified desktop files and loader against `66513f5`. First desktop launch pending.
 
 - [2026-11-30 — laptop — Portal range accepted](2026-11-30_laptop_portal_range.md) — user accepted longer visibility, both ship room links passed round trips, FPS tuning remains open.

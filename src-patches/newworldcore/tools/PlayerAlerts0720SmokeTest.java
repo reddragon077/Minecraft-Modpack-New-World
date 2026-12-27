@@ -58,7 +58,7 @@ public final class PlayerAlerts0720SmokeTest {
             check(overviewKind(s)!=Kind.OTHER_OVERVIEW,"unmapped Overview warning "+s);all.put(s,1);
         }
         values.put(Kind.COLLECTION,2);values.put(Kind.DRIVE,2);mergeOverview(values,inspection(all,false));
-        for(Kind k:Kind.values())if(k!=Kind.OTHER_OVERVIEW)check(values.get(k)>0,"warning lost beyond display rows: "+k);
+        for(Kind k:Kind.values())if(k!=Kind.OTHER_OVERVIEW&&!k.discovery())check(values.get(k)>0,"warning lost beyond display rows: "+k);
         eq(values.get(Kind.COLLECTION),2);eq(values.get(Kind.DRIVE),2);
         mergeOverview(values,inspection(Map.of("FUTURE WARNING",1),false));eq(values.get(Kind.OTHER_OVERVIEW),1);
         History h=new History();mergeOverview(values,inspection(Map.of("FE LEVEL LOW",1,"MINING NO_ENERGY",2),false));h.update(values,1);

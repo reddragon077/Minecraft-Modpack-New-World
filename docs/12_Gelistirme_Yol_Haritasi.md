@@ -1,12 +1,12 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt güncellemesi: 29 Eylül 2026
+Son kayıt 27 Aralık 2026
 
-Kurulu build: NewWorldCore `0.5.72.1-alpha-unified-ship-alerts`. Navigation, Mining ve Emergency temel akışları kabul edildi. Son Ship Alerts düşük FE/geçmiş/çözülme ekran kontrolü; HUD bildirimi ve GUI kapat-aç kullanıcı kontrolü geçti. Genişletilmiş vakalar ve yeni keşif bildirimleri açık; Aşama 12 kısmi.
+Kurulu NewWorldCore `0.5.75.0-alpha-deposit-reserves`. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
-Kullanıcı isteğiyle geliştirme burada duraklatıldı; bu kapanış yalnız dokümantasyon güncellemesidir. [Oyuncu rehberi](19_Oyuncu_Rehberi.md) · [Güncel kabul](18_Ship_Alerts_Runtime_Kabul.md).
+Kullanıcı tüm kalan işler ve oynanabilir bir paket istedi. Aşama 12–14 kodu ile hayatta kalma başlangıcı aynı sürümde hazırlandı. [Oyuncu rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-27-ae2.md).
 
-Bu belge, eski **Yeni Geliştirme Yol Haritası** listesinin çalışan JAR, güncel proje dosyaları ve oyun testiyle doğrulanmış hâlidir. Araştırma, Production Chamber ve sonraki progression çalışmaları bu yol haritasının 14 aşaması kapandıktan sonra ele alınacaktır.
+Kabul kapsamı oyun kanıtıyla sınırlıdır. Araştırma ve üretim için bu sürümdeki ilk uygulama, önceki açık testlerin kabul edildiği anlamına gelmez.
 
 Durum işaretleri:
 
@@ -161,7 +161,7 @@ Durum: `.70.0` temel durum/alan/tarama→kazım ve canlı sayaç kabulü ekran/l
 - [~] Collection, AE Transfer ve Replication Feed buffer durumları (.70.0; eşya toplamı + tür yuvası; eksik/yüklü olmayan ayrı)
 - [~] SMART AUTO (.70.0 mevcut routing modu ve aktarım sayaçları, kontrol düğmesi değil)
 - [x] En çok çıkarılan kaynaklar — temel akış (.70.1 raw_iron 120 / eski 761 ekran kanıtı; aynı alanda dünya yeniden giriş kalıcılığı ve kazıma devam kullanıcı onayı. Çok kaynaklı sıralama kenarları otomatik testli, ayrıca oyun içi doğrulanmadı.)
-- [ ] Deposit remaining yüzdesi (Aşama 14 gerçek rezerv defteri bağımlılığı; tarama kalanı bu yüzde yerine kullanılmaz)
+- [~] Mining özetinde seçili ve ölçülmüş yatak yüzdesi eklendi. Görsel kabul açık.
 - [x] `EMERGENCY STOP MINING` — temel akış (.70.1 iki onaylı Mining Shield OFF/durma ve fiziksel yeniden başlatma kullanıcı onayıyla geçti; sahiplik/timeout/config/çok oyunculu genişletilmiş oyun testleri ayrıca açık.)
 
 Routing, priority, Keep ve upgrade yönetimi fiziksel Mining Terminal’de kalacaktır.
@@ -179,56 +179,57 @@ Beacon iptal edildi. .71.2 chunk kontrol hatası .71.3 ile onarıldı; ayrı Tel
 - [~] Navigation hedefi/rotası, gemi uçuşu ve WE korunur. Bu kullanıcı-onaylı paket ayrı WE ücreti eklemez; dengeleme 30 dakika cooldown'dur.
 - [x] .71.4 temel tek oyunculu kapı önü dönüşü ve sunucuda 30 dakika bekleme başlangıcı (kullanıcı + log).
 - [x] Geri sayım görünümü ve dünya çıkış/girişinde kalıcılık (25:51 ekranı, kullanıcı ve log).
-- [ ] Değişmeyen hedef/rota/WE karşılaştırması; uzaktan/dimension/çok oyunculu/koruma/ölüm kenar kabulü.
+- [x] Kayıtlı kapsül kapısından gerçek dönüşte hedef, tek atlamalı rota ve 4.321 WE sabit kaldı. Geçici test modu rota ve gemiyi hazırlayıp sunucu işlevini çağırdı.
+- [~] Uzak bağlantı, boyut, çok oyunculu, koruma ve ölüm senaryolarının genişletilmiş kabulü açık.
 - İptal: DISTRESS BEACON ve konumu acil Navigation hedefi yapma. Eski kayıtlar silinmez.
 
-29 Eylül devam kararı: kullanıcı dört parçalı Aşama 12 paketini onayladı. Mevcut 15 regresyon paketi yeniden geçti; Emergency adapter incelemesinde Navigation/rota/WE yazımı yok, başarısız/veto edilen dönüş testinde cooldown sıfır kalıyor. Bu kaynak/fixture kanıtıdır; yukarıdaki gerçek oyun karşılaştırması ve genişletilmiş kabul açık kalır. Kabul edilmiş kapı dönüşü ve yeniden giriş testleri tekrarlanmaz.
+27 Aralık denemesinde kapısız gemi dönüşü reddetti. Geçerli kapıda 600 / −24 / 584 demir hedefi ile READY_HOP1_LOADED rotası aynı kaldı. Başarılı dönüşten sonra bekleme 1.799.699 ms ölçüldü. Önceki kullanıcı kapı ve yeniden giriş kabulü korunuyor.
 
 ## Aşama 12 — Ship Alerts
 
-Durum: `.72.1-alpha-unified-ship-alerts` düzeltmesi. `.72.0` ekranında düşük FE'nin geçmişte eksik olduğu doğrulandı; kullanıcı tüm Overview uyarılarını istedi. Kırpılmamış ortak örnekleme, aynı FE/WE eşikleri ve seviyeler; düşük FE, Mining enerji/bekleme ve telemetri uyarıları eklendi. Küçük bildirim vanilla HUD/action-bar, geçmiş oturum başınadır. Düşük FE/geçmiş/çözülme ekran kabulü ve kullanıcı bildirimli HUD/GUI yeniden açılış kabulü geçti. Yeni keşif bildirimleri ve genişletilmiş vakalar açık; aşama kısmi. [Toplu kabul](18_Ship_Alerts_Runtime_Kabul.md).
+Düşük FE, geçmiş, çözülme, HUD ve GUI yeniden açma temel kabulü geçti. [Toplu kabul](18_Ship_Alerts_Runtime_Kabul.md).
 
 - [~] Düşük Warp Energy
 - [~] Düşük FE ve diğer tüm Overview uyarılarının ortak geçmiş/HUD kapsamı
 - [~] Collection Buffer yüksek/full (tür slotu doluluğu ve gerçek BUFFER_FULL ayrı)
 - [~] Engine/Matrix
 - [~] Eksik drive (mevcut gemi uçuş hedefi gereksinimi)
-- [ ] Yeni Structure/Geological Discovery
+- [~] Yeni yapı ve yataklar için toplu keşif uyarısı, tekrar ve analiz yükseltme ayrımı otomatik testten geçti. Gerçek HUD kontrolü açık.
 - [x] Player GUI temel FE/geçmiş/çözülme ve GUI yeniden açılışı kabulü (diğer türler, bağlantı/çıkış kenarları açık)
 - [x] Küçük HUD bildiriminin temel görünümü (vanilla action-bar; kullanıcı onayı)
 - [~] Tüm uyarı türleri, tekrar sınırları, bağlantı/çıkış, çok oyunculu/koruma/yük oyun kabulü
 
 ## Aşama 13 — Deposit Generator
 
-Durum: veri odaklı, deterministik fiziksel deposit sistemi alpha çalışıyor; gelişmiş varyasyonlar eksik.
+Yeni chunk üretimi tek deterministik dağıtıcı kullanır. Önceden açılmış chunk’lara geriye dönük yerleşim yapılmaz.
 
 - [x] Büyük, New World’e özgü fiziksel geological deposit sistemi
-- [~] Vanilla trace ores dünyada kalıyor; erken oyun rolleri progression ile resmileştirilmeli.
+- [x] Doğal cevherler ve yüzey kaynakları ilk enerji, radar ve gemi bağlantısı tariflerinde kullanılıyor.
 - [x] Büyük depositler radar/navigation/mining döngüsünün endüstriyel hedefidir.
 - [x] Multi-chunk fiziksel template yerleşimi
-- [~] Doğal şekilli template’ler var; noise tabanlı şekil üretimi henüz yok.
+- [x] 3B gürültü ile düzensiz sınırlar, merkez koordinatları Survey ile ortak.
 - [x] Primary, secondary ve byproduct metadata
-- [ ] Ayrı rare trace material katmanı
+- [x] Ayrı nadir iz cevheri örneklemesi. 10.000 örnekte 37 seçim.
 - [x] Depth ve dimension bağımlılığı
-- [ ] Biome/geology bağımlılığı
+- [x] Biyom yoğunluk farkı, doğal kaya kısıtı ve derinlik varyantları.
 - [x] Yoğunluk, reserve ve rarity metadata
-- [ ] Değişken `MASSIVE/MOTHERLODE` varyasyonları
+- [x] MASSIVE ve MOTHERLODE dağılımı 10.000 tohumun 1.015 ve 186 tanesinde seçildi. Doğal oyun sıklığı izlenecek.
 
 Aktif aileler vanilla yataklara ek olarak Osmium, Tin, Lead, Uranium, Fluorite, Aluminum, Nickel, Silver, Zinc, Platinum, Uraninite ve Certus Quartz’tır.
 
 ## Aşama 14 — Deposit entegrasyonu
 
-Durum: keşif ve seyahat zinciri doğrulandı; extraction/depletion zinciri eksik.
+Altı parçalı demir yatağında 1.333 blok, ilk çıkarım sonrası 1.332, tekrar bildirim sonrası yine 1.332, tam tükenmede ve yeniden yüklemede 0 ölçüldü. Test aracı dünyada blokları kaldırıp gerçek rezerv işlevini çağırdı.
 
 - [x] Radar → Geological Scan
 - [x] Field Survey → Geological Scan
 - [x] Discovery Database → Deposit kaydı
 - [x] Navigation → Deposit hedefi
 - [x] TARDIS → Deposit bölgesine seyahat
-- [~] Mining Module fiziksel cevherleri çıkarabiliyor; seçili deposit kimliği ve reserve ledger ile bağlanması gerekiyor.
-- [ ] Mining GUI → Remaining %
-- [ ] Deposit tükenme sistemi
-- [ ] Tükenen kaydı `DEPLETED` olarak işaretleme
+- [~] Mining Module başarı dalı ile fiziksel rezerv bağlı. Gerçek makineyle son blok ve dolu buffer senaryosu açık.
+- [~] Mining GUI → seçili yatakta gerçek kalan yüzde ve sayı. Eksik ölçümde UNMEASURED. Görsel kontrol açık.
+- [x] Boyut, aile, merkez ve blok konumları ile kalıcı tükenme defteri. Kayıt yeniden açıldı.
+- [~] Seçili yatak için sunucu Mining özetinde DEPLETED 0% doğrulandı. Discoveries ve Mining görüntü kontrolü açık.
 
 1 Eylül 2026 oyun testiyle `URANINITE-RICH DEPOSIT` için şu zincir doğrulandı:
 
@@ -242,23 +243,19 @@ Hedef koordinat ile fiziksel yatak eşleşmiştir ve NewWorldCore kaynaklı hata
 
 ## Yol haritası sonrası
 
-Aşağıdaki işler Aşama 14 kapanmadan ana geliştirme odağı yapılmayacaktır:
+Oynanabilirlik talebiyle tarifler ve ilk üretim odası bu sürüme alındı. Nihai denge çalışması devam ediyor.
 
-- [ ] Recipe sistemi
-- [ ] Upgrade tarifleri
-- [ ] Research unlock’ları
-- [ ] Teknoloji progression’ı
-- [ ] Enerji/WE maliyet dengesi
-- [ ] Deposit rarity/reserve dengesi
-- [ ] Yeni özel TARDIS odaları
-- [ ] Production Chamber üretim kataloğu
+- [x] 93 NewWorldCore öğesinin her biri için oyun içinde kayıtlı üretim tarifi. Kapsül, anahtar, oda ve 6 çinko tarifiyle 102 tarif.
+- [x] 10 yükseltme ile FE ve Warp için 8 seride Mk II–VIII tarifleri.
+- [~] Ziyaret edilmiş ve analizli 1/3/6 metal ailesiyle oda kademeleri. Genel araştırma ağacı açık.
+- [~] Temel kaynaklar → ilk gemi ve FE → AE2 işlemcileri → ileri boyut malzemeleri.
+- [~] Üretim için FE ve acil rezerv politikası. Seyahat WE değişmedi, uzun oyun dengesi açık.
+- [~] Başlangıç olasılıkları ve gerçek blok ölçümleri var. Farklı tohumlarda uzun oyun dengelemesi açık.
+- [~] İnşa edilebilir gemi üretim odası. Otomatik hazır oda şablonu ve ek oda aileleri açık.
+- [~] [Üretim odası](08_Production_Chamber.md) için 11 metal ve üç kademe. Tam katalog açık.
 
 ## Şu anki çalışma kapısı
 
-Geliştirme kullanıcı isteğiyle duraklatıldı. Devam talebi geldiğinde temiz GitHub senkronizasyonu ve kurulu build doğrulaması yapılır; otomatik yeni kurulum veya cooldown sıfırlaması yapılmaz.
-
-1. Aşama 4/5 ve 9/10/11 temel tek oyunculu kabulleri korunur. Tamamlanmış Field Survey/Discoveries veya kabul edilmiş Navigation/Mining/Emergency testleri tekrar başlatılmaz.
-2. Aşama 12 temel FE/History/HUD/recovery/reopen kabulü geçti. Kalan uyarı türleri ve bağlantı/oturum/çok oyunculu/koruma/yük kontrolleri ayrı açık; yeni Structure/Geological Discovery bildirimleri sonraki geliştirme dilimidir.
-3. Önceki aşamalardaki açık genişletilmiş kabul maddeleri kapanmış sayılmaz. Acil dönüşün hedef/rota/WE gerçek oyun karşılaştırması buna dahildir.
-4. Aşama 13 ileri deposit varyasyonları ve Aşama 14 gerçek rezerv/tükenme defteri daha sonra gelir. Mining tarama yüzdesi bu eksikliği kapatmaz.
-5. İlişkili işler 3–4 maddelik tutarlı paketlerle geliştirilir/doğrulanır; gerekli oyun kanıtı tek toplu kontrolle istenir. Bu kapanış yeni çalışma başlatmaz.
+1. Yeni hayatta kalma dünyasında kapsül → saha araştırması → seçili yatak → Mining Module akışını ekranla kontrol et. İlk keşif için tek uyarı bekle.
+2. Dolu buffer ve son blok sınırında sayacı karşılaştır. Acil dönüşün ek izin ve ölüm senaryolarını takip et.
+3. Uzun oyun, multiplayer, koruma ve portal FPS kontrollerini ayrı tut. Önceden kabul edilen temel akışları tekrar isteme.

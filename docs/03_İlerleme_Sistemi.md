@@ -1,6 +1,6 @@
 # İlerleme sistemi
 
-Durum: tasarım omurgası hazır; tüm kapılar henüz içerikle bağlanmadı
+0.5.75.0 ile gemi parçalarının 93 tarifi, ilk kapsül ve anahtar, çinko ve [Production Chamber](08_Production_Chamber.md) kullanıma açıldı. Oda araştırması geminin analiz ve ziyaret kayıtlarına dayanır. Diğer bölümler uzun vadeli tasarımı anlatır.
 
 ## İlerleme eksenleri
 

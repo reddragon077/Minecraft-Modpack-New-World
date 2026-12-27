@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 27 Aralık 2026 — Oynanabilir alpha 0.5.75.0
+
+- Create ve üç eklentisi kaldırıldı. Çinko artık paketin kendi cevheri. Yeni kayıt önerilir.
+- [14 eklenti, iki kütüphane ve AE2 Blackout](docs/maintenance/2026-12-27-ae2.md) eklendi. Toplam 285 etkin JAR var.
+- 102 tarif, TARDIS başlangıç kapsülü, araştırmaya bağlı [üretim odası](docs/08_Production_Chamber.md), yeni keşif uyarıları ve fiziksel maden rezervleri eklendi.
+- İleri kabul ve denge kapsamı [yol haritasında](docs/12_Gelistirme_Yol_Haritasi.md) listeleniyor.
+
 ## 30 Kasım 2026 — toplu mod bakımı
 
 - CelesTech kenar yumuşatması kapatıldıktan sonra gemi koridoru yeniden görünür oldu. Portalın azaltılmış çizimi kapatıldı ve hedef chunk yükleme tavanı 3’ten 6’ya çıkarıldı. Kullanıcı yeni görüşü doğruladı. Logda her iki oda portalından gidiş ve dönüş var. Gözlenen hafif FPS düşüşü sonraki ayar turunda ölçülecek.

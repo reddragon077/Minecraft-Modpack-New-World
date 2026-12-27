@@ -59,6 +59,8 @@ public final class NewWorldClassPatcher {
     private static final String MINING_YIELD = "net/newworld/player/MiningYield0701";
 
     static {
+        add("net/newworld/navigation/Navigation0533GeologyGameEvents", "onChunkLoad(Lnet/neoforged/neoforge/event/level/ChunkEvent$Load;)V",
+                "net/newworld/player/DepositRuntime", "generate", "(Ljava/lang/Object;)V", Opcodes.RETURN);
         add("net/newworld/navigation/Navigation0475RadarFilteX", "scanOneTile(Ljava/lang/Object;)V",
                 "net/newworld/navigation/Navigation0581DynamicStructureScanner", "scanOneTile", "(Ljava/lang/Object;)V", Opcodes.RETURN);
         add("net/newworld/navigation/Navigation0475RadarFilteX", "prepareClassification(Ljava/lang/Object;)V",
@@ -349,6 +351,9 @@ public final class NewWorldClassPatcher {
                     && f.getOpcode() == Opcodes.PUTFIELD && f.owner.equals(MINING_STATE) && f.name.equals("minedTargets") && f.desc.equals("J")) {
                 InsnList hook = new InsnList(); hook.add(new VarInsnNode(Opcodes.ALOAD, 8)); hook.add(new VarInsnNode(Opcodes.ALOAD, 11));
                 hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MINING_YIELD, "record", "(Ljava/lang/Object;Ljava/lang/Object;)V", false));
+                hook.add(new VarInsnNode(Opcodes.ALOAD, 1)); // exterior level
+                hook.add(new VarInsnNode(Opcodes.ALOAD, 12)); // successful target
+                hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/newworld/player/DepositRuntime", "mined", "(Ljava/lang/Object;Ljava/lang/Object;)V", false));
                 m.instructions.insert(insn, hook); m.maxStack = Math.max(m.maxStack, 2); n++;
             }
         }

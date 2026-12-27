@@ -2,7 +2,16 @@
 
 The complete historical NewWorldCore source tree is not currently available in the workspace. This directory keeps the expanded-geology delta reproducible without pretending that a decompiled binary is the original project source.
 
-The current patch:
+## Current build
+
+For .75.0 use Java 21 and ASM 9.10.1. The build tool accepts `-MinecraftInstall` pointing to the local CurseForge Minecraft Install directory. It reads 1.21.1 and the NeoForge version pinned by pack-lock, with client artifacts already installed. Only the patch classes and resources are overlaid on the verified baseline.
+
+- `DepositRuntime` replaces the three legacy chunk-load passes with one server-side generator, saved block positions, and a hook after the mining success branch. The generator never requests neighboring chunks. Missing slices or legacy terrain keep estimates. Use the matching zinc registrations and loot tables under KubeJS.
+- `ProductionChamber` registers a server-side interaction on the KubeJS controller. Recipe and room setup are documented in [the room guide](../../docs/08_Production_Chamber.md).
+- `PlayerAlerts0720` subscribes to discoveries in linked sessions. Two additional suites cover grouped events and deposit variations. Build checks are separate from runtime acceptance.
+- See [the desktop record](../../.codex/conversations/2026-12-27_desktop_playable.md) for tests, backup scope and open issues.
+
+## Earlier patches
 
 - `.72.1-alpha-unified-ship-alerts`: all raw Overview warnings now feed the background history/HUD sampler, not its three clipped display rows. FE/WE thresholds come only from `overview.properties`; offline matrices/BUFFER_FULL follow Overview WARNING severity. Mining energy/wait and telemetry failures are covered; unknown operational faults never falsely resolve. Existing Collection/drive checks remain. Alert wire schema2 uses an int known-mask for 23 kinds; no persistent-save schema change. Basic FE/history/recovery runtime acceptance passed; HUD and GUI reopen confirmed by the user on 2026-09-29. Extended cases remain open. `.72.0` screenshot proved missing FE coverage. See `docs/18_Ship_Alerts_Runtime_Kabul.md`.
 

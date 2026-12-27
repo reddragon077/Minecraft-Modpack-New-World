@@ -1,6 +1,27 @@
 # Production Chamber
 
-Durum: oda ve entegrasyon prototipi; nihai üretim kataloğu tamamlanmadı
+## İlk odayı kurma
+
+1. Kendi TARDIS’inde dıştan **5 × 4 × 5** ölçülerinde tam bloklardan duvar, tavan ve taban yap. İç boşluk 3 × 2 × 3 olmalı.
+2. Bir duvarın tam ortasında tek bir demir kapı bırak. İçeri girdikten sonra kapı kapalı olmalı. İçeride taş düğme kullanabilirsin.
+3. Zeminin üstündeki orta kareye `kubejs:production_controller` yerleştir. Aynı iç katın kalan karelerine 1–3 adet yüksek fırın koy. Üst kat boş kalmalı.
+4. Gemide FE depola. İlgili metalin yatağını ziyaret et ve analizini yap. Ham maddeyi ana elde tutarak eğilmeden kontrolcüye sağ tıkla. En az bir boş envanter yuvası bırak.
+
+| Kademe | Farklı analizli ve ziyaret edilmiş metal | Yüksek fırın | Tek işlemde en çok | Ham madde başına FE |
+|---|---:|---:|---|---:|
+| Mk I | 1 | 1 | 1 ham → 2 külçe | 4.000 |
+| Mk II | 3 | 2 | 2 ham → 4 külçe | 3.000 |
+| Mk III | 6 | 3 | 4 ham → 8 külçe | 2.000 |
+
+En düşük karşılanan sınır geçerlidir. Örneğin üç fırının ve bir analizli metalin varsa Mk I çalışır. Gemi acil enerji payı korunur. Oda her işlemde yeniden doğrulanır. Sökülürse bekleyen işlem veya gizli envanter kalmaz.
+
+İlk katalog demir, bakır, altın, çinko, osmiyum, kalay, kurşun, uranyum, alüminyum, nikel ve gümüş içerir. Modların ham madde kimlikleri, cevher ailesindeki birincil kaynakla eşleşmelidir. Otomatik girdi/çıktı ve ek işlem aileleri gelecekte değerlendirilecek.
+
+## Doğrulama
+
+27 Aralık 2026 tarihinde geçici istemci testi gemi içindeki kontrolcü işlevini hazırlanan araştırma kayıtlarıyla çalıştırdı. Demir girdisi 10 → 9 → 7 → 3 oldu. FE farkları tabloda gösterilen toplam 4.000, 6.000 ve 8.000 değerleriyle eşleşti. Araştırma veya enerji eksik olduğunda 10 ham demir korundu. Diğer metallerin tek tek üretimi ve çok oyunculu etkileşimler açık.
+
+## Tasarım notları
 
 ## Amaç
 
@@ -10,7 +31,7 @@ Production Chamber, tek blokluk sihirli makine yerine gemiye fiziksel olarak yer
 
 - NewWorldCore oda kontrolcüleri ve kapalı oda/matrix modeli
 - Gemi FE/eşya/sıvı/gaz ağı
-- Custom Machinery ve Ars/Create/EMI/Mekanism/PneumaticCraft entegrasyonları
+- Custom Machinery ve Ars/EMI/Mekanism/PneumaticCraft entegrasyonları
 - KubeJS ile tarif ve bilgi kapısı düzenleme imkânı
 - Building Gadgets/WorldEdit şemalarıyla modüler oda üretimi
 
@@ -37,4 +58,4 @@ Production Chamber, tek blokluk sihirli makine yerine gemiye fiziksel olarak yer
 
 ## Sıradaki iş
 
-Jeoloji/replikasyon zinciri doğrulandıktan sonra ilk tamamlanacak oda için girişler, çıktılar, araştırma koşulu ve test şeması sabitlenecektir.
+İlk metal kataloğunun uzun oyun maliyetleri ve izin kontrolleri tamamlandıktan sonra otomasyon ve yeni oda şablonları değerlendirilecek.

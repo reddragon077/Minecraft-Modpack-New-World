@@ -14,7 +14,7 @@
   "min_density": 76,
   "max_density": 76,
   "rarity": "COMMON",
-  "primary": "create:raw_zinc",
+  "primary": "kubejs:raw_zinc",
   "secondary": ["minecraft:raw_copper"],
   "byproducts": ["minecraft:raw_iron"]
 }

@@ -66,10 +66,13 @@ public final class PlayerMining0700 {
             Object runtime = state(stat(MINING + "MiningRuntimeSavedData", "get", world), id);
             Object phase = state(stat(MINING + "MiningPhaseSavedData", "get", world), id);
             Object routing = state(stat(MINING + "MiningRoutingSavedData", "get", world), id);
-            return describe(id, manager, runtime, phase, routing,
+            Snapshot s = describe(id, manager, runtime, phase, routing,
                     buffer(world, runtime, "bufferPos", "COLLECTION_ID"),
                     buffer(world, routing, "aeBufferPos", "AE_BUFFER_ID"),
                     buffer(world, routing, "replicationBufferPos", "REP_BUFFER_ID"));
+            String reserve = DepositRuntime.selected(world, id, phase, s.remaining);
+            return new Snapshot(id,s.status,s.phase,s.dimension,s.area,s.scan,s.extraction,reserve,
+                    s.collection,s.ae,s.replication,s.routing,s.flow,s.refresh,s.stale,s.yieldScope,s.yields,s.stopAllowed);
         } catch (Exception e) {
             System.err.println("[NewWorld Player Mining] sampling failed: " + e);
             return Snapshot.unavailable(id, "MINING DATA UNAVAILABLE");
@@ -231,7 +234,7 @@ public final class PlayerMining0700 {
         call(graphics, "fill", left + 275, top + 258, left + 514, top + 276, s.stopAllowed ? 0xFF643B25 : 0xFF182329);
         label(screen, graphics, s.stopAllowed ? PlayerMiningStop0701.button() : "STOP DISABLED BY SERVER", left + 282, top + 263, 0xFFFFCF45, 225);
         String msg = PlayerMiningStop0701.message();
-        label(screen, graphics, msg.isBlank() ? "Scan-area counts, not deposit reserves. Stop: shield OFF only." : msg, left + 26, top + 279, 0xFF8DA7B4, 488);
+        label(screen, graphics, msg.isBlank() ? "SCAN / EXTRACT = area progress. Reserve = selected deposit." : msg, left + 26, top + 279, 0xFF8DA7B4, 488);
     }
     public static boolean mouseClicked(double x, double y, int button, int left, int top) {
         if (x < left + 10 || x >= left + 530 || y < top + 76 || y >= top + 288) return false;

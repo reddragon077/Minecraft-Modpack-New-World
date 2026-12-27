@@ -274,7 +274,7 @@ public final class PlayerGeologicalFieldSurvey0620 {
         return value ^ value >>> 33;
     }
 
-    private static String depthVariant(String id, int y) {
+    static String depthVariant(String id, int y) {
         if (id == null || y >= 0) return id;
         return switch (id) {
             case "minecraft:coal_ore" -> "minecraft:deepslate_coal_ore";
@@ -290,7 +290,7 @@ public final class PlayerGeologicalFieldSurvey0620 {
     }
 
     private static boolean hasChunk(Object level, Object pos) {
-        try { return Boolean.TRUE.equals(call(level, "hasChunkAt", pos)); }
+        try { return PlayerMining0700.loaded(level, pos); }
         catch (Throwable ignored) { return false; }
     }
 

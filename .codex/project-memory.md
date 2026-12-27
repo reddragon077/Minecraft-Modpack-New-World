@@ -2,6 +2,13 @@
 
 Last synchronized: 2026-12-27
 
+## Current desktop state • 27 December 2026
+
+- User resumed work, approved removing Create + its three add-ons and limited Project Infinity integrations to the current tech stack. No new major systems.
+- `NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar` SHA-256 `e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a` installed. Doctor stays unchanged. 292 CF records, 285 active jars. Backup and launcher recheck in [session](conversations/2026-12-27_desktop_playable.md).
+- The earlier launcher swap was reverted to .238 by the open process. Always close CurseForge fully before changing metadata. Reopened and checked .268 with the new pins. JVM English locale avoids Turkish lowercasing failure. Never commit instance data.
+- New terrain tracks remaining blocks across reloads. Fresh-world capsule, ship link and 102 recipe IDs verified. New discovery events have automated coverage. See docs/12 for the remaining acceptance checks. Older pauses and counts below are historical.
+
 ## Canonical workflow
 
 - GitHub repository: `https://github.com/reddragon077/Minecraft-Modpack-New-World`
@@ -143,7 +150,7 @@ The dated notes below describe their original moment. Their “current”, “ne
 - One deposit family per real resource, not one duplicate per mod.
 - Current `0.5.60.2` definitions: vanilla families plus Osmium, Tin, Lead, Uranium, Fluorite, Aluminum, Nickel, Silver, Zinc, Platinum, Uraninite, and Certus Quartz.
 - Immersive Engineering supplies Aluminum and Silver; Nickel is shared with Oritech, while Lead and Uranium reuse their existing families.
-- Create supplies Zinc; Oritech supplies Platinum; Powah Uraninite remains separate from Uranium.
+- Historical zinc supplier was Create. Since .75.0 KubeJS supplies zinc. Oritech supplies Platinum; Powah Uraninite remains separate from Uranium.
 - Applied Energistics 2 uses normal Certus Quartz only; Charged Certus is explicitly excluded.
 - Lead is shared by Mekanism and Immersive Engineering.
 - Nickel is shared by Immersive Engineering and Oritech.

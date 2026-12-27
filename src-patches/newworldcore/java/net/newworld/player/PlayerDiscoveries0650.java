@@ -223,11 +223,12 @@ public final class PlayerDiscoveries0650 {
         sendInt(player, FIELD_Y, intField(record, "y"));
         sendInt(player, FIELD_Z, intField(record, "z"));
         sendInt(player, FIELD_DISTANCE, intField(record, "distance"));
-        sendInt(player, FIELD_RESERVE, intField(record, "reserve"));
+        int measured = "GEOLOGY".equalsIgnoreCase(kind) ? DepositRuntime.remaining(player, record) : -1;
+        sendInt(player, FIELD_RESERVE, measured >= 0 ? measured : intField(record, "reserve"));
         sendInt(player, FIELD_ANALYSIS, analysis);
         sendInt(player, FIELD_LAST_SEEN, saturatingInt(lastSeen(record)));
         int flags = (booleanField(record, "favorite") ? 1 : 0) | (booleanField(record, "visited") ? 2 : 0);
-        sendInt(player, FIELD_FLAGS, flags);
+        sendInt(player, FIELD_FLAGS, flags | (measured >= 0 ? 4 : 0));
         send(player, RECORD_END);
     }
 
@@ -789,6 +790,7 @@ public final class PlayerDiscoveries0650 {
     }
 
     private static String reserveLabel(DiscoveryView discovery) {
+        if ((discovery.flags & 4) != 0) return discovery.reserve == 0 ? "DEPLETED" : "REMAINING " + discovery.reserve;
         return "GEOLOGY".equalsIgnoreCase(discovery.kind)
                 ? "EST RESERVE " + Math.max(0, discovery.reserve) : "EST RESERVE N/A";
     }

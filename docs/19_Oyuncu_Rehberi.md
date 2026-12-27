@@ -1,8 +1,17 @@
 # New World — Oyuncu rehberi
 
-29 Eylül 2026 • NewWorldCore `0.5.72.1-alpha-unified-ship-alerts` • Minecraft 1.21.1 / NeoForge 21.1.235
+27 Aralık 2026 • NewWorldCore `0.5.75.0-alpha-deposit-reserves` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World deneysel bir alpha modpack'tir. Aşağıdaki temel akışlar laptopta tek oyunculu oyun testleriyle doğrulandı; bu, bütün mod etkileşimlerinin veya çok oyunculu kullanımın sorunsuz olduğu anlamına gelmez. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
+
+## İlk dünyanı kur
+
+Create ve üç eklentisi kaldırıldı. **Yeni bir dünyada başla.** Mevcut dünyanı açmadan önce ayrı bir kopyasını sakla. Masaüstü yedekleri laptopa taşınmaz.
+
+1. Demir, bakır, kızıltaş, altın ve Nether kuvarsı topla. Tarif görüntüleyicide `@newworldcore` ile parçaları bul. Önce Ship Computer Link ve Structure Radar üret.
+2. TARDIS kapsülü için dört demir, bir gözlemci, iki cam, bir Ship Computer Link ve bir ender incisi kullan. `dwm:tardis_key_1` için boş anahtar tarifi de var. Açık alana kapsülü yerleştir. Ship Link durumunu kontrol et.
+3. FE ile başlayıp Navigation ve Mining terminallerine ilerle. Mk II–VIII tariflerinde önceki parça gerekir. Mk III için çinko, sonraki seviyelerde AE2 işlemcileri ve ileri boyut malzemeleri kullanılır.
+4. Metal yatağını yerinde Survey ile analiz et. [Üretim odası](08_Production_Chamber.md) araştırmayı ve gemi enerjisini kullanarak ham metal işler. [AE2 eklentileri](maintenance/2026-12-27-ae2.md) ayrı listelenir.
 
 ## Oyuncu panelini açma
 
@@ -16,7 +25,7 @@ Minecraft Kontroller ekranından Player Ship Interface tuş atamasını bul. Pan
 
 `ALERT HISTORY` ortak Overview uyarılarını ve Collection/drive kontrollerini izler. Varsayılan FE/WE eşikleri %20 uyarı, %5 kritiktir. Collection yüzdesi eşya sayısını değil kullanılan tür yuvalarını ölçer. Eksik veri, sağlıklı durum veya çözülmüş arıza sayılmaz.
 
-Geçmiş varsayılan son 16 durum değişimini saklar ve sayfa başına 5 satır gösterir. GUI'yi kapatıp açınca korunur; dünyadan/sunucudan çıkınca sıfırlanır. `RESOLVED`, ilgili uyarının sona erdiğini gösterir. Küçük HUD bildirimleri aynı durumu sürekli tekrarlamaz; diğer modlarla action-bar alanını paylaşır. Yeni keşif bildirimleri henüz bu sisteme eklenmedi.
+Geçmiş varsayılan son 16 durum değişimini saklar ve sayfa başına 5 satır gösterir. GUI'yi kapatıp açınca korunur; dünyadan/sunucudan çıkınca sıfırlanır. `RESOLVED`, ilgili uyarının sona erdiğini gösterir. Küçük HUD bildirimleri aynı durumu sürekli tekrarlamaz; diğer modlarla action-bar alanını paylaşır. Bağlı geminin yeni yapı ve yatak keşifleri tür bazında gruplanır. Aynı kaydı yeniden taramak yeni uyarı üretmez.
 
 ## Survey ve Discoveries
 
@@ -28,7 +37,7 @@ Radar uzak adayları bulur; `SURVEY` bulunduğun çevrede yerinde doğrulama yap
 - `TARGET`: ortak Navigation hedefini seçer; mevcut rotayı değiştirmez.
 - `ROUTE`: seçilen kayıt için mevcut rota hazırlama yolunu kullanır; tek başına uçuş başlatmak değildir.
 
-`EST RESERVE` tahmini rezervdir. Kazımdan sonra gerçekten kalan kaynak miktarı değildir.
+`EST RESERVE` başlangıç tahminidir. Yeni arazide tüm parçaları üretilen yatakta `REMAINING` kalan gerçek blok sayısını, `DEPLETED` tükenmeyi gösterir. Mining panelinde aynı bölgede seçili yatak için kalan yüzde gösterilir. Eski veya eksik kayıtlarda `RESERVE UNMEASURED` görülebilir. Yüzde için yüklenmemiş alanlar zorla açılmaz.
 
 ## Konum kaydetme ve Navigation
 

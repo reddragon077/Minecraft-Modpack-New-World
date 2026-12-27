@@ -13,10 +13,10 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 
 - Minecraft `1.21.1`
 - NeoForge `21.1.268`
-- 271 CurseForge modu, 4 kaynak paketi ve 4 shader paketi
-- 278 etkin, 1 bilinçli olarak devre dışı bırakılmış CurseForge öğesi; ayrıca Modrinth üzerinden sabitlenen CC: Tweaked
+- 283 CurseForge modu (282 etkin), 5 kaynak paketi ve 4 shader paketi
+- CC: Tweaked ve iki proje JAR dosyasıyla toplam 285 etkin mod dosyası. REMI kapalı.
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
-- Güncel alpha: `0.5.72.1-alpha-unified-ship-alerts` (29 Eylül 2026). Düşük FE uyarısı/geçmiş/çözülme ekranla, HUD bildirimi ve arayüzü kapatıp açınca geçmişin korunması kullanıcı testiyle doğrulandı. Bu temel kabul, tüm uyarı türleri ve çok oyunculu durumların tamamının test edildiği anlamına gelmez. [Kabul kapsamı](docs/18_Ship_Alerts_Runtime_Kabul.md).
+- Güncel alpha `0.5.75.0-alpha-deposit-reserves` • 27 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-27-ae2.md) · [Üretim odası](docs/08_Production_Chamber.md). **Create kaldırıldı. Yeni dünyada başla, eski dünyaların tek kopyasını açma.**
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
 - Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap`
 
@@ -46,7 +46,7 @@ NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/)
 | Replikasyon | Alpha | Doğal kaynak tarama bilgisi, ham madde Matter değerleri ve üretim kısıtları |
 | TARDIS/gemi seyahati | Deneysel | DoctorWhoMod fork’u ile fiziksel seyahat ve NewWorldCore rota/engine bağlantıları |
 | Araştırma ve görev ilerlemesi | Tasarım/prototip | AStages, Pufferfish Skills ve FTB Quests tabanı mevcut; bütün içerik zinciri tamamlanmadı |
-| Production Chamber | Tasarım/prototip | Custom Machinery entegrasyonları ve oda altyapısı hazır; nihai üretim ağacı tamamlanmadı |
+| Production Chamber | Alpha | 11 metal, saha analizi, 3 kademe, FE tüketimi ve sahip kontrolü |
 | Genetik gelişim | Tasarım | Uzun vadeli ilerleme katmanı; oynanabilir sistem henüz tamamlanmadı |
 
 ## Ana oyun döngüsü
@@ -83,11 +83,11 @@ Belge haritası ve durumları için [`docs/README.md`](docs/README.md) dosyasın
 
 Ana sıra [`docs/12_Gelistirme_Yol_Haritasi.md`](docs/12_Gelistirme_Yol_Haritasi.md) belgesidir.
 
-1. Aşama 12 Ship Alerts'in kalan kapsamı: henüz oyun içinde doğrulanmayan uyarı türleri ve yeni Structure/Geological Discovery bildirimleri.
+1. Yeni keşif bildirimlerini gerçek HUD ve geçmiş üzerinde toplu dene. Önceki temel FE kabulü geçerli.
 2. Navigation, Mining ve Emergency'nin açık izin/bağlantı/çok oyunculu uç durumlarını takip etmek; kabul edilmiş temel akışları tekrar yapılacak iş gibi listelememek.
-3. Yol haritası sırasıyla Aşama 13 deposit üretiminin gelişmiş varyasyonları ve Aşama 14 gerçek rezerv/çıkarma/tükenme entegrasyonu.
+3. Yeni yatakta fiziksel Mining Module çalışırken seçili yatak yüzdesini, üretim odasını ve ilerleme dengesini doğrula.
 
-`EST RESERVE` tahmini başlangıç bilgisidir; Mining çıkarma yüzdesi kalan deposit rezervi değildir. Gerçek remaining/depletion ve `DEPLETED` bağlantısı henüz tamamlanmadı.
+Yeni arazide tüm parçaları üretilen yatakların fiziksel blok sayısı kaydedilir. Eski veya eksik ölçümlerde `EST RESERVE` tahmini korunur. [Oyuncu rehberi](docs/19_Oyuncu_Rehberi.md).
 
 ## Proje durumu
 

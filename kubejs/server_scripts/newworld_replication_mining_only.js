@@ -125,7 +125,7 @@ const NW_REPLICATION_CATEGORIES = {
             'c:raw_ores/zinc'
         ],
         items: [
-            'create:raw_zinc'
+            'kubejs:raw_zinc'
         ],
         matter: {
             metallic: 3

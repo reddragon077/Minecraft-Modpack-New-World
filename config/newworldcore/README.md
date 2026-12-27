@@ -1,5 +1,7 @@
 # NewWorldCore sistem ayarları
 
+`ship-alerts.properties` içinde `discoveries.enabled=true` bağlı geminin yeni yapı ve yatak olaylarını tür bazında gruplar. Tekrarlı gözlem ve analiz artışı yeni kayıt sayılmaz. Mining ekranındaki seçili yatağın fiziksel rezervi `newworld_reserves_v1` dünya verisinden gelir. Eski dünyalara geriye dönük üretim yapılmaz.
+
 `ship-alerts.properties`: salt-okunur Aşama 12 uyarıları. `enabled`, `refresh_ticks` (20–1200), `history_limit` (4–32), `collection.warning_percent`, `notifications.enabled`, `notifications.repeat_seconds` (5–3600), `notifications.spacing_seconds` (3–30) canlı okunur. `.72.1` ile tüm Overview uyarıları kırpılmamış ortak örneklemeden alınır. FE/WE eşikleri yalnız `overview.properties` içindeki `warning_percent` / `critical_percent` değerleridir; eski `warp.warning_percent` / `warp.critical_percent` artık kullanılmaz. Matrix offline ve BUFFER_FULL seviyeleri Overview ile aynı WARNING; bozuk motor/NO_ENERGY CRITICAL. Eksik veri ayrıca telemetri uyarısı üretir, önceki arızayı çözülmüş saymaz. Collection yüzdesi eşya değil tür slotu doluluğudur. Eksik drive yalnız geminin mevcut uçuş hedefi farklı dimension gerektirdiğinde değerlendirilir. Geçmiş sunucu oturumu boyunca tutulur; çıkışta sıfırlanır. Küçük bildirim vanilla action-bar alanını paylaşır.
 
 Bu dizindeki `.properties` dosyaları NewWorldCore'un çalışan denge ve performans ayarlarıdır.

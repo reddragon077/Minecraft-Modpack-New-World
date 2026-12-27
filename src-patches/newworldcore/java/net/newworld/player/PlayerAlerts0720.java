@@ -3,6 +3,7 @@ package net.newworld.player;
 import java.io.*;
 import java.util.*;
 import net.newworld.config.NewWorldConfig;
+import net.newworld.navigation.NavigationDiscoveryEventBus;
 import static net.newworld.player.PlayerOverview0670.*;
 
 /** Read-only server sampling; bounded session history, independent of opening the GUI. */
@@ -21,7 +22,9 @@ public final class PlayerAlerts0720 {
         MINING_DATA("MINING TELEMETRY UNAVAILABLE"), NAVIGATION_DATA("NAVIGATION TELEMETRY UNAVAILABLE"),
         EXTERIOR_DATA("EXTERIOR POSITION UNAVAILABLE"), PARTIAL_DATA("PARTIAL TELEMETRY / CHECK LOG"),
         MINING_ENERGY("MINING NO_ENERGY"), MINING_WAIT("MINING WAITING / CHECK OVERVIEW"),
-        OTHER_OVERVIEW("OTHER OVERVIEW WARNING / CHECK OVERVIEW");
+        OTHER_OVERVIEW("OTHER OVERVIEW WARNING / CHECK OVERVIEW"),
+        STRUCTURE("NEW STRUCTURE DISCOVERY"), GEOLOGY("NEW GEOLOGICAL DISCOVERY");
+        public boolean discovery(){return this==STRUCTURE||this==GEOLOGY;}
         public final String text; Kind(String text){this.text=text;}
     }
     public record Event(long sequence,long time,Kind kind,int severity) {}
@@ -34,6 +37,7 @@ public final class PlayerAlerts0720 {
         public final LinkedList<Event> events=new LinkedList<>(); private long sequence;
         public void update(Map<Kind,Integer> next,long now) {
             for(Kind k:Kind.values()) {
+                if(k.discovery())continue;
                 int value=next.getOrDefault(k,-1); if(value<0)continue; // Missing data is never a recovery.
                 Integer previous=values.put(k,value);
                 if((previous==null && value>0) || (previous!=null && previous!=value))
@@ -42,8 +46,46 @@ public final class PlayerAlerts0720 {
             while(events.size()>historyLimit())events.removeLast();
         }
     }
-    private static final class ServerState {long requested; String ship=""; History history=new History();}
+    // One notification per category and poll, even for a scan with hundreds of hits.
+    // A pending batch belongs to a particular linked player session, never a global ship queue.
+    static final class ServerState {
+        long requested;
+        String ship="";
+        History history=new History();
+        boolean listening;
+        final EnumSet<Kind> pending=EnumSet.noneOf(Kind.class);
+        void link(String id, boolean allowed) {
+            if(!id.equals(ship)){
+                ship=id;
+                long sequence=history.sequence;
+                history=new History();
+                history.sequence=sequence;
+                pending.clear();
+            }
+            listening=allowed && !id.isBlank() && discoveries();
+            if(!listening)pending.clear();
+        }
+        void flush(long time){
+            if(listening)for(Kind k:pending)history.events.addFirst(new Event(++history.sequence,time,k,1));
+            pending.clear();
+            while(history.events.size()>historyLimit())history.events.removeLast();
+        }
+    }
     private static final Map<Object,ServerState> SERVER=Collections.synchronizedMap(new WeakHashMap<>());
+    static { NavigationDiscoveryEventBus.subscribe(PlayerAlerts0720::discovered); }
+    static void discovered(NavigationDiscoveryEventBus.Event e) {
+        if(e.change()!=NavigationDiscoveryEventBus.Change.DISCOVERED || e.shipId()==null
+                || !("RADAR".equals(e.source())||"FIELD".equals(e.source())))return;
+        Kind kind="STRUCTURE".equals(e.kind())?Kind.STRUCTURE:"GEOLOGY".equals(e.kind())?Kind.GEOLOGY:null;
+        if(kind==null || !enabled() || !discoveries())return;
+        long now=System.nanoTime(), timeout=staleTicks()*50_000_000L;
+        synchronized(SERVER){
+            for(ServerState state:SERVER.values()){
+                if(state.listening && state.ship.equals(e.shipId()) && now-state.requested<=timeout)
+                    state.pending.add(kind);
+            }
+        }
+    }
     private static Object connection,level,player,detailScreen;
     private static String lastShip="";
     private static Snapshot client; private static long requested,received,begun,watermark,lastNotice;
@@ -54,6 +96,7 @@ public final class PlayerAlerts0720 {
     private static int page; private static boolean failureLogged;
     private PlayerAlerts0720(){}
     public static boolean enabled(){return NewWorldConfig.bool("ship-alerts","enabled",true);}
+    public static boolean discoveries(){return NewWorldConfig.bool("ship-alerts","discoveries.enabled",true);}
     public static boolean notifications(){return NewWorldConfig.bool("ship-alerts","notifications.enabled",true);}
     public static int refreshTicks(){return NewWorldConfig.integer("ship-alerts","refresh_ticks",40,20,1200);}
     public static int staleTicks(){return Math.max(refreshTicks()*3,120);}
@@ -76,7 +119,7 @@ public final class PlayerAlerts0720 {
     }
     public static EnumMap<Kind,Integer> sample(Object manager,Object world,String id) {
         EnumMap<Kind,Integer> result=new EnumMap<>(Kind.class);
-        for(Kind k:Kind.values())result.put(k,-1);
+        for(Kind k:Kind.values())if(!k.discovery())result.put(k,-1);
         if(world==null)return result;
         try {
             Object from=call(manager,"getCurrentExteriorDimension"),to=call(manager,"getDestinationExteriorDimension");
@@ -101,7 +144,7 @@ public final class PlayerAlerts0720 {
     public static void mergeOverview(EnumMap<Kind,Integer> values,PlayerOverview0670.Inspection inspection){
         var s=inspection.snapshot();
         if(s.ship().isEmpty())return;
-        for(Kind k:Kind.values())if(k!=Kind.COLLECTION&&k!=Kind.DRIVE)values.put(k,0);
+        for(Kind k:Kind.values())if(!k.discovery()&&k!=Kind.COLLECTION&&k!=Kind.DRIVE)values.put(k,0);
         for(var entry:inspection.active().entrySet()){
             Kind k=overviewKind(entry.getKey());values.merge(k,entry.getValue(),Math::max);
         }
@@ -150,19 +193,23 @@ public final class PlayerAlerts0720 {
         if(now-state.requested<refreshTicks()*50_000_000L)return;state.requested=now;
         try {
             var link=PlayerShipLink0680.resolve(p);String id=link.ship()==null?"":link.ship().id();
-            if(!id.equals(state.ship)){state.ship=id;long sequence=state.history.sequence;state.history=new History();state.history.sequence=sequence;}
+            boolean allowed=enabled() && link.snapshot().allowed() && link.ship()!=null;
+            state.link(id,allowed);
             Snapshot s;
-            if(!enabled()||!link.snapshot().allowed()||link.ship()==null)
+            if(!allowed)
                 s=new Snapshot("",enabled()?"LINK UNAVAILABLE":"ALERTS DISABLED",refreshTicks(),staleTicks(),0,List.of());
             else {
                 Object manager=link.ship().manager(),world=call(manager,"getWorld");
                 var values=sample(manager,world,id);
                 var inspection=PlayerOverview0670.inspect(p);
                 if(id.equals(inspection.snapshot().ship()))mergeOverview(values,inspection);
-                state.history.update(values,System.currentTimeMillis());
+                long time=System.currentTimeMillis();
+                state.flush(time);
+                state.history.update(values,time);
                 int unknown=(int)values.values().stream().filter(v->v<0).count();
                 int active=(int)values.values().stream().filter(v->v>0).count();
-                int mask=0;for(Kind k:Kind.values())if(values.get(k)>=0)mask|=1<<k.ordinal();
+                int mask=0;
+                for(Kind k:Kind.values())if(k.discovery()?state.listening:values.get(k)>=0)mask|=1<<k.ordinal();
                 s=new Snapshot(id,active+" ACTIVE / "+unknown+" UNKNOWN",refreshTicks(),staleTicks(),unknown,mask,state.history.events);
             }
             for(int code:encode(s))stat("net.newworld.player.PlayerFieldSurvey0504Bridge","sendResult",p,code);
@@ -261,8 +308,8 @@ public final class PlayerAlerts0720 {
         List<Event> events=valid?s.events:List.of();int pages=Math.max(1,(events.size()+4)/5);page=Math.max(0,Math.min(page,pages-1));
         if(valid&&events.isEmpty())label(screen,graphics,"No alert transitions recorded this session.",left+26,top+139,0xFF8DA7B4,488);
         for(int i=0;i<5&&page*5+i<events.size();i++){
-            Event e=events.get(page*5+i);String state=e.severity==0?"RESOLVED":e.severity==2?"CRITICAL":"WARNING";
-            label(screen,graphics,"["+state+"] "+e.kind.text,left+26,top+139+i*22,e.severity==0?0xFF8DA7B4:e.severity==2?0xFFFF7272:0xFFFFCF45,488);
+            Event e=events.get(page*5+i);String state=e.kind.discovery()?"INFO":e.severity==0?"RESOLVED":e.severity==2?"CRITICAL":"WARNING";
+            label(screen,graphics,"["+state+"] "+e.kind.text,left+26,top+139+i*22,e.kind.discovery()?0xFF62D5F1:e.severity==0?0xFF8DA7B4:e.severity==2?0xFFFF7272:0xFFFFCF45,488);
         }
         label(screen,graphics,"Unknown data does not resolve alerts. History resets on logout.",left+26,top+249,0xFF8DA7B4,488);
         label(screen,graphics,"< OVERVIEW",left+26,top+264,0xFF62D5F1,160);

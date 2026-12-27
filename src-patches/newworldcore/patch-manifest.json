@@ -1,12 +1,14 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.72.1-alpha-unified-ship-alerts",
-  "marker": "NewWorldShipAlertsV2",
+  "version": "0.5.75.0-alpha-deposit-reserves",
+  "marker": "NewWorldDepositsV1",
   "fixes": [
     "Ship Alerts consumes all untruncated Overview warnings from the shared production sampler: FE/WE, matrices/engine, mining energy/wait/buffer and telemetry failures; one set of thresholds/severities, unknown operational states never resolve and extended known-mask schema2",
     "Read-only owner/link-scoped Ship Alerts poll outside the GUI: low WE, Collection type-slot pressure/BUFFER_FULL, offline matrices, broken engine and required destination drive; unknown data never fabricates recovery",
-    "Bounded session alert history under Overview and deduplicated vanilla action-bar notifications with live config, session resets, bounded wire and no Navigation/WE/world writes; new discovery notifications deferred",
+    "Session alerts for newly discovered structures and geological deposits, with repeated observations suppressed",
+    "Terrain and biome dependent geology, trace minerals and persistent per-world physical reserves for newly generated deposits",
+    "Standalone zinc and ship system crafting without Create",
     "User-requested Emergency destination is now the exact interior entrance portal arrival cell and facing, using Doctor entrance getters; requires a live loaded door and safe cell, with no other-room fallback. Regression covers four facings, translated doors and actual Doctor portal bytecode contract",
     "Emergency loaded checks reuse the inherited-interface-aware Mining helper; production adapter models LevelReader default hasChunkAt and inherited noCollision",
     "Emergency results use ship/request/sequence-bound receipts replayed in read-only telemetry; delayed acknowledgements remain recoverable without repeating world writes, with server cooldown countdown and client result diagnostics",
@@ -121,7 +123,7 @@
       "definition": "zinc_lode.json",
       "seedTemplate": "copper_sulfide",
       "expectedReserve": 1819,
-      "palette": ["create:zinc_ore", "create:deepslate_zinc_ore", "minecraft:copper_ore"]
+      "palette": ["kubejs:zinc_ore", "kubejs:deepslate_zinc_ore", "minecraft:copper_ore"]
     },
     {
       "id": "platinum_intrusion",

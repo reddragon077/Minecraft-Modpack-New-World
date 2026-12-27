@@ -3,17 +3,26 @@
 Updated: 2026-12-27
 Machine: desktop
 Branch: main
-State: **Desktop files and profile verified against 66513f5. Desktop launch is pending. The laptop portal range acceptance stands and FPS tuning remains open.**
+State: **Desktop playable alpha installed, launcher reopened and all 292 pins verified. Use a new world. The old desktop saves are backed up.**
 
 ## Current build
 
-- NewWorldCore: `NewWorldCore-1.21.1-NeoForge-0.5.72.1-alpha-unified-ship-alerts.jar`
-- SHA-256: `2cba0f04b92420d34cc1e66837c7a5256efd9fb96ebba5e897d05729439bf6c2`; 3701750 bytes.
+- NewWorldCore: `NewWorldCore-1.21.1-NeoForge-0.5.75.0-alpha-deposit-reserves.jar`
+- SHA-256: `e35c4e41d5b436596fb258ce1f01086bdf0bf5d97a3063d01cfe8f3f68988e0a` (3720809 bytes).
 - Doctor: `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar`
 - SHA-256: `66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356`.
 - Minecraft 1.21.1 / NeoForge 21.1.268. GitHub main is canonical. The two local clone and instance paths are in `machines/`.
 
-## Desktop sync, 27 December
+## Desktop playable alpha, 27 December
+
+- Create and three dependents removed. Added 14 AE2-related mods, two libraries and optional Blackout resource pack from compatible releases. No new magic/EMC systems. See [file list](../docs/maintenance/2026-12-27-ae2.md).
+- Backup at Minecraft root `Backups/NewWorld-playable-20261227`, 5301 files verified. Do not open an original save with the reduced mod list. Active desktop has 285 jars. Profile uses Java 21, 10240 MB and English JVM locale to avoid FTB Stuff registration failure.
+- Isolated client and embedded server loaded a fresh survival world and a copy after save. All 93 core recipe IDs resolved. Actual 1333-block deposit depleted to 0 and remained at 0. See [runtime evidence](conversations/2026-12-27_desktop_playable.md).
+- Previous profile rolled back to .238 after the earlier open-launcher swap. This time the launcher was fully closed for deployment, then restarted and rechecked.
+
+- Isolated server verified iron production at all three tiers, selected DEPLETED 0% and emergency target/route/4321 WE invariance with a registered door. Test data was staged. Use `tools/test-newworld-instance.ps1` after restarting the launcher.
+
+## Historical desktop sync, 27 December
 
 - Fast-forwarded from `3a3f35e` to `66513f5`. Verified 279 CurseForge pins, 273 active root JARs, the loader and 628 shared files. No new build or gameplay changes.
 - Local backup under the Minecraft root at `Backups/NewWorld-desktop-sync-66513f5/original`. All 4,229 files in the four desktop worlds, options.txt and 162 local-only files retained their hashes. Worlds stay local to each machine.
@@ -37,9 +46,9 @@ State: **Desktop files and profile verified against 66513f5. Desktop launch is p
 - Mining basic status/scan/extraction, resource counts, confirmed STOP, same-area persistence and physical restart accepted. Counts are mined blocks, not drops or deposit remaining.
 - Emergency .71.4 normal portal arrival **inside main entrance**, successful 30-real-minute cooldown, countdown and world re-entry persistence accepted by user/screenshots/log. Beacon is canceled; separate Teleporter Room destination superseded. No automatic cooldown reset.
 - Ship Alerts .72.1 **basic FE/history/recovery accepted** by screenshot: FE LOW and telemetry/matrix warnings appear RESOLVED, 0 ACTIVE / 0 UNKNOWN, history pagination. User subsequently confirmed HUD notification and GUI close/reopen were fixed. Do not request these basic tests again.
-- Last build passed 16 suites plus actual Doctor entrance portal/WE fixture. This documentation turn did not rebuild.
-- Stage 12 remains partial: new Structure/Geological discovery notices not implemented; all warning kinds, full-buffer/drive, alerts link/logout, multiplayer/protection/load tests are not newly accepted. Earlier Navigation/Mining/Emergency extended tests and Emergency target/route/WE in-game comparison remain open. Automated/source proof is not runtime acceptance.
-- Stage 13 advanced deposit variations and Stage 14 actual reserve/depletion ledger remain later work; no Remaining % inferred from scan leftovers.
+- Current build passed 18 smoke suites plus the Doctor engine fixture. Stage 12 discovery alert tests cover deduplication and grouping. Actual HUD presentation, full-buffer and drive warnings, logout, multiplayer/protection and load acceptance remain open.
+- New geological placement and per-world reserve tracking only apply to fresh terrain. Confirm final-block extraction and the two GUI views on an owned ship.
+- Production Chamber, recipe costs and the partial study tree are alpha. Test multiplayer, longer survival balance and portal FPS separately.
 
 ## Behavior to preserve
 
@@ -51,14 +60,14 @@ Structure Field Survey shared default is **20 tick / 1 second**, not historical 
 
 ## Preservation / handoff
 
-Historical JAR backups remain under runtime backups/custom-mods, including pre-unified-alerts-20260929-01. The current 30 November maintenance backup is backups/mod-updates/2026-11-30-batch01 and contains all four worlds plus old mods/configs; third-party JARs and migrated config schemas changed, custom forks/worlds/cooldowns did not. Older documentation-only claims describe the September closeout, not this maintenance turn.
+Historical JAR backups remain under runtime backups/custom-mods, including pre-unified-alerts-20260929-01. The older 30 November maintenance backup is backups/mod-updates/2026-11-30-batch01 and contains all four worlds plus old mods/configs; third-party JARs and migrated config schemas changed, custom forks/worlds/cooldowns did not. Older documentation-only claims describe the September closeout, not this maintenance turn.
 
 Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; acceptance scope docs/15–18 and canonical roadmap docs/12.
 
 ## Next executable step
 
-On desktop, select the original **New World** profile in CurseForge. Confirm NeoForge 21.1.268 before launching to the main menu. Avoid Update All so the Sodium and Forgified Fabric API pins stay in place.
+On laptop, clean main + fast-forward first. Back up the local worlds and old profile. Verify NeoForge 21.1.268 and install the complete mod list using the import archive or verified pins. Never mix the old Create set with this build. Then use a fresh world for the grouped acceptance in docs/12. Avoid Update All.
 
-When tuning portal performance, compare the accepted cap of 6 against a lower cap from the same viewing position. Check corridor visibility and measure FPS before choosing the cap. For the portal scope change, identify the two ship room links and confirm the desired ship entrance behavior before disabling other portal paths. Resume **Stage 12 open scope** when the user requests feature work.
+For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Historical evidence remains in project-memory, dated conversation records and Git history. The latest record is [desktop sync](conversations/2026-12-27_desktop_github_sync.md).
+Latest record: [playable desktop](conversations/2026-12-27_desktop_playable.md).

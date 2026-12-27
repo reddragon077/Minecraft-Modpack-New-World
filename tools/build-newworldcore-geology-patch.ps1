@@ -7,7 +7,8 @@ param(
     [string]$AsmJar,
     [Parameter(Mandatory = $true)]
     [string]$AsmTreeJar,
-    [string]$OutputJar
+    [string]$OutputJar,
+    [string]$MinecraftInstall = (Join-Path $env:USERPROFILE 'curseforge\minecraft\Install')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -110,7 +111,24 @@ try {
 
     $sourceFiles = @(Get-ChildItem -LiteralPath $sourceRoot -Recurse -Filter '*.java' -File | Select-Object -ExpandProperty FullName)
     if ($sourceFiles.Count -eq 0) { throw "No Java patch sources found under: $sourceRoot" }
-    & $javac --release 21 -encoding UTF-8 -classpath $baseline -d $classesRoot $sourceFiles
+    # Resolve only compile dependencies from the pinned local client. Never bundle game classes.
+    $lock = Get-Content (Join-Path $repoRoot 'pack-lock.json') -Raw | ConvertFrom-Json
+    $neo = $lock.modLoader -replace '^neoforge-', ''
+    $lib = Join-Path $MinecraftInstall 'libraries'
+    $compile = @($baseline, "$lib\net\neoforged\neoforge\$neo\neoforge-$neo-client.jar",
+        "$lib\net\neoforged\neoforge\$neo\neoforge-$neo-universal.jar",
+        "$lib\net\minecraft\client\1.21.1-20240808.144430\client-1.21.1-20240808.144430-srg.jar")
+    foreach ($v in @($lock.modLoader, $lock.minecraftVersion)) {
+        $spec = Get-Content (Join-Path $MinecraftInstall "versions\$v\$v.json") -Raw | ConvertFrom-Json
+        foreach ($library in $spec.libraries) {
+            $artifact = $library.downloads.artifact.path
+            if ($artifact -and $artifact -notmatch 'natives-' -and (Test-Path -LiteralPath "$lib\$artifact")) { $compile += "$lib\$artifact" }
+        }
+    }
+    $argsFile = Join-Path $workRoot 'client.args'
+    $compilePath = ($compile -join [IO.Path]::PathSeparator).Replace('\','/')
+    [IO.File]::WriteAllText($argsFile, ('-classpath "' + $compilePath + '"'))
+    & $javac --release 21 -proc:none -encoding UTF-8 "@$argsFile" -d $classesRoot $sourceFiles
     if ($LASTEXITCODE -ne 0) { throw "javac failed with exit code $LASTEXITCODE" }
     Copy-Item -Path (Join-Path $classesRoot '*') -Destination $payloadRoot -Recurse -Force
 
@@ -135,6 +153,10 @@ try {
     $configRoot = Join-Path $repoRoot 'config\newworldcore'
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath PlayerAlerts0720SmokeTest
     if ($LASTEXITCODE -ne 0) { throw "ship alerts smoke test failed with exit code $LASTEXITCODE" }
+    & $java -classpath $smokeClasspath net.newworld.player.DepositShapeSmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "Deposit shape smoke test failed" }
+    & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath net.newworld.player.DiscoveryAlertsSmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "discovery alerts smoke test failed with exit code $LASTEXITCODE" }
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath NewWorldConfigSmokeTest
     if ($LASTEXITCODE -ne 0) { throw "config smoke test failed with exit code $LASTEXITCODE" }
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath Navigation0610DiscoveryRuntimeSmokeTest

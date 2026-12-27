@@ -5,6 +5,19 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## December 27 migration
+
+Back up local saves and close CurseForge fully before replacing instance metadata. Use the [Create-free pack and AE2 file list](maintenance/2026-12-27-ae2.md). Import the new archive into a clean profile or reconcile the exact pins. Applying only the shared files leaves stale Create JARs behind. Do not launch a legacy save in place.
+
+After restarting the launcher, run the read-only check against the correct local endpoint from the repository root.
+
+```powershell
+$machine = Get-Content -LiteralPath .\machines\laptop.json -Raw | ConvertFrom-Json
+.\tools\test-newworld-instance.ps1 -InstanceRoot $machine.curseForgeInstanceRoot
+```
+
+Use `desktop.json` on the desktop. Expected result is NeoForge 21.1.268, 292 managed entries and 285 active JARs. Check REMI is disabled, and set the JVM locale flags described in the migration guide. No saves, launcher metadata or credentials belong in Git.
+
 ## Repository contents
 
 - `manifest.json`: CurseForge-compatible, pinned project and file IDs.
