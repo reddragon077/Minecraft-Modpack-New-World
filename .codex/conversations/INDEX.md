@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-27 — desktop — GitHub and CurseForge sync](2026-12-27_desktop_github_sync.md) — verified desktop files and loader against `66513f5`. First desktop launch pending.
+
 - [2026-11-30 — laptop — Portal range accepted](2026-11-30_laptop_portal_range.md) — user accepted longer visibility, both ship room links passed round trips, FPS tuning remains open.
 
 - [2026-11-30 — laptop — Portal black-screen diagnosis](2026-11-30_laptop_portal_black_screen.md) — initial blackout and CelesTech edge smoothing bypass. The range acceptance record above captures the later visual and travel checks.

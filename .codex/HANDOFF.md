@@ -1,9 +1,9 @@
 # New World current handoff
 
-Updated: 2026-11-30
-Machine: laptop
+Updated: 2026-12-27
+Machine: desktop
 Branch: main
-State: **Longer portal view accepted in single player. Both ship room links worked in both directions. FPS tuning remains open.**
+State: **Desktop files and profile verified against 66513f5. Desktop launch is pending. The laptop portal range acceptance stands and FPS tuning remains open.**
 
 ## Current build
 
@@ -11,10 +11,15 @@ State: **Longer portal view accepted in single player. Both ship room links work
 - SHA-256: `2cba0f04b92420d34cc1e66837c7a5256efd9fb96ebba5e897d05729439bf6c2`; 3701750 bytes.
 - Doctor: `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar`
 - SHA-256: `66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356`.
-- Minecraft 1.21.1 / NeoForge 21.1.268. Canonical clone: D:\Projects\Minecraft-Modpack-New-World. Runtime: C:\Users\suley\curseforge\minecraft\Instances\New World.
-- GitHub main is canonical; desktop is registered, not revalidated during this closeout.
+- Minecraft 1.21.1 / NeoForge 21.1.268. GitHub main is canonical. The two local clone and instance paths are in `machines/`.
 
-## Current maintenance
+## Desktop sync, 27 December
+
+- Fast-forwarded from `3a3f35e` to `66513f5`. Verified 279 CurseForge pins, 273 active root JARs, the loader and 628 shared files. No new build or gameplay changes.
+- Local backup under the Minecraft root at `Backups/NewWorld-desktop-sync-66513f5/original`. All 4,229 files in the four desktop worlds, options.txt and 162 local-only files retained their hashes. Worlds stay local to each machine.
+- CurseForge was in the background during the folder swap. The profile on disk passed repeat checks. Check the selected loader before first launch.
+
+## Laptop maintenance, 30 November
 
 - User screenshots show the corridor rendering after CelesTech smoothing was disabled. User accepted the increased portal range and reported a small FPS drop. Log 10:37–10:39 records travel both ways for each internal room link and the normal exterior entrance. Settings in config/immersive_portals.json are reducedPortalRendering=false and indirectLoadingRadiusCap=6, with pre-change backup at backups/config-tests/portal-range-20261130-01.
 - CelesTech tablet HOME was observed. Server KubeJS loaded 2/2 scripts and added 82 recipes without KubeJS errors. Other EMI/JEI recipe diagnostics remain open.
@@ -52,6 +57,8 @@ Current human documentation: README, CHANGELOG, docs/19_Oyuncu_Rehberi.md; accep
 
 ## Next executable step
 
+On desktop, select the original **New World** profile in CurseForge. Confirm NeoForge 21.1.268 before launching to the main menu. Avoid Update All so the Sodium and Forgified Fabric API pins stay in place.
+
 When tuning portal performance, compare the accepted cap of 6 against a lower cap from the same viewing position. Check corridor visibility and measure FPS before choosing the cap. For the portal scope change, identify the two ship room links and confirm the desired ship entrance behavior before disabling other portal paths. Resume **Stage 12 open scope** when the user requests feature work.
 
-Historical evidence remains in project-memory, dated conversation records and Git history. The latest record is conversations/2026-11-30_laptop_portal_range.md.
+Historical evidence remains in project-memory, dated conversation records and Git history. The latest record is [desktop sync](conversations/2026-12-27_desktop_github_sync.md).

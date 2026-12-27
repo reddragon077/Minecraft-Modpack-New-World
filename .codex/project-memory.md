@@ -1,6 +1,6 @@
 # New World project memory
 
-Last synchronized: 2026-11-30
+Last synchronized: 2026-12-27
 
 ## Canonical workflow
 
@@ -19,6 +19,10 @@ Last synchronized: 2026-11-30
 - Third-party addons are pinned in `manifest.json` and audited in `pack-lock.json`.
 - Only the two project-owned fork JARs are stored directly in Git: NewWorldCore and DoctorWhoMod.
 - CC: Tweaked 1.122.0 is pinned separately in pack-lock.json.externalMods (Modrinth gu7yAYhd / 2jhB1Ii4, SHA-512); never export unmanaged addon ID -1 into the CurseForge manifest. Restore/package tools handle it without tracking a third-party binary.
+
+## 2026-12-27 desktop synchronization
+
+- Desktop main advanced from `3a3f35e` to `66513f5`. The New World profile now selects NeoForge 21.1.268. Verified 279 CurseForge entries, 273 active JARs and 628 shared files. The four desktop worlds and options match their backup. Desktop startup and in-game behavior are untested. See [desktop sync](conversations/2026-12-27_desktop_github_sync.md).
 
 ## 2026-11-30 maintenance continuation
 
