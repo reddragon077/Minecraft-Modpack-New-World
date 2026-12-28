@@ -1,5 +1,7 @@
 package net.newworld.player;
 
+import net.newworld.core.MethodIndex;
+
 import java.io.*;
 import java.lang.reflect.*;
 import java.util.*;
@@ -346,7 +348,7 @@ public final class PlayerOverview0670 {
     /** Exact zero-argument JVM descriptor selection; never fall back to an unrelated return type. */
     public static Object callReturning(Object target, String name, String returnType) throws Exception {
         for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
-            for (Method method : type.getDeclaredMethods()) {
+            for (Method method : MethodIndex.declared(type, name)) {
                 if (!method.getName().equals(name) || method.getParameterCount() != 0
                         || Modifier.isStatic(method.getModifiers()) || !method.getReturnType().getName().equals(returnType)) continue;
                 method.setAccessible(true);
@@ -359,7 +361,7 @@ public final class PlayerOverview0670 {
     static Object call(Object target, String name, Object... args) throws Exception { return invoke(target.getClass(), target, name, args); }
     static Object stat(String type, String name, Object... args) throws Exception { return invoke(Class.forName(type), null, name, args); }
     private static Object invoke(Class<?> type, Object target, String name, Object[] args) throws Exception {
-        for (Class<?> current = type; current != null; current = current.getSuperclass()) for (Method m : current.getDeclaredMethods()) {
+        for (Class<?> current = type; current != null; current = current.getSuperclass()) for (Method m : MethodIndex.declared(current, name)) {
             if (!m.getName().equals(name) || m.getParameterCount() != args.length || Modifier.isStatic(m.getModifiers()) != (target == null)) continue;
             boolean compatible = true;
             for (int i = 0; i < args.length; i++) {

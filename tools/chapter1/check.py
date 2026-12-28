@@ -262,6 +262,18 @@ def check_tablet(core):
         assert b"station_view" in cls("player/StationProtocol$Snapshot")
         assert b"net/newworld/navigation/ArchiveRecords" in cls("player/StationMenu")
         assert b"discoveries" in cls("navigation/ArchiveRecords")
+        assert b"net/newworld/core/MatrixDisplayScan" in cls("core/FETierDisplay")
+        assert b"getChunkNow" in cls("core/MatrixDisplayScan")
+        for name in ("navigation/Navigation0471gFix", "player/PlayerOverview0670",
+                     "player/PlayerDiscoveries0650", "player/PlayerFieldSurvey0581Fix",
+                     "player/PlayerGeologicalFieldSurvey0620"):
+            assert b"net/newworld/core/MethodIndex" in cls(name), name
+        config = "newworldcore.mixins.json"
+        assert config.encode() in jar.read("META-INF/neoforge.mods.toml")
+        assert "VillageTemplateMixin" in json.loads(jar.read(config))["mixins"]
+        assert b"loadFromResource" in cls("mixin/VillageTemplateMixin")
+        for block in (b"pneumaticcraft:display_table", b"pneumaticcraft:display_shelf"):
+            assert block in cls("core/VillageTables"), block
         assert not any(p.startswith("probe/") for p in jar.namelist())
     print("Tablet, ship, station and seven terminal hooks checked")
 

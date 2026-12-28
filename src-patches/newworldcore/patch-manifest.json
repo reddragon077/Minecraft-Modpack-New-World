@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.81.0-alpha-tablet",
+  "version": "0.5.82.0-alpha-maintenance",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Repair empty CTOV mechanic display stacks at template load, index ship UI methods and scan only loaded matrix controllers",
     "Tanik tablet, server-owned station menus, archive targeting and timed foundry batches",
     "Six Turkish crew skill pages, FE, engine and warp induction, open ARS workshop layouts",
     "Furnished recovery rooms, bridge induction before shore leave, bound Quantum armor and modular expedition tools",

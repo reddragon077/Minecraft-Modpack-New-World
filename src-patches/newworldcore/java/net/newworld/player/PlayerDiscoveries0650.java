@@ -1,5 +1,7 @@
 package net.newworld.player;
 
+import net.newworld.core.MethodIndex;
+
 import java.io.ByteArrayOutputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -876,7 +878,7 @@ public final class PlayerDiscoveries0650 {
 
     private static Method findMethod(Class<?> type, String name, boolean requireStatic, Object[] args) throws NoSuchMethodException {
         for (Class<?> current = type; current != null; current = current.getSuperclass()) {
-            for (Method method : current.getDeclaredMethods()) {
+            for (Method method : MethodIndex.declared(current, name)) {
                 if (!method.getName().equals(name) || Modifier.isStatic(method.getModifiers()) != requireStatic
                         || method.getParameterCount() != args.length) continue;
                 Class<?>[] parameters = method.getParameterTypes();

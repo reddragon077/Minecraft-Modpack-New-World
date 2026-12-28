@@ -1,5 +1,7 @@
 package net.newworld.player;
 
+import net.newworld.core.MethodIndex;
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -368,7 +370,7 @@ public final class PlayerGeologicalFieldSurvey0620 {
 
     private static Method findMethod(Class<?> type, String name, boolean requireStatic, Object[] args) throws NoSuchMethodException {
         for (Class<?> current = type; current != null; current = current.getSuperclass()) {
-            for (Method method : current.getDeclaredMethods()) {
+            for (Method method : MethodIndex.declared(current, name)) {
                 if (!method.getName().equals(name) || Modifier.isStatic(method.getModifiers()) != requireStatic) continue;
                 if (matches(method.getParameterTypes(), args)) return method;
             }

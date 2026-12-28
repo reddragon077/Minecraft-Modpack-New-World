@@ -1,6 +1,6 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.81.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.82.0 için.
 
 ## Uyandığında
 

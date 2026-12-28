@@ -2,7 +2,12 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Tablet • 28 December 2026
+## Current desktop state • Maintenance • 28 December 2026
+
+- [Maintenance .82](conversations/2026-12-28_desktop_maintenance.md) follows 97e1002. Only the core changes on .81. CTOV mechanic tables and shelves share one entity ID. Keep the template filter narrow. Matrix lookup stays client-side and must never trigger a chunk load. Reflection caches must contain no per-player decisions or values.
+- The player will run the main test on REDDRAGON07. Keep the laptop unchanged for this release unless asked. For a later .80 laptop sync use the .81 shared file set and the latest core. The previous machine policy below is historical.
+
+## Historical desktop state • Tablet • 28 December 2026
 
 - [Tanık .81](conversations/2026-12-28_desktop_tablet.md) builds on f206800. The personal tablet launches eight applications. N, F6 and the compass keep their functions. The right-edge square returns to the launcher. Keep station processing local and server-owned. Both access blocks use the same per-player tray. Existing ships keep their rooms, inventory, clearance and skill points. All 367 FTB IDs stay in place.
 - For .80 to .81 sync, preserve worlds and change only NewWorldCore, KubeJS, quest text and the recipe help setting. Never install the test probe. The archive must use visited FIELD records including non-favourites. Avoid the favourites-only terminal list.

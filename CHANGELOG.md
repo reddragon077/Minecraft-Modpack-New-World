@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.82.0 • Bakım • 28 Aralık 2026
+
+- Yankı’daki tamirci dükkânlarında boş masa ve rafların geçersiz eşya yüklemesi giderildi. Eski köyler ve oyuncu envanteri korunur.
+- Matris panelleri artık yakın kontrolcüleri yüklü alanlardan seçiyor. Arama sınırı 24 blok. Tablet ve navigasyon aynı işlevleri her yenilemede baştan aramıyor.
+- .81’den güncellemede yalnızca NewWorldCore değişti. Görevler, tarifler, oda planları ve tuşlar aynı kaldı.
+
 ## 0.5.81.0 • Tanık tableti • 28 Aralık 2026
 
 - Havaya sağ tıkla. Sekiz gemi işlevi tablette, ana ekran tuşu sağ kenarda. N ve F6 kısayolları korunuyor.

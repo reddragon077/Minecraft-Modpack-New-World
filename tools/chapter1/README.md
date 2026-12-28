@@ -19,6 +19,12 @@ python -B -X utf8 tools/chapter1/check.py
 - Generate new sprites only when changing artwork with `tools/chapter1/sprites.ps1` on Windows. For route chips use `tools/chapter1/echo-sprites.ps1`. Keep the generated PNGs. Avoid changing binary files when editing text.
 - KubeJS startup registration, assets, data, recipes, quests and the custom JAR form one release. Close the game before updating the instance. A data reload alone cannot replace the startup items or the server classes.
 
+## Maintenance regression checks
+
+Use an isolated test profile and the locked CTOV 3.6.4 and PneumaticCraft 8.2.24 builds. On the server thread load the 21 templates matching `ctov:village/*/jobsite/mechanic` through the structure manager. Check `filterBlocks` for both `pneumaticcraft:display_table` and `pneumaticcraft:display_shelf`. Expect 78 tables and two shelves with empty `Item` compounds, all using the display table entity ID. Put a diamond stack into a test tag, reapply `VillageTables.repair`, compare the full tag, and restore the test tag. Never run this on personal saves. Repeat the five test routes on seed 881122 through Yankı (1202, 73, -989) and check for invalid air stacks.
+
+For a matrix change, check FE, engine and Warp on the module page. Verify the normal display fallback separately from a client fixture with the actual room bounds. Compare all four families and eight tiers against the previous scan at the same position. Keep both test probes and profiler output outside the release.
+
 ## Audit a live registry
 
 `ChapterAudit.java` is a development helper. Compile it with Java 21 in a NeoForge 21.1.268 test harness, adding the package declaration for the harness as needed. After the server and datapacks are ready in a disposable world, call `ChapterAudit.export(server, Path.of("audit"))` on the server thread. This returns the number of sampled shaped recipes which resolve to their own ID. Keep the helper, client harness and exports out of the player profile.

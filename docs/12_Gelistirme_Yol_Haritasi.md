@@ -2,6 +2,12 @@
 
 Son kayıt 28 Aralık 2026
 
+## Akşam testi öncesi bakım • 28 Aralık
+
+- [x] Aynı tohum ve beş rota ile Yankı’ya ulaşırken CTOV tamirci dükkânındaki geçersiz eşya sayısı 15’ten sıfıra indi. Yalnızca masa ve raflardaki boş eşya alanları değişir.
+- [x] Matris ekranı 24 blok sınırında yüklü kontrolcüleri arıyor. Tablet ve navigasyon, sınıf başına yöntem listesini yeniden kullanıyor. [Masaüstü testi](../.codex/conversations/2026-12-28_desktop_maintenance.md) performans ölçümünü ve kapsamını içerir.
+- [~] Ana oyuncu testi masaüstünde bekliyor. Önceki kabul kapsamı ve 14 aşamanın sırası korunuyor.
+
 ## Tanık tableti • 28 Aralık
 
 Kurtarma odalarında işlem ekranları ve taşınabilir Tanık tableti önceliklendirildi. Oda bağlantısı, araştırma, enerji ve sahiplik sunucuda kontrol edilir. Önceki aşamaların kabul kapsamı korunur.
@@ -22,7 +28,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.81.0-alpha-tablet` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.82.0-alpha-maintenance` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -306,6 +312,6 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. Laptopta .80 kaydının yedeğini alıp .81 ile gemiye gir. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
+1. Masaüstünde .82 ile gemiye gir. FE, Motor ve Warp matrislerinde modül listesini aç. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

@@ -5,9 +5,13 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Tablet update from 0.5.80
+## Maintenance update to 0.5.82
 
-For Tablet .81, build on REDDRAGON07. On REDDRAGON, close the game, back up the profile and saves, then fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests and the shared config/distraction_free_recipes-client.toml with .80. Preserve player data, local options and maps. Archive only the verified .80 NewWorldCore outside mods. Install the .81 core and changed shared files. Keep the same Doctor and third-party JARs. Check one active core, 319 pins, 312 active JARs, 30 chapters and 127 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
+The desktop is the next player test machine. From .81 back up the closed instance, replace only NewWorldCore, then verify the profile using the current lock. For a later authorized .80 laptop update, include the same 24 shared files as the tablet release and install the .82 JAR directly. Preserve personal files. Never copy desktop worlds, test tools, options or logs across machines.
+
+## Tablet files introduced after 0.5.80
+
+For Tablet .81, build on REDDRAGON07. On REDDRAGON, close the game, back up the profile and saves, then fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests and the shared config/distraction_free_recipes-client.toml with .80. Preserve player data, local options and maps. Archive only the verified .80 NewWorldCore outside mods. Install the current core and changed shared files. Keep the same Doctor and third-party JARs. Check one active core, 319 pins, 312 active JARs, 30 chapters and 127 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
 
 ## Previous Logbook update from 0.5.77
 

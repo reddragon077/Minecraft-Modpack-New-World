@@ -58,6 +58,10 @@ public final class NewWorldClassPatcher {
     private static final String MINING_YIELD = "net/newworld/player/MiningYield0701";
 
     static {
+        add("net/newworld/core/FETierDisplay", "scanClientRoom(Lnet/newworld/core/RoomType;)[[I",
+                "net/newworld/core/MatrixDisplayScan", "scan", "(Lnet/newworld/core/RoomType;)[[I", Opcodes.ARETURN);
+        add(TARGET_FIX_OWNER, "allMethods(Ljava/lang/Class;)Ljava/util/List;",
+                "net/newworld/core/MethodIndex", "hierarchy", "(Ljava/lang/Class;)Ljava/util/List;", Opcodes.ARETURN);
         add("net/newworld/navigation/Navigation0533GeologyGameEvents", "onChunkLoad(Lnet/neoforged/neoforge/event/level/ChunkEvent$Load;)V",
                 "net/newworld/player/DepositRuntime", "generate", "(Ljava/lang/Object;)V", Opcodes.RETURN);
         add("net/newworld/navigation/Navigation0475RadarFilteX", "scanOneTile(Ljava/lang/Object;)V",

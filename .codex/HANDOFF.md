@@ -3,18 +3,19 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Tablet .81. Desktop release. Laptop player acceptance pending.**
+State: **Maintenance .82 on REDDRAGON07. Main desktop player test pending.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.81.0-alpha-tablet.jar` (3846567 bytes)
-  SHA-256 `79b863d215d0d458b379b23a1b4d28aace554397163b5cc5767bd1586508b1a7`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.82.0-alpha-maintenance.jar` (3853315 bytes)
+  SHA-256 `8b720f0a223b8a5437c430fa74383e67c17b4119a47aa931aa2845e8f65f9ae8`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
-- Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. The two local paths are in `machines/`.
-- [Desktop verification](conversations/2026-12-28_desktop_tablet.md) · [Player guide](../docs/19_Oyuncu_Rehberi.md). All 367 FTB IDs retained across 127 quests and 30 chapters. Existing crew receive one Tanık tablet when aboard with a free slot. N opens ship controls and F6 opens skills. The right bezel key returns to the launcher. Each recovery room opens the same station from its panel or controller.
-- The launcher catalogue can lag. Check 319 pins, 312 active JARs, quests and KubeJS. Back up before any profile change. No personal save is required on the desktop. Keep gameplay and testing on the laptop, source changes and builds on REDDRAGON07.
+- Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. Use the local profile and verify the active JAR against the lock.
+- [Maintenance checks](conversations/2026-12-28_desktop_maintenance.md). Only the core changed from .81. The desktop backup is under Minecraft root `Backups/NewWorld-maintenance-20261228`. The launcher catalogue may lag after a manual update.
+- [Tablet verification](conversations/2026-12-28_desktop_tablet.md) · [Player guide](../docs/19_Oyuncu_Rehberi.md). All 367 FTB IDs retained across 127 quests and 30 chapters. Existing crew receive one Tanık tablet when aboard with a free slot. N opens ship controls and F6 opens skills. The right bezel key returns to the launcher. Each recovery room opens the same station from its panel or controller.
+- The launcher catalogue can lag. Check 319 pins, 312 active JARs, quests and KubeJS. Back up before any profile change. The player will run the main test on the desktop. No laptop change was made for this release.
 - [Crew .80](conversations/2026-12-28_desktop_crew.md) at f206800 added the lower matrix tour, reworked ARS rooms and six Turkish skill pages. No change to Doctor, third-party libraries, ARS structures, player-specific configuration or worlds in .81. Keep the .80 backup in Backups/NewWorld-tablet-20261228.
 
 ## Previous build • 28 December
@@ -89,8 +90,8 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-After a backed-up .80 → .81 fast-forward and closed-game sync of the 24 shared paths and core on REDDRAGON, check Tanık, N, F6, both station access blocks, a first-field record, recipe preview, one foundry batch and the right-edge home key at the player's GUI scale. Preserve progress, keys, maps and saves. See the newest session record before touching the profile.
+On REDDRAGON07, check Tanık, N, F6, the right-edge home key, all three lower matrix module lists and one foundry batch at the player's scale. Check the log after normal portal travel. Keep the cap at six. A later authorized sync from laptop .80 needs the 24 shared files and only the latest core, after a closed-game backup and clean fast-forward.
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Tablet](conversations/2026-12-28_desktop_tablet.md).
+Latest record: [Maintenance](conversations/2026-12-28_desktop_maintenance.md).

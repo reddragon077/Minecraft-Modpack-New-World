@@ -1,5 +1,7 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+**0.5.82 • Bakım** — Yankı’daki CTOV tamirci dükkânının masa ve raflarında yeni üretilen yapılar için boş eşya hatası düzeltildi. Önceden üretilmiş köylere işlem uygulanmaz. Otomatik testte ardışık ışınlanma sırasında Jade ve Immersive Portals bir kez `Raycast too far` kaydetti. Normal oyunda tekrarı doğrulanmadı. EMI çeviri kayıtları ve üçüncü taraf güncelleme denetimi uyarıları sürüyor. SC Guns ve GeodeJEI eksik eşya başvuruları nedeniyle bazı araç ve kristal etiketleri yüklenemiyor. GUI ölçeği 3 iken görev bildirimleri geçici olarak tabletin sağ üstünü kapatabiliyor.
+
 **0.5.81 • Tanık** — Tableti almak için gemide bir envanter yuvası boşalt. Paneli açmak üretimi başlatmaz. Elinde imleçle taşıdığın eşyayı yuvaya geri bırak. Döküm tamamlanmadan ekranı kapatırsan işlem durur. New World dışındaki modların kendi ekranları farklı görünebilir. Doctor ekranlarında yeterli boşluk varsa dış çerçeve ve dönüş tuşu görünür.
 
 **0.5.80 • Mürettebat** — Yeni hayatta kalma kaydında ilk çıkış için on adımı tamamla. .79’da aldığın çıkış izni korunur. Matris derslerini görmek için **N → Sefer → Gemi turunu tekrarla** seç. Yeni oda planı yalnızca yeni kurduğun ARS odalarında görünür. İngilizce ağaçtaki seçimler taşınmaz. Sefer puanları korunur. Beş yeni sayfa kendi istatistiklerin ve görevlerinden hesaplanır.

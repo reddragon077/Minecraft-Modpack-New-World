@@ -112,7 +112,9 @@ try {
         $oldVersionLine = 'version = "{0}"' -f $manifest.baselineVersion
         $newVersionLine = 'version = "{0}"' -f $manifest.version
         if (-not $modsToml.Contains($oldVersionLine)) { throw 'Baseline mod version line was not found in neoforge.mods.toml.' }
-        Write-Utf8 (Join-Path $payloadRoot 'META-INF\neoforge.mods.toml') ($modsToml.Replace($oldVersionLine, $newVersionLine))
+        $modsToml = $modsToml.Replace($oldVersionLine, $newVersionLine)
+        $modsToml += "`n[[mixins]]`n" + 'config = "newworldcore.mixins.json"'
+        Write-Utf8 (Join-Path $payloadRoot 'META-INF\neoforge.mods.toml') $modsToml
         Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $payloadRoot 'META-INF\newworld-geology-patch.json') -Force
     } finally { $baselineZip.Dispose() }
 
@@ -184,6 +186,8 @@ try {
     $configRoot = Join-Path $repoRoot 'config\newworldcore'
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath PlayerAlerts0720SmokeTest
     if ($LASTEXITCODE -ne 0) { throw "ship alerts smoke test failed with exit code $LASTEXITCODE" }
+    & $java -classpath $smokeClasspath MethodIndexSmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "ship method index smoke test failed with exit code $LASTEXITCODE" }
     & $java -classpath $smokeClasspath net.newworld.player.DepositShapeSmokeTest
     if ($LASTEXITCODE -ne 0) { throw "Deposit shape smoke test failed" }
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath net.newworld.player.DiscoveryAlertsSmokeTest
