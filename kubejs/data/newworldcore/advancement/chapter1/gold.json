@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Sahiplik izi"
+      "text": "Altın dökümü"
     },
     "description": {
-      "text": "Altın erit. İnci sentezi ve Warp parça tarifleri için birkaç külçe ayır."
+      "text": "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez."
     },
     "icon": {
       "id": "minecraft:gold_ingot"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/iron"
+  "parent": "newworldcore:chapter1/casting"
 }

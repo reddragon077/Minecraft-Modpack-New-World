@@ -4,11 +4,6 @@ ServerEvents.recipes(event => {
   const iron = 'minecraft:iron_ingot', copper = 'minecraft:copper_ingot'
   const red = 'minecraft:redstone', gold = 'minecraft:gold_ingot', gem = 'minecraft:diamond'
   const pearl = 'minecraft:ender_pearl', quartz = 'minecraft:quartz', zinc = 'kubejs:zinc_ingot'
-  for (const ore of ['raw_zinc', 'zinc_ore', 'deepslate_zinc_ore']) {
-    event.smelting(zinc, 'kubejs:' + ore).xp(0.7).id(nw + 'smelt_' + ore)
-    event.blasting(zinc, 'kubejs:' + ore).xp(0.7).id(nw + 'blast_' + ore)
-  }
-
   // Use the Doctor mod's normal placement/ownership checks. No commands or free kit.
   event.shaped('dwm:tardis_exterior_capsule', ['IOI', 'GCG', 'IPI'], {
     I: iron, O: 'minecraft:observer', G: 'minecraft:glass', C: nw + 'ship_computer_link', P: pearl
@@ -25,7 +20,7 @@ ServerEvents.recipes(event => {
   function build(id, frame, circuit, component, core) {
     const gates = {
       mining_module: 'pattern_board', ae_transfer_buffer: 'network_board',
-      replication_feed_buffer: 'pattern_board', engine_dimensional_drive: 'automation_board',
+      replication_feed_buffer: 'pattern_board', engine_dimensional_drive: 'drive_key',
       engine_universal_drive: 'synthesis_board', navigation_cpu_speed_upgrade: 'network_board',
       mining_vein_upgrade: 'automation_board', mining_fortune_upgrade: 'metal_die'
     }
@@ -59,8 +54,8 @@ ServerEvents.recipes(event => {
     ['engine_stabilizer', 'minecraft:obsidian', gem, 'minecraft:amethyst_shard', nw + 'warp_capacitor'],
     ['engine_efficiency_module', gold, gem, quartz, nw + 'warp_efficiency_coil'],
     ['engine_room_controller', 'minecraft:obsidian', gem, nw + 'engine_stabilizer', nw + 'engine_range_coil'],
-    ['engine_dimensional_drive', 'minecraft:obsidian', 'minecraft:ender_eye', gem, nw + 'engine_stabilizer'],
-    ['engine_universal_drive', 'minecraft:purpur_block', 'minecraft:netherite_ingot', 'minecraft:echo_shard', nw + 'engine_dimensional_drive']
+    ['engine_dimensional_drive', 'powah:steel_energized', 'ae2:logic_processor', 'ae2:fluix_crystal', nw + 'engine_stabilizer'],
+    ['engine_universal_drive', 'mekanism:alloy_atomic', 'mekanism:pellet_polonium', 'kubejs:sample_yarik', nw + 'engine_dimensional_drive']
   ]
   parts.forEach(p => build(p[0], p[1], p[2], p[3], p[4]))
 

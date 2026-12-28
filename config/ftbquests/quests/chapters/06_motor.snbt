@@ -1,0 +1,19 @@
+{
+	filename: "06_motor"
+	group: ""
+	id: "132688FB55D5C966"
+	order_index: 6
+	icon: { id: "kubejs:warp_lens", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1DB11957824C41DC", x: -1.75d, y: 0.0d, icon: { id: "kubejs:warp_lens", count: 1 }, tasks: [ { type: "advancement", id: "1A17E2D854488574", advancement: "newworldcore:chapter1/stability" } ], dependencies: [ "186B99531D38D7BD", "129705421B05A1DD" ], shape: "diamond" }
+		{ id: "17AD0562DDDF9D05", x: 0.0d, y: 0.0d, icon: { id: "kubejs:drive_key", count: 1 }, tasks: [ { type: "advancement", id: "1B4F24E26E3866EE", advancement: "newworldcore:chapter1/propulsion" } ], dependencies: [ "1DB11957824C41DC" ], shape: "diamond" }
+		{ id: "14950A7C8EE5B41B", x: 1.75d, y: 0.0d, icon: { id: "newworldcore:engine_dimensional_drive", count: 1 }, tasks: [ { type: "advancement", id: "1146AD51252D0EEF", advancement: "newworldcore:chapter1/drive_install" } ], dependencies: [ "17AD0562DDDF9D05", "14D831797004B1A2" ] }
+		{ id: "1280693D22621067", x: 3.5d, y: 0.0d, icon: { id: "kubejs:course_data", count: 1 }, tasks: [ { type: "advancement", id: "12B67B78C6C8C574", advancement: "newworldcore:chapter1/jump_calc" } ], dependencies: [ "14950A7C8EE5B41B", "12B626599270764C", "12FDE0BABE81277A", "1B2C67AB604040D2", "17683C43C7975892" ], shape: "diamond" }
+	]
+}

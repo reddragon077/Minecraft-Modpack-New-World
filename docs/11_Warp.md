@@ -2,17 +2,27 @@
 
 Durum: DoctorWhoMod fork + NewWorldCore üzerinde deneysel alpha
 
-## Sefer bağlantısı
+## Sefer ve motor
 
-[Sefer pusulası](21_Tanik_Sefer.md) oyuncuyu geçici olarak yüzeye indirir. İlk dört kalibrasyon 500’er WE, sonuncu 2.500 WE ister. İlk gemide kazadan kalan 500 WE bir kez yüklenir. Bu işlem motorun fiziksel rotasını veya daha önce belirlenen Navigation hedefini değiştirmez. Aşağıdaki sürücü ve stabilizasyon kuralları geminin kendi uçuşu içindir.
+Seyir arşivi çipi bir kez okur. **N → Sefer** ile hedefe uçunca geminin dış konumu değişir. **Dış kapıdan in** bu konumun yanına çıkarır. Gemiye dönmek gezegen değiştirmez. Dönüş uçuşunu gemide **Overworld’e uç** ile başlat.
 
-## Seyahat sınıfları
+| Rota | Gereken sürücü ve enerji |
+|---|---|
+| Aynı gezegende hareket | Normal motor, menzil ve mesafeye bağlı WE. İlk çipten önce açık. |
+| Overworld, Köz, Kırağı, Arşiv ve Yarık arası | Gezegensel veya evrensel sürücü, uçuş başına 1.000 WE |
+| Yankı’ya gidiş ve oradan dönüş | Evrensel sürücü, 2.500 WE hazırla |
 
-- **Yerel:** aynı dimension içinde mesafeye bağlı seyahat; Range Coil sınırı uygulanır.
-- **Gezegensel:** aynı namespace içindeki farklı dimension geçişi; Planetary veya Universal Drive gerektirir.
-- **Evrensel:** farklı dimension namespace geçişi; Universal Drive gerektirir.
+Yakıt Toplama açıkken bağlı, duran gemide dönüştürücü FE tüketir. İlk 300 WE için FE yeterlidir. Üst kademelerde araştırma konsolunun Girdi yuvasından katalizör yükle. Her bant kendi kredisini tüketir. Faz kristali ilk seferinde Kararlılık araştırmasına ayrılır. Depoyu büyütmek için Warp Capacitor kullan.
 
-Fork notlarına göre gezegensel temel maliyet 500 WE, evrensel temel maliyet 2500 WE’dir; verimlilik modülleri maliyeti etkiler. Bu değerler alpha denge değerleridir ve oyun testiyle doğrulanmalıdır.
+| Doluluk aralığı | Bir eşyanın sağladığı üretim hakkı |
+|---|---|
+| 300–1.000 | Ender incisi • 100 WE |
+| 1.000–2.500 | Faz kristali • 250 WE |
+| 2.500–5.000 | Termal kristal • 500 WE |
+| 5.000–10.000 | Kriyojenik çekirdek • 1.000 WE |
+| 10.000 üzeri | Kuantum katalizörü • 2.000 WE |
+
+[Görevler ve rota malzemeleri](21_Tanik_Sefer.md)
 
 ## Aktif bileşenler
 

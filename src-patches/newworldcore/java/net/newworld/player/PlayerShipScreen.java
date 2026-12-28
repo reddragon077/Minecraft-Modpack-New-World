@@ -150,11 +150,12 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             suit(g,x,y,173);
             return;
         }
-        put(g,pick("SIÇRAMA ROTALARI","JUMP ROUTES"),264,94,TEAL,242);
+        put(g,pick("SIÇRAMA","JUMP"),264,94,TEAL,94);
+        button(g,368,88,144,20,pick("Overworld’e uç","Fly to Overworld"),s.home()?"dunya":null,x,y);
         for(int i=0;i<KEYS.length;i++){
             boolean open=s.unlocked(i);
             String caption=i==site?pick("Buradasın","Here"):!open?pick("Çip gerekli","Chip needed")
-                    :!s.home()?pick("Gemiden başlat","Board first"):!ready?pick("Dolum","Recharging"):pick("Geçişe hazır","Ready");
+                    :!s.home()?pick("Gemiden başlat","Board first"):!ready?pick("Dolum","Recharging"):pick("Gemiyle uç","Fly ship");
             button(g,264,110+i*26,248,22,(i+1)+"   "+NAMES[i]+"   /   "+caption,
                     open && s.home() && ready?KEYS[i]:null,x,y);
         }

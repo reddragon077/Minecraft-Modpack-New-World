@@ -1,29 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Aradaki dil"
+      "text": "Kayıt doğrulama"
     },
     "description": {
-      "text": "Replication terminalini çip deposunun ağına bağla. Tanımlama odasında örnek bir nesne okut, adını terminalde ara."
+      "text": "Köprüdeki Replication terminalini aç. Analiz ettiğin ham metalin listede olduğunu doğrula. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "replication:replication_terminal"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "replication:replication_terminal"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/identify"

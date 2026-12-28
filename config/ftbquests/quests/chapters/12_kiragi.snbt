@@ -2,7 +2,7 @@
 	filename: "12_kiragi"
 	group: "19281333FF027F7E"
 	id: "15FB7D470C19FCF2"
-	order_index: 7
+	order_index: 8
 	icon: { id: "kubejs:infinity_2", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,8 +11,9 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "14C2E3D5B478D7A9", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_2", count: 1 }, tasks: [ { type: "advancement", id: "1AACD0230A7F46DC", advancement: "newworldcore:chapter1/alloy_kiragi" } ], dependencies: [ "1ED305CBCFE643D3", "1D771484FE0EBC91", "14D831797004B1A2" ] }
+		{ id: "14C2E3D5B478D7A9", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_2", count: 1 }, tasks: [ { type: "advancement", id: "1AACD0230A7F46DC", advancement: "newworldcore:chapter1/alloy_kiragi" } ], dependencies: [ "1ED305CBCFE643D3", "1452183EDD16374F", "1DEF693FC219988A" ] }
 		{ id: "17A7E04AF86C9D60", x: 0.0d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "159273D749198AA7", advancement: "newworldcore:chapter1/route_kiragi" } ], dependencies: [ "14C2E3D5B478D7A9", "1CFCDA5AF31F3D89" ], shape: "diamond", rewards: [ { type: "item", id: "1B2DC35CED0AC5D6", item: { id: "minecraft:bread", count: 3 } } ] }
-		{ id: "18F793BDB400F064", x: 1.75d, y: 0.0d, icon: { id: "kubejs:sample_kiragi", count: 1 }, tasks: [ { type: "advancement", id: "1E654A45C43386F8", advancement: "newworldcore:chapter1/sample_kiragi" } ], dependencies: [ "17A7E04AF86C9D60" ], shape: "diamond", rewards: [ { type: "item", id: "1267A37C404343FC", item: { id: "minecraft:torch", count: 8 } } ] }
+		{ id: "192DC7D9E8D08264", x: 1.75d, y: 0.0d, icon: { id: "newworldcore:engine_room_controller", count: 1 }, tasks: [ { type: "advancement", id: "13AB181DA3A757CE", advancement: "newworldcore:chapter1/arrived_kiragi" } ], dependencies: [ "17A7E04AF86C9D60" ], shape: "diamond" }
+		{ id: "18F793BDB400F064", x: 3.5d, y: 0.0d, icon: { id: "kubejs:sample_kiragi", count: 1 }, tasks: [ { type: "advancement", id: "1E654A45C43386F8", advancement: "newworldcore:chapter1/sample_kiragi" } ], dependencies: [ "192DC7D9E8D08264" ], shape: "diamond", rewards: [ { type: "item", id: "1267A37C404343FC", item: { id: "minecraft:torch", count: 8 } } ] }
 	]
 }

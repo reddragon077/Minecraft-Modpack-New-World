@@ -74,9 +74,10 @@ public final class StationMenu extends AbstractContainerMenu {
         if(kind==ARCHIVE)return id.startsWith("kubejs:infinity_") || id.equals("minecraft:paper")
                 || id.equals("minecraft:amethyst_shard") || id.equals("ae2:item_storage_cell_1k");
         if(ProductionChamber.PRODUCTS.containsKey(id))return true;
+        if(kind==LAB && (WarpFeed.accepts(id) || !Research.advanced(id).isEmpty()))return true;
         return kind==LAB && (id.startsWith("kubejs:expedition_") || switch(id){
             case "minecraft:copper_ingot","minecraft:redstone_block","minecraft:redstone",
-                 "mekanism:basic_control_circuit","ae2:logic_processor","ae2:fluix_crystal" -> true;
+                 "powah:steel_energized","minecraft:charcoal","ae2:logic_processor","ae2:fluix_crystal" -> true;
             default -> false;
         });
     }
@@ -109,7 +110,7 @@ public final class StationMenu extends AbstractContainerMenu {
         from.onTake(p,s);
         return copy;
     }
-    private int machines(){return ProductionChamber.checkRoom(level,center,kind==FOUNDRY);}
+    private int machines(){return RecoveryRooms.matches(level,access,center,kind)?1:0;}
     private void finish(String message){
         feedbackUntil=operator.tickCount+120;
         feedback=message.replace(" • /nw1","").replace(" /nw1","").replace("CHAMBER // POWER LOST","Enerji kesildi.");
@@ -198,6 +199,14 @@ public final class StationMenu extends AbstractContainerMenu {
         data.putLong("reserve",ShipRoomRegistry.feEmergencyReserve(ship));
         if(operator.tickCount>feedbackUntil)feedback="";
         data.putString("status",feedback);
+        if(kind==LAB){
+            data.putString("active",Expedition.state(operator).getString("study"));
+            if(feedback.isBlank()){
+                String study=Research.status(operator);
+                data.putString("status",study.isBlank()?WarpFeed.status(level):study);
+            }
+            for(var row:Research.ALL)data.putBoolean(row.node(),done(operator,row.node()));
+        }
         for(String node:NODES)data.putBoolean(node,done(operator,node));
         if(kind==ARCHIVE)archive(data);
         if(kind==LAB){

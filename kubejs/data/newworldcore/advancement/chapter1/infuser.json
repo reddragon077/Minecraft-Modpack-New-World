@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Metalurji"
+      "text": "Metale yeni özellikler"
     },
     "description": {
-      "text": "Bir güç devresiyle Metallurgic Infuser üret. Enerji girişini Powah hattına çevir. Kızıltaş haznesi ile malzeme girişini ayır."
+      "text": "Yarık numunesi, demir, osmiyum ve güç devresiyle ilk Metallurgic Infuser’ı üret."
     },
     "icon": {
       "id": "mekanism:metallurgic_infuser"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/power"
+  "parent": "newworldcore:chapter1/sample_yarik"
 }

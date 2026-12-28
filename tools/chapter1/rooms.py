@@ -129,13 +129,10 @@ def write(path, data):
         p.write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n", encoding="utf8", newline="\n")
 
 def generate():
-    path = "data/dwm/tardis/ars/rooms/new_world/recovery"
     keys = {"title.nw.recovery": "01 • Kurtarma", "title.nw.recovery.tag": "Gemi sistemleri"}
-    write(path+"/_category.json", dict(title="title.nw.recovery", tag="title.nw.recovery.tag"))
     for i, (key, (title, color, controller)) in enumerate(ROOMS.items(), 1):
         ident = "tardis/ars/rooms/new_world/recovery/"+key
         keys["title.nw."+key] = title
-        write(f"{path}/{i:05d}-{key}.json", dict(structure="dwm:"+ident, substitutes={}, title="title.nw."+key))
         write("data/dwm/structure/"+ident+".nbt", build(key, color))
     for lang in ("tr_tr", "en_us"):
         write("assets/newworldchapter/lang/"+lang+".json", keys)

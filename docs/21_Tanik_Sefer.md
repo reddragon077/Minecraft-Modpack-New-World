@@ -28,8 +28,8 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → 
 6. **Madencilik terminaline** git (X −14, Z −1). Kazı için el freni gerekir. Çıktılar toplama tamponuna gelir.
 7. Girişteki **asansörün** ortasında (X 0, Z −20) iki kez eğil. Y 124'te tuşu bırakıp yeniden bas. Y 110'da güneye yürü. **FE matrisi** kapısına yaklaş (X 0, Z −15). Makine ve zırh enerjisi buradan gelir. Acil dönüş için ayrılan payı harcayamazsın.
 8. Asansöre dönüp batıdaki **Motor matrisi** kapısına git (X −5, Z −20). İtki ve menzil burada izlenir. Kalkıştan önce motoru ve el frenini kontrol et.
-9. Aynı katta doğuya, **Warp matrisi** kapısına yürü (X 12, Z −20). Dönüştürücü FE harcayarak WE üretir. Köz için 500 WE ayır.
-10. **Asansöre dön** (X 0, Z −20). İki kez zıplayıp Y 128'e çık. Girişteki kapı açılır ve **Hayatta Kalma** görünür. Yanlardaki ARS panelleriyle [yeni odalar kurabilirsin](20_Chapter_1_Kurtarma.md).
+9. Aynı katta doğuya, **Warp matrisi** kapısına yürü (X 12, Z −20). Dönüştürücü FE harcayarak WE üretir. Köz için 1.000 WE ayır.
+10. **Asansöre dön** (X 0, Z −20). İki kez zıplayıp Y 128'e çık. Girişteki kapı açılır ve **Hayatta Kalma** görünür. [Oda genişletmesi](20_Chapter_1_Kurtarma.md) Köz’e indikten sonra açılır.
 
 **.79'da çıkış izni aldıysan** üç yeni matris görevi tamamlanmış sayılır. Kapı tekrar kilitlenmez. **N → Sefer → Gemi turunu tekrarla** ile dersleri yerinde dinleyebilir ve turu dilediğin an durdurabilirsin. Daha eski bir kayıtta takılı zırh parçalarının çantaya taşınması ve dört alet için yeterince yer aç.
 
@@ -69,37 +69,36 @@ Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End
 
 ## İlk sıçrama hesabı
 
-**Köz Sıçrama Çipi** için çalışma masasında artı şekli kur. Üstte Source Gem, ortada Inferium Essence, sol ve sağda birer bakır külçesi, altta laboratuvardan bastığın güç devresi olsun. **Kazadan kalan 500 WE ilk kalibrasyona yeter.** Bu enerjiyi uçuşta harcarsan Warp matrisinden geri üret. Her çip, tek bir hedefe ait seyir hesabını taşır.
+Önce [Kurtarma](20_Chapter_1_Kurtarma.md) adımlarını tamamla. İlk koordinat hesabını bitirdiğinde çipi üretim masasında hazırla.
 
-- Source Gem için Ars Nouveau Imbuement Chamber kullan. Alternatif olarak iki ametist, iki lapis ve bir kızıltaş kullanabilirsin.
-- Inferium yetiştir, cevherini çıkar veya iki buğday tohumu, iki kemik tozu ve bir Source Gem ile iki öz yap.
-- Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini çip için ayır. Mavi odanın konsolu hazır gelir.
-- Alt güvertede Warp ve FE kontrolcülerini kontrol et. Bağlı değillerse **SCAN → INTEGRATE** kullan. Kapasite yetersizse Warp Capacitor ekle. Converter FE'yi WE'ye çevirir. FE ve WE göstergelerini karıştırma. Gerekirse önce jeneratörünü bağla.
+| Sol | Orta | Sağ |
+|---|---|---|
+| Enerjili çelik | Mantık işlemcisi | Fluix kristali |
+| Örüntü kartı | Köz hesap verisi | Faz kristali |
+| Enerjili çelik | Mantık işlemcisi | Otomasyon kartı |
 
-**Kendi gemindeki kapalı seyir arşivinde** panele veya merkez konsola sağ tıkla. Çipi Girdi’ye koy. Gezegenler sekmesinde şartları incele. Kaydet düğmesindeki hedefi kontrol edip onayla. Araştırma ve enerji şartları sağlandığında bir çip ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir çip gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.
+Çipi seyir arşivinin Girdi yuvasına koyup **Kaydet** düğmesine bas. Hedef kalıcı olur. Kalkışta enerji gerekir. El frenini bırak, gemide **N → Sefer → Köz** seç. İnişten sonra **Dış kapıdan in** veya o gezegende normal yerel rota belirle.
 
 ## Saha zinciri
 
-| Hedef | Çip için gerekenler | Arşiv şartı | Sahada ana ele al |
-|---|---|---|---|
-| I • Köz | Source Gem, Inferium, 2 bakır, güç devresi | Güç, 500 WE | Kızıl kum |
-| II • Kırağı | Köz numunesi, 2 Manasteel, Fluix, ME kartı | ME, 500 WE | Kar topu |
-| III • Arşiv | Kırağı numunesi, 2 Tabula Rasa, Logic Processor, Prudentium | Yapı analizi L2, 500 WE | Kum |
-| IV • Yarık | Arşiv numunesi, 2 Alchemical Coal, Engineering Processor, sentez kartı | Sentez, 500 WE | Kırık taş |
-| V • Yankı | Yarık numunesi, 2 Mana Diamond, Tabula Robur, 1k ME bileşeni | İlk sinyal, 2.500 WE | Toprak |
+Gemiden en az 96 blok uzaklaşıp açık gökyüzü altında yere bas. Saha becerisiyle mesafe 48 bloğa iner. Ana elde yerel malzemeyi tutup **Numune al** düğmesini kullan. Gemiye dönmek için **Gemiye dön**, Dünya’ya uçmak için gemide **Overworld’e uç** seç. Her geçiş için [enerji ve sürücü kurallarını](11_Warp.md) kontrol et.
 
-**Numune nasıl alınır?** **N → Sefer** üzerinden hedefe git. İnişten yatay olarak 96 blok uzaklaş. Gökyüzü açıkken yere bas, istenen malzemeyi ana eline al ve **Numune al** düğmesine bas. Bir malzeme bir mühürlü numuneye dönüşür. Saha doğrulaması boyut, uzaklık, gökyüzü ve elindeki türü denetler. Malzemeyi hangi bloktan kazdığın kaydedilmez. İlk seferde kızıl kum yoksa Köz'deki düz terakotayı kumla birleştir. **Arşiv'den iki numune getir.** Biri Felsefe Taşı, diğeri Yarık çipi içindir. Aynı yere tekrar gidip örnek alabilirsin.
+| Hedef | Çipin kaynakları | Sahada alınacak örnek |
+|---|---|---|
+| Köz | İlk hesap ve gemi atölyesi | Kızıl kum |
+| Kırağı | Köz numunesi, iki IE çelik levha, basınçlı demir ve baskılı devre | Kar topu |
+| Arşiv | Kırağı numunesi, iki Oritech Mk2 çekirdek, Ender IO iletken alaşımı ve mühendislik işlemcisi | Kum |
+| Yarık | Arşiv numunesi, iki Manasteel, Tabula Rasa ve Prudentium | Kırık taş |
+| Yankı | Yarık numunesi, iki atomik alaşım, sentez kartı ve polonyum peleti | Toprak |
+
+Köz’de Immersive Engineering ve PneumaticCraft, Kırağı’da Oritech ve Ender IO açılır. Arşiv’de büyü sistemleri, Yarık’ta Mekanism devreye girer. Yankı ayrı bir evrendir. Evrensel sürücü üret ve Warp kapasiteni en az 2.500 WE’ye çıkar.
 
 ## Büyüyü ölçmek
 
 - **Botania Revived** ile Pure Daisy üzerinden Livingrock ve Livingwood yap. Endoflame ve Mana Spreader ile havuzu besle. Demiri ve daha sonra elması işle. Applied Botanical Machinery ile ileri aşamada manayı ME ağına bağla.
 - **Neo Vitae** için Ara Vitae sunağında Deepslate ve 1.000 EV ile Tabula Rasa üret. Bir üst kademede 2.000 EV ile Robur yap. BM Addon yaşam özü hücrelerini açar.
 - **Mystical Agriculture** ve MATC ile Inferium'u Prudentium'a yükselt. Ars Énergistique, Source depolamasını ME ağına bağlar.
-- **ProjectE** için iki Manasteel, iki Tabula Rasa, bir altın, iki kızıltaş, otomasyon kartı ve Arşiv numunesiyle Felsefe Taşı yap. Dört kömürle Alchemical Coal elde et. AppliedE terminali ve Project Expansion bağlantısı ileri deneylerdir. İlk Collector bir Yarık numunesi ister.
-- **Apotheosis, Iron’s Spells, Extended Crafting, Draconic Evolution ve Re:Avaritia** deneylerini görev kitabının yan dallarında bulursun. Uzun otomasyon projelerini evren geçişinden sonraya bırakabilirsin.
-
-Son varışta da numune al. Kayıt defterindeki yolcu sayısını tekrar oku.
 
 ## Kayıt ve sürüm
 
-Tek oyunculu hayatta kalma hedeflenmiştir. Önceden oynamış karakterlerde süre kendiliğinden açılmaz. Yedekli ve uyumlu bir kayıt kopyasında kendi gemindeyken **Sefer → Sefere katıl** ile katılabilirsin. Create içeren eski dünyaların tek kopyasını bu sürümde kaydetme. [Teknik sürüm ve test kapsamı](maintenance/2026-12-28-echo.md).
+Tek oyunculu hayatta kalma hedeflenmiştir. ProjectE ve bağlı eklentiler çıkarıldı. Eski kayıtları yedekle ve kopyalarıyla dene. Daha eski mürettebat için gemide **Sefer → Sefere katıl** seçeneği bulunur.

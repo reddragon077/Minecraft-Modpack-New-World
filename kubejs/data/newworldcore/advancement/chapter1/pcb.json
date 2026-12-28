@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Hassas devre"
+    },
+    "description": {
+      "text": "Basınç odasını kur. UV ve asit işlemlerini tamamla. Transistör ve kapasitörle devre kartını bitir. Kırağı çipinde kullan."
+    },
+    "icon": {
+      "id": "pneumaticcraft:printed_circuit_board"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:printed_circuit_board"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/air"
+}

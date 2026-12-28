@@ -2,7 +2,7 @@
 	filename: "20_mekanism"
 	group: "1BFE9E55342B4BB7"
 	id: "181DEBE173028D93"
-	order_index: 12
+	order_index: 13
 	icon: { id: "mekanism:metallurgic_infuser", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,14 +11,15 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1702F582EDE3CEE2", x: -1.75d, y: 0.0d, icon: { id: "mekanism:metallurgic_infuser", count: 1 }, tasks: [ { type: "advancement", id: "130ECD3D9F02DB29", advancement: "newworldcore:chapter1/infuser" } ], dependencies: [ "1B5E3243B905F392" ], rewards: [ { type: "item", id: "1E19551DA9413FEF", item: { id: "minecraft:redstone", count: 6 } } ] }
+		{ id: "1702F582EDE3CEE2", x: -1.75d, y: 0.0d, icon: { id: "mekanism:metallurgic_infuser", count: 1 }, tasks: [ { type: "advancement", id: "130ECD3D9F02DB29", advancement: "newworldcore:chapter1/infuser" } ], dependencies: [ "184D373D993223EF" ], rewards: [ { type: "item", id: "1E19551DA9413FEF", item: { id: "minecraft:redstone", count: 6 } } ] }
 		{ id: "1CCF869F830B999D", x: 0.0d, y: 0.875d, icon: { id: "mekanism:ingot_steel", count: 1 }, tasks: [ { type: "advancement", id: "1C2760536151AD3D", advancement: "newworldcore:chapter1/steel" } ], dependencies: [ "1702F582EDE3CEE2" ] }
 		{ id: "1396C0147C910AE9", x: 0.0d, y: -0.875d, icon: { id: "mekanism:alloy_infused", count: 1 }, tasks: [ { type: "advancement", id: "1C8D74B451F91FE7", advancement: "newworldcore:chapter1/alloy" } ], dependencies: [ "1702F582EDE3CEE2" ] }
 		{ id: "16EA6DAA3D4552AB", x: 1.75d, y: -0.875d, icon: { id: "mekanism:basic_control_circuit", count: 1 }, tasks: [ { type: "advancement", id: "12207FB9D7043D39", advancement: "newworldcore:chapter1/circuit" } ], dependencies: [ "1702F582EDE3CEE2", "1396C0147C910AE9" ], rewards: [ { type: "item", id: "1CE4CD1EA767BA03", item: { id: "minecraft:iron_ingot", count: 3 } } ] }
 		{ id: "11C921C3C74C111C", x: 1.75d, y: 0.875d, icon: { id: "mekanism:steel_casing", count: 1 }, tasks: [ { type: "advancement", id: "14D36593ABCD6359", advancement: "newworldcore:chapter1/shell" } ], dependencies: [ "1CCF869F830B999D" ] }
-		{ id: "16190DB3181B510C", x: 3.5d, y: 0.875d, icon: { id: "mekanism:enrichment_chamber", count: 1 }, tasks: [ { type: "advancement", id: "1DDF33B2E4A33FAD", advancement: "newworldcore:chapter1/enrich" } ], dependencies: [ "11C921C3C74C111C" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "140EED14E68A6B6A", x: 3.5d, y: -0.875d, icon: { id: "mekanism:basic_energy_cube", count: 1 }, tasks: [ { type: "advancement", id: "1D798AD0DB275FC2", advancement: "newworldcore:chapter1/buffer" } ], dependencies: [ "16EA6DAA3D4552AB" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "18AF2717AAE1F1D2", x: 5.25d, y: 0.0d, icon: { id: "mekanism:advanced_control_circuit", count: 1 }, tasks: [ { type: "advancement", id: "1783A5D005764927", advancement: "newworldcore:chapter1/advanced" } ], dependencies: [ "16190DB3181B510C", "140EED14E68A6B6A" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "16190DB3181B510C", x: 3.5d, y: 0.875d, icon: { id: "mekanism:enrichment_chamber", count: 1 }, tasks: [ { type: "advancement", id: "1DDF33B2E4A33FAD", advancement: "newworldcore:chapter1/enrich" } ], dependencies: [ "11C921C3C74C111C" ] }
+		{ id: "140EED14E68A6B6A", x: 3.5d, y: -0.875d, icon: { id: "mekanism:basic_energy_cube", count: 1 }, tasks: [ { type: "advancement", id: "1D798AD0DB275FC2", advancement: "newworldcore:chapter1/buffer" } ], dependencies: [ "16EA6DAA3D4552AB" ] }
+		{ id: "18AF2717AAE1F1D2", x: 5.25d, y: 0.0d, icon: { id: "mekanism:advanced_control_circuit", count: 1 }, tasks: [ { type: "advancement", id: "1783A5D005764927", advancement: "newworldcore:chapter1/advanced" } ], dependencies: [ "16190DB3181B510C", "140EED14E68A6B6A" ] }
 		{ id: "1D7D09A99548C819", x: 7.0d, y: 0.0d, icon: { id: "mekanism:digital_miner", count: 1 }, tasks: [ { type: "advancement", id: "15FD4F3255C2055A", advancement: "newworldcore:chapter1/miner" } ], dependencies: [ "1FE4236CEE2EE45B", "18AF2717AAE1F1D2" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1BAA6A85BD5FC507", item: { id: "minecraft:gold_ingot", count: 2 } } ] }
+		{ id: "1971CC2A37DE6298", x: 8.75d, y: 0.0d, icon: { id: "mekanism:pellet_polonium", count: 1 }, tasks: [ { type: "advancement", id: "1F67EA84ED3D07E2", advancement: "newworldcore:chapter1/polonium" } ], dependencies: [ "184D373D993223EF", "18AF2717AAE1F1D2" ] }
 	]
 }

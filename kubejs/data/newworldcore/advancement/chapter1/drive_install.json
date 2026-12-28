@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Gezegensel sürücü"
+    },
+    "description": {
+      "text": "Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. Motor matrisine tak, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz."
+    },
+    "icon": {
+      "id": "newworldcore:engine_dimensional_drive"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "newworldcore:engine_dimensional_drive"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/propulsion"
+}

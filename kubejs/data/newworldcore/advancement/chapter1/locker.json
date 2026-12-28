@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Acil durum deposu"
+    },
+    "description": {
+      "text": "Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Konsolları mevcut güverteye kendin yerleştir."
+    },
+    "icon": {
+      "id": "mbtool:mbtool"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mbtool:mbtool"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/field_pack"
+}

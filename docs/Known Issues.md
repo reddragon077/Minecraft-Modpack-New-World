@@ -1,5 +1,15 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.85 • İlk uçuş
+
+- ProjectE ailesi kaldırıldı. İçeriğini kullanan eski dünya önceki sürümle birlikte yedeklenmeli. Eski görevler otomatik olarak silinmez. Kaldırılan görev sayfasının geçmişi yeni bir hedef sayılmaz.
+- JEI’de AE2 Useful Utilities’in yer imi bölmesindeki stok düğmesi için uyumsuz mixin uyarısı var. Normal JEI arama ve tarif işlevlerinden bağımsız. Bazı üçüncü taraf ikon, kılavuz, model ve animasyon kayıtları hâlâ uyarı veriyor.
+- Araştırma zamanlayıcısı sunucu çalışırken ve oyuncu çevrimiçiyken ilerler. Güç, bağlantı ve simülasyon hızı süreyi etkiler. Tek oyunculu dünya duraklatıldığında sayaç da durur.
+- Yükleme sırasında yüksek bellek kullanımı devam edebilir. Ölçümler kısa test dünyalarındandır. Kalabalık bir gemide saatlerce oyun testi bekliyor.
+- Modların tüm üretim otomasyonları için oyuncuya özgü kilitler sınanmadı. Görev ve rotalarda ayrıca gerçek numune, sürücü ve sunucu ilerleme kontrolleri var.
+
+## Önceki gözlemler
+
 **0.5.84 • Atölyeler** — JEI listesi ve tarif ekranı açıldı. EMI eklentileri kurulu, yalnızca EMI’ye özgü ekranlar JEI’ye otomatik aktarılmıyor. JEI ilk yüklemede beş saniyelik süre uyarısı ve AStages yeniden yükleme iletileri kaydedildi. Uzun oyun belleği, gerçek oyuncu ilerlemesi, çok oyunculu kullanım ve tüm metal çeşitleri açık testler. [Test ayrıntıları](../.codex/conversations/2026-12-28_desktop_industry.md)
 
 **0.5.83 • Tarif ve portal uyumu** — .82.1 sürümündeki 45 bozuk tariften 30’u yükleniyor. Pakette bulunmayan içerikler için 15 kayıt koşullu. Ortak alet ve GeodeJEI etiketlerindeki zorunlu başvurular düzeltildi. Geçerli şablonu olmayan Quark boş rün tarifi zırh önizlemesinde atlanıyor. [Kontrol kaydı](../.codex/conversations/2026-12-28_desktop_compat.md) kapsamı ve tekrar deneme adımlarını içerir.

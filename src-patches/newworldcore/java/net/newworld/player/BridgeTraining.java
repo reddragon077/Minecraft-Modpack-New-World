@@ -36,7 +36,7 @@ public final class BridgeTraining {
                 new BlockPos(0,112,-15)),
         new Stop("engine_tour","newworldcore:engine_room_controller","Motor matrisi • İtki ve menzili buradan izle. Uçuştan önce motor durumunu ve el frenini kontrol et. Doğuda Warp var.",
                 new BlockPos(-5,112,-20)),
-        new Stop("warp_tour","newworldcore:warp_room_controller","Warp matrisi • Dönüştürücü FE ile WE üretir. Köz için 500 WE sakla. Asansöre dön, iki kez zıpla.",
+        new Stop("warp_tour","newworldcore:warp_room_controller","Warp matrisi • Dönüştürücü FE ile WE üretir. 300 WE sonrası inci gerekir. Asansöre dön, iki kez zıpla.",
                 new BlockPos(12,112,-20))
     };
     private static final int FIRST=3;
@@ -141,14 +141,14 @@ public final class BridgeTraining {
         }else if(stage==END && Math.abs(p.getY()-128)<1.5 && p.distanceToSqr(0.5,128,-19.5)<16 && ExpeditionKit.suit(p)){
             if(tag.getInt("replay79")==END) {
                 tag.remove("replay79");
-                note(p,"Tekrar turu tamamlandı. Girişteki iki ARS paneli yeni odalar kurar.");
+                note(p,"Tekrar turu tamamlandı. Yeni odalar Köz’e indikten sonra açılır.");
                 return;
             }
             m.setDoorsLockState(false,p);
             m.setDoorsOpenState(true);
             award(p,"clearance");
             tag.putBoolean("tour79",false);
-            note(p,"Kapı açıldı. Girişteki iki ARS paneli yeni odalar kurar. Hayatta Kalma → ilk saha gezisi.");
+            note(p,"Kapı açıldı. Yeni odalar Köz’e indikten sonra açılır. Hayatta Kalma → ilk saha gezisi.");
         }
     }
     private static boolean visit(ServerPlayer p,BlockPos pos,int index){

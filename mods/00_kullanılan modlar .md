@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 310 |
+| CurseForge mod girdisi | 307 |
 | Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 319 |
-| Etkin / devre dışı | 318 / 1 |
+| CurseForge toplamı | 316 |
+| Etkin / devre dışı | 315 / 1 |
 | Projeye özel fork JAR'ı | 2 |
 | Modrinth mod girdisi | 1 |
-| Toplam paket girdisi | 322 |
+| Toplam paket girdisi | 319 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,8 +23,8 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.84.0-alpha-industry.jar` | 3,7 MiB | `978691d0537ce58d3cefba6891bd0be505812631570b5521def802f87bd42b57` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
-| `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` | 4,56 MiB | `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar` | 3,73 MiB | `4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` | 4,56 MiB | `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## CurseForge dışından sabitlenen modlar
 
@@ -40,7 +40,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (310)
+## Modlar (307)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
@@ -82,7 +82,6 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | Applied Pneumatics | `appliedpneumatics-1.21.1-neoforge-1.0.9.jar` | 1355087 | 8812885 | Etkin |
 | Applied Replicatics | `Applied-Replicatics-21.1-1.2.3.jar` | 1440118 | 9813111 | Etkin |
 | Applied Soul | `appliedsoul-1.21.1-2.1.0-hotfix.jar` | 1337114 | 8711537 | Etkin |
-| AppliedE | `appliede-1.0.8-beta.jar` | 1009940 | 6500056 | Etkin |
 | AppliedJS | `appliedjs-1.21.1-1.0.0.jar` | 1560749 | 8180130 | Etkin |
 | Architectury API | `architectury-13.0.12-neoforge.jar` | 419699 | 9608861 | Etkin |
 | Ars Énergistique | `arseng-2.1.1-beta.jar` | 905641 | 6203425 | Etkin |
@@ -256,6 +255,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | More Industrial Foregoing Addons (MIFA) | `mifa-neoforge-1.21.x-2.1.0.jar` | 1086142 | 6288756 | Etkin |
 | More Overlays Updated | `moreoverlays-1.24.2-mc1.21.1-neoforge.jar` | 391382 | 6981252 | Etkin |
 | Mouse Tweaks | `MouseTweaks-neoforge-mc1.21-2.26.1.jar` | 60089 | 5637846 | Etkin |
+| Multi Builder Tool | `MultiBuilderTool-1.21.1-1.1.34.jar` | 827020 | 10555953 | Etkin |
 | Mystical Agradditions | `MysticalAgradditions-1.21.1-8.0.16.jar` | 256247 | 10129656 | Etkin |
 | Mystical Agriculture | `MysticalAgriculture-1.21.1-8.0.30.jar` | 246640 | 10120346 | Etkin |
 | Mystical Agriculture Tiered Crystals | `matc-1.7.1.jar` | 299045 | 5863210 | Etkin |
@@ -286,10 +286,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | Powah! (Rearchitected) | `Powah-6.2.10.jar` | 633483 | 8011715 | Etkin |
 | Presence Footsteps (NeoForge) | `PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar` | 1390302 | 7252696 | Etkin |
 | Productive Metalworks | `productivemetalworks-1.21.1-1.15.1.jar` | 1184570 | 8558526 | Etkin |
-| Project Expansion | `projectexpansion-1.21.1-2.0.3.jar` | 579177 | 10406916 | Etkin |
 | project-1542062 | `emi_accelerator-1.1.4.jar` | 1542062 | 8443308 | Etkin |
-| ProjectE | `ProjectE-1.21.1-PE1.1.0.jar` | 226410 | 6611984 | Etkin |
-| ProjectExtended | `ProjectExtended-1.6.2.jar` | 353775 | 6364735 | Etkin |
 | Pufferfish's Attributes [Fabric & Forge & NeoForge] | `puffish_attributes-0.8.4-1.21-neoforge.jar` | 991341 | 9780058 | Etkin |
 | Pufferfish's Skills [Fabric & Forge & NeoForge] | `puffish_skills-0.19.2-1.21-neoforge.jar` | 835091 | 9101377 | Etkin |
 | Puzzles Lib | `puzzleslib-v21.1.66-mc1.21.1+neoforge.jar` | 495476 | 9331322 | Etkin |

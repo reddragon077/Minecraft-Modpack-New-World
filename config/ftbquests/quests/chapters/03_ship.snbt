@@ -3,7 +3,7 @@
 	group: ""
 	id: "1D519AE5EFFAC1AB"
 	order_index: 3
-	icon: { id: "newworldcore:ship_computer_link", count: 1 }
+	icon: { id: "kubejs:research_console", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
 	hide_quest_until_deps_visible: true
@@ -11,12 +11,12 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "17845B17FBA8F07A", x: -1.75d, y: 0.0d, icon: { id: "newworldcore:ship_computer_link", count: 1 }, tasks: [ { type: "advancement", id: "1E40739552FEC489", advancement: "newworldcore:chapter1/link" } ], dependencies: [ "1CEE170C8AF64218", "16C26F17E2A9B096" ], rewards: [ { type: "item", id: "16485A976088E743", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
-		{ id: "1E10F67F8B323E9F", x: 0.0d, y: 0.0d, icon: { id: "kubejs:research_console", count: 1 }, tasks: [ { type: "advancement", id: "1B5CC8179F7DBB75", advancement: "newworldcore:chapter1/console" } ], dependencies: [ "1A8B291899C200FF", "17845B17FBA8F07A", "10EC3DC79399C124" ], shape: "diamond", rewards: [ { type: "item", id: "1BCAAB7A24584E45", item: { id: "minecraft:coal", count: 4 } } ] }
-		{ id: "12C267AFB02AAEDB", x: 1.75d, y: 0.0d, icon: { id: "kubejs:research_console", count: 1 }, tasks: [ { type: "advancement", id: "1F57A8477D5D13C2", advancement: "newworldcore:chapter1/lab" } ], dependencies: [ "1E10F67F8B323E9F" ], shape: "diamond", rewards: [ { type: "item", id: "14C85B46E99A7A1C", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
-		{ id: "123A8098D99CAF1A", x: 3.5d, y: 0.0d, icon: { id: "kubejs:grid_board", count: 1 }, tasks: [ { type: "advancement", id: "1F5191B829465595", advancement: "newworldcore:chapter1/grid" } ], dependencies: [ "12C267AFB02AAEDB" ], shape: "diamond", rewards: [ { type: "item", id: "13F4884B246299F0", item: { id: "minecraft:coal", count: 6 } } ] }
-		{ id: "13D157F6B18A09CA", x: 5.25d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "1E305767F70541BD", advancement: "newworldcore:chapter1/archive_room" } ], dependencies: [ "123A8098D99CAF1A", "1B5E3243B905F392" ], shape: "diamond", rewards: [ { type: "item", id: "1FC4658EDA96157D", item: { id: "minecraft:paper", count: 4 } } ] }
+		{ id: "1E10F67F8B323E9F", x: -1.75d, y: 0.0d, icon: { id: "kubejs:research_console", count: 1 }, tasks: [ { type: "advancement", id: "1B5CC8179F7DBB75", advancement: "newworldcore:chapter1/console" } ], dependencies: [ "1B5E3243B905F392", "1B837BA1E6F24B8F", "10EC3DC79399C124" ], shape: "diamond", rewards: [ { type: "item", id: "1BCAAB7A24584E45", item: { id: "minecraft:coal", count: 4 } } ] }
+		{ id: "12C267AFB02AAEDB", x: 0.0d, y: 0.0d, icon: { id: "kubejs:research_console", count: 1 }, tasks: [ { type: "advancement", id: "1F57A8477D5D13C2", advancement: "newworldcore:chapter1/lab" } ], dependencies: [ "1E10F67F8B323E9F" ], shape: "diamond", rewards: [ { type: "item", id: "14C85B46E99A7A1C", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
+		{ id: "123A8098D99CAF1A", x: 1.75d, y: 0.0d, icon: { id: "kubejs:grid_board", count: 1 }, tasks: [ { type: "advancement", id: "1F5191B829465595", advancement: "newworldcore:chapter1/grid" } ], dependencies: [ "12C267AFB02AAEDB" ], shape: "diamond", rewards: [ { type: "item", id: "13F4884B246299F0", item: { id: "minecraft:coal", count: 6 } } ] }
+		{ id: "13D157F6B18A09CA", x: 5.25d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "1E305767F70541BD", advancement: "newworldcore:chapter1/archive_room" } ], dependencies: [ "123A8098D99CAF1A" ], shape: "diamond", rewards: [ { type: "item", id: "1FC4658EDA96157D", item: { id: "minecraft:paper", count: 4 } } ] }
 		{ id: "12FDE0BABE81277A", x: 7.0d, y: 0.0d, icon: { id: "minecraft:map", count: 1 }, tasks: [ { type: "advancement", id: "15E9B79B8181B733", advancement: "newworldcore:chapter1/map" } ], dependencies: [ "13D157F6B18A09CA" ], shape: "diamond", rewards: [ { type: "item", id: "16A1454B86C37F6F", item: { id: "minecraft:amethyst_shard", count: 1 } } ] }
 		{ id: "1B5DDF8D8AFFD0C5", x: 8.75d, y: 0.0d, icon: { id: "minecraft:amethyst_shard", count: 1 }, tasks: [ { type: "advancement", id: "1A88C0CACC5F7DED", advancement: "newworldcore:chapter1/archive" } ], dependencies: [ "12FDE0BABE81277A" ], shape: "diamond", rewards: [ { type: "item", id: "1768D75E91A24D05", item: { id: "minecraft:gold_ingot", count: 2 } } ] }
+		{ id: "17845B17FBA8F07A", x: 3.5d, y: 0.0d, icon: { id: "newworldcore:ship_computer_link", count: 1 }, tasks: [ { type: "advancement", id: "1E40739552FEC489", advancement: "newworldcore:chapter1/link" } ], dependencies: [ "1CEE170C8AF64218", "16C26F17E2A9B096" ], rewards: [ { type: "item", id: "16485A976088E743", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
 	]
 }

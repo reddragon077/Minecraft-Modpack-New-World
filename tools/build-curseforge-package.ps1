@@ -1,5 +1,6 @@
 param(
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\dist')
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\dist'),
+    [string]$ExternalModsDirectory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,6 +24,8 @@ try {
         }
     }
 
+    # Do not ship per-machine KubeJS authentication, even if the file exists locally.
+    [IO.File]::WriteAllText((Join-Path $overrides 'kubejs/config/web_server.json'), '{"enabled":false}')
     $overrideMods = Join-Path $overrides 'mods'
     New-Item -ItemType Directory -Path $overrideMods -Force | Out-Null
     foreach ($pattern in @('NewWorldCore-*.jar', 'DoctorWhoMod-*.jar')) {
@@ -34,7 +37,20 @@ try {
     }
     # CC: Tweaked is published on Modrinth, so it cannot be represented by a
     # fabricated CurseForge project/file pair. Include the verified pin instead.
-    & (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $overrideMods
+    if ($ExternalModsDirectory) {
+        # Verify a local cache for offline builds. Only copy explicit external pins.
+        $external = (Get-Content -LiteralPath (Join-Path $repoRoot 'pack-lock.json') -Raw | ConvertFrom-Json).externalMods
+        foreach ($pin in $external) {
+            if (!$pin.enabled) { continue }
+            if ([IO.Path]::GetFileName($pin.fileName) -ne $pin.fileName -or !$pin.fileName.EndsWith('.jar')) { throw 'Invalid external pin' }
+            $jar = Join-Path $ExternalModsDirectory $pin.fileName
+            if ((Get-FileHash -Algorithm SHA512 -LiteralPath $jar).Hash -ne $pin.sha512) { throw 'External mod hash mismatch' }
+            Copy-Item -LiteralPath $jar -Destination $overrideMods
+        }
+        & (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $overrideMods -VerifyOnly
+    } else {
+        & (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $overrideMods
+    }
 
     New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
     $outputRoot = (Resolve-Path -LiteralPath $OutputDirectory).Path

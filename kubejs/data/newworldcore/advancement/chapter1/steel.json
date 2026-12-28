@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İki kez karbon"
+      "text": "Karbonu bağla"
     },
     "description": {
-      "text": "Önce demiri karbonla zenginleştir. Aynı işlemi zengin demire uygula, çelik tozunu erit. Kalıp için dört çelik külçesi, şablon için bir demir külçesi ayır."
+      "text": "Demiri iki kez karbonla işle. Çelik tozunu kömürle birlikte Powah küresine koy."
     },
     "icon": {
       "id": "mekanism:ingot_steel"

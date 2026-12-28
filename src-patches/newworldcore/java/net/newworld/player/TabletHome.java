@@ -71,7 +71,7 @@ public final class TabletHome extends Screen {
                 title(g,font,HELP[i],a+42,b+27,79,SUB);
                 if(hot)box(g,a+4,b+46,115,2,TINT[i]);
             }
-            title(g,font,"ODA İSTASYONLARI",16,217,139,SUB);
+            title(g,font,"GEMİ İSTASYONLARI",16,217,139,SUB);
             title(g,font,"Yerel bağlantı  /  İşlem için panelin yanında ol",267,217,258,SUB);
             for(int i=0;i<3;i++){
                 int a=15+i*172,c=i==0?MINT:i==1?BLUE:GOLD;
@@ -83,7 +83,7 @@ public final class TabletHome extends Screen {
             String[] help={"Laboratuvar • Aleti girişe, yükseltme kartını yanına yerleştir.",
                     "Seyir arşivi • Kâğıtla L2, ametistle L3. Çipi yerleştirip rotayı kaydet.",
                     "Dökümhane • Araştırdığın ham metali yerleştir ve dökümü başlat."};
-            title(g,font,info<0?"ARS   /   Rooms  ›  New World  ›  01 • Kurtarma     •     Duvardaki panele sağ tıkla.":help[info],16,281,509,info<0?SUB:INK);
+            title(g,font,info<0?"Bakım fıçısı • Ara kat   /   X −4  Y 124  Z −21     •     Konsolları boş güverteye kur.":help[info],16,281,509,info<0?SUB:INK);
         }finally{g.pose().popPose();}
     }
     // 9x9 glyphs share the same two-pixel grid on all tablet surfaces.

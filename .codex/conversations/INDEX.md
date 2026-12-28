@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-29 — desktop — İlk uçuş](2026-12-29_desktop_voyage.md) — .85.0, native planetary flights, timed studies, catalyst limits, JEI, compact PMW and 222 quests. New survival playtest pending.
+
 - [2026-12-28 — desktop — Workshops](2026-12-28_desktop_industry.md) — .84.0, JEI, 213 quests, ARS pricing, Powah, Productive Metalworks, GC measurements.
 
 - [2026-12-28 — desktop — Recipes and portals](2026-12-28_desktop_compat.md) — .83.0, optional integrations, EMI viewer and portal checks.

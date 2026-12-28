@@ -1,11 +1,21 @@
 # New World current handoff
 
-Updated: 2026-12-28
-Machine: desktop
-Branch: main
-State: **Workshops .84.0 on REDDRAGON07. Desktop playtest pending. Laptop unchanged.**
+Updated 2026-12-29 • REDDRAGON07 • main • Voyage .85. Laptop unchanged.
 
 ## Current build
+
+- `NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar` (3910718 bytes) SHA-256 `4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b`
+- `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
+
+[Flight and research test log](conversations/2026-12-29_desktop_voyage.md) · [First chapter](../docs/20_Chapter_1_Kurtarma.md) · [Ship energy](../docs/11_Warp.md)
+
+- Continue development on the desktop. Laptop is for testing. Keep both fork versions together and verify the 316 add-on pins, 309 active JARs, AStages JEI preference and disabled KubeJS web server. The local cache can be supplied via `tools/build-curseforge-package.ps1 -ExternalModsDirectory <mods>`. Never ship local KubeJS auth data.
+- Next player test starts in a separate survival world. Use the locker near X −4 Y 124 Z −21, one existing Powah Starter, research by the bridge and PMW near X 3 Y 109 Z −30. The owner builds from inventory using Multi Builder Tool and sneak-right-click. The first expansion requires Electronics and landing on Köz. Keep the existing footprint until the player supplies room plans.
+- No ProjectE or dependent add-ons. Preserve a complete old-world backup. Old recovery structures remain for compatibility. No retroactive dismantling. Use a clean survival profile to test pacing and equipment costs. The test ship travelled to all five destinations and back with supplied prerequisites. Normal survival, long-play memory, multiplayer and old-world acceptance remain open.
+
+Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-voyage-20261229-002954`. All seven save folders verified. Desktop installation passed the file-level verifier with `-PendingCurseForgeScan`. Launcher catalogue refresh and an actual playthrough in a new world are outstanding.
+
+## Superseded build • 28 December • Workshops
 
 - NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.84.0-alpha-industry.jar` (3880862 bytes)
   SHA-256 `978691d0537ce58d3cefba6891bd0be505812631570b5521def802f87bd42b57`

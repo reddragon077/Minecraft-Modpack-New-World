@@ -90,12 +90,12 @@ public final class ChapterOne {
                     "bench Sefer → Dış kapıdan in. Odun topla, geri dön ve çalışma masası kur.",
                     "field_pack Hayatta Kalma • Fırın, taş kazma, meşale ve fıçı hazırla.",
                     "horizon Overworld • Dış kapıdan açık havada önce 32, sonra 96 blok uzaklaş.",
-                    "lab ARS → Kurtarma → Saha laboratuvarı. Paneli aç, kapı kapalıyken bağlantıya bak.",
-                    "grid Laboratuvar • Bakır külçesi → devre kartları. Çalışan Powah → FE. Warp matrisi → WE.",
+                    "lab Bakım fıçısındaki araştırma konsolunu ara kata yerleştir ve aç.",
+                    "grid Laboratuvar • Odun kömürü → devre kartları. Çalışan Powah → FE. Warp matrisi → WE.",
                     "metals Laboratuvar • Jeolojik tarama + aynı ham metal → döküm kalıpları.",
                     "casting Dökümhane • PMW çoklu blok, musluk ve kalıplı masa. Soğuyunca panelden al.",
-                    "patterns Laboratuvar • Kızıltaş → tanımlama çipleri. Replication ağını kur.",
-                    "network Laboratuvar • Mekanism Basic Control Circuit → ME kartları.",
+                    "patterns Laboratuvar • Kızıltaş → örüntü kartları. Hazır Replication ağını kullan.",
+                    "network Laboratuvar • Powah enerjili çelik → ME kartları.",
                     "map Seyir arşivi • Kayıtlar’dan yapı seç. Kâğıt → L2.",
                     "archive Seyir arşivi • Aynı hedef + ametist parçası → L3.",
                     "mined Mining • Chip Storage'a örüntü kaydet ve bir blok çıkart. Gemide bekle.",
@@ -128,7 +128,7 @@ public final class ChapterOne {
         var ship=link.ship().id();
         var controller=BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
         if (!LAB.equals(controller) && !ARCHIVE.equals(controller)) return "Konsol bulunamadı.";
-        if (ProductionChamber.checkRoom(level,pos,false)==0) return NEED_ROOM;
+
         award(p,"aboard");
         String in=BuiltInRegistries.ITEM.getKey(tray.input().getItem()).toString();
         if (ARCHIVE.equals(controller)) {
@@ -141,14 +141,18 @@ public final class ChapterOne {
             return archive(p,ship,in,tray.input());
         }
         if (!ShipConstruction.surveyed(p))
-            return "Saha ölçümü için ufuk, dürbün, gemi bağlantısı ve cam görevlerini bitir.";
+            return "Önce ufuk ölçümünü yap, cam üret ve reaktörü çalıştır.";
         award(p,"console");
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE matrisini tara ve bütünleştir. Depo ve I/O gerekli.";
         String refit=ExpeditionKit.refit(p,tray);
         if(refit!=null)return refit;
-        if (tray.input().isEmpty()) return "Bakır → devre. FE için Powah, WE için Warp matrisi.";
+        if (tray.input().isEmpty()) return "Odun kömürü → devre. FE için Powah, WE için Warp matrisi.";
+        if (WarpFeed.accepts(in) && !(in.equals("kubejs:phase_crystal") && !done(p,"stability")))return WarpFeed.load(level,tray.input(),in);
+        var advanced=Research.advanced(in);
+        if(!advanced.isEmpty())return Research.study(p,tray,advanced);
         if (in.equals("minecraft:redstone_block")) {
+            if(WarpFeed.limit(level,10)<10)return WarpFeed.status(level);
             int cost=10*WarpEnergySystem.costForShip(ship);
             int stored=WarpEnergySystem.getEnergy(level);
             int max=WarpEnergySystem.capacityForShip(ship);
@@ -156,11 +160,12 @@ public final class ChapterOne {
             if (cost<=0 || !power(p,ship,cost,true) || !power(p,ship,cost,false)) return "Rezerv üstü "+cost+" FE gerekiyor.";
             var bank=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
             bank.addEnergy(ship,10,max);
+            WarpFeed.use(level,stored,bank.getEnergy(ship));
             tray.input().shrink(1);
             return "Yedek dönüşüm • "+cost+" FE ve bir kızıltaş bloğu → 10 WE";
         }
-        if (in.equals("minecraft:copper_ingot")) return print(p,tray,ship,"grid","grid_board",4,1000);
-        if (!done(p,"grid")) return "Bakır külçesiyle başla. Powah reaktörünü besle. /nw1";
+        if (in.equals("minecraft:charcoal") || in.equals("minecraft:copper_ingot")) return print(p,tray,ship,"grid","grid_board",4,1000);
+        if (!done(p,"grid")) return "Odun kömürüyle başla. Powah reaktörünü besle. /nw1";
         if (ProductionChamber.PRODUCTS.containsKey(in)) {
             if (!done(p,"power") && !done(p,"metals")) return "Önce alt kattaki Powah reaktörünü çalıştır.";
             var row=NavigationDiscoverySavedData.get(level).state(ship);
@@ -173,9 +178,10 @@ public final class ChapterOne {
         }
         if (!done(p,"metals")) return NEED_METAL;
         if (in.equals("minecraft:redstone")) return print(p,tray,ship,"patterns","pattern_board",4,3000);
-        if (in.equals("mekanism:basic_control_circuit")) return print(p,tray,ship,"network","network_board",6,5000);
+        if (in.equals("powah:steel_energized") && !done(p,"density"))return "Önce dielektrik kasa ile yoğunlaştırmayı araştır.";
+        if (in.equals("powah:steel_energized")) return print(p,tray,ship,"network","network_board",6,5000);
         if (in.equals("ae2:logic_processor")) {
-            if (!done(p,"network") || !done(p,"casting")) return "Önce ME kartı bas ve dökümhanede metal işle.";
+            if (!done(p,"network") || !done(p,"casting") || !done(p,"terminal")) return "ME kartı bas, kurulu ME terminalini aç ve ilk dökümü bitir.";
             return print(p,tray,ship,"automation","automation_board",6,8000);
         }
         if (in.equals("ae2:fluix_crystal")) {
@@ -183,14 +189,14 @@ public final class ChapterOne {
                 return "Tanımlama, otomasyon ve Mining Module ile ilk kazım gerekli.";
             return print(p,tray,ship,"synthesis","synthesis_board",4,10000);
         }
-        return "Kızıltaş • Basic Control Circuit • Logic Processor • Fluix Crystal. Ayrıntılar /nw1";
+        return "Kızıltaş • Enerjilendirilmiş çelik • Logic Processor • Fluix Crystal. Ayrıntılar /nw1";
     }
 
     private static String archive(ServerPlayer p,String ship,String in,ItemStack input) throws Exception {
-        if (!done(p,"grid")) return "Önce laboratuvarda bakır külçesiyle devre bas.";
+        if (!done(p,"grid")) return "Önce laboratuvarda odun kömürüyle devre bas.";
         if (in.equals("ae2:item_storage_cell_1k")) {
             if (!done(p,"archive") || !done(p,"synthesis")) return "Önce yapı analizini ve sentezi tamamla. /nw1";
-            if (!done(p,"replicator") || !done(p,"recycle")) return "Önce Disintegrator ve Replicator üret.";
+            if (!done(p,"replicator") || !done(p,"recycle")) return "Önce ayrıştırıcıyı kullan ve Replicator üret.";
             if (!done(p,"terminal") || !done(p,"drive")) return "ME Drive ve ME Terminal gerekli.";
             if (!done(p,"factory") || !done(p,"stellar") || !done(p,"node"))
                 return "Pity Machine Frame, Stellar Fabricator ve FE Node Module görevlerini kontrol et.";
@@ -228,6 +234,7 @@ public final class ChapterOne {
                 ShipRoomRegistry.feEmergencyReserve(ship),simulate)==cost;
     }
     private static String print(ServerPlayer p,StationSlots tray,String ship,String node,String output,int amount,int cost) {
+        if(!done(p,node))return Research.begin(p,tray,node);
         cost=cost*CrewSkills.efficiency(p,"press","yield")/100;
         var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("kubejs:"+output));
         if (item.isEmpty() || entry(p,node)==null) return "Paket verisi eksik.";

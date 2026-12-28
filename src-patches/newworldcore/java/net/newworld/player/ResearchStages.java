@@ -1,0 +1,62 @@
+package net.newworld.player;
+
+import com.alessandro.astages.api.event.AddRestrictionEvent;
+import com.alessandro.astages.api.constant.AEventPhase;
+import com.alessandro.astages.api.holder.AHolder;
+import com.alessandro.astages.api.util.ARestrictionUtils;
+import com.alessandro.astages.api.util.AStagesUtils;
+import java.util.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+
+/** Restrict both native mod recipes and the pack's alternate namespace. */
+@EventBusSubscriber(modid="newworldcore")
+public final class ResearchStages {
+    private ResearchStages(){}
+    private static final String[][] MODS={
+        {"metals","productivemetalworks"},{"grid","powah"},{"network","ae2"},{"patterns","replication"},
+        {"arrived_koz","immersiveengineering","pneumaticcraft"},{"arrived_kiragi","oritech","enderio"},
+        {"arrived_arsiv","botania","ars_nouveau","neovitae","mysticalagriculture"},
+        {"arrived_yarik","mekanism","mekanismgenerators","mekanismtools"},
+        {"arrived_yanki","molecularmanipulator"}};
+    private static final String[][] CUSTOM={
+        {"metals","echo/starter_controller","echo/starter_coil","echo/die_recovery","production_controller"},
+        {"patterns","chapter1/replication/raw_replica","chapter1/replication/disintegrator",
+            "chapter1/replication/identification_chamber","chapter1/replication/replication_terminal","mining_module"},
+        {"network","chapter1/ae2/certus_quartz_crystal","chapter1/ae2/silicon_press","chapter1/ae2/engineering_processor_press",
+            "chapter1/ae2/logic_processor_press","chapter1/ae2/calculation_processor_press","chapter1/ae2/inscriber","chapter1/ae2/drive","chapter1/ae2/terminal"},
+        {"grid","chapter1/powah/energizing_orb","chapter1/kubejs/archive_console","chapter1/computercraft/computer_normal","chapter1/computercraft/computer_advanced"},{"propulsion","engine_dimensional_drive"},
+        {"jump_calc","echo/alloy_1"},{"sample_koz","echo/alloy_2"},{"sample_kiragi","echo/alloy_3"},
+        {"sample_arsiv","echo/alloy_4"},{"sample_yarik","echo/alloy_5","engine_universal_drive"},
+        {"arrived_koz","chapter1/immersiveengineering/workbench","chapter1/pneumaticcraft/air_compressor"},
+        {"arrived_kiragi","chapter1/oritech/machine_core_1","chapter1/oritech/machine_core_2","chapter1/oritech/machine_core_2_alt",
+            "chapter1/oritech/machine_core_3","chapter1/oritech/machine_core_3_alt","chapter1/oritech/machine_core_4",
+            "chapter1/oritech/machine_core_5","chapter1/oritech/machine_core_6","chapter1/oritech/machine_core_7",
+            "chapter1/oritech/assembler_block"},
+        {"arrived_arsiv","echo/source","echo/inferium"},{"arrived_yarik","chapter1/mekanism/metallurgic_infuser","chapter1/mekanism/steel_casing","chapter1/mekanism/digital_miner"},
+        {"automation","echo/phase","echo/nav_backup","chapter1/replication/replicator_motor",
+            "chapter1/industrialforegoing/machine_frame_pity","chapter1/celestech/stellar_fabricator",
+            "chapter1/ae2/wireless_access_point","chapter1/ae2/controller","chapter1/ae2/crafting_unit","chapter1/ae2/molecular_assembler"},
+        {"synthesis","chapter1/industrialforegoing/ore_laser_base","chapter1/replication/replicator"}};
+    private static final Set<String> STAGES=new LinkedHashSet<>();
+    static {for(var row:MODS)STAGES.add(row[0]);for(var row:CUSTOM)STAGES.add(row[0]);}
+    @SubscribeEvent public static void register(AddRestrictionEvent e){
+        if(e.getEventPhase()!=AEventPhase.RELOAD_STARTED)return;
+        for(var row:MODS)for(int i=1;i<row.length;i++)
+            ARestrictionUtils.addRestrictionForModRecipe("nw_mod_"+row[i],"nw_"+row[0],row[i]);
+        for(var row:CUSTOM){
+            List<ResourceLocation> recipes=new ArrayList<>();
+            for(int i=1;i<row.length;i++)recipes.add(ResourceLocation.fromNamespaceAndPath("newworldcore",row[i]));
+            ARestrictionUtils.addRestrictionForRecipe("nw_craft_"+row[0],"nw_"+row[0],RecipeType.CRAFTING,recipes);
+        }
+    }
+    static void sync(ServerPlayer p){
+        var holder=AHolder.player(p);
+        Set<String> earned=new LinkedHashSet<>();
+        for(String key:STAGES)if(ChapterOne.done(p,key) && !AStagesUtils.hasStage(holder,"nw_"+key))earned.add("nw_"+key);
+        if(!earned.isEmpty())AStagesUtils.addStages(holder,earned,false,false,false);
+    }
+}

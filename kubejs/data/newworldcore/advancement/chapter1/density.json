@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Enerjiyi yoğunlaştır"
+    },
+    "description": {
+      "text": "Dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE. Faz kristallerini hem Warp hem seyir hesabı için sakla."
+    },
+    "icon": {
+      "id": "powah:dielectric_casing"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/hotsteel"
+}

@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İlk döküm"
+      "text": "İlk külçe"
     },
     "description": {
-      "text": "Taranmış ham demiri panelden 500 FE karşılığında hazneye gönder. 180 mB demir eriyince musluğu aç. Külçe masada soğuyunca panelin girdi yuvasını boşalt ve Külçeyi al’a bas. İkinci külçe için musluğu tekrar aç."
+      "text": "Döküm konsolundan analiz edilmiş ham metali gönder. Musluğu aç. Soğuduktan sonra konsolda Girdi boşken Külçeyi al düğmesine bas."
     },
     "icon": {
       "id": "kubejs:production_controller"

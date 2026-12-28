@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İletken alaşım"
+    },
+    "description": {
+      "text": "Ender IO alaşım fırınında iletken alaşımı hazırla. Arşiv için ayır."
+    },
+    "icon": {
+      "id": "enderio:conductive_alloy_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "enderio:conductive_alloy_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_kiragi"
+}

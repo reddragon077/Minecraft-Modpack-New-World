@@ -12,7 +12,7 @@
 	#NONE disables all recipe viewer integrations.
 	#Changes require a server reload to take effect.
 	#Allowed Values: JEI, REI, EMI, DEFAULT, NONE
-	"Recipe Viewer" = "DEFAULT"
+	"Recipe Viewer" = "JEI"
 
 [Performances]
 	#NOT YET IMPLEMENTED.

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sıcak taş"
+    },
+    "description": {
+      "text": "Köz’deki kilden ve kumdan kok fırını tuğlalarını hazırla. Gemiye ilk ek odayı artık alabilirsin."
+    },
+    "icon": {
+      "id": "immersiveengineering:cokebrick"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:cokebrick"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_koz"
+}

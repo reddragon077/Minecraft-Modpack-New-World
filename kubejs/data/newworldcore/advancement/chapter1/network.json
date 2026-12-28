@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Araştırma III • ME"
+      "text": "ME bağlantısı"
     },
     "description": {
-      "text": "Laboratuvarda Girdi’ye Basic Control Circuit yerleştir. Baskı yap ile 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse tekrarla."
+      "text": "Powah küresinde demir ve altını enerjilendir. Enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE."
     },
     "icon": {
       "id": "kubejs:network_board"

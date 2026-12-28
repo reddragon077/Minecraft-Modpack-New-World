@@ -1,29 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Ortak ekran"
+      "text": "Ağı kullan"
     },
     "description": {
-      "text": "Formation Core ve Annihilation Core, iki mantık işlemcisi ve kartla ME Terminal yap. Kabloya tak. İlk testi yapana kadar Crafting Terminal yükseltmesini beklet."
+      "text": "Köprüde X 13 Y 129 Z ±2 konumundaki ME üretim terminalini aç. Bir eşya depola ve geri al. Kurulu bloğa sağ tıkla."
     },
     "icon": {
-      "id": "ae2:terminal"
+      "id": "ae2:crafting_terminal"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "ae2:terminal"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/drive"

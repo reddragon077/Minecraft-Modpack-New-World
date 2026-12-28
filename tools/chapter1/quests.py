@@ -20,8 +20,8 @@ ROWS = [
 ("mining_tour","radar_tour",-1,6,"!newworldcore:mining_terminal","Altı • Ambar","Paslı bir ses. Boş bir hazne. Bir zamanlar burada çalışan biri vardı.","Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Toplama tamponuna bak. Kazı enerji ister ve el freni çekiliyken çalışır. Makineyi çalıştırmadan girişin önündeki asansöre dön.",""),
 ("fe_tour","mining_tour",-2,7,"!newworldcore:fe_room_controller","Yedi • Akım","Asansör ikinci kez durunca ayaklarının altında bir uğultu başlıyor.","X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE kapısına yaklaş. Başının üstündeki kontrolcü makinelerin enerjisini, I/O modüllerini ve rezervi gösterir. Burada ayar değiştirmen gerekmiyor.",""),
 ("engine_tour","fe_tour",-2,8,"!newworldcore:engine_room_controller","Sekiz • İtki","Motor titreşirken elin kendiliğinden fren kolunu arıyor.","Y 110'da asansöre dön ve batıdaki motor kapısına yaklaş. X -5 Z -20. İtki ve menzil motor matrisine bağlıdır. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı.",""),
-("warp_tour","engine_tour",-2,9,"!newworldcore:warp_room_controller","Dokuz • Katlanan mesafe","Son kapıda iki sayaç var. Biri gücü, diğeri geride bırakabileceğin mesafeyi ölçüyor.","Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. İlk Köz kalibrasyonu için 500 WE sakla.",""),
-("clearance","warp_tour",-1,7,"!dwm:tardis_ars_creator","On • Basınç dengesi","Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor.","X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Yanlardaki ARS panelleri Kurtarma odaları kurar. Dış kapı açılınca Hayatta Kalma sayfasına geç.",""),
+("warp_tour","engine_tour",-2,9,"!newworldcore:warp_room_controller","Dokuz • Katlanan mesafe","Son kapıda iki sayaç var. Biri gücü, diğeri geride bırakabileceğin mesafeyi ölçüyor.","Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Köz uçuşuna 1.000 WE ayır.",""),
+("clearance","warp_tour",-1,7,"!dwm:tardis_ars_creator","On • Basınç dengesi","Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor.","X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında üç konsol var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç.",""),
 ("return_home","clearance",0,1,"!compass","01 • Eşiğin ötesi","Kapının dışında bir ağacın kokusunu tanıyorsun. Adını henüz hatırlamıyorsun.","N → Sefer → Dış kapıdan in. Birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen Quantum zırhı korunur, diğer eşyalar normal ölüm kurallarına tabidir.","oak_log 4"),
 ("bench","return_home",1,0,"crafting_table","02 • Ellerim biliyor","Bir tahtayı çevirince ellerin gerisini kendiliğinden yapıyor.","Dört tahtadan çalışma masası yap. Girişin önünü boş bırak. Sefer aletlerini saklayabilir veya kendi yaptığın aletlerle keşfe çıkabilirsin.","bread 2"),
 ("stone","bench return_home",1,1,"furnace","03 • İlk gece","Kapının iki yanında da gece. Yalnız birinde nefesini sayman gerekiyor.","Sefer kazmasıyla sekiz kırık taş topla ve fırın kur. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy.","torch 2"),
@@ -42,7 +42,7 @@ ROWS = [
 ("link","quartz copper",5,0,"newworldcore:ship_computer_link","İlk bağlantı","Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi.","Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap.","copper_ingot 2"),
 ("key","red gold",5,2,"dwm:tardis_key_1","Yedek anahtar","Kilitte henüz bir gemi numarası yok.","Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. Sefer panelinden anahtarsız dönebilirsin.",""),
 ("capsule","link pearl glass",6,0,"dwm:tardis_exterior_capsule","Yedek kapsül • isteğe bağlı","Kayıp bir gövde için eski imalat planı.","Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma.",""),
-("scope","amethyst copper",5,-2,"spyglass","Optik hizalama","Optik yuva sağlam. Lens eksik.","İki bakır ve bir ametist parçasıyla dürbün yap. Uzakta gördüğün yapıyı incele. Laboratuvarın konumunu ARS panelinde bulacaksın.","paper 3"),
+("scope","amethyst copper",5,-2,"spyglass","Optik hizalama","Optik yuva sağlam. Lens eksik.","İki bakır ve bir ametist parçasıyla dürbün yap. Uzakta gördüğün yapıyı incele. Sahada N → Tarama ile yapıyı kayda geçir.","paper 3"),
 ("console","scope link glass",8,0,"!kubejs:research_console","Saha ölçümü","Dürbün, bağlantı, cam ve ufuk kaydı oda planını açar.","ARS onay düğmesinin üzerine gel. Saha laboratuvarı için çantanda 6 demir, 4 bakır külçesi ve 2 kızıltaş bulundur. 5.000 FE ve 15 WE ayrılır. ARS → Kurtarma → Saha laboratuvarı kur ve paneli aç. Mevcut oda da geçerli.","coal 4"),
 ("lab","console",9,0,"!kubejs:research_console","Basınç testi","Lambanın altında bir enerji hattı var.","Demir kapıyı düğmeyle aç. Kapı kapanınca panelde Bağlı ışığını ara. Bölmeyi elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı.","copper_ingot 2"),
 ("grid","lab",10,0,"!kubejs:grid_board","Araştırma I • Güç","İlk dört baskı bin FE harcar.","Girdi’ye bakır külçesi koy, Baskı yap’a bas. Kartları al. FE için alttaki Powah reaktörüne in. WE için Warp matrisini çalıştır. Laboratuvarda bir kızıltaş bloğu ve matrisin gösterdiği FE tutarıyla yedek 10 WE basabilirsin.","coal 6"),
@@ -104,17 +104,12 @@ from journey import journal, SCIENCE, BRANCHES
 from pages import PAGES, GROUPS, layout
 for index,(key,parents,item,title,hint) in enumerate(BRANCHES):
     SIDE.append((key,parents,11+index,9,item,title,"Tanık • İsteğe bağlı deney",hint,""))
-# Interleave the branches with the discoveries that enable them.
-pending=SCIENCE+journal()
-while pending:
-    ready=[r for r in pending if set(r[1].split())<={row[0] for row in ROWS}]
-    assert ready, pending
-    ROWS.extend(ready)
-    for r in ready: pending.remove(r)
+ROWS.extend(SCIENCE+journal())
 OPTIONAL={r[0] for r in SIDE}|{"key","capsule"}
 ROWS.extend(SIDE)
 from industry import expand, QUANTITIES
-ROWS=expand(ROWS,OPTIONAL)
+from voyage import revise
+ROWS=revise(ROWS,OPTIONAL)
 
 def uid(name):
     return "1" + hashlib.sha256(("nw.chapter1."+name).encode()).hexdigest()[:15].upper()

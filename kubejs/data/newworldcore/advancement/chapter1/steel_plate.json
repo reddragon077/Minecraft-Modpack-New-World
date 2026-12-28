@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Çelik levha"
+    },
+    "description": {
+      "text": "Kok ve demirle IE yüksek fırınında çelik üret. Çekiç veya metal presle iki levha hazırla."
+    },
+    "icon": {
+      "id": "immersiveengineering:plate_steel"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:plate_steel"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/workshop"
+}

@@ -83,10 +83,6 @@ SIDE = [
     ("vita_altar","sample_kiragi","neovitae:ara_vitae","Yaşam sunağı","Ara Vitae üret. Kaynağın boşalma hızını küçük bir denemeyle izle ve geri dönüş için sağlığını koru."),
     ("vita_orb","vita_altar","neovitae:blood_orb_weak","Zayıf küre","İlk kan küresini üret. Kişisel ağın ile sunak deposunun farklı olduğunu kontrol et."),
     ("vita_tier","robur vita_orb","neovitae:tabula_animata","Canlı levha","Canlı levhayı üret. Geliştirmeye başlamadan önce sunak seviyesini ve gereken kaynağı kontrol et."),
-    ("dust_e","philosopher","projecte:low_covalence_dust","Bağ tozu","Düşük kovalans tozunu hazırla. Bir sonraki saklama ve dönüşüm tarifleri için bir kısmını ayır."),
-    ("chest_e","dust_e","projecte:alchemical_chest","Dönüşüm öncesi","Simya sandığı üret. Nadir eşyalarla yakıt adaylarını ayrı tut."),
-    ("mobius","fuel","projecte:mobius_fuel","Sıkıştırılmış ısı","Simya kömürünü felsefe taşıyla Mobius yakıtına dönüştür. Toplam EMC değerini denetle."),
-    ("aeter","mobius","projecte:aeternalis_fuel","Bir çevrim daha","Aeternalis yakıtı üret. İlk yüksek maliyetli deneyden önce bir yedek sakla."),
     ("gemcut","gem_case","apotheosis:gem_cutting_table","Taşın yüzleri","Mücevher kesme masası kur. Birbirinin aynı iki taşı ayır ve yükseltme için eksik parçaları kontrol et."),
     ("reforge","salvage","apotheosis:simple_reforging_table","İkinci şans","Basit yeniden dövme masasını kur. İlk deneyi yedek bir aletle yap. Sefer zırhına dokunma."),
     ("sigil","gemcut reforge","apotheosis:sigil_of_withdrawal","Geri al","Sökme mührü üret. Yedek eşyadaki taşı hasarsız geri almak için JEI’de malzeme sırasını incele."),
@@ -103,7 +99,7 @@ AFTER = {
     "orb":"casing_p", "oretech":"core_o", "miner":"advanced",
     "extended":"unpack", "scroll":"ink", "blue":"spreader", "gem_case":"reforge",
 }
-QUANTITIES={"refractory":8,"steel":4,"r_pipe":2,"ae_wire":2,"alloy":2,"paste":4,"tube":2,"dais":8,"data_wire":2,"mobius":4}
+QUANTITIES={"refractory":8,"steel":4,"alloy":2,"paste":4,"tube":2,"dais":8,"data_wire":2}
 
 def expand(original, optional):
     rows=list(original)
@@ -113,14 +109,4 @@ def expand(original, optional):
         rows.append((key,parents,index,90,item,title,goal,hint,""))
     optional.update(r[0] for r in SIDE)
     pending=[(k,(parents+" "+AFTER.get(k,"")).strip(),*rest) for k,parents,*rest in rows]
-    ordered=[]
-    seen=set()
-    while pending:
-        ready=[r for r in pending if set(r[1].split())<=seen]
-        assert ready, [r[:2] for r in pending]
-        for r in ready:
-            assert r[0] not in seen
-            ordered.append(r)
-            seen.add(r[0])
-            pending.remove(r)
-    return ordered
+    return pending

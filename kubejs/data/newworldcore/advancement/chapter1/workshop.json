@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Mühendislik tezgâhı"
+      "text": "Sanayi tezgâhı"
     },
     "description": {
-      "text": "Kok fırınından çıkan kreozotla işlenmiş tahta yap. İşlenmiş ahşap basamak, çit ve Immersive Engineering üretim masasını devreyle birleştir."
+      "text": "Kreozot ile işlenmiş tahta üret. Köz numunesi ve güç devresiyle tezgâhı yap."
     },
     "icon": {
       "id": "immersiveengineering:workbench"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/grid"
+  "parent": "newworldcore:chapter1/coke"
 }

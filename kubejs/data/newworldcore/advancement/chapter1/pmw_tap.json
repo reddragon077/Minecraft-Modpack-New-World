@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Bir damla bile kaybolmasın"
+      "text": "Akış denetimi"
     },
     "description": {
-      "text": "Tahliyenin dış yüzüne musluğu tak. Musluğun hemen altında masa için boşluk bırak. Lavı tanka doldur."
+      "text": "Bir musluk üret. Kurulum aleti bunu tahliyenin kuzey yüzüne takacak."
     },
     "icon": {
       "id": "productivemetalworks:foundry_tap"

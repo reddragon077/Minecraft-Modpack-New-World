@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.84.0-alpha-industry",
+  "version": "0.5.85.0-alpha-voyage",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Physical expeditions, catalyst reserves, timed research, shipboard foundry, phased production and unbound guide key guard",
     "Use native JEI with EMI installed, ship construction costs, Powah starter and Productive Metalworks commissioning",
     "Adapt JEMI slot alignment and generator ingredients to the pinned JEI API and validate preview inputs",
     "Repair optional tags, rebase portal animation on clock rewind, handle stale Jade cameras and respect portal visibility",

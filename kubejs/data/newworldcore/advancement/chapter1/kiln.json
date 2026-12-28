@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Kapalı devre"
+      "text": "Yedi parça"
     },
     "description": {
-      "text": "ARS dökümhanesi için 15.000 FE, 40 WE, 12 demir, 8 bakır ve 6 kızıltaş gerekir. Dış atölyede çoklu bloğu kur. Tankı lavla doldur. Kontrolcü yapıyı algılayınca oda kapısı kapalıyken turuncu paneli aç."
+      "text": "Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ana eldeyken eğilerek zemine sağ tıkla. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla."
     },
     "icon": {
       "id": "kubejs:production_controller"

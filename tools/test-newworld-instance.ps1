@@ -79,6 +79,20 @@ foreach ($file in Get-ChildItem -LiteralPath $shared -File -Recurse) {
     }
     $issues.Add("Shared script or data mismatch $relative")
 }
+$stagesClient=Join-Path $root 'config/astages/astages-client.toml'
+if (!(Test-Path -LiteralPath $stagesClient) -or [IO.File]::ReadAllText($stagesClient) -notmatch '(?m)^\s*"Recipe Viewer"\s*=\s*"JEI"') {
+    $issues.Add('AStages must refresh JEI when research unlocks a recipe')
+}
+$webConfig=Join-Path $root 'kubejs/config/web_server.json'
+if (!(Test-Path -LiteralPath $webConfig) -or (Get-Content -LiteralPath $webConfig -Raw | ConvertFrom-Json).enabled -ne $false) {
+    $issues.Add('Disable the KubeJS local web server in the play profile')
+}
+if (Test-Path -LiteralPath (Join-Path $root 'config/ftbquests/quests/chapters/34_projecte.snbt')) {
+    $issues.Add('Stale ProjectE quest page')
+}
+if (Get-ChildItem -Path (Join-Path $root 'kubejs/data/dwm/tardis/ars/rooms/new_world/recovery/*.json') -File -ErrorAction SilentlyContinue) {
+    $issues.Add('Stale ARS recovery-room registration')
+}
 # Keep client-specific layout choices. Only the primary viewer and the
 # overlapping shortcuts must match the pack after EMI normalizes its CSS.
 $emiPath=Join-Path $root 'config\emi.css'

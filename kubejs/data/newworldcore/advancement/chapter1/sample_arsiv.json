@@ -4,7 +4,7 @@
       "text": "Arşiv • Saha kaydı"
     },
     "description": {
-      "text": "Kum al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan."
+      "text": "Kum al. Gemiden en az 96 blok uzaklaşıp açık havada yere bas. Malzemeyi ana elinde tut. N → Sefer → Numune al. Gemiye dön ile içeri geç. Yeni çip ve araştırmalar için tekrar örnek toplayabilirsin."
     },
     "icon": {
       "id": "kubejs:sample_arsiv"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/route_arsiv"
+  "parent": "newworldcore:chapter1/arrived_arsiv"
 }

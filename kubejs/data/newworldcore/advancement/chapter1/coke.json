@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kömürü işle"
+    },
+    "description": {
+      "text": "3×3×3 kok fırınını mühendis çekiciyle kur. Kömürden kok ve kreozot elde et."
+    },
+    "icon": {
+      "id": "immersiveengineering:coal_coke"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:coal_coke"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/coke_brick"
+}

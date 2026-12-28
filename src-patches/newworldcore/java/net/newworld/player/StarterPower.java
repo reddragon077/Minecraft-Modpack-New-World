@@ -18,15 +18,7 @@ final class StarterPower {
         if (!level.hasChunkAt(SOCKET) || !(level.getBlockEntity(SOCKET) instanceof ReactorTile reactor)
                 || !reactor.isBuilt() || !BuiltInRegistries.BLOCK.getKey(reactor.getBlockState().getBlock())
                 .toString().equals("powah:reactor_starter") || Expedition.owner(p)==null) return;
-        var state=Expedition.state(p);
-        if (!state.getBoolean("starterFuel84")) {
-            state.putBoolean("starterFuel84",true);
-            Expedition.give(p,"powah:uraninite",8);
-            Expedition.give(p,"minecraft:coal",4);
-            Expedition.give(p,"minecraft:redstone",4);
-            p.sendSystemMessage(Component.literal("§bMakine güvertesi • İlk yakıt çantanda. Powah reaktörü 7 / 110 / −27."));
-        }
-        if (reactor.isRunning() && reactor.calcProduction()>0 && ChapterOne.done(p,"grid"))
+        if (reactor.isRunning() && reactor.calcProduction()>0)
             ChapterOne.award(p,"power");
         if (ShipRoomRegistry.feIoModules(ship)<1) return;
         // Poll once per 40 ticks. Respect wired consumers, the actual remaining

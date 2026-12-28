@@ -4,12 +4,18 @@
   "package": "net.newworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "VoyageBalanceMixin",
+    "VoyageGateMixin",
+    "WarpFeedMixin",
     "VillageTemplateMixin",
     "MatrixMenuMixin",
     "OptionalTagMixin",
     "ArsPaymentMixin"
   ],
   "client": [
+    "SequenceKeyMixin",
+    "ConsoleModelMixin",
+    "SpinnerModelMixin",
     "JadeCameraMixin",
     "PortalClockMixin",
     "PortalTargetMixin",

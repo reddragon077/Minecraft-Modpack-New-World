@@ -4,7 +4,7 @@
       "text": "Yankı • Saha kaydı"
     },
     "description": {
-      "text": "Toprak al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan."
+      "text": "Toprak al. Gemiden en az 96 blok uzaklaşıp açık havada yere bas. Malzemeyi ana elinde tut. N → Sefer → Numune al. Gemiye dön ile içeri geç. Yeni çip ve araştırmalar için tekrar örnek toplayabilirsin."
     },
     "icon": {
       "id": "kubejs:sample_yanki"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/route_yanki"
+  "parent": "newworldcore:chapter1/arrived_yanki"
 }

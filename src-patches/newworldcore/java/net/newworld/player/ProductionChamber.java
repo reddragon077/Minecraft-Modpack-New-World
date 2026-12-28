@@ -131,7 +131,7 @@ public final class ProductionChamber {
         var level=p.serverLevel();
         var link=PlayerShipLink0680.resolve(p);
         if (link.ship()==null || !link.snapshot().allowed() || !"ON BOARD".equals(link.snapshot().reason())
-                || Expedition.owner(p)==null || checkRoom(level,pos,true)==0) return "Kendi gemindeki bölmeyi kapat.";
+                || Expedition.owner(p)==null) return "Kendi gemindeki bölmeyi kapat.";
         var foundry=controller(level,pos);
         if (foundry==null) return "En fazla 10 blok ötede çalışan PMW çoklu blok yapısı gerekli.";
         if (!ChapterOne.done(p,"metals")) return "Önce laboratuvarda ham metali araştır.";

@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Kalıp tezgâhı"
+      "text": "Döküm masası"
     },
     "description": {
-      "text": "Musluğun tam altına döküm masası koy. Küvet blok döker, ilk işin için masa gerekiyor."
+      "text": "Bir döküm masası üret. Küvet blok döker. İlk külçe için masaya ve bakım deposundaki kalıba ihtiyacın var."
     },
     "icon": {
       "id": "productivemetalworks:casting_table"

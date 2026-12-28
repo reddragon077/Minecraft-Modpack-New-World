@@ -59,15 +59,6 @@
       "sha1": "924fe181a29bd66be6783f6d589968ab0ee02250"
     },
     {
-      "name": "ProjectE",
-      "category": "mods",
-      "fileName": "ProjectE-1.21.1-PE1.1.0.jar",
-      "projectID": 226410,
-      "fileID": 6611984,
-      "enabled": true,
-      "sha1": "24fb5997727453a15e956522761a3f586e646c2a"
-    },
-    {
       "name": "Brandon's Core",
       "category": "mods",
       "fileName": "BrandonsCore-1.21.1-3.2.1.309.jar",
@@ -572,15 +563,6 @@
       "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"
     },
     {
-      "name": "ProjectExtended",
-      "category": "mods",
-      "fileName": "ProjectExtended-1.6.2.jar",
-      "projectID": 353775,
-      "fileID": 6364735,
-      "enabled": true,
-      "sha1": "a7242dd3159de87fc234b1ae5695a56bd2cb9ba2"
-    },
-    {
       "name": "Inventory HUD+",
       "category": "mods",
       "fileName": "inventoryhud.neoforged.1.21.1-3.4.28.jar",
@@ -1083,15 +1065,6 @@
       "fileID": 7140477,
       "enabled": true,
       "sha1": "2e77cd8a795c3171d8327e6b1f1b6413565c8da1"
-    },
-    {
-      "name": "Project Expansion",
-      "category": "mods",
-      "fileName": "projectexpansion-1.21.1-2.0.3.jar",
-      "projectID": 579177,
-      "fileID": 10406916,
-      "enabled": true,
-      "sha1": "61fddbb7625f282d1419c6268a787bffa267b191"
     },
     {
       "name": "EMI",
@@ -1749,15 +1722,6 @@
       "fileID": 9326327,
       "enabled": true,
       "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472"
-    },
-    {
-      "name": "AppliedE",
-      "category": "mods",
-      "fileName": "appliede-1.0.8-beta.jar",
-      "projectID": 1009940,
-      "fileID": 6500056,
-      "enabled": true,
-      "sha1": "86e302e0d2ee039b74590d13caf50d9636957cfc"
     },
     {
       "name": "YUNG's Better Mineshafts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
@@ -2874,18 +2838,27 @@
       "fileID": 10644648,
       "enabled": true,
       "sha1": "0f116ffa06d594732d5b7b2800472cc75c1b519a"
+    },
+    {
+      "name": "Multi Builder Tool",
+      "category": "mods",
+      "fileName": "MultiBuilderTool-1.21.1-1.1.34.jar",
+      "projectID": 827020,
+      "fileID": 10555953,
+      "enabled": true,
+      "sha1": "3d0bdcb9689a662e4c39f97546b557373b7e781a"
     }
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.84.0-alpha-industry.jar",
-      "sha256": "978691d0537ce58d3cefba6891bd0be505812631570b5521def802f87bd42b57",
-      "size": 3880862
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar",
+      "sha256": "4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b",
+      "size": 3910718
     },
     {
-      "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar",
-      "sha256": "b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6",
-      "size": 4782686
+      "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar",
+      "sha256": "cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc",
+      "size": 4781299
     }
   ],
   "externalMods": [

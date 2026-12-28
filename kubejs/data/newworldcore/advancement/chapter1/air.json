@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Basınç hattı"
+      "text": "İlk basınç"
     },
     "description": {
-      "text": "PneumaticCraft ile sıkıştırılmış demir elde et, basınç borusu ve güçlendirilmiş tuğla hazırla. Kompresörün çıkışına bir manometre ekle. Basıncı takip et."
+      "text": "Basınç borusu, güçlendirilmiş tuğla, Köz numunesi ve güç devresiyle kompresörü kur."
     },
     "icon": {
       "id": "pneumaticcraft:air_compressor"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/grid"
+  "parent": "newworldcore:chapter1/steel_plate"
 }

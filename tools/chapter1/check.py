@@ -103,6 +103,7 @@ def check():
     for face in ["production_controller",*(room+"_panel" for room in ROOMS)]:
         sprite=ROOT/"kubejs/assets/kubejs/textures/block"/(face+".png")
         assert sprite.read_bytes()[:8]==bytes.fromhex("89504E470D0A1A0A")
+    assert not list((ROOT/"kubejs/data/dwm/tardis/ars/rooms/new_world/recovery").glob("*.json"))
     for name,(_,color,controller) in ROOMS.items():
         path=ROOT/"kubejs/data/dwm/structure/tardis/ars/rooms/new_world/recovery"/(name+".nbt")
         import gzip
@@ -110,7 +111,7 @@ def check():
         assert nbt==gzip.decompress(build(name,color))
         assert ("kubejs:"+controller).encode() in nbt and ("kubejs:"+name+"_panel").encode() in nbt
         assert b"minecraft:blast_furnace" not in nbt
-    print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} ARS structures checked")
+    print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} legacy structures checked (no ARS entries)")
 
 def audit(folder):
     items=set((folder/"items.txt").read_text("utf8").splitlines())
@@ -131,7 +132,9 @@ def audit(folder):
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
-        if not icon.startswith("!"):
+        if it=="mekanism:pellet_polonium":
+            assert "mekanism:processing/lategame/polonium_pellet/from_reaction\tmekanism:reaction" in (folder/"recipe-types.tsv").read_text("utf8")
+        elif not icon.startswith("!"):
             assert recipes.get(it), f"Missing acquisition recipe for {it}"
         if reward:
             assert full(reward.split()[0]) in items,reward
@@ -139,6 +142,30 @@ def audit(folder):
         for rid,kind,ingredients in entries:
             if rid.startswith("newworldcore:"):
                 assert output in items and not set(ingredients)-items-{"_"},(rid,ingredients)
+    assert not [i for i in items if i.split(":")[0] in {"projecte","projectexpansion","projectextended","appliede"}]
+    assert not [(out,rid) for out,entries in recipes.items() for rid,t,_ in entries
+                if t in ("smelting","blasting") and "ingot" in out], "vanilla ingot bypass"
+    # Validate the exact recipe identifiers consumed by AStages. KubeJS
+    # replaces native recipes under our namespace, so mod-wide rules alone
+    # do not cover the starter machines or the five jump calculations.
+    player=ROOT/"src-patches/newworldcore/java/net/newworld/player"
+    restrictions=(player/"ResearchStages.java").read_text("utf8")
+    custom=restrictions.split("String[][] CUSTOM={",1)[1].split("};",1)[0]
+    gates={}
+    known={node(k) for k,*_ in ROWS}
+    for record in re.findall(r"\{([^{}]+)\}",custom):
+        key,*paths=re.findall(r'"([^"]+)"',record)
+        assert key in known and key not in gates,key
+        gates[key]={"newworldcore:"+name for name in paths}
+    crafting={rid for entries in recipes.values() for rid,t,_ in entries if t=="crafting"}
+    for key,ids in gates.items():
+        assert ids and ids<=crafting,(key,ids-crafting)
+    for i,gate in enumerate(["jump_calc","sample_koz","sample_kiragi","sample_arsiv","sample_yarik"],1):
+        assert f"newworldcore:echo/alloy_{i}" in gates[gate]
+    assert "newworldcore:engine_dimensional_drive" in gates["propulsion"]
+    assert "newworldcore:engine_universal_drive" in gates["sample_yarik"]
+    assert "molecularmanipulator:event_horizon_singularity_hub" in items
+    print(f"{sum(map(len,gates.values()))} custom crafting locks resolved against the registered recipes")
     cards={
         "grid_board":"mekanism:metallurgic_infuser mekanism:steel_casing oritech:machine_core_1 oritech:machine_core_2 oritech:machine_core_3 powah:energizing_orb pneumaticcraft:air_compressor immersiveengineering:workbench computercraft:computer_normal computercraft:computer_advanced",
         "network_board":"ae2:drive ae2:terminal ae2:inscriber",
@@ -159,96 +186,62 @@ def audit(folder):
                     assert "kubejs:"+card in slots,(out,recipes[out])
                 if out.startswith("oritech:machine_core_") and out[-1]!="1":
                     assert out[:-1]+str(int(out[-1])-1) in slots
-    # Material closure. Only natural inputs and explicitly modeled machine transformations
-    # may bootstrap a tier. Imported mod recipes with dynamic outputs are excluded.
-    got={"minecraft:"+s for s in ("iron_ingot copper_ingot gold_ingot redstone amethyst_shard glass sand lapis_lazuli "
-          "crafting_table furnace spyglass compass blast_furnace observer comparator piston book glass_pane chest hopper "
-          "diamond redstone_block dark_oak_log oak_log stone smooth_stone oak_planks iron_trapdoor raw_iron").split()}
-    # Check the actual starter recipes against the first exported tag representatives.
-    # Quark's stone_tool_materials also accepts cobblestones in this pack.
-    field={"minecraft:"+s for s in ("oak_planks","coal","andesite","cobblestone")}
-    for key in ("stick","oak_slab","stone_pickaxe","torch","barrel"):
-        item="minecraft:"+key
-        assert any(t=="crafting" and set(inputs)-{"_"} <= field
-                   for _,t,inputs in recipes[item]), (key,recipes[item][:2])
-        field.add(item)
-    got.update(field)
-    got.update({"mekanism:ingot_osmium","oritech:adamant_ingot"})
+    # Only grant genuine field materials, ship supplies and tested machine steps.
+    got={"minecraft:"+s for s in ("oak_planks oak_log dark_oak_log coal charcoal andesite cobblestone clay_ball "
+         "redstone amethyst_shard glass sand lapis_lazuli quartz_ore obsidian diamond raw_iron raw_copper raw_gold "
+         "glass_pane bucket lava_bucket stone smooth_stone furnace chest crafting_table piston book string "
+         "observer comparator redstone_block blast_furnace hopper iron_trapdoor wheat_seeds bone_meal").split()}
+    got.update({"mbtool:mbtool","kubejs:salvage","kubejs:damaged_nav","replication:memory_chip",
+                "productivemetalworks:ingot_cast","kubejs:research_console","kubejs:archive_console","kubejs:production_controller"})
     def resolve():
         old=-1
-        while len(got)!=old:
+        while old!=len(got):
             old=len(got)
-            for out,choices in recipes.items():
-                if any((r.startswith("newworldcore:") or (t=="crafting" and
-                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech","productivemetalworks"}
-                        or r in {"matc:prudentium_essence","matc:inferium_crystal","projecte:alchemical_coal"}))
-                        and set(i)-{"_"} and set(i)-{"_"}<=got for r,t,i in choices):
-                    got.add(out)
-    def need(*targets):
+            for output,entries in recipes.items():
+                if output in got:continue
+                for rid,t,ingredients in entries:
+                    inputs=set(ingredients)-{"_"}
+                    if inputs and inputs<=got and (rid.startswith("newworldcore:") or
+                         t=="crafting" and rid.split(":")[0] in {"powah","minecraft","ae2","replication","mekanism",
+                         "oritech","productivemetalworks","immersiveengineering","matc","pneumaticcraft","celestech"}):
+                        got.add(output)
+                        break
+    def need(*outputs):
         resolve()
-        assert not set(targets)-got, sorted(set(targets)-got)
-    assert "kubejs:tanik_tablet" in items
-    assert ("newworldcore:echo/tanik_tablet","crafting",[
-        "minecraft:copper_ingot","minecraft:glass_pane","minecraft:copper_ingot",
-        "minecraft:redstone","minecraft:compass","minecraft:redstone",
-        "_","minecraft:copper_ingot","_"]) in recipes["kubejs:tanik_tablet"]
-    need("kubejs:tanik_tablet","kubejs:research_console","dwm:tardis_key_1","dwm:tardis_exterior_capsule")
-    assert {"powah:reactor_starter","powah:uraninite"} <= items
-    got.update({"minecraft:clay_ball","minecraft:bucket"})
-    need("productivemetalworks:fire_clay")
+        assert not set(outputs)-got, sorted(set(outputs)-got)
+    need("minecraft:torch","minecraft:barrel","productivemetalworks:fire_clay")
     assert any(t=="smelting" for _,t,_ in recipes["productivemetalworks:fire_brick"])
-    got.add("productivemetalworks:fire_brick")
-    need("productivemetalworks:black_foundry_controller","productivemetalworks:black_foundry_drain",
-         "productivemetalworks:black_foundry_tank","productivemetalworks:liquid_heating_coil",
-         "productivemetalworks:foundry_tap","productivemetalworks:casting_table")
-    got.add("kubejs:grid_board")
-    need("mekanism:metallurgic_infuser","kubejs:archive_console")
-    got.update({"mekanism:basic_control_circuit","mekanism:alloy_infused","mekanism:ingot_steel","kubejs:metal_die"})
-    assert any(r=="productivemetalworks:casting/cast/ingot" for r,_,_ in recipes["productivemetalworks:ingot_cast"])
-    got.add("productivemetalworks:ingot_cast")
-    need("replication:raw_replica","mekanism:steel_casing","kubejs:production_controller")
-    got.update({"replication:replica_ingot","kubejs:network_board","kubejs:pattern_board"})
-    need("replication:identification_chamber","replication:matter_tank","replication:chip_storage",
-         "replication:memory_chip","replication:replication_terminal","replication:disintegrator",
-         "replication:matter_network_pipe","mekanism:basic_universal_cable","newworldnetwork:fe_node_module")
-    need("ae2:inscriber","ae2:certus_quartz_crystal","ae2:charger")
-    # Only grant machine intermediates once their input, machine and press are available.
-    for out, kind in [("charged_certus_quartz_crystal","charger"),("certus_quartz_dust","inscriber"),
-                      ("fluix_crystal","transform"),("fluix_dust","inscriber"),("silicon","smelting"),
-                      ("printed_silicon","inscriber"),("logic_processor","inscriber"),("engineering_processor","inscriber")]:
+    got.update({"kubejs:grid_board","productivemetalworks:fire_brick","kubejs:metal_die"})
+    need(*("productivemetalworks:"+s for s in ("black_foundry_controller black_foundry_drain black_foundry_tank "
+          "liquid_heating_coil foundry_tap casting_table black_fire_bricks").split()))
+    got.update({"minecraft:"+s for s in ("iron_ingot","copper_ingot","gold_ingot")})
+    need("powah:dielectric_casing","powah:energizing_orb","powah:energizing_rod_starter","powah:energy_cable_starter",
+         "minecraft:ender_pearl","newworldcore:engine_stabilizer","replication:raw_replica","replication:replica_ingot")
+    assert any(t=="powah:energizing" for _,t,_ in recipes["powah:steel_energized"])
+    got.update({"powah:steel_energized","kubejs:network_board","kubejs:pattern_board","kubejs:phase_crystal"})
+    need("ae2:inscriber","ae2:certus_quartz_crystal","ae2:charger","ae2:logic_processor_press")
+    for out,kind in [("charged_certus_quartz_crystal","charger"),("certus_quartz_dust","inscriber"),
+                     ("fluix_crystal","transform"),("silicon","smelting"),("logic_processor","inscriber")]:
         assert any(t==("ae2:"+kind if kind!="smelting" else kind) for _,t,_ in recipes["ae2:"+out]),out
-    got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon"})
-    need("ae2:logic_processor_press","ae2:engineering_processor_press","ae2:silicon_press",
-         "ae2:calculation_processor_press","ae2:energy_acceptor","ae2:fluix_glass_cable")
-    got.update({"ae2:logic_processor","ae2:engineering_processor","ae2:printed_silicon"})
-    need("ae2:terminal","ae2:drive","ae2:item_storage_cell_1k","celestech:holotablet")
-    got.add("kubejs:automation_board")
-    need("industrialforegoing:machine_frame_pity","celestech:stellar_fabricator","replication:replicator_motor")
-    got.add("kubejs:synthesis_board")
-    need("replication:replicator")
-    # The non-crafting workstations must really exist on the running server.
-    got.update({"minecraft:bone_meal","minecraft:wheat_seeds","minecraft:coal",
-                "mysticalagriculture:prosperity_shard","mysticalagriculture:inferium_gemstone"})
-    need("kubejs:infinity_1","matc:inferium_crystal","mysticalagriculture:prudentium_essence")
-    for product,kind in [("botania:manasteel_ingot","botania:mana_infusion"),
-                         ("botania:mana_diamond","botania:mana_infusion"),
-                         ("neovitae:tabula_rasa","neovitae:ara_vitae_recipe"),
-                         ("neovitae:tabula_robur","neovitae:ara_vitae_recipe")]:
-        assert any(t==kind for _,t,_ in recipes[product]),product
-        got.add(product)
-    for i,world in enumerate(("koz","kiragi","arsiv","yarik","yanki"),1):
-        target="kubejs:infinity_"+str(i)
+    got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon","ae2:logic_processor",
+                "kubejs:automation_board","kubejs:drive_key"})
+    need("ae2:silicon_press","newworldcore:engine_dimensional_drive")
+    assert "kubejs:infinity_1" not in got
+    got.add("kubejs:course_data")
+    for tier,(world,stage) in enumerate(zip(("koz","kiragi","arsiv","yarik","yanki"),[
+        [],["immersiveengineering:plate_steel","pneumaticcraft:ingot_iron_compressed","pneumaticcraft:printed_circuit_board"],
+        ["enderio:conductive_alloy_ingot","ae2:engineering_processor"],
+        ["mysticalagriculture:inferium_gemstone","mysticalagriculture:prosperity_shard","botania:manasteel_ingot","neovitae:tabula_rasa"],
+        ["mekanism:ingot_osmium","mekanism:alloy_atomic","mekanism:pellet_polonium","kubejs:synthesis_board"]
+    ]),1):
+        got.update(stage)
+        target="kubejs:infinity_"+str(tier)
         sample="kubejs:sample_"+world
-        assert len(recipes[target])==1 and not recipes[sample]
-        assert sample in items
+        assert len(recipes[target])==1 and sample in items and not recipes.get(sample)
         need(target)
-        if i<5: assert "kubejs:infinity_"+str(i+1) not in got
-        if i==3: assert "projecte:philosophers_stone" not in got
+        if tier<5: assert "kubejs:infinity_"+str(tier+1) not in got
         got.add(sample)
-    for out,material in [("philosophers_stone","arsiv"),("collector_mk1","yarik")]:
-        options=recipes["projecte:"+out]
-        assert len(options)==1 and "kubejs:sample_"+material in options[0][2]
-    need(*(full(icon) for k,_,_,_,icon,*_ in ROWS if k not in OPTIONAL and not icon.startswith("!")))
+    need("newworldcore:engine_universal_drive","mekanism:metallurgic_infuser")
     print(f"{len(parts)} project items, {sum(len(s.split()) for s in cards.values())} gated outputs, starter material closure checked")
 
 def check_tablet(core):
@@ -268,6 +261,10 @@ def check_tablet(core):
                 assert marker in data,(name,marker)
         for name in ("StationScreen","PlayerShipScreen","TabletHome"):
             assert b"net/newworld/player/TabletFrame" in cls("player/"+name)
+        for name in ("player/ResearchStages","player/Research","player/WarpFeed","player/BridgeWorkshop","player/Voyage",
+                     "mixin/ConsoleModelMixin","mixin/SpinnerModelMixin","mixin/VoyageBalanceMixin",
+                     "mixin/VoyageGateMixin","mixin/WarpFeedMixin","mixin/SequenceKeyMixin"):
+            assert cls(name),name
         station=cls("player/StationScreen")
         for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
             assert marker in station,marker

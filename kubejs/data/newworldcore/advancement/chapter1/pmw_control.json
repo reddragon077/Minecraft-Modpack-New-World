@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İkinci hayat"
+      "text": "Ergitme gözü"
     },
     "description": {
-      "text": "Yüksek fırını ateş tuğlalarıyla çevrele. Siyah kontrolcüyü üret. Yüksek fırın burada yalnızca tarif bileşeni."
+      "text": "Bakım parçalarından birini sekiz ateş tuğlasıyla çevrele. Bu sayede ilk kontrolcü için külçe gerekmez."
     },
     "icon": {
       "id": "productivemetalworks:black_foundry_controller"

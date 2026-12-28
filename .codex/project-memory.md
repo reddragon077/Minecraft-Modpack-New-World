@@ -1,8 +1,15 @@
 # New World project memory
 
-Last synchronized: 2026-12-28
+Last synchronized 2026-12-29
 
-## Current desktop state • Workshops • 28 December 2026
+## Current desktop state • İlk uçuş • 29 December 2026
+
+- [Voyage .85](conversations/2026-12-29_desktop_voyage.md) supersedes Workshops. Use only the two custom JARs identified by the current pack lock. No ProjectE family. JEI is the primary viewer including AStages. Keep EMI and its native plugins installed. Disable the KubeJS development web server for play profiles, keeping personal settings local.
+- Build on REDDRAGON07. The laptop is a separate test endpoint. Back up before syncing. Preserve existing placed interiors. Use the existing bridge-side room for research and the Powah room for PMW. Player-designed expansions are deferred until after the first landing.
+- The exterior travels with the player. The chart persists. Spend WE at departure, require the appropriate drive and use local navigation on either side. The first jump needs a functioning workshop and an upgraded engine. Keep ProjectE out. See [the first chapter](../docs/20_Chapter_1_Kurtarma.md).
+- Desktop test worlds used instrumentation and supplied late-flight prerequisites. Normal survival pacing, old-world copies, multi-hour performance and the earlier expanded acceptance tasks are still open.
+
+## Historical desktop state • Workshops • 28 December 2026
 
 - [Workshops .84](conversations/2026-12-28_desktop_industry.md) follows 76da50e. Desktop deployed. Leave laptop untouched until requested. JEI is primary, EMI stays installed. Avoid duplicate recipe imports and the second search index. Recheck JEI and EMI mixins against any upgrade.
 - 32 chapters, 213 tasks. The tour and original IDs persist. Add workshop steps through tools/chapter1/industry.py, pages.py and quests.py. Verify exact normalized FTB rewrites after exiting a test world.

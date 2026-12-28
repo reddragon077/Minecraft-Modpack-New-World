@@ -1,29 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Kapasite önce gelir"
+      "text": "Tanktaki madde"
     },
     "description": {
-      "text": "Madde tankını ağa ekle. Önce boş kapasiteyi kontrol et. Deneme için değersiz bir ham madde seç."
+      "text": "Kurulu tanklardan birini incele. Ayrıştırmadan sonra doluluk değişimini kontrol et. Kurulu bloğa sağ tıkla."
     },
     "icon": {
-      "id": "replication:matter_tank"
+      "id": "replication_tanks:metallic_tank_t1"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "replication:matter_tank"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/r_pipe"

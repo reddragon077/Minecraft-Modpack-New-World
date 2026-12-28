@@ -18,5 +18,6 @@
 		{ id: "1F3BBA4B69D5A02F", x: 3.5d, y: 0.0d, icon: { id: "minecraft:torch", count: 1 }, tasks: [ { type: "advancement", id: "1BE3ECA3BC5E4EE3", advancement: "newworldcore:chapter1/light" } ], dependencies: [ "18CA03A46B0378D8" ] }
 		{ id: "1D758D60A148ED8B", x: 3.5d, y: 1.75d, icon: { id: "minecraft:barrel", count: 1 }, tasks: [ { type: "advancement", id: "1E2F3FFEB3D3DDE9", advancement: "newworldcore:chapter1/stash" } ], dependencies: [ "18CA03A46B0378D8" ] }
 		{ id: "17880DB66CB27ED2", x: 5.25d, y: 0.0d, icon: { id: "minecraft:bundle", count: 1 }, tasks: [ { type: "advancement", id: "15BDCD3CD4E2B862", advancement: "newworldcore:chapter1/field_pack" } ], dependencies: [ "1BB18A2723BA9979", "1F3BBA4B69D5A02F", "1D758D60A148ED8B" ], shape: "diamond" }
+		{ id: "14936037F6234838", x: 7.0d, y: 0.0d, icon: { id: "mbtool:mbtool", count: 1 }, tasks: [ { type: "advancement", id: "135642F84BBAB30A", advancement: "newworldcore:chapter1/locker" } ], dependencies: [ "17880DB66CB27ED2" ] }
 	]
 }

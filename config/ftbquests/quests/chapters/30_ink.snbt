@@ -2,7 +2,7 @@
 	filename: "30_ink"
 	group: "1FECE563BFE9DA5E"
 	id: "1C198243912EADAF"
-	order_index: 26
+	order_index: 27
 	icon: { id: "irons_spellbooks:inscription_table", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

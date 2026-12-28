@@ -29,7 +29,7 @@ import net.newworld.core.WarpEnergySavedData;
 import net.puffish.skillsmod.api.SkillsAPI;
 import static net.newworld.player.ChapterOne.*;
 
-/** The ship stays at its real exterior. Survey transits use the owner's return beacon. */
+/** Survey exits always use the current physical exterior. */
 @EventBusSubscriber(modid="newworldcore")
 public final class Expedition {
     private Expedition() {}
@@ -89,7 +89,7 @@ public final class Expedition {
         }
         return base;
     }
-    private static BlockPos surface(ServerLevel w, BlockPos base,boolean pad) {
+    static BlockPos surface(ServerLevel w, BlockPos base,boolean pad) {
         // Avoid generating dozens of distant chunks on first entry into an ocean.
         for(int i=0;i<32;i++) {
             double r=i<16?i:Math.sqrt(i-15)*22;
@@ -180,8 +180,8 @@ public final class Expedition {
             ChapterOne.bindBridge(p.serverLevel(),ship.getId(),true);
             // Recover one calibration charge from the failed jump. Never on reload or existing ships.
             var reserve=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
-            reserve.addEnergy(ship.getId(),500,500);
-            say(p,"Kaza kondansatöründe 500 WE kaldı. ARS ve Köz için Warp matrisini besle.");
+            reserve.addEnergy(ship.getId(),300,300);
+            say(p,"Kaza kondansatöründe 300 WE kaldı. Fazlası için araştırma konsoluna Ender incisi yükle.");
         }
         activate(t);
         award(p,"aboard");
@@ -259,7 +259,9 @@ public final class Expedition {
         if (p.tickCount%20!=0 || !"crew".equals(t.getString("mode"))) return;
         boolean home=aboard(p);
         if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
+        Research.tick(p,home);
         if (home) {
+            Voyage.arrival(p);
             BridgeTraining.tick(p);
             issueTablet(p,t);
             if (done(p,"grid") && !done(p,"horizon")) {
@@ -327,14 +329,10 @@ public final class Expedition {
             var r=ROUTES.get(i);
             if (!id.equals("kubejs:infinity_"+(i+1))) continue;
             if (open(p,r)) return r.name+" zaten açık.";
-            String gate=List.of("grid","network","map","synthesis","complete").get(i);
-            if (!done(p,gate)) return "Eksik araştırma • "+List.of("Güç devresi","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal").get(i)+" • /nw1";
+            String gate=List.of("jump_calc","network","map","synthesis","complete").get(i);
+            if (!done(p,gate)) return "Eksik araştırma • "+List.of("Sıçrama hesabı","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal").get(i)+" • /nw1";
             if (i>0 && !done(p,"sample_"+ROUTES.get(i-1).key())) return "Önce "+ROUTES.get(i-1).name+" sahasında numune al.";
-            int cost=i==4?2500:500;
-            var level=p.serverLevel();
-            if (WarpEnergySystem.getEnergy(level)<cost) return "Kalibrasyon için "+cost+" WE gerekiyor. Alt katta Warp odasını kontrol et.";
             if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Çip korunuyor.";
-            if (WarpEnergySystem.consume(level,cost)!=cost) return "Warp deposu hazır değil.";
             chip.shrink(1);
             award(p,"route_"+r.key());
             return r.name+" • Hesaplama kaydedildi. Gemi paneli → Sefer → "+r.name;
@@ -346,22 +344,18 @@ public final class Expedition {
         if (!aboard(p) || ship==null) return "İniş için kendi gemine dön.";
         if (BridgeTraining.locked(p)) return "Gemi Tanıtımı sürüyor. N → Sefer ile sıradaki istasyona bak.";
         if (state(p).getInt("air")<60) return "En az 1 dakika yaşam desteği dolsun.";
-        if (r!=null && !open(p,r)) return "Seyir arşivinde bu rotayı aç.";
-        ServerLevel w=r==null?ship.getExteriorWorld():p.server.getLevel(r.world());
-        if (w==null || w==p.serverLevel()) return "Hedef çevrimdışı.";
-        if (r==null && ROUTES.stream().anyMatch(v->v.world().equals(w.dimension())&&!open(p,v))) return "Bu dış kapı için rota henüz açılmadı.";
-        BlockPos base=r==null?ship.getCurrentExteriorPosition():p.server.overworld().getSharedSpawnPos();
-        // Give each expedition its own geographic origin, retained on further visits.
-        if (r!=null) {
-            var data=state(p);
-            int index=ROUTES.indexOf(r);
-            if (data.contains("site_"+r.key())) base=BlockPos.of(data.getLong("site_"+r.key())).offset(-2,0,-2);
-            else base=dryOrigin(w,base.offset(384*index,0,-256*index));
-            if (!w.getWorldBorder().isWithinBounds(base)) base=p.server.overworld().getSharedSpawnPos();
-        }
+        if(!ship.getSystem(net.drgmes.dwm.common.tardis.systems.TardisSystemMaterialization.class).isMaterialized()
+            || ship.getSystem(net.drgmes.dwm.common.tardis.systems.TardisSystemFlight.class).inProgress()
+            || ship.getSystem(net.drgmes.dwm.common.tardis.systems.TardisSystemMaterialization.class).inProgress())
+            return "İniş tamamlanana kadar bekle.";
+        ServerLevel w=ship.getExteriorWorld();
+        if(w==null || w==p.serverLevel())return "Hedef çevrimdışı.";
+        for(Route v:ROUTES)if(v.world().equals(w.dimension()))r=v;
+        if(r!=null && !open(p,r))return "Bu dış kapı için rota henüz açılmadı.";
+        BlockPos base=ship.getCurrentExteriorPosition();
         if (base==null) return "İniş sinyali alınamadı.";
-        BlockPos at=r==null?base.relative(ship.getCurrentExteriorFacing(),2):null;
-        if (r==null && !safe(w,at)) at=base.relative(ship.getCurrentExteriorFacing());
+        BlockPos at=base.relative(ship.getCurrentExteriorFacing(),2);
+        if (!safe(w,at)) at=base.relative(ship.getCurrentExteriorFacing());
         if (at==null || !safe(w,at)) at=surface(w,base.offset(2,0,2),false);
         if (at==null) return "Bu konumda güvenli iniş yüzeyi yok.";
         if (!move(p,w,at,0)) return "Geçiş engellendi. Araçtan in, kapıyı kontrol et.";
@@ -374,8 +368,10 @@ public final class Expedition {
     private static int radius(ServerPlayer p) {return learned(p,"field")?48:96;}
     private static String sample(ServerPlayer p,Route r) {
         var t=state(p);
-        if (!open(p,r) || !t.contains("site_"+r.key())) return "Önce gemiden /sefer "+r.key()+" ile in.";
-        var site=BlockPos.of(t.getLong("site_"+r.key()));
+        if (!open(p,r)) return "Önce gemiden /sefer "+r.key()+" ile in.";
+        var ship=owner(p);
+        if(ship==null || ship.getExteriorWorld()!=p.serverLevel())return "Gemiyi bu gezegene getir.";
+        var site=ship.getCurrentExteriorPosition();
         int distance=(int)Math.hypot(p.getX()-site.getX(),p.getZ()-site.getZ());
         if (distance<radius(p)) return "İnişten uzaklık "+distance+" / "+radius(p)+" blok. Ana elde "+r.label+".";
         if (!p.getMainHandItem().is(item(r.material))) return "Ana eline "+r.label+" al.";
@@ -423,6 +419,7 @@ public final class Expedition {
         say(p,"Yaşam desteği "+clock(t.getInt("air"))+" / "+clock(capacity(p))+" • "+(home?"Köprüde dolar. Dışarıda süre bitince geri çekilirsin.":"Süre dolunca otomatik dönüş."));
         if (home && BridgeTraining.locked(p)) say(p,"Önce Gemi Tanıtımı • N → Sefer");
         else option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
+        if(home)option(p,"dunya","Overworld’e uç");
         option(p,"beceri","Mürettebat becerileri");
         for (Route r:ROUTES) {
             if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
@@ -446,6 +443,7 @@ public final class Expedition {
         switch (cmd) {
             case "tur": return BridgeTraining.replay(p);
             case "inis": return land(p,null);
+            case "dunya": return Voyage.jump(p,null);
             case "don": recall(p,t);return "";
             default:
                 for(String page:SkillJournal.PAGES)if(cmd.equals("beceri"+page) || (cmd.equals("beceri") && page.equals("sefer"))){
@@ -456,7 +454,7 @@ public final class Expedition {
                     return "";
                 }
                 for (Route r:ROUTES) {
-                    if (cmd.equals(r.key())) return land(p,r);
+                    if (cmd.equals(r.key())) return Voyage.jump(p,r);
                     if (cmd.equals("numune") && p.serverLevel().dimension().equals(r.world())) return sample(p,r);
                 }
                 return "Saha kayıtları için /sefer";
@@ -465,7 +463,7 @@ public final class Expedition {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
-        List<String> options=new ArrayList<>(List.of("basla","don","inis","tur","beceri","numune","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
+        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","beceri","numune","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
         for(String page:SkillJournal.PAGES) options.add("beceri"+page);
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{

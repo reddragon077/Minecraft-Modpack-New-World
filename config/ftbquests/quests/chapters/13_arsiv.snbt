@@ -2,7 +2,7 @@
 	filename: "13_arsiv"
 	group: "19281333FF027F7E"
 	id: "1426CCAD723D18A6"
-	order_index: 8
+	order_index: 9
 	icon: { id: "kubejs:infinity_3", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,8 +11,9 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "10C82E3F2774865D", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_3", count: 1 }, tasks: [ { type: "advancement", id: "1FB881EED9C691E2", advancement: "newworldcore:chapter1/alloy_arsiv" } ], dependencies: [ "18F793BDB400F064", "10B6E41500B2024F", "14E4D60E54C6B49F" ] }
+		{ id: "10C82E3F2774865D", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_3", count: 1 }, tasks: [ { type: "advancement", id: "1FB881EED9C691E2", advancement: "newworldcore:chapter1/alloy_arsiv" } ], dependencies: [ "18F793BDB400F064", "1F68B1664FFF696C", "17F1040B8FDFAE86" ] }
 		{ id: "12D2CB268D4EF7BE", x: 0.0d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "10AB53D7094A08B8", advancement: "newworldcore:chapter1/route_arsiv" } ], dependencies: [ "10C82E3F2774865D", "12FDE0BABE81277A" ], shape: "diamond", rewards: [ { type: "item", id: "15CC1DFA843A8F16", item: { id: "minecraft:bread", count: 3 } } ] }
-		{ id: "1B92627B56848AF4", x: 1.75d, y: 0.0d, icon: { id: "kubejs:sample_arsiv", count: 1 }, tasks: [ { type: "advancement", id: "17D6CDDC1F6A0483", advancement: "newworldcore:chapter1/sample_arsiv" } ], dependencies: [ "12D2CB268D4EF7BE" ], shape: "diamond", rewards: [ { type: "item", id: "12B07EB7DE9FF227", item: { id: "minecraft:torch", count: 8 } } ] }
+		{ id: "1C14C57AC37B185C", x: 1.75d, y: 0.0d, icon: { id: "newworldcore:engine_room_controller", count: 1 }, tasks: [ { type: "advancement", id: "199FF9F35D6D7245", advancement: "newworldcore:chapter1/arrived_arsiv" } ], dependencies: [ "12D2CB268D4EF7BE" ], shape: "diamond" }
+		{ id: "1B92627B56848AF4", x: 3.5d, y: 0.0d, icon: { id: "kubejs:sample_arsiv", count: 1 }, tasks: [ { type: "advancement", id: "17D6CDDC1F6A0483", advancement: "newworldcore:chapter1/sample_arsiv" } ], dependencies: [ "1C14C57AC37B185C" ], shape: "diamond", rewards: [ { type: "item", id: "12B07EB7DE9FF227", item: { id: "minecraft:torch", count: 8 } } ] }
 	]
 }

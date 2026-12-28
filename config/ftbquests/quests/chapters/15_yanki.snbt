@@ -2,7 +2,7 @@
 	filename: "15_yanki"
 	group: "19281333FF027F7E"
 	id: "16F18CFC696E1E34"
-	order_index: 10
+	order_index: 11
 	icon: { id: "kubejs:infinity_5", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,8 +11,9 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "13B7B766E5CE08C3", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_5", count: 1 }, tasks: [ { type: "advancement", id: "11B4F428E6F1D3FC", advancement: "newworldcore:chapter1/alloy_yanki" } ], dependencies: [ "184D373D993223EF", "1BB37F0C1352BDB5" ] }
+		{ id: "13B7B766E5CE08C3", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_5", count: 1 }, tasks: [ { type: "advancement", id: "11B4F428E6F1D3FC", advancement: "newworldcore:chapter1/alloy_yanki" } ], dependencies: [ "184D373D993223EF", "1BB37F0C1352BDB5", "1E648FDC1262528D", "1971CC2A37DE6298" ] }
 		{ id: "1DA087EAC510E760", x: 0.0d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "11A8F243B8410241", advancement: "newworldcore:chapter1/route_yanki" } ], dependencies: [ "13B7B766E5CE08C3", "1E648FDC1262528D" ], shape: "diamond", rewards: [ { type: "item", id: "1B8088B47D302789", item: { id: "minecraft:bread", count: 3 } } ] }
-		{ id: "1D0800634924A084", x: 1.75d, y: 0.0d, icon: { id: "kubejs:sample_yanki", count: 1 }, tasks: [ { type: "advancement", id: "1B44C6801366FDB6", advancement: "newworldcore:chapter1/sample_yanki" } ], dependencies: [ "1DA087EAC510E760" ], shape: "diamond", rewards: [ { type: "item", id: "15962D46A703A1DD", item: { id: "minecraft:golden_apple", count: 1 } } ] }
+		{ id: "18587CE2021D14B7", x: 1.75d, y: 0.0d, icon: { id: "newworldcore:engine_room_controller", count: 1 }, tasks: [ { type: "advancement", id: "10B992ECC3F3FE52", advancement: "newworldcore:chapter1/arrived_yanki" } ], dependencies: [ "1DA087EAC510E760" ], shape: "diamond" }
+		{ id: "1D0800634924A084", x: 3.5d, y: 0.0d, icon: { id: "kubejs:sample_yanki", count: 1 }, tasks: [ { type: "advancement", id: "1B44C6801366FDB6", advancement: "newworldcore:chapter1/sample_yanki" } ], dependencies: [ "18587CE2021D14B7" ], shape: "diamond", rewards: [ { type: "item", id: "15962D46A703A1DD", item: { id: "minecraft:golden_apple", count: 1 } } ] }
 	]
 }

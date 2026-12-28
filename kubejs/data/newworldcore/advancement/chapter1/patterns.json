@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Araştırma IV • Örüntü"
+      "text": "Maddeyi tanı"
     },
     "description": {
-      "text": "Laboratuvarda kızıltaş kullan. Dört tanımlama kartı 3.000 FE tutar. İlk örüntü için ham demir veya bakır ayır."
+      "text": "Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla."
     },
     "icon": {
       "id": "kubejs:pattern_board"

@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İlk baskı"
+      "text": "Baskı makinesi"
     },
     "description": {
-      "text": "ME kartı, Infused Alloy ve pistonlarla Inscriber yap. Dört baskı kalıbını göktaşından bulabilir veya ME kartı, demir ve ilgili malzemeyle üretebilirsin. Certus tozunu eriterek silikon elde et."
+      "text": "ME kartı, piston, bakır, demir ve enerjili çelikle Inscriber yap. Baskı kalıpları için göktaşı ara veya ME kartı kullan."
     },
     "icon": {
       "id": "ae2:inscriber"

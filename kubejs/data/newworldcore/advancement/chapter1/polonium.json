@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci evren"
+    },
+    "description": {
+      "text": "Mekanism yakıt zincirini kur. Radyoaktif atığı güvenli şekilde işleyerek polonyum peleti üret. Sürücü ve çip için ayrı stok tut."
+    },
+    "icon": {
+      "id": "mekanism:pellet_polonium"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:pellet_polonium"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_yarik"
+}

@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Basınç testi"
+      "text": "İlk kayıt"
     },
     "description": {
-      "text": "Demir kapıyı düğmeyle aç. Kapı kapanınca panelde Bağlı ışığını ara. Bölmeyi elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı."
+      "text": "Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur."
     },
     "icon": {
       "id": "kubejs:research_console"

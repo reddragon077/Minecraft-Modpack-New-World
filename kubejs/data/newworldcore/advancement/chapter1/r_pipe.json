@@ -1,33 +1,23 @@
 {
   "display": {
     "title": {
-      "text": "İkinci şebeke"
+      "text": "Boruyu izle"
     },
     "description": {
-      "text": "Bir madde borusu üret. FE kablosu ve madde borusu için iki ayrı yüz bırak. Tanımlama odasıyla depoya ortak bir hat çek."
+      "text": "Alt kattaki Chip Storage yanındaki madde borusunu kontrol et. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "replication:matter_network_pipe"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "replication:matter_network_pipe",
-            "count": {
-              "min": 2
-            }
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/replica"
+  "parent": "newworldcore:chapter1/r_terminal"
 }

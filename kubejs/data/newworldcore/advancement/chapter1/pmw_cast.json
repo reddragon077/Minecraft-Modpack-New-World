@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İlk negatif"
+      "text": "Kaza öncesinden"
     },
     "description": {
-      "text": "Boş masaya bir külçe koy. Haznede dört çelik külçesini erit. Sıvı 360 mB olunca musluğu aç. Soğuma bitince şablon külçe tüketilir. Kalıbı eline alıp tekrar masaya yerleştir."
+      "text": "Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin."
     },
     "icon": {
       "id": "productivemetalworks:ingot_cast"

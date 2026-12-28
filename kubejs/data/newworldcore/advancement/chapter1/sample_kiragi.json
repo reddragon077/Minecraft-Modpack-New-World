@@ -4,7 +4,7 @@
       "text": "Kırağı • Saha kaydı"
     },
     "description": {
-      "text": "Kar topu al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan."
+      "text": "Kar topu al. Gemiden en az 96 blok uzaklaşıp açık havada yere bas. Malzemeyi ana elinde tut. N → Sefer → Numune al. Gemiye dön ile içeri geç. Yeni çip ve araştırmalar için tekrar örnek toplayabilirsin."
     },
     "icon": {
       "id": "kubejs:sample_kiragi"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/route_kiragi"
+  "parent": "newworldcore:chapter1/arrived_kiragi"
 }

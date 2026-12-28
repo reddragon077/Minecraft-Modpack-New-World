@@ -1,30 +1,23 @@
 {
   "display": {
     "title": {
-      "text": "Bellek rafı"
+      "text": "Hücreyi bul"
     },
     "description": {
-      "text": "Elmasla Engineering Processor bas. ME Drive üret. Energy Acceptor, Fluix Glass Cable ve terminali bağla. Küçük ağı sekiz kanal içinde tut."
+      "text": "X 13 Y 125 Z 1 konumundaki sürücüyü aç. Takılı hücreyi ve doluluk ışığını incele. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "ae2:drive"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "ae2:drive"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/logic"
+  "parent": "newworldcore:chapter1/ae_wire"
 }

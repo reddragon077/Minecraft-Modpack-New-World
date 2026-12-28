@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Gezegensel itki"
+    },
+    "description": {
+      "text": "Warp merceğini laboratuvara koy. 20 dakika ve 2 milyon FE. Depo küçükse reaktörü çalışır bırak."
+    },
+    "icon": {
+      "id": "kubejs:drive_key"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/stability"
+}

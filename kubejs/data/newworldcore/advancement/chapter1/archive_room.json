@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Mavi oda"
+      "text": "Seyir arşivi"
     },
     "description": {
-      "text": "Çalışan reaktörü doğrula. ARS → Kurtarma → Seyir arşivi için 9.000 FE, 25 WE, 8 demir, 6 bakır ve 4 kızıltaş ayır. Mavi paneli aç."
+      "text": "Depodaki seyir arşivini araştırma masasının yanına yerleştir. Kayıtlar sekmesinden Tarama ile yerinde incelediğin bir yapıyı seç."
     },
     "icon": {
       "id": "kubejs:archive_console"

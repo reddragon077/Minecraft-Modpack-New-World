@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Yarık • Gemiyi indir"
+    },
+    "description": {
+      "text": "El frenini bırak. N → Sefer → Yarık ile motoru çalıştır. İniş tamamlanınca yerel rota seçebilir veya Dış kapıdan in ile yüzeye geçebilirsin. Dönüş uçuşu için de enerji ayır."
+    },
+    "icon": {
+      "id": "newworldcore:engine_room_controller"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/route_yarik"
+}

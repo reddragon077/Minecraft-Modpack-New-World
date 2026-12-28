@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Boş bellek"
+      "text": "İlk bellek"
     },
     "description": {
-      "text": "Memory Chip üret. Chip Storage'ı köprüde Mining Module yakınında kur. ARS odaları uzakta olduğundan madenci oradaki bellekleri okuyamaz."
+      "text": "Bakım fıçısındaki tek boş Memory Chip’i al. İlk tarama için kullan."
     },
     "icon": {
       "id": "replication:memory_chip"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/replica"
+  "parent": "newworldcore:chapter1/patterns"
 }

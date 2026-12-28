@@ -17,35 +17,25 @@ import net.newworld.core.WarpEnergySystem;
 /** One price source for ARS previews and server-side purchases. */
 public final class ShipConstruction {
     private ShipConstruction() {}
-    private record Plan(String research, String label, int fe, int we, int iron, int copper, int dust) {
+    private record Plan(String research, String label, int fe, int we, int steel, int copper, int dust) {
         String quote() {
-            return "Araştırma • "+label+"\n"+fe+" FE  /  "+we+" WE\n"+iron+" demir, "+copper+" bakır külçesi, "+dust+" kızıltaş";
+            return "İniş • "+label+"\n"+fe+" FE  /  "+we+" WE\n"+steel+" enerjili çelik, "+copper+" bakır, "+dust+" kızıltaş";
         }
         boolean ready(ServerPlayer p) {
-            if (research.equals("survey")) return surveyed(p);
-            if (!ChapterOne.done(p,"grid")) return false;
-            return research.equals("grid") || (ChapterOne.done(p,"power") && ChapterOne.done(p,research));
+            return ChapterOne.done(p,"automation") && ChapterOne.done(p,research);
         }
     }
     static boolean surveyed(ServerPlayer p) {
         return ChapterOne.done(p,"lab") || ChapterOne.done(p,"grid") ||
-                (ChapterOne.done(p,"horizon") && ChapterOne.done(p,"scope")
-                && ChapterOne.done(p,"link") && ChapterOne.done(p,"glass"));
+                (ChapterOne.done(p,"horizon") && ChapterOne.done(p,"power") && ChapterOne.done(p,"glass"));
     }
-
-    private static final Plan LINK=new Plan("survey","Saha ölçümü",1250,5,2,1,1);
-    private static final Map<String,Plan> STATIONS=Map.of(
-            "rooms_new_world_recovery_laboratory", new Plan("survey","Saha ölçümü",5000,15,6,4,2),
-            "rooms_new_world_recovery_archive", new Plan("power","Güç devresi ve çalışan reaktör",9000,25,8,6,4),
-            "rooms_new_world_recovery_foundry", new Plan("metals","Metal ve çalışan reaktör",15000,40,12,8,6));
-
     private static Plan plan(String name) {
-        if (STATIONS.containsKey(name)) return STATIONS.get(name);
-        if (name.startsWith("hallways_") || name.startsWith("stairwells_")) return LINK;
-        int n=name.endsWith("_huge")?6:name.endsWith("_x_large")?5:name.endsWith("_large")?4:
-                name.endsWith("_medium")?3:name.endsWith("_small")?2:1;
-        return new Plan(n>3?"metals":"grid",n>3?"Metal ve çalışan reaktör":"Güç devresi",
-                4000*n,10*n,4*n,2*n,n);
+        if(name.startsWith("hallways_") || name.startsWith("stairwells_"))
+            return new Plan("arrived_koz","Köz",100000,25,16,8,4);
+        if(name.endsWith("_huge") || name.endsWith("_x_large"))return new Plan("arrived_yarik","Yarık",100000000,5000,256,128,64);
+        if(name.endsWith("_large"))return new Plan("arrived_arsiv","Arşiv",25000000,1500,192,96,48);
+        if(name.endsWith("_medium"))return new Plan("arrived_kiragi","Kırağı",5000000,500,128,64,32);
+        return new Plan("arrived_koz","Köz",1000000,150,64,32,16);
     }
     public static String quote(String name) { return plan(name).quote(); }
     private static boolean stock(ServerPlayer p, Item item, int count, boolean take) {
@@ -71,13 +61,15 @@ public final class ShipConstruction {
                 || !p.canInteractWithBlock(pos,1.0) || !p.level().hasChunkAt(pos)
                 || !p.getUUID().equals(m.getOwner()) || Expedition.owner(p)!=m) return false;
         if (p.isCreative()) return structure.place(p,m,pos);
+        if(structure.name.startsWith("rooms_new_world_recovery_"))return deny(p,"Bu istasyon mevcut güverteye kurulur.");
+        Item steel=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("powah:steel_energized"));
         Plan cost=plan(structure.name);
         if (!cost.ready(p))
-            return deny(p,"Kilitli • "+cost.label+(cost.research.equals("survey")?" için ufuk, dürbün, gemi bağlantısı ve cam gerekir.":"."));
+            return deny(p,"Elektronik araştırması ve "+cost.label+" gezegenine iniş gerekli.");
         var level=p.serverLevel();
         String id=m.getId();
         long reserve=ShipRoomRegistry.feEmergencyReserve(id);
-        if (!stock(p,Items.IRON_INGOT,cost.iron,false) || !stock(p,Items.COPPER_INGOT,cost.copper,false)
+        if (!stock(p,steel,cost.steel,false) || !stock(p,Items.COPPER_INGOT,cost.copper,false)
                 || !stock(p,Items.REDSTONE,cost.dust,false)) return deny(p,"Envanterde malzeme eksik. "+cost.quote());
         if (WarpEnergySystem.getEnergy(level)<cost.we || LongFEEnergySystem.consume(level,id,cost.fe,reserve,true)!=cost.fe)
             return deny(p,"Acil rezervin üstünde enerji gerekiyor. "+cost.quote());
@@ -89,7 +81,7 @@ public final class ShipConstruction {
             if (paid!=cost.fe || (warp=WarpEnergySystem.consume(level,cost.we))!=cost.we) return false;
             placed=structure.place(p,m,pos);
             if (!placed) return false;
-            stock(p,Items.IRON_INGOT,cost.iron,true);
+            stock(p,steel,cost.steel,true);
             stock(p,Items.COPPER_INGOT,cost.copper,true);
             stock(p,Items.REDSTONE,cost.dust,true);
             p.getInventory().setChanged();

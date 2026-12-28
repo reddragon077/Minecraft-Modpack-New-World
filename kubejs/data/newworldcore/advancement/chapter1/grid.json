@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Araştırma I • Güç"
+      "text": "İlk devre"
     },
     "description": {
-      "text": "Girdi’ye bakır külçesi koy, Baskı yap’a bas. Kartları al. FE için alttaki Powah reaktörüne in. WE için Warp matrisini çalıştır. Laboratuvarda bir kızıltaş bloğu ve matrisin gösterdiği FE tutarıyla yedek 10 WE basabilirsin."
+      "text": "Odun kömürünü laboratuvarda işle. 2 dakika ve 25.000 FE. Sonuç çantana gelir. Sonraki baskılar anlıktır."
     },
     "icon": {
       "id": "kubejs:grid_board"

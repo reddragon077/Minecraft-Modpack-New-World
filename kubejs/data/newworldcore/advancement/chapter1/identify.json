@@ -1,29 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Adını öğren"
+      "text": "İlk örüntü"
     },
     "description": {
-      "text": "Identification Chamber üret. FE sağla. Çip deposuna bağla. Ham demir veya bakır örneğini tarat. Gerekirse aynı maddeden ekle. Örüntüyü ağda görmeden kazıma başlama."
+      "text": "X −13 Y 125 Z −1 konumundaki tanımlama odasını aç. Ham demir veya bakırı örüntü tamamlanana kadar okut. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "replication:identification_chamber"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "replication:identification_chamber"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/store"

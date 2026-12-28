@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.85.0 • 29 Aralık 2026 • İlk uçuş
+
+- Köprüde tek seferlik bakım fıçısı, iki araştırma sekmesi, çalışan reaktör ve gemideki hazır ME ile Replication cihazlarını tanıtan görevler. Toplam 32 sayfa ve 222 görev.
+- Külçe veren fırın ve yüksek fırın tarifleri kapalı. Multi Builder Tool ile yedi parçalı PMW kurulumu ve iki yükseltme. İlk genişletme Köz’e varış ve Elektronik araştırması gerektirir.
+- Çip rotayı kaydeder. Hareketi motor yapar. Yerel seyahat, gezegensel uçuşlar ve evrenler arası geçişte Warp deposu kullanılır.
+- ProjectE, ProjectExtended, Project Expansion ve AppliedE çıkarıldı. Eski dünyanı yedekle. OmniSequence Transfinite ileri aşamaya bağlı.
+- AStages doğrudan JEI ile çalışır. KubeJS yerel web sunucusu dağıtımda kapalı. Köprüde iki hareketli modelin geometrisi yeniden kullanılır.
+
 ## 0.5.84.0 • Atölyeler • 28 Aralık 2026
 
 - Ana tarif görünümü JEI oldu. EMI eklentileri yüklü kalıyor. EMI kapalıyken ikinci arama dizini hazırlanmaz.

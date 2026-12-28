@@ -1,30 +1,23 @@
 {
   "display": {
     "title": {
-      "text": "Enerji sınırı"
+      "text": "ME beslemesini denetle"
     },
     "description": {
-      "text": "Enerji kabul birimi üret. Bir yüzünü FE kaynağına, diğerini ME hattına ayır. Gemi turunda gördüğün hattı örnek al."
+      "text": "X 13 Y 125 Z 0 konumundaki enerji kabulcüsünü kontrol et. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "ae2:energy_acceptor"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "ae2:energy_acceptor"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/press"
+  "parent": "newworldcore:chapter1/network"
 }

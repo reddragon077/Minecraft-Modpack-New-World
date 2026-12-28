@@ -4,7 +4,7 @@
       "text": "Nabız kaydı"
     },
     "description": {
-      "text": "Neo Vitae Ara Vitae sunağını kur. Kılavuzdan Essentia Vitae toplamayı öğren. Kırık derin kayrağı erit. Normal Deepslate bloğunu sunakta 1.000 EV ile işle. Arşiv çipi, Felsefe Taşı ve Tabula Robur için toplam beş levha ayır."
+      "text": "Neo Vitae Ara Vitae sunağını kur. Kılavuzdan Essentia Vitae toplamayı öğren. Kırık derin kayrağı erit. Normal Deepslate bloğunu sunakta 1.000 EV ile işle. Yarık çipi ve Tabula Robur için levha ayır."
     },
     "icon": {
       "id": "neovitae:tabula_rasa"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/sample_kiragi"
+  "parent": "newworldcore:chapter1/sample_arsiv"
 }

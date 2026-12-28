@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Sönen işaret"
+      "text": "Kızıltaş"
     },
     "description": {
-      "text": "Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır."
+      "text": "Kazmanı güç devresiyle geliştir. Kızıltaşı örüntü ve elektronik için sakla."
     },
     "icon": {
       "id": "minecraft:redstone"

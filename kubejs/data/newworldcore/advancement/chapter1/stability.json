@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dalgalanmayı bastır"
+    },
+    "description": {
+      "text": "Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle."
+    },
+    "icon": {
+      "id": "kubejs:warp_lens"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

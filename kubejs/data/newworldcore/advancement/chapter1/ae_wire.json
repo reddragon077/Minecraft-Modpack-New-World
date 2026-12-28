@@ -1,32 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Mor hat"
+      "text": "ME hattını izle"
     },
     "description": {
-      "text": "Fluix cam kablosu hazırla. Enerji kabul birimini sürücüye bağlayacak kadar üret. Ağın açık renkli ışığı bağlantıyı gösterir."
+      "text": "Kabulcünün hemen yanındaki hazır ME kablosunu incele. Kurulu bloğa sağ tıkla."
     },
     "icon": {
       "id": "ae2:fluix_glass_cable"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "ae2:fluix_glass_cable",
-            "count": {
-              "min": 2
-            }
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/ae_feed"

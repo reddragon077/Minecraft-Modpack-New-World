@@ -4,7 +4,7 @@
       "text": "Modüler çekirdek"
     },
     "description": {
-      "text": "Tahta, bakır ve güç devresiyle Oritech Machine Core 1 üret. İkinci kademe bakır veya demirle yükselir."
+      "text": "Kırağı numunesini, tahta ve bakırı bir güç devresine bağla."
     },
     "icon": {
       "id": "oritech:machine_core_1"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/grid"
+  "parent": "newworldcore:chapter1/sample_kiragi"
 }

@@ -140,7 +140,7 @@ try {
     if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
     # Verify the equipment, tablet, recipe viewer and portal APIs used by this build.
-    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','productivemetalworks-*.jar')) {
+    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar')) {
         $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })
         if ($pin.Count -ne 1) { throw "Ambiguous interface pin $pattern" }
         $file = Join-Path (Split-Path $SkillsJar -Parent) $pin[0].fileName

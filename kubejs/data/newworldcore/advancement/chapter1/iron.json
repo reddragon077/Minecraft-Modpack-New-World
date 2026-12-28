@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Sinyalin kaynağı"
+      "text": "Demir dökümü"
     },
     "description": {
-      "text": "Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla."
+      "text": "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez."
     },
     "icon": {
       "id": "minecraft:iron_ingot"
@@ -26,5 +26,5 @@
       }
     }
   },
-  "parent": "newworldcore:chapter1/horizon"
+  "parent": "newworldcore:chapter1/casting"
 }

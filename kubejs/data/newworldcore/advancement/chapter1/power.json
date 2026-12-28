@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Sessiz makine güvertesi"
+      "text": "Karanlıktan çıkış"
     },
     "description": {
-      "text": "Alt katta 7 / 110 / −27 konumundaki hazır Powah Starter reaktörüne uraninit koy. Kömür, kızıltaş ve su verimi destekler. Üretimi aç ve yanında bekle. Görev aktif üretimi okur. Sonraki yük için ham uraniniti erit."
+      "text": "Alt katta X 7 Y 110 Z −27 konumundaki mevcut Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et."
     },
     "icon": {
       "id": "powah:reactor_starter"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/grid"
+  "parent": "newworldcore:chapter1/locker"
 }

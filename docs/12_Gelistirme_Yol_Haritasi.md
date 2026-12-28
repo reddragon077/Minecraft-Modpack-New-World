@@ -1,6 +1,15 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 28 Aralık 2026
+Son kayıt 29 Aralık 2026
+
+## İlk uçuş • 29 Aralık • .85
+
+- [x] [Süreli araştırma ve rota güncellemesi](../.codex/conversations/2026-12-29_desktop_voyage.md). 32 görev sayfası, 222 görev ve 558 benzersiz kimlik. Güç araştırması 120 saniye sonra Powah küresini açtı. İlk çip ile Mekanism kilitli kaldı.
+- [x] Ayrı hayatta kalma dünyasında PMW yedi parçayla kuruldu. Algılanan hacim 1 → 2 → 3. Denetlenen tariflerde fırın ve yüksek fırından külçe çıkmadı. ProjectE ailesi çıkarıldı. Üç ek oda kaydı kaldırıldı.
+- [x] Test donanımı ve rota izinleriyle Köz, Kırağı, Arşiv, Yarık ve Yankı’ya gerçek gemi uçuşu. Köz’de yerel hareket, numune, gemiye dönüş ve Yankı’dan Overworld’e dönüş doğrulandı.
+- [~] Oyuncu testi gerekli. Yeni kayıtta hazır cihazları kullan, yerel rota seç, ilk çipi kaynak toplayarak yap, FE ve katalizörlerle depoyu doldur ve Köz’e uç. ARS ücretlerini, geri dönüşü ve uzun süreli bellek kullanımını izle. Önceki çok oyunculu ve izin testleri açık kalır.
+
+[Başlangıç rehberi](20_Chapter_1_Kurtarma.md) • [Döküm](08_Production_Chamber.md) • [Uçuş ve enerji](11_Warp.md)
 
 ## Oyuncu geri bildirimi • 28 Aralık
 
@@ -39,7 +48,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.84.0-alpha-industry` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Güncel masaüstü sürümü NewWorldCore `0.5.85.0-alpha-voyage` ve Doctor `5.8.21-Voyage`. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 

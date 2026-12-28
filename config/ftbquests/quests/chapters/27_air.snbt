@@ -2,7 +2,7 @@
 	filename: "27_air"
 	group: "1BFE9E55342B4BB7"
 	id: "1A98439E19945FE2"
-	order_index: 20
+	order_index: 21
 	icon: { id: "pneumaticcraft:air_compressor", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,10 +11,11 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "12FB32AE425C6939", x: -1.75d, y: 0.0d, icon: { id: "pneumaticcraft:air_compressor", count: 1 }, tasks: [ { type: "advancement", id: "1593475884F5B383", advancement: "newworldcore:chapter1/air" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1E926113EE0F2D4D", item: { id: "minecraft:glass", count: 4 } } ] }
-		{ id: "160B4A487627EB0F", x: 0.0d, y: -0.875d, icon: { id: "pneumaticcraft:pressure_chamber_wall", count: 1 }, tasks: [ { type: "advancement", id: "1A544C4D5AB460CE", advancement: "newworldcore:chapter1/pressure_wall" } ], dependencies: [ "12FB32AE425C6939" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "12FB32AE425C6939", x: -1.75d, y: 0.0d, icon: { id: "pneumaticcraft:air_compressor", count: 1 }, tasks: [ { type: "advancement", id: "1593475884F5B383", advancement: "newworldcore:chapter1/air" } ], dependencies: [ "1452183EDD16374F" ], rewards: [ { type: "item", id: "1E926113EE0F2D4D", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "160B4A487627EB0F", x: 0.0d, y: -0.875d, icon: { id: "pneumaticcraft:pressure_chamber_wall", count: 1 }, tasks: [ { type: "advancement", id: "1A544C4D5AB460CE", advancement: "newworldcore:chapter1/pressure_wall" } ], dependencies: [ "12FB32AE425C6939" ] }
 		{ id: "11651A0D3CA6EF2B", x: 0.0d, y: 0.875d, icon: { id: "pneumaticcraft:pressure_tube", count: 1 }, tasks: [ { type: "advancement", id: "100A799E30559112", advancement: "newworldcore:chapter1/tube" } ], dependencies: [ "12FB32AE425C6939" ], optional: true, shape: "square", hide_dependency_lines: true }
 		{ id: "16914315E7D883E2", x: 1.75d, y: 0.0d, icon: { id: "pneumaticcraft:pressure_gauge", count: 1 }, tasks: [ { type: "advancement", id: "12CE3B3416FABFA3", advancement: "newworldcore:chapter1/gauge" } ], dependencies: [ "11651A0D3CA6EF2B" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1DEF693FC219988A", x: 7.0d, y: 0.0d, icon: { id: "pneumaticcraft:printed_circuit_board", count: 1 }, tasks: [ { type: "advancement", id: "18082226AE1AFFE2", advancement: "newworldcore:chapter1/pcb" } ], dependencies: [ "12FB32AE425C6939", "160B4A487627EB0F" ] }
 		{ id: "17B8237EEE5FA1C4", x: 3.5d, y: 0.0d, icon: { id: "pneumaticcraft:pressure_chamber_valve", count: 1 }, tasks: [ { type: "advancement", id: "116C58370B4CBB4D", advancement: "newworldcore:chapter1/valve" } ], dependencies: [ "160B4A487627EB0F", "16914315E7D883E2" ], optional: true, shape: "square", hide_dependency_lines: true }
 		{ id: "1B55A950A4E23356", x: 5.25d, y: 0.0d, icon: { id: "pneumaticcraft:pressure_chamber_interface", count: 1 }, tasks: [ { type: "advancement", id: "1082320953B19384", advancement: "newworldcore:chapter1/access_air" } ], dependencies: [ "17B8237EEE5FA1C4" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
