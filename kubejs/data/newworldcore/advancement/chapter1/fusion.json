@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yıldız ocağı"
+    },
+    "description": {
+      "text": "Draconic Evolution füzyon üretimini paketleme ağına bağla."
+    },
+    "icon": {
+      "id": "packageddraconic:fusion_crafter"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packageddraconic:fusion_crafter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/extended"
+}

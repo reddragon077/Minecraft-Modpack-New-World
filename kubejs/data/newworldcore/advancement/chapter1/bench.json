@@ -4,7 +4,7 @@
       "text": "Kurtarma • Yabancı bir gökyüzü"
     },
     "description": {
-      "text": "Odunu tahtaya çevir, dört tahtadan çalışma masası yap. Envanterdeki görev simgesiyle bu günlüğü aç. /nw1 araştırma durumunu gösterir."
+      "text": "Dört tahtayla çalışma masası yap. Envanterde görev simgesi, /nw1 araştırma rehberi, /sefer ise saha bağlantın. Odun bulamazsan ilk dönüş ödülünü al."
     },
     "icon": {
       "id": "minecraft:crafting_table"
@@ -12,8 +12,7 @@
     "frame": "task",
     "announce_to_chat": false,
     "show_toast": false,
-    "hidden": false,
-    "background": "minecraft:textures/block/deepslate_tiles.png"
+    "hidden": false
   },
   "criteria": {
     "verified": {
@@ -26,5 +25,6 @@
         ]
       }
     }
-  }
+  },
+  "parent": "newworldcore:chapter1/aboard"
 }

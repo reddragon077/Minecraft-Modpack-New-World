@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Paketli reçete"
+    },
+    "description": {
+      "text": "Extended Crafting ile ilk masayı kur. PackagedAuto üzerinden kalıp tanımla. Exact Inputs ile girdi sayısını kontrol et."
+    },
+    "icon": {
+      "id": "packagedexcrafting:basic_crafter"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packagedexcrafting:basic_crafter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

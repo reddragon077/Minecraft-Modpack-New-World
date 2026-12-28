@@ -11,18 +11,18 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 
 ## 01 • Kurtarma
 
-**Yeni bir dünyada çalışma masası yap.** Envanterde FTB Quests simgesine tıkla. `/nw1` araştırmalarını gösterir. [İlk bölüm rehberi](docs/20_Chapter_1_Kurtarma.md) kapsülü, üç gemi odasını, enerji bedellerini ve ilk sinyale kadar üretim sırasını anlatır.
+**Yeni hayatta kalma dünyasında geminin içinde uyanırsın.** Sohbeti açıp `/sefer` menüsünü kullan. İlk iniş, Pufferfish becerileri, numuneler ve evren geçişi için [Tanık • Sefer rehberi](docs/21_Tanik_Sefer.md). Envanterde FTB Quests simgesi günlük, `/nw1` araştırma özetidir. [01 • Kurtarma](docs/20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
 
 ## Güncel teknik temel
 
 - Minecraft `1.21.1`
 - NeoForge `21.1.268`
-- 283 CurseForge modu (282 etkin), 5 kaynak paketi ve 4 shader paketi
-- CC: Tweaked ve iki proje JAR dosyasıyla toplam 285 etkin mod dosyası. REMI kapalı.
+- 311 CurseForge modu (310 etkin), 5 kaynak paketi ve 4 shader paketi
+- CC: Tweaked ve iki proje JAR dosyasıyla toplam 313 etkin mod dosyası. REMI kapalı.
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
-- Güncel alpha `0.5.76.0-alpha-chapter-one` • 27 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-27-ae2.md) · [Üretim odası](docs/08_Production_Chamber.md). **Create kaldırıldı. Yeni dünyada başla, eski dünyaların tek kopyasını açma.**
+- Güncel alpha `0.5.77.0-alpha-echo` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **Create kaldırıldı. Yeni dünyada başla, eski dünyaların tek kopyasını açma.**
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
-- Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap`
+- Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE`
 
 30 Kasım 2026 bakımında 126 mod güncellendi ve üç zorunlu kütüphane eklendi. CelesTech ile Immersive Portals CE ortak kayda alındı ve SecurityCraft kaldırıldı. Kullanıcı dünyaya girip tablet ana ekranını açtı. CelesTech kenar yumuşatması kapatıldıktan sonra gemi koridoru görünür oldu. Uzatılan portal görüşü kullanıcı testinden geçti ve her iki oda portalından gidiş ve dönüş logda doğrulandı. FPS ayarı açık. [Ayrıntılı bakım kaydı](docs/maintenance/2026-11-30-mod-updates.md).
 
@@ -49,7 +49,7 @@ NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/)
 | Ship Alerts | Temel FE/geçmiş/HUD kabulü geçti | Overview uyarıları, Collection/drive kontrolleri, sınırlı oturum geçmişi; çözülenler RESOLVED |
 | Replikasyon | Alpha | Doğal kaynak tarama bilgisi, ham madde Matter değerleri ve üretim kısıtları |
 | TARDIS/gemi seyahati | Deneysel | DoctorWhoMod fork’u ile fiziksel seyahat ve NewWorldCore rota/engine bağlantıları |
-| Araştırma ve görev ilerlemesi | Chapter 1 | 51 ana ve 16 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
+| Araştırma ve görev ilerlemesi | Chapter 1 | 72 ana ve 28 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
 | Production Chamber | Alpha | 11 metal, saha analizi, 3 kademe, FE tüketimi ve sahip kontrolü |
 | Genetik gelişim | Tasarım | Uzun vadeli ilerleme katmanı; oynanabilir sistem henüz tamamlanmadı |
 

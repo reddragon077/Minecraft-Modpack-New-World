@@ -1,8 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-27 Aralık 2026 • NewWorldCore .76.0
+28 Aralık 2026 • NewWorldCore .77.0
 
 ## Güncel açık sınırlar
+
+- [Sefer](21_Tanik_Sefer.md) tek oyunculu hayatta kalma hedefler. Farklı tohumlarda arazi ve denge, korumalı bölgeler, çok oyunculu ve ölümden sonraki davranış ayrı test ister. Kapı önünü açık bırak. Sefer geri çağırması, fiziksel motor uçuşundan ayrıdır.
+- EMI ve JEI uyumluluk katmanında bazı dış tarifler ve çeviri takma adları, bazı dış modeller ve etiketler yükleme günlüğünde hata verebilir. Kontrol listesi tüm dış modların her tarifini kapsamaz.
 
 - Alpha sürüm; genişletilmiş çok oyunculu, koruma modu, yük/gecikme, config ve bağlantı uç durum kabulü tamamlanmış değil.
 - Kapsül kurmadan önce günlükte “no owned ship” mesajı görülebilir. Gemi kurulduktan sonra sürerse Ship Link durumuna bak.

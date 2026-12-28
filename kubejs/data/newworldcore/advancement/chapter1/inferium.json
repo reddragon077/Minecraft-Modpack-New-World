@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yeşil iz"
+    },
+    "description": {
+      "text": "Inferium cevheri ara veya iki kemik tozu, iki buğday tohumu ve Source Gem kullan. Kemik tozu için kompost da çalışır. İlk külçeden önce tohumluk ayır."
+    },
+    "icon": {
+      "id": "mysticalagriculture:inferium_essence"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:inferium_essence"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/source_gem"
+}

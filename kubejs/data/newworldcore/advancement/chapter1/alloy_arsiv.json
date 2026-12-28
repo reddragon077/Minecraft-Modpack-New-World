@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Infinity 3 • Arşiv"
+    },
+    "description": {
+      "text": "Kırağı numunesi, iki Tabula Rasa, bir Logic Processor ve bir Prudentium Essence. Çalışma masasında külçeyi üret. JEI'de Infinity III ara."
+    },
+    "icon": {
+      "id": "kubejs:infinity_3"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:infinity_3"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_kiragi"
+}

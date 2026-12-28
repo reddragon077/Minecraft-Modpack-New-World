@@ -32,6 +32,15 @@
       "sha1": "bb72031e962402ba65dee7bf9e3083280c310b0a"
     },
     {
+      "name": "Draconic Evolution",
+      "category": "mods",
+      "fileName": "Draconic-Evolution-1.21.1-3.1.4.633.jar",
+      "projectID": 223565,
+      "fileID": 8797042,
+      "enabled": true,
+      "sha1": "42ccf634a2a167db9cda533507909dd0524f2798"
+    },
+    {
       "name": "Applied Energistics 2",
       "category": "mods",
       "fileName": "appliedenergistics2-19.2.20.jar",
@@ -48,6 +57,24 @@
       "fileID": 5830452,
       "enabled": true,
       "sha1": "924fe181a29bd66be6783f6d589968ab0ee02250"
+    },
+    {
+      "name": "ProjectE",
+      "category": "mods",
+      "fileName": "ProjectE-1.21.1-PE1.1.0.jar",
+      "projectID": 226410,
+      "fileID": 6611984,
+      "enabled": true,
+      "sha1": "24fb5997727453a15e956522761a3f586e646c2a"
+    },
+    {
+      "name": "Brandon's Core",
+      "category": "mods",
+      "fileName": "BrandonsCore-1.21.1-3.2.1.309.jar",
+      "projectID": 231382,
+      "fileID": 7130990,
+      "enabled": true,
+      "sha1": "ef00bdaaca4e469cc3925d573434d2f84b9d8a14"
     },
     {
       "name": "Immersive Engineering",
@@ -113,6 +140,15 @@
       "sha1": "a4a0014003c87eeed0e812088a9ecde76140b155"
     },
     {
+      "name": "CodeChicken Lib 1.8.+",
+      "category": "mods",
+      "fileName": "CodeChickenLib-1.21.1-4.6.1.537.jar",
+      "projectID": 242818,
+      "fileID": 10539768,
+      "enabled": true,
+      "sha1": "b712c66a742ce8110e35f4e863cbeaa03a6a8cd2"
+    },
+    {
       "name": "Quark",
       "category": "mods",
       "fileName": "Quark-4.1-489.jar",
@@ -120,6 +156,15 @@
       "fileID": 9804438,
       "enabled": true,
       "sha1": "c23224423393312f5feaa25e8cd869fbb44b2f77"
+    },
+    {
+      "name": "Mystical Agriculture",
+      "category": "mods",
+      "fileName": "MysticalAgriculture-1.21.1-8.0.30.jar",
+      "projectID": 246640,
+      "fileID": 10120346,
+      "enabled": true,
+      "sha1": "2fcfea73ce5a2714eb0fe0ddf1ec0a318cbe4e11"
     },
     {
       "name": "Flux Networks",
@@ -185,6 +230,15 @@
       "sha1": "9762244f9c116c85a6af3469da686650ed455bb1"
     },
     {
+      "name": "Mystical Agradditions",
+      "category": "mods",
+      "fileName": "MysticalAgradditions-1.21.1-8.0.16.jar",
+      "projectID": 256247,
+      "fileID": 10129656,
+      "enabled": true,
+      "sha1": "76793f7d086c45fe8860fa85fefa9561e941d4d0"
+    },
+    {
       "name": "Clumps",
       "category": "mods",
       "fileName": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
@@ -221,6 +275,15 @@
       "sha1": "284232c08d3b999f05417761a3efba9b08ba20a7"
     },
     {
+      "name": "Extended Crafting",
+      "category": "mods",
+      "fileName": "ExtendedCrafting-1.21.1-7.0.9.jar",
+      "projectID": 268387,
+      "fileID": 8796905,
+      "enabled": true,
+      "sha1": "afdcb086bb3c7b45286c05701bc217c3dd3e4bab"
+    },
+    {
       "name": "Mekanism",
       "category": "mods",
       "fileName": "Mekanism-1.21.1-10.7.19.85.jar",
@@ -248,6 +311,15 @@
       "sha1": "4433b3eec0a5a0bf415d873e710a1cecea5850bc"
     },
     {
+      "name": "Cucumber Library",
+      "category": "mods",
+      "fileName": "Cucumber-1.21.1-8.0.16.jar",
+      "projectID": 272335,
+      "fileID": 8035802,
+      "enabled": true,
+      "sha1": "0e97553af44d39d1976fe6feb4baf1c30c6b2f06"
+    },
+    {
       "name": "Better Advancements",
       "category": "mods",
       "fileName": "BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
@@ -255,6 +327,15 @@
       "fileID": 5850587,
       "enabled": true,
       "sha1": "870521cfaa1a4cb6c830e2409e8b9e4cf179aff2"
+    },
+    {
+      "name": "Mystical Customization",
+      "category": "mods",
+      "fileName": "MysticalCustomization-1.21.1-6.0.2.jar",
+      "projectID": 280441,
+      "fileID": 7666340,
+      "enabled": true,
+      "sha1": "483c44e51b8f4c8dd24c239f945a819da766d219"
     },
     {
       "name": "PneumaticCraft: Repressurized",
@@ -311,6 +392,15 @@
       "sha1": "85512ea14d1b7cfd9709649568cda158f5bcdac8"
     },
     {
+      "name": "Mystical Agriculture Tiered Crystals",
+      "category": "mods",
+      "fileName": "matc-1.7.1.jar",
+      "projectID": 299045,
+      "fileID": 5863210,
+      "enabled": true,
+      "sha1": "ca1227efed35a55414ca03159e1e31ec70288d3a"
+    },
+    {
       "name": "Simply Light",
       "category": "mods",
       "fileName": "simplylight-1.5.3+1.21.1-b4.jar",
@@ -327,6 +417,15 @@
       "fileID": 8423062,
       "enabled": true,
       "sha1": "d5c1d9f814bf146459f6e5e169c744c3e5bc184e"
+    },
+    {
+      "name": "Patchouli",
+      "category": "mods",
+      "fileName": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "projectID": 306770,
+      "fileID": 7730942,
+      "enabled": true,
+      "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140"
     },
     {
       "name": "Super Factory Manager ( SFM )",
@@ -347,6 +446,15 @@
       "sha1": "4e11039515dd51fa8fab382f1b1ee4f4e4352718"
     },
     {
+      "name": "PackagedAvaritia",
+      "category": "mods",
+      "fileName": "PackagedAvaritia-Re-1.21.1-3.0.1.5.jar",
+      "projectID": 308383,
+      "fileID": 6828116,
+      "enabled": true,
+      "sha1": "18e5b9012a712ebbba757bd533688dfbff472d67"
+    },
+    {
       "name": "Curios API",
       "category": "mods",
       "fileName": "curios-neoforge-9.6.1-1.21.1.jar",
@@ -365,6 +473,15 @@
       "sha1": "fb6cd3be2d034dde369ffd7558c95c6daa44189e"
     },
     {
+      "name": "Apotheosis",
+      "category": "mods",
+      "fileName": "Apotheosis-1.21.1-8.9.1.jar",
+      "projectID": 313970,
+      "fileID": 10463756,
+      "enabled": true,
+      "sha1": "ae3e3506ab7a4de8e3e8a01c93f5a28f7aa71b88"
+    },
+    {
       "name": "FTB Chunks (NeoForge)",
       "category": "mods",
       "fileName": "ftb-chunks-neoforge-2101.1.24.jar",
@@ -381,6 +498,15 @@
       "fileID": 7768285,
       "enabled": true,
       "sha1": "bddbccd689529f7f7ab04479e62c5e09b0be6be5"
+    },
+    {
+      "name": "PackagedExCrafting",
+      "category": "mods",
+      "fileName": "PackagedExCrafting-1.21.1-4.0.0.12.jar",
+      "projectID": 322861,
+      "fileID": 9776515,
+      "enabled": true,
+      "sha1": "85ff8278e5dbee687b43aa0fee93c6a8cd22983e"
     },
     {
       "name": "Jade 🔍",
@@ -444,6 +570,15 @@
       "fileID": 9641139,
       "enabled": true,
       "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"
+    },
+    {
+      "name": "ProjectExtended",
+      "category": "mods",
+      "fileName": "ProjectExtended-1.6.2.jar",
+      "projectID": 353775,
+      "fileID": 6364735,
+      "enabled": true,
+      "sha1": "a7242dd3159de87fc234b1ae5695a56bd2cb9ba2"
     },
     {
       "name": "Inventory HUD+",
@@ -520,11 +655,11 @@
     {
       "name": "Sodium",
       "category": "mods",
-      "fileName": "sodium-neoforge-0.8.12+mc1.21.1.jar",
+      "fileName": "sodium-neoforge-0.8.15-mc1.21.1.jar",
       "projectID": 394468,
-      "fileID": 8382328,
+      "fileID": 10139633,
       "enabled": true,
-      "sha1": "762251ab3d6825d5accfd89c3f02f1145376105e"
+      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e"
     },
     {
       "name": "Ars Nouveau",
@@ -588,6 +723,15 @@
       "fileID": 9724360,
       "enabled": true,
       "sha1": "61932662ec2d95634a7685543a58b2cc99125e11"
+    },
+    {
+      "name": "LibX",
+      "category": "mods",
+      "fileName": "LibX-1.21.1-6.0.15.jar",
+      "projectID": 412525,
+      "fileID": 8813062,
+      "enabled": true,
+      "sha1": "2361a1abbb4a55dd729fb90c6df41d31864dacc6"
     },
     {
       "name": "Rhino",
@@ -815,6 +959,15 @@
       "sha1": "3b2d166f96a11062a7da3523ee0315fe821e54e4"
     },
     {
+      "name": "Modonomicon",
+      "category": "mods",
+      "fileName": "modonomicon-1.21.1-neoforge-1.124.1.jar",
+      "projectID": 538392,
+      "fileID": 10570522,
+      "enabled": true,
+      "sha1": "fa4375ae092b761e3bc3ea3e15886abcc1d80f26"
+    },
+    {
       "name": "Forge Config API Port",
       "category": "mods",
       "fileName": "ForgeConfigAPIPort-v21.1.6-1.21.1-NeoForge.jar",
@@ -932,6 +1085,15 @@
       "sha1": "2e77cd8a795c3171d8327e6b1f1b6413565c8da1"
     },
     {
+      "name": "Project Expansion",
+      "category": "mods",
+      "fileName": "projectexpansion-1.21.1-2.0.3.jar",
+      "projectID": 579177,
+      "fileID": 10406916,
+      "enabled": true,
+      "sha1": "61fddbb7625f282d1419c6268a787bffa267b191"
+    },
+    {
       "name": "EMI",
       "category": "mods",
       "fileName": "emi-1.1.24+1.21.1+neoforge.jar",
@@ -1020,6 +1182,15 @@
       "fileID": 9435193,
       "enabled": true,
       "sha1": "753b631f6cb258a448ac12b858e9a1cacbfefb6b"
+    },
+    {
+      "name": "Re:Avaritia[Forge/Fabric/Neoforge]",
+      "category": "mods",
+      "fileName": "Re-Avaritia-neoforge-1.21.1-1.4.6.r3.jar",
+      "projectID": 623969,
+      "fileID": 10581020,
+      "enabled": true,
+      "sha1": "9ceac7cc370499c526c24bb06b8affc39c041fa9"
     },
     {
       "name": "LDLib 2",
@@ -1200,6 +1371,15 @@
       "fileID": 9861439,
       "enabled": true,
       "sha1": "394ceee6751bb4139972337828d6b2fb61272a85"
+    },
+    {
+      "name": "PackagedDraconic",
+      "category": "mods",
+      "fileName": "PackagedDraconic-1.21.1-4.0.0.1.jar",
+      "projectID": 833931,
+      "fileID": 7155031,
+      "enabled": true,
+      "sha1": "bd7caf5e6795b0166a83d283495baccde7de7975"
     },
     {
       "name": "Pufferfish's Skills [Fabric & Forge & NeoForge]",
@@ -1517,6 +1697,15 @@
       "sha1": "1b4fdfe01206524912fea28b7dea9e9449673018"
     },
     {
+      "name": "Apothic Spawners",
+      "category": "mods",
+      "fileName": "ApothicSpawners-1.21.1-1.4.0.jar",
+      "projectID": 986583,
+      "fileID": 8469405,
+      "enabled": true,
+      "sha1": "b3be29751daea738e691db8949cce079e5aae3be"
+    },
+    {
       "name": "Pufferfish's Attributes [Fabric & Forge & NeoForge]",
       "category": "mods",
       "fileName": "puffish_attributes-0.8.4-1.21-neoforge.jar",
@@ -1560,6 +1749,15 @@
       "fileID": 9326327,
       "enabled": true,
       "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472"
+    },
+    {
+      "name": "AppliedE",
+      "category": "mods",
+      "fileName": "appliede-1.0.8-beta.jar",
+      "projectID": 1009940,
+      "fileID": 6500056,
+      "enabled": true,
+      "sha1": "86e302e0d2ee039b74590d13caf50d9636957cfc"
     },
     {
       "name": "YUNG's Better Mineshafts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
@@ -1695,6 +1893,15 @@
       "fileID": 10084316,
       "enabled": true,
       "sha1": "1324fe3a7752c914ee1ec906e9acfa1ec40c5609"
+    },
+    {
+      "name": "Apothic Enchanting",
+      "category": "mods",
+      "fileName": "ApothicEnchanting-1.21.1-1.6.4.jar",
+      "projectID": 1063926,
+      "fileID": 9095862,
+      "enabled": true,
+      "sha1": "d88e75b60e97dae8054ee10f3a92aa2bb812b8b9"
     },
     {
       "name": "Tesseract API (NeoForge)",
@@ -2192,6 +2399,15 @@
       "sha1": "fe1429326c3335ff25cd625032de3b2ba43719c8"
     },
     {
+      "name": "Neo Vitae",
+      "category": "mods",
+      "fileName": "neovitae-1.21.1-1.1.61.jar",
+      "projectID": 1404763,
+      "fileID": 10480038,
+      "enabled": true,
+      "sha1": "2898ff50d21b57b894e5c7077c9b808895d1f5b0"
+    },
+    {
       "name": "Reliable EMI (REMI)",
       "category": "mods",
       "fileName": "emixx-neoforge-1.21.1-3.1.2.jar.disabled",
@@ -2388,6 +2604,15 @@
       "fileID": 9763484,
       "enabled": true,
       "sha1": "ea6cdae4bb9efad41fad4e2c2d2164d7f98e3fcc"
+    },
+    {
+      "name": "BloodMagic AE2 Addition(and NeoVitae)",
+      "category": "mods",
+      "fileName": "bmaddon1.21.1-beta2.jar",
+      "projectID": 1526330,
+      "fileID": 9982081,
+      "enabled": true,
+      "sha1": "ae0c90dc354485ff9d07d9d611eb623286a84cc5"
     },
     {
       "name": "JEMI",
@@ -2615,6 +2840,33 @@
       "sha1": "1ebb9a9c857e66159046c4d15d2bc0edb612c88d"
     },
     {
+      "name": "Botania Revived",
+      "category": "mods",
+      "fileName": "Botania-Revived-1.21.1-3.0.10-NeoForge.jar",
+      "projectID": 1725641,
+      "fileID": 10586591,
+      "enabled": true,
+      "sha1": "066ff47622925a35020f95b50255e76767b5534d"
+    },
+    {
+      "name": "Applied Botanical Machinery",
+      "category": "mods",
+      "fileName": "appliedbotanicalmachinery-1.21.1-1.1.2.jar",
+      "projectID": 1766519,
+      "fileID": 10039478,
+      "enabled": true,
+      "sha1": "21518339ab7bd2620e9e3fe6d205909b1fadfa60"
+    },
+    {
+      "name": "Packaged Exact Inputs",
+      "category": "mods",
+      "fileName": "PackagedExactInputs-1.21.1-1.2.3.jar",
+      "projectID": 1790120,
+      "fileID": 10602033,
+      "enabled": true,
+      "sha1": "dc88fac8184d097bd582ea2b9cb8e2c3bfe757a8"
+    },
+    {
       "name": "CelesTech",
       "category": "mods",
       "fileName": "celestech-0.1.12-alpha-1.21.1-neoforge.jar",
@@ -2635,14 +2887,14 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.76.0-alpha-chapter-one.jar",
-      "sha256": "35afc2d4582868da4751622456ac568eeb488004ec07a787a067cc35db9b3326",
-      "size": 3730464
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.77.0-alpha-echo.jar",
+      "sha256": "ce2248549fbb53bf5b8fe5b8624f617031527dc0c88902d6928465e1077d01ff",
+      "size": 3748086
     },
     {
-      "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.19-Tall-Large-XLarge-Swap.jar",
-      "sha256": "66c1c5e272ccb8e9c54fd879d16da75045a4c9ea07cebbf65fab455a99e38356",
-      "size": 4782531
+      "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar",
+      "sha256": "b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6",
+      "size": 4782686
     }
   ],
   "externalMods": [

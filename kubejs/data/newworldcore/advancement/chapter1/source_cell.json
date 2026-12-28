@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kaynak ağı"
+    },
+    "description": {
+      "text": "Ars Énergistique ile Source depolamasını ME ağına bağla."
+    },
+    "icon": {
+      "id": "arseng:source_storage_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "arseng:source_storage_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/source_gem"
+}

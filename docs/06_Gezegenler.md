@@ -1,6 +1,6 @@
 # Dünyalar ve boyutlar
 
-Durum: mevcut Minecraft boyutları aktif; özel gezegen zinciri tasarım aşamasında
+[Tanık](21_Tanik_Sefer.md) ile ilk keşif zinciri alpha sürümüne girdi. İlk dört boyut aynı evrende. Beşinci boyut ikinci evrenin ilk durağı. Bunlar Minecraft arazi üretimini kullanan tek biyomlu keşif boyutlarıdır.
 
 ## Aktif alanlar
 
@@ -20,7 +20,19 @@ Oyuncunun kalıcı araştırma üssüdür. Oda matrixleri, ana köprü, koridorl
 
 Mod paketinin sağladığı boyutlar teknik olarak bulunabilir; ancak New World ilerlemesindeki rolü tek tek doğrulanmadan ana hikâye gezegeni sayılmaz. DWM blacklist ve ziyaret kurallarıyla uyumsuz/yardımcı boyutlar filtrelenebilir.
 
-## Planlanan dünya rolleri
+## Etkin keşif boyutları
+
+| Boyut | Arazi | Numune | İlk kayda özel buluntu |
+|---|---|---|---|
+| `sefer:koz` | Badlands | Kızıl kum | 2 blaze tozu |
+| `sefer:kiragi` | Donmuş zirveler | Kar topu | 4 Prosperity Shard |
+| `sefer:arsiv` | Çöl | Kum | 6 ametist parçası |
+| `sefer:yarik` | Taş zirveler | Kırık taş | Yankı parçası |
+| `ikincievren:yanki` | Mantar adaları | Toprak | Denizin kalbi |
+
+Her durakta ayrı veri, mühürlü bir örnek ve hikâye kaydı kazanılır. Farklı iklim tehlikeleri, özel yerleşim şablonları ve gezegene özgü jeolojik aileler sonraki çalışmalardır. İniş için önce kuru zemin aranır. Uygun yer yoksa boş alanda tahta platform oluşturulabilir.
+
+## Uzun vadeli dünya rolleri
 
 - Kaynak ve temel yaşam dünyası
 - Yüksek enerji/anomali dünyası
@@ -28,7 +40,7 @@ Mod paketinin sağladığı boyutlar teknik olarak bulunabilir; ancak New World 
 - Kayıp medeniyet ve teknoloji dünyası
 - Kararsız/warp anomalisi bölgesi
 
-Bu roller henüz kesin dimension kimliği veya yayın takvimi değildir.
+Gezegenlerin sonraki sürümlerde ekosistem ve kaynak dağılımıyla ayrışması hedeflenir.
 
 ## Tasarım kuralları
 

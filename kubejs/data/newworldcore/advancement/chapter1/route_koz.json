@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Köz • Frekansı sabitle"
+    },
+    "description": {
+      "text": "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer koz ile in. Tekrar iniş ücretsiz."
+    },
+    "icon": {
+      "id": "kubejs:archive_console"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/alloy_koz"
+}

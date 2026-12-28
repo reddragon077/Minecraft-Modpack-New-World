@@ -1,8 +1,14 @@
 # New World project memory
 
-Last synchronized: 2026-12-27
+Last synchronized: 2026-12-28
 
-## Current desktop state • Chapter 1 • 27 December 2026
+## Current desktop state • Tanık • 28 December 2026
+
+- [Release record and hashes](conversations/2026-12-28_desktop_echo.md). Desktop .77.0 and Doctor 5.8.20, 320 pins, 313 active JARs. Files installed and verified. Launcher catalogue rescan pending. Profile and five worlds backed up. Keep the 21.1.268 loader, en-US JVM and six-portal cap.
+- User reopened magic and AE2 integrations and moved the opening and first voyages forward. [Guide](../docs/21_Tanik_Sefer.md). Start aboard, personal timer and skill points, Infinity I through V, planet samples, 100 quests. Never reintroduce a surface workbench as the first objective. Former players opt in aboard their own ship. No Create. [Dependencies and exceptions](../docs/maintenance/2026-12-28-echo.md).
+- Test scope includes a separate fresh Survival world with assisted setup. Next, verify the refreshed profile and measure the natural path to Köz. Keep untested balance and multiplayer tasks open.
+
+## Historical desktop state • Chapter 1 • 27 December 2026
 
 - `NewWorldCore-1.21.1-NeoForge-0.5.76.0-alpha-chapter-one.jar` SHA-256 `35afc2d4582868da4751622456ac568eeb488004ec07a787a067cc35db9b3326` installed with matching quests, advancements, room templates and KubeJS on desktop. [Record](conversations/2026-12-27_desktop_chapter1.md). 285 active JARs, 292 pins. No Create. New world required for a clean start. Use /nw1 and [guide](../docs/20_Chapter_1_Kurtarma.md).
 - 51 required and 16 side quests, six lab operations, three ARS rooms, 156 craftable project items, 33 checked gates. Keep quest IDs stable. FTB handles the quest graph, persistent advancements record evidence and physical cards gate crafting.

@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 28 Aralık 2026 — 0.5.77.0 • Tanık
+
+- Yeni oyuna gemide başla. Pusuladan dış kapıyı seç. İlk saha süren sekiz dakika. Gemide dolum yapabilir, yedi beceriyle seferini geliştirebilirsin.
+- Kayıp on bir saniyenin peşinde dört gezegeni ve ikinci evreni keşfet. Infinity I ile ilk rotayı aç. Sonraki her külçe için bir önceki dünyadan mühürlü numune getir.
+- Görev kitabı 72 ana ve 28 yan göreve çıktı. Büyü ve ME araştırmaları aynı üretim zincirine bağlandı. [Başlangıç ve tarifler](docs/21_Tanik_Sefer.md) · [Modlar ve kurulum](docs/maintenance/2026-12-28-echo.md).
+
 ## 27 Aralık 2026 — 0.5.76.0 • Kurtarma
 
 - Yeni dünya için [başlangıç rehberi](docs/20_Chapter_1_Kurtarma.md), 51 ana görev, 16 yan görev, başarımlar ve `/nw1` eklendi.

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Infinity 5 • Yankı"
+    },
+    "description": {
+      "text": "Yarık numunesi, iki Mana Diamond, Tabula Robur ve bir ME 1k Storage Component. Çalışma masasında külçeyi üret. JEI'de Infinity V ara."
+    },
+    "icon": {
+      "id": "kubejs:infinity_5"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:infinity_5"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_yarik"
+}

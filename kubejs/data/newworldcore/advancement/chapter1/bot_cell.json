@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mana arşivi"
+    },
+    "description": {
+      "text": "Applied Botanical Machinery ile mana kasasını ve 1k bileşeni birleştir. Gaia hazırlığı gerektiren ileri bir dal."
+    },
+    "icon": {
+      "id": "appliedbotanicalmachinery:mana_cell_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "appliedbotanicalmachinery:mana_cell_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/mana"
+}

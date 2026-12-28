@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Köprüye dönüş"
+      "text": "00 • On bir saniye"
     },
     "description": {
-      "text": "Kapsül sabitlenince anahtarla sağ tıkla. Gerekirse kilidi açıp boş elle kapıyı aç. Kendi gemine gir ve birkaç saniye bekle. FE, Warp ve motor alt katta. Radar ve Mining köprüde."
+      "text": "Köprüde /sefer beceri ile Nabız seç. Ana elde sefer pusulasıyla havaya sağ tıkla. Sohbeti aç, yüzeye inmeyi seç. Süre bitince çantanla geri çekilirsin. Eski kayıtta kendi geminde /sefer basla kullan."
     },
     "icon": {
       "id": "dwm:tardis_exterior_capsule"
@@ -12,12 +12,12 @@
     "frame": "goal",
     "announce_to_chat": false,
     "show_toast": true,
-    "hidden": false
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
   },
   "criteria": {
     "verified": {
       "trigger": "minecraft:impossible"
     }
-  },
-  "parent": "newworldcore:chapter1/capsule"
+  }
 }

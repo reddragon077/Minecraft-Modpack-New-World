@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Yarık • Saha kaydı"
+    },
+    "description": {
+      "text": "Kırık taş al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön."
+    },
+    "icon": {
+      "id": "kubejs:sample_yarik"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/route_yarik"
+}

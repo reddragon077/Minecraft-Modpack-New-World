@@ -51,11 +51,6 @@ public final class ChapterOne {
     }
 
     @SubscribeEvent
-    public static void welcome(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && !done(p,"bench"))
-            p.sendSystemMessage(Component.literal("§bNEW WORLD • 01 Kurtarma§r\nBir çalışma masası yap. Envanterden FTB Quests'i aç. Araştırma rehberi için §e/nw1"));
-    }
-    @SubscribeEvent
     public static void poll(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || p.tickCount%40!=0
                 || !"dwm".equals(p.level().dimension().location().getNamespace())) return;
@@ -64,18 +59,23 @@ public final class ChapterOne {
             if (!aboard(link)) return;
             String ship=link.ship().id();
             var level=p.serverLevel();
-            // The supplied bridge template carries a builder's UUID and bounds. Only rescan
-            // integrated controllers in the three original sockets, with their chunks loaded.
-            if (!done(p,"aboard") || p.tickCount%200==0) {
-                for (var pos:BRIDGE) {
-                    if (!level.hasChunksAt(pos.offset(-16,-16,-16),pos.offset(16,16,16))) continue;
-                    if (level.getBlockEntity(pos) instanceof RoomControllerBlockEntity be
-                            && be.isIntegrated() && !ship.equals(be.tardisId()) && be.scanRoom()) be.integrate();
-                }
-            }
+            if (!done(p,"aboard") || p.tickCount%200==0) bindBridge(level,ship,false);
             award(p,"aboard");
             if (!done(p,"mined") && done(p,"patterns") && !PlayerMining0700.sample(p).yields().isEmpty()) award(p,"mined");
         } catch (Exception ex) { report(ex); }
+    }
+    // Only the three original sockets in a newly created bridge need to load chunks.
+    // Subsequent owner checks must not load an unattended room.
+    static void bindBridge(net.minecraft.server.level.ServerLevel level,String ship,boolean fresh) {
+        for (var pos:BRIDGE) {
+            if (fresh) {
+                for(int dx=-1;dx<=1;dx++) for(int dz=-1;dz<=1;dz++)
+                    level.getChunk((pos.getX()>>4)+dx,(pos.getZ()>>4)+dz);
+            }
+            if (!level.hasChunksAt(pos.offset(-16,-16,-16),pos.offset(16,16,16))) continue;
+            if (level.getBlockEntity(pos) instanceof RoomControllerBlockEntity be
+                    && be.isIntegrated() && !ship.equals(be.tardisId()) && be.scanRoom()) be.integrate();
+        }
     }
     private static boolean aboard(PlayerShipLink0680.Resolution link) {
         return link.ship()!=null && link.snapshot().allowed() && "ON BOARD".equals(link.snapshot().reason());
@@ -85,7 +85,8 @@ public final class ChapterOne {
         e.getDispatcher().register(Commands.literal("nw1").executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();
             p.sendSystemMessage(Component.literal("§bNEW WORLD 01 §f• FTB Quests  /  Başarımlar → Kurtarma"));
-            for (String line:List.of("aboard Kapsülü kur. Anahtarla eşleştir ve gemiye gir.",
+            for (String line:List.of("aboard Yeni dünyada köprüde uyanırsın. Eski kayıtta kendi gemine gir.",
+                    "bench /sefer inis ile dışarı çık, odun topla. /sefer don ile erken dön.",
                     "lab ARS → Kurtarma → Saha laboratuvarı. Merkezde konsola boş elle dokun.",
                     "grid Laboratuvar • Bakır külçesi → devre kartları. Kömür → FE.",
                     "metals Laboratuvar • Metal Survey + aynı ham metal → döküm kalıpları.",
@@ -128,7 +129,11 @@ public final class ChapterOne {
         if (ProductionChamber.checkRoom(level,pos,false)==0) return NEED_ROOM;
         award(p,"aboard");
         String in=BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString();
-        if (ARCHIVE.equals(controller)) return archive(p,ship,in);
+        if (ARCHIVE.equals(controller)) {
+            if (in.startsWith("kubejs:infinity_")) return Expedition.chart(p,in);
+            if (in.equals("minecraft:compass") || in.equals("kubejs:field_compass")) { Expedition.menu(p); return "Rota listesinden bir hedef seç."; }
+            return archive(p,ship,in);
+        }
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE odasında SCAN ve INTEGRATE yap. Depo ve I/O gerekli.";
         if (p.getMainHandItem().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → 12.000 FE. Ayrıntılar /nw1";

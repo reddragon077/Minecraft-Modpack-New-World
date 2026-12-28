@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Kayıp kapsül"
+      "text": "Yedek kapsül • isteğe bağlı"
     },
     "description": {
-      "text": "Dört demir, iki cam, bir gözlemci, bir Ship Computer Link ve inci kullan. Açık havada sağlam zemine yerleştir. Kapı önünü boş bırak."
+      "text": "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma."
     },
     "icon": {
       "id": "dwm:tardis_exterior_capsule"

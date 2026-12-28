@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Seni geri çeken ne?"
+    },
+    "description": {
+      "text": "Dışarıda odun ve taş ara. Eğilerek sefer pusulasına sağ tıkla, /sefer don kullan veya süren dolsun. Gemide süre yeniden dolar. Ölürsen normal dünya kuralları geçerli."
+    },
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/aboard"
+}

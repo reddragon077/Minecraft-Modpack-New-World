@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yaşam ağı"
+    },
+    "description": {
+      "text": "Neo Vitae ve BM Addon ile yaşam özü depola. İleri ME hücrelerini gerektirir."
+    },
+    "icon": {
+      "id": "bmaddon:life_essence_storage_cell_1m"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bmaddon:life_essence_storage_cell_1m"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/vitae"
+}

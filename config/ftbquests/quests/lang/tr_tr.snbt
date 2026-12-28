@@ -1,10 +1,16 @@
 {
 	chapter.36AC010000000001.title: "01 • Kurtarma"
+	quest.183040ECB7F7D8C1.title: "00 • On bir saniye"
+	quest.183040ECB7F7D8C1.quest_subtitle: "Gözlemcilerin araştırma gemisini çaldın. Son on bir saniyeyi hatırlamıyorsun."
+	quest.183040ECB7F7D8C1.quest_desc: [ "Köprüde /sefer beceri ile Nabız seç. Ana elde sefer pusulasıyla havaya sağ tıkla. Sohbeti aç, yüzeye inmeyi seç. Süre bitince çantanla geri çekilirsin. Eski kayıtta kendi geminde /sefer basla kullan." ]
+	quest.16AC4F61E36D4561.title: "Seni geri çeken ne?"
+	quest.16AC4F61E36D4561.quest_subtitle: "Gemiye dönüş komutunu vermeden önce ekranda adın belirdi."
+	quest.16AC4F61E36D4561.quest_desc: [ "Dışarıda odun ve taş ara. Eğilerek sefer pusulasına sağ tıkla, /sefer don kullan veya süren dolsun. Gemide süre yeniden dolar. Ölürsen normal dünya kuralları geçerli." ]
 	quest.12066A6447D83EA2.title: "Kurtarma • Yabancı bir gökyüzü"
-	quest.12066A6447D83EA2.quest_subtitle: "Seyir kaydı kesilmiş. Kaçıştan geriye bir kapsülün devre şeması kalmış."
-	quest.12066A6447D83EA2.quest_desc: [ "Odunu tahtaya çevir, dört tahtadan çalışma masası yap. Envanterdeki görev simgesiyle bu günlüğü aç. /nw1 araştırma durumunu gösterir." ]
+	quest.12066A6447D83EA2.quest_subtitle: "Kapının ötesindeki yıldızlar sana ait değil."
+	quest.12066A6447D83EA2.quest_desc: [ "Dört tahtayla çalışma masası yap. Envanterde görev simgesi, /nw1 araştırma rehberi, /sefer ise saha bağlantın. Odun bulamazsan ilk dönüş ödülünü al." ]
 	quest.18CA03A46B0378D8.title: "İlk gece"
-	quest.18CA03A46B0378D8.quest_subtitle: "Kapsülün gövdesini şu anda taşıyamazsın. Önce güvenli bir çalışma alanı kur."
+	quest.18CA03A46B0378D8.quest_subtitle: "Köprüde güvendesin. Önce güvenli bir çalışma alanı kur."
 	quest.18CA03A46B0378D8.quest_desc: [ "Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak." ]
 	quest.169436D4A52D740D.title: "Sinyalin kaynağı"
 	quest.169436D4A52D740D.quest_subtitle: "Gövdeyi tutan eski bir perçinin bileşimi tanıdık."
@@ -17,7 +23,7 @@
 	quest.142F938FFE643E60.quest_desc: [ "Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır." ]
 	quest.19B3F8BE4E9E3962.title: "Sahiplik izi"
 	quest.19B3F8BE4E9E3962.quest_subtitle: "Kilit bir imza bekliyor."
-	quest.19B3F8BE4E9E3962.quest_desc: [ "Altın erit. Bir külçe boş anahtara, bir külçe gerekirse inci sentezine gidecek." ]
+	quest.19B3F8BE4E9E3962.quest_desc: [ "Altın erit. İnci sentezi ve Warp parça tarifleri için birkaç külçe ayır." ]
 	quest.1C4DB27D09E1E659.title: "Mor yankı"
 	quest.1C4DB27D09E1E659.quest_subtitle: "Kalsit tabakasının ardında çınlayan bir boşluk var."
 	quest.1C4DB27D09E1E659.quest_desc: [ "Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla." ]
@@ -33,15 +39,12 @@
 	quest.17845B17FBA8F07A.title: "İlk bağlantı"
 	quest.17845B17FBA8F07A.quest_subtitle: "Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi."
 	quest.17845B17FBA8F07A.quest_desc: [ "Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap." ]
-	quest.19E114ADA00E10AC.title: "Boş anahtar"
-	quest.19E114ADA00E10AC.quest_subtitle: "Kilitte henüz bir gemi numarası yok."
-	quest.19E114ADA00E10AC.quest_desc: [ "Altın, iki demir ve kızıltaştan boş anahtar yap. İlk eşleştirme için kapsülün yanında tut." ]
-	quest.193922366B7E8DAB.title: "Kayıp kapsül"
-	quest.193922366B7E8DAB.quest_subtitle: "Kayıtta kendi sesini duyuyorsun. Kapıyı açmadan önce koordinatları not et."
-	quest.193922366B7E8DAB.quest_desc: [ "Dört demir, iki cam, bir gözlemci, bir Ship Computer Link ve inci kullan. Açık havada sağlam zemine yerleştir. Kapı önünü boş bırak." ]
-	quest.183040ECB7F7D8C1.title: "Köprüye dönüş"
-	quest.183040ECB7F7D8C1.quest_subtitle: "Kapının arkasında hasarlı bir araştırma gemisi var."
-	quest.183040ECB7F7D8C1.quest_desc: [ "Kapsül sabitlenince anahtarla sağ tıkla. Gerekirse kilidi açıp boş elle kapıyı aç. Kendi gemine gir ve birkaç saniye bekle. FE, Warp ve motor alt katta. Radar ve Mining köprüde." ]
+	quest.19E114ADA00E10AC.title: "Yedek anahtar"
+	quest.19E114ADA00E10AC.quest_subtitle: "Yan görev • Kilitte henüz bir gemi numarası yok."
+	quest.19E114ADA00E10AC.quest_desc: [ "Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. /sefer don anahtar gerektirmez." ]
+	quest.193922366B7E8DAB.title: "Yedek kapsül • isteğe bağlı"
+	quest.193922366B7E8DAB.quest_subtitle: "Yan görev • Kayıp bir gövde için eski imalat planı."
+	quest.193922366B7E8DAB.quest_desc: [ "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma." ]
 	quest.1A8B291899C200FF.title: "Optik hizalama"
 	quest.1A8B291899C200FF.quest_subtitle: "Optik yuva sağlam. Lens eksik."
 	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Saha laboratuvarının merceği olacak." ]
@@ -153,6 +156,72 @@
 	quest.1E648FDC1262528D.title: "01 • İlk sinyal"
 	quest.1E648FDC1262528D.quest_subtitle: "Bozuk kaydın son satırı çözüldü. Bu koordinatlar yıldız haritamızda yok."
 	quest.1E648FDC1262528D.quest_desc: [ "Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır." ]
+	quest.1109FBFB0CDCB6F5.title: "Işık sıkıştırma"
+	quest.1109FBFB0CDCB6F5.quest_subtitle: "Mor kristal, köprüdeki kesik sinyali saklayabiliyor."
+	quest.1109FBFB0CDCB6F5.quest_desc: [ "Ars Nouveau Imbuement Chamber içinde lapis veya ametist işle. Alternatif tarif için ametist, lapis ve kızıltaş kullan." ]
+	quest.15340E0E71AD40EC.title: "Yeşil iz"
+	quest.15340E0E71AD40EC.quest_subtitle: "Bitki dokusu sinyali her hasatta kopyalıyor."
+	quest.15340E0E71AD40EC.quest_desc: [ "Inferium cevheri ara veya iki kemik tozu, iki buğday tohumu ve Source Gem kullan. Kemik tozu için kompost da çalışır. İlk külçeden önce tohumluk ayır." ]
+	quest.14E4D60E54C6B49F.title: "İkinci hasat"
+	quest.14E4D60E54C6B49F.quest_subtitle: "Bu öz, ısının olmadığı yerde de canlı kalıyor."
+	quest.14E4D60E54C6B49F.quest_desc: [ "Inferium yetiştir. MATC Inferium Crystal veya uyumlu infüzyon kristalini Inferium ile kullan. Tarifi JEI üzerinden kontrol et." ]
+	quest.15340869A5472360.title: "Infinity 1 • Köz"
+	quest.15340869A5472360.quest_subtitle: "Kaydın ilk karesi bir mahkûm listesi. Son satırda iki kez aynı ad yazıyor."
+	quest.15340869A5472360.quest_desc: [ "Inferium Essence, Source Gem, iki bakır ve bir güç devresi. Çalışma masasında külçeyi üret. JEI'de Infinity I ara. İlk 500 WE gemide hazır. Harcadıysan Warp matrisini doldur." ]
+	quest.1F2705A45E4C845B.title: "Köz • Frekansı sabitle"
+	quest.1F2705A45E4C845B.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
+	quest.1F2705A45E4C845B.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer koz ile in. Tekrar iniş ücretsiz." ]
+	quest.1ED305CBCFE643D3.title: "Köz • Saha kaydı"
+	quest.1ED305CBCFE643D3.quest_subtitle: "Camın içindeki el izi senin. Fakat cam, kaçışından yıllar önce soğumuş."
+	quest.1ED305CBCFE643D3.quest_desc: [ "Kızıl kum al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön." ]
+	quest.1D771484FE0EBC91.title: "Bir çiçeğin hafızası"
+	quest.1D771484FE0EBC91.quest_subtitle: "Kızıl kumun titreşimi bir çiçeğin altında hızlandı."
+	quest.1D771484FE0EBC91.quest_desc: [ "Botania Pure Daisy ile Livingrock ve Livingwood hazırla. Endoflame ile yakıtı manaya çevir, Mana Spreader ile havuza aktar. Demiri havuza bırak." ]
+	quest.14C2E3D5B478D7A9.title: "Infinity 2 • Kırağı"
+	quest.14C2E3D5B478D7A9.quest_subtitle: "Bir buz tabakasının altında iki ses üst üste konuşuyor."
+	quest.14C2E3D5B478D7A9.quest_desc: [ "Köz numunesi, iki Manasteel, bir Fluix Crystal ve bir ME bağlantı kartı. Çalışma masasında külçeyi üret. JEI'de Infinity II ara." ]
+	quest.17A7E04AF86C9D60.title: "Kırağı • Frekansı sabitle"
+	quest.17A7E04AF86C9D60.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
+	quest.17A7E04AF86C9D60.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer kiragi ile in. Tekrar iniş ücretsiz." ]
+	quest.18F793BDB400F064.title: "Kırağı • Saha kaydı"
+	quest.18F793BDB400F064.quest_subtitle: "İkinci ses, hücre kapısının kilit kodunu sayıyor. Sayılar kalp atışınla aynı hızda."
+	quest.18F793BDB400F064.quest_desc: [ "Kar topu al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön." ]
+	quest.10B6E41500B2024F.title: "Nabız kaydı"
+	quest.10B6E41500B2024F.quest_subtitle: "İkinci sesin de bir nabzı var."
+	quest.10B6E41500B2024F.quest_desc: [ "Neo Vitae Ara Vitae sunağını kur. Kılavuzdan Essentia Vitae toplamayı öğren. Kırık derin kayrağı erit. Normal Deepslate bloğunu sunakta 1.000 EV ile işle. Infinity III, Felsefe Taşı ve Tabula Robur için toplam beş levha ayır." ]
+	quest.1BB37F0C1352BDB5.title: "İkinci kalp"
+	quest.1BB37F0C1352BDB5.quest_subtitle: "Gemi, canlı bir yolcu için ikinci bir dönüş bilekliği hazırlıyor."
+	quest.1BB37F0C1352BDB5.quest_desc: [ "Ara Vitae sunağını bir kademe yükselt. Tabula Rasa'yı 2.000 EV ile güçlendir. Mana havuzunda iki elmas dönüştür." ]
+	quest.10C82E3F2774865D.title: "Infinity 3 • Arşiv"
+	quest.10C82E3F2774865D.quest_subtitle: "Kayıp uygarlık anılarını kumun üzerine işlemiş."
+	quest.10C82E3F2774865D.quest_desc: [ "Kırağı numunesi, iki Tabula Rasa, bir Logic Processor ve bir Prudentium Essence. Çalışma masasında külçeyi üret. JEI'de Infinity III ara." ]
+	quest.12D2CB268D4EF7BE.title: "Arşiv • Frekansı sabitle"
+	quest.12D2CB268D4EF7BE.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
+	quest.12D2CB268D4EF7BE.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer arsiv ile in. Tekrar iniş ücretsiz." ]
+	quest.1B92627B56848AF4.title: "Arşiv • Saha kaydı"
+	quest.1B92627B56848AF4.quest_subtitle: "Sana ait satırın altında küçük bir işaret var. Hücrenin kilidi içeriden açılmış."
+	quest.1B92627B56848AF4.quest_desc: [ "Kum al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön." ]
+	quest.1098E7724A921262.title: "Eşdeğerlik"
+	quest.1098E7724A921262.quest_subtitle: "Kumun her tanesi başka bir nesnenin tarifini taşıyor."
+	quest.1098E7724A921262.quest_desc: [ "İki Arşiv numunesi al. Biri Felsefe Taşı, biri Infinity IV için. Taşı kömürle kullanıp Alchemical Coal yap. EMC, kişisel saha kaydının yerini tutmaz." ]
+	quest.15736C58466721D6.title: "Infinity 4 • Yarık"
+	quest.15736C58466721D6.quest_subtitle: "Gözlemciler bu gezegenin kaydını her on bir saniyede bir silmiş."
+	quest.15736C58466721D6.quest_desc: [ "Arşiv numunesi, iki Alchemical Coal, bir Engineering Processor ve bir sentez kartı. Çalışma masasında külçeyi üret. JEI'de Infinity IV ara." ]
+	quest.1E92CE04F2B98589.title: "Yarık • Frekansı sabitle"
+	quest.1E92CE04F2B98589.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
+	quest.1E92CE04F2B98589.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer yarik ile in. Tekrar iniş ücretsiz." ]
+	quest.184D373D993223EF.title: "Yarık • Saha kaydı"
+	quest.184D373D993223EF.quest_subtitle: "Bu kez silinmeden önce okuyorsun. Kapıyı sen açmadın. Seni taşıyan gemi açtı."
+	quest.184D373D993223EF.quest_desc: [ "Kırık taş al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön." ]
+	quest.13B7B766E5CE08C3.title: "Infinity 5 • Yankı"
+	quest.13B7B766E5CE08C3.quest_subtitle: "Evrendeki son yıldız sönmüyor. Göz kırpıyor."
+	quest.13B7B766E5CE08C3.quest_desc: [ "Yarık numunesi, iki Mana Diamond, Tabula Robur ve bir ME 1k Storage Component. Çalışma masasında külçeyi üret. JEI'de Infinity V ara." ]
+	quest.1DA087EAC510E760.title: "Yankı • Frekansı sabitle"
+	quest.1DA087EAC510E760.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
+	quest.1DA087EAC510E760.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 2.500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer yanki ile in. Tekrar iniş ücretsiz." ]
+	quest.1D0800634924A084.title: "Yankı • Saha kaydı"
+	quest.1D0800634924A084.quest_subtitle: "Köprüdeki iki yaşam izi de gerçek. Geminin adı Tanık. Bu evrende ilk kez sana bir soru soruyor. «Sence bizi arıyorlar mı?»"
+	quest.1D0800634924A084.quest_desc: [ "Toprak al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Numuneyi ana elde tutarak /sefer numune yaz. Ek örnekler alabilirsin. /sefer don ile gemiye dön." ]
 	quest.1ED74ADFDB0BA002.title: "Köprü bilgisayarı"
 	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • Bir ekran, gemi verisini yerinde okumayı kolaylaştırır."
 	quest.1ED74ADFDB0BA002.quest_desc: [ "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin." ]
@@ -201,4 +270,34 @@
 	quest.1D7D09A99548C819.title: "Uzak saha"
 	quest.1D7D09A99548C819.quest_subtitle: "Yan görev • Artık sabit bir endüstriyel madenci de kurabilirsin."
 	quest.1D7D09A99548C819.quest_desc: [ "İlk gemi kazımından sonra Robit, atomik alaşım, lojistik sıralayıcı, ışınlanma çekirdeği ve sentez kartıyla Digital Miner yap." ]
+	quest.10C93E984715CA55.title: "Kaynak ağı"
+	quest.10C93E984715CA55.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.10C93E984715CA55.quest_desc: [ "Ars Énergistique ile Source depolamasını ME ağına bağla." ]
+	quest.1FC7C580F20B433E.title: "Mana arşivi"
+	quest.1FC7C580F20B433E.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1FC7C580F20B433E.quest_desc: [ "Applied Botanical Machinery ile mana kasasını ve 1k bileşeni birleştir. Gaia hazırlığı gerektiren ileri bir dal." ]
+	quest.1FD06336B7A70F4D.title: "Yaşam ağı"
+	quest.1FD06336B7A70F4D.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1FD06336B7A70F4D.quest_desc: [ "Neo Vitae ve BM Addon ile yaşam özü depola. İleri ME hücrelerini gerektirir." ]
+	quest.12F75C5714F8FDD8.title: "Eşdeğer terminal"
+	quest.12F75C5714F8FDD8.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.12F75C5714F8FDD8.quest_desc: [ "AppliedE ile dönüşüm terminalini kur. Kendi öğrendiğin EMC bilgisini dene." ]
+	quest.1865C2C6557C9846.title: "Enerji bağlayıcısı"
+	quest.1865C2C6557C9846.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1865C2C6557C9846.quest_desc: [ "Project Expansion ile bir EMC kaynağını üretim hattına bağla." ]
+	quest.1141F829BC1892B5.title: "Enkaz"
+	quest.1141F829BC1892B5.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1141F829BC1892B5.quest_desc: [ "Apotheosis ile ganimetleri parçala. Yeniden dövme için parçaları sakla." ]
+	quest.1E17A225CE1D0D0F.title: "Kayıp alfabe"
+	quest.1E17A225CE1D0D0F.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1E17A225CE1D0D0F.quest_desc: [ "Iron's Spells ile büyü kitabına bir parşömen işle." ]
+	quest.1D5EA6AE7700FE82.title: "Paketli reçete"
+	quest.1D5EA6AE7700FE82.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1D5EA6AE7700FE82.quest_desc: [ "Extended Crafting ile ilk masayı kur. PackagedAuto üzerinden kalıp tanımla. Exact Inputs ile girdi sayısını kontrol et." ]
+	quest.174151EB7F6A851B.title: "Yıldız ocağı"
+	quest.174151EB7F6A851B.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.174151EB7F6A851B.quest_desc: [ "Draconic Evolution füzyon üretimini paketleme ağına bağla." ]
+	quest.1E06833EBF9622F9.title: "Dokuz sıra"
+	quest.1E06833EBF9622F9.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
+	quest.1E06833EBF9622F9.quest_desc: [ "Re:Avaritia üretimini dokuz sıralı bir hatta taşı. Bu uzun vadeli proje evren geçişini kilitlemez." ]
 }

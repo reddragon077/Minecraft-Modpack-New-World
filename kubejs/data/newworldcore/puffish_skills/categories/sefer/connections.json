@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "pulse",
+        "air"
+      ],
+      [
+        "air",
+        "tank"
+      ],
+      [
+        "pulse",
+        "charge"
+      ],
+      [
+        "charge",
+        "field"
+      ],
+      [
+        "pulse",
+        "focus"
+      ],
+      [
+        "focus",
+        "echo"
+      ]
+    ]
+  }
+}

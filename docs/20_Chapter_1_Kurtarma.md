@@ -1,22 +1,22 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.76.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.77.0 için.
 
 ## İlk beş dakika
 
 1. **Yeni bir hayatta kalma dünyası aç.** Create kaldırıldığı için eski kayıtları orijinal kopyalarıyla açıp kaydetme.
-2. Bir ağacı kes, dört tahtadan çalışma masası yap. Envanterde FTB Quests simgesinden **01 • Kurtarma** bölümünü aç. İlk görev solda. Tamamlanan görevlerden erzak ve sarf malzemesi ödüllerini al.
-3. **`/nw1`** komutu hile açmadan araştırma durumunu gösterir. Başarımlar ekranında Kurtarma ağacını da görebilirsin. 51 ana ve 16 isteğe bağlı görev var. Elmas biçimi gemideki bir işlemi, kare yan görevi gösterir. Bir eşyayı görev açılmadan önce aldığında da başarım kaydın korunur.
+2. Gemide **`/sefer beceri`** ile Nabız seç. **`/sefer inis`** ile çık. Odun bul, dört tahtadan çalışma masası yap ve **`/sefer don`** ile geri dön. Ağaç yoksa ilk dönüş görevinden dört kütük al. Otomatik dönüş ve rotalar için [Sefer rehberi](21_Tanik_Sefer.md).
+3. Envanterde FTB Quests simgesini aç. **01 • Kurtarma** içinde 72 ana, 28 yan görev var. Elmas görevler sunucu kaydı, kareler isteğe bağlı deneyler. `/nw1` araştırmalarını gösterir.
 4. Kontrollerden **Player Ship Interface** tuşunu ata. Tarif görüntüleyicide `@newworldcore`, `@kubejs`, `@newworldnetwork` ve `@dwm` ara. Tarif ve kullanım tuşlarını kontrol et. Laboratuvarda basılan kartların işlemi eşyanın açıklamasında yer alır.
 
-## İlk gece ve kapsül
+## İlk gece ve yedek kapsül
 
 Fırın kur. Demir, bakır, altın, kızıltaş, kömür ve cam topla. Ham demir ve ham bakırdan birkaç örneği eritmeden sakla. Ametist jeodunda tam büyümüş kümeleri kır. İki bakır ve bir ametistle dürbün yap.
 
 - **Kuvars** için Nether'a gidebilirsin. Yüzeyde dört kum, dört cam ve bir ametistten iki kuvars numunesi yapıp yüksek fırında pişirebilirsin. Karşılaştırıcı ile gözlemci için birer kuvars gerekir.
 - **Ender incisi** için Enderman avlayabilir veya iki lapis, iki ametist ve bir altın külçesi kullanabilirsin.
-- **Ship Computer Link** için karşılaştırıcı, demir, bakır ve kızıltaş kullan. Boş anahtar iki demir, bir altın ve bir kızıltaş ister. Kapsül dört demir, bir gözlemci, iki cam, bir bağlantı birimi ve bir inci ister.
-- Kapsülü açık alanda düz zemine koy, girişini boş bırak. Anahtarla eşleştir, kilidi ve kapıyı aç. İçeri girince birkaç saniye bekle. Bağlantı satırında **ON BOARD** görmelisin. İlk sistemler köprüde, FE ve motor odaları alt kattadır.
+- **İlk gemi zaten senin.** Kapsül ve boş anahtar yalnızca yedek planıdır. Aktif geminin yanına ikinci kapsül yerleştirme. İlk sistemler köprüde, FE ve Warp alt kattadır.
+- **Yalnız gemisiz eski kayıtlar için** kapsülü açık alanda düz zemine koy, girişini boş bırak. Anahtarla eşleştir, kilidi ve kapıyı aç. İçeri girince birkaç saniye bekle. Bağlantı satırında **ON BOARD** görmelisin. İlk sistemler köprüde, FE ve motor odaları alt kattadır.
 
 ## Geminin üç yeni odası
 
@@ -75,7 +75,7 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 
 Kazım ve otomasyon tamamlanınca laboratuvarda Fluix kullan. Disintegrator, Matter Tank, Replicator Motor, Replicator ve Replication Terminal'i aynı ağa bağla. FE ve uygun Matter sağlayıp öğrendiğin ham metali iste.
 
-**Ana görevleri bitirip seyir arşivine 1k ME eşya hücresiyle sağ tıkla.** Hücre sende kalır. FTB Quests'ten son ödülünü al. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
+**Ana teknoloji görevlerini bitirip seyir arşivine 1k ME eşya hücresiyle sağ tıkla.** Hücre sende kalır. FTB Quests üzerinden ilk sinyal ödülünü al. [Infinity V ile Yankı yolculuğu](21_Tanik_Sefer.md) artık araştırma açısından mümkün. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
 
 ## Takılırsan
 

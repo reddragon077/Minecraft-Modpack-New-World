@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kayıp alfabe"
+    },
+    "description": {
+      "text": "Iron's Spells ile büyü kitabına bir parşömen işle."
+    },
+    "icon": {
+      "id": "irons_spellbooks:inscription_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "irons_spellbooks:inscription_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/source_gem"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Eşdeğer terminal"
+    },
+    "description": {
+      "text": "AppliedE ile dönüşüm terminalini kur. Kendi öğrendiğin EMC bilgisini dene."
+    },
+    "icon": {
+      "id": "appliede:transmutation_terminal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "appliede:transmutation_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/philosopher"
+}

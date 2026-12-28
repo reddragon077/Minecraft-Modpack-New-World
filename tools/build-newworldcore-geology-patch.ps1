@@ -8,6 +8,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$AsmTreeJar,
     [string]$OutputJar,
+    [string]$SkillsJar,
     [string]$MinecraftInstall = (Join-Path $env:USERPROFILE 'curseforge\minecraft\Install')
 )
 
@@ -125,6 +126,12 @@ try {
             if ($artifact -and $artifact -notmatch 'natives-' -and (Test-Path -LiteralPath "$lib\$artifact")) { $compile += "$lib\$artifact" }
         }
     }
+    $skills = @($lock.addons | Where-Object { $_.fileName -like 'puffish_skills-*.jar' })
+    if ($skills.Count -ne 1) { throw 'Expected exactly one pinned Pufferfish Skills JAR.' }
+    if (-not $SkillsJar) { $SkillsJar = Join-Path $MinecraftInstall ("..\Instances\New World\mods\" + $skills[0].fileName) }
+    if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
+    $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
+    $compile += @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'mods') -Filter 'DoctorWhoMod-*.jar' -File).FullName
     $argsFile = Join-Path $workRoot 'client.args'
     $compilePath = ($compile -join [IO.Path]::PathSeparator).Replace('\','/')
     [IO.File]::WriteAllText($argsFile, ('-classpath "' + $compilePath + '"'))

@@ -1,6 +1,6 @@
 # Hikâye
 
-[01 • Kurtarma](20_Chapter_1_Kurtarma.md) görev günlüğünde işlenir. Kapsüle dönen oyuncu güç hattını ve üretimi kurar. Arşive götürdüğü ilk veri hücresi başka bir dünyadan gelen sinyali açığa çıkarır. Sonraki bölümler tasarımdır.
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) görev günlüğünde işlenir. Oyuncu çaldığı geminin köprüsünde uyanır. Kayıp on bir saniyenin izini Köz, Kırağı, Arşiv ve Yarık boyunca sürer. Arşive götürdüğü ilk veri hücresi, son geçişin araştırma koşulunu tamamlar. [Yankı](21_Tanik_Sefer.md) kaydında mürettebat sayısı ikiye yükselir. Gözlemcilerin amacı ve Dünya’ya dönüş yolu hâlâ bilinmiyor.
 
 ## Başlangıç
 

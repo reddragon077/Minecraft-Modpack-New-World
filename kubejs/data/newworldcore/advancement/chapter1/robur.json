@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci kalp"
+    },
+    "description": {
+      "text": "Ara Vitae sunağını bir kademe yükselt. Tabula Rasa'yı 2.000 EV ile güçlendir. Mana havuzunda iki elmas dönüştür."
+    },
+    "icon": {
+      "id": "neovitae:tabula_robur"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:tabula_robur"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/vitae"
+}

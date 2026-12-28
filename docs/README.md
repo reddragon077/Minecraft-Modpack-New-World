@@ -2,7 +2,7 @@
 
 Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konuşma kararları bağlam sağlar; çalışan özellikler yalnızca mevcut dosya ve testlerle doğrulanır.
 
-27 Aralık 2026 • 0.5.76.0 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
+28 Aralık 2026 • 0.5.77.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
 | Belge | Konu | Güncel durum |
 |---|---|---|
@@ -28,6 +28,7 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 | [19_Oyuncu_Rehberi.md](19_Oyuncu_Rehberi.md) | Sekmeler ve günlük kullanım | Güncel |
 | [01 • Kurtarma](20_Chapter_1_Kurtarma.md) | Yeni dünya, görev ağacı, oda yerleşimi, maliyetler ve final | Chapter 1 |
 | [Known Issues.md](Known%20Issues.md) | Bilinen riskler ve doğrulama ihtiyaçları | Aktif |
+| [21 • Tanık](21_Tanik_Sefer.md) | Gemide uyanış, süreli saha, beceriler, beş rota ve evren geçişi | Alpha |
 | [WORKSPACE_SYNC.md](WORKSPACE_SYNC.md) | GitHub ve iki bilgisayar iş akışı | Aktif |
 
 Teknik fork incelemeleri ve geniş regresyon listeleri `mods/` klasöründe tutulur; tarihsel test listesi, aynı testleri her gün yeniden yapma talimatı değildir:

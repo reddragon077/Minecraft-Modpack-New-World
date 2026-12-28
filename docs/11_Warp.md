@@ -2,6 +2,10 @@
 
 Durum: DoctorWhoMod fork + NewWorldCore üzerinde deneysel alpha
 
+## Sefer bağlantısı
+
+[Sefer pusulası](21_Tanik_Sefer.md) oyuncuyu geçici olarak yüzeye indirir. İlk dört kalibrasyon 500’er WE, sonuncu 2.500 WE ister. İlk gemide kazadan kalan 500 WE bir kez yüklenir. Bu işlem motorun fiziksel rotasını veya daha önce belirlenen Navigation hedefini değiştirmez. Aşağıdaki sürücü ve stabilizasyon kuralları geminin kendi uçuşu içindir.
+
 ## Seyahat sınıfları
 
 - **Yerel:** aynı dimension içinde mesafeye bağlı seyahat; Range Coil sınırı uygulanır.

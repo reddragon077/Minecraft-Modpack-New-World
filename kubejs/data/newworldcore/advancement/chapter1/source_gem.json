@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Işık sıkıştırma"
+    },
+    "description": {
+      "text": "Ars Nouveau Imbuement Chamber içinde lapis veya ametist işle. Alternatif tarif için ametist, lapis ve kızıltaş kullan."
+    },
+    "icon": {
+      "id": "ars_nouveau:source_gem"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:source_gem"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

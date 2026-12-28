@@ -1,0 +1,128 @@
+{
+  "pulse": {
+    "title": "Nabız",
+    "description": "Yaşam desteğine 1 dakika ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": []
+  },
+  "air": {
+    "title": "Çift filtre",
+    "description": "Sahada 2 dakika daha kalabilirsin.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_bottle"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "tank": {
+    "title": "Kapalı devre",
+    "description": "Sahada 3 dakika daha kalabilirsin.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bucket"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "charge": {
+    "title": "Hızlı dolum",
+    "description": "Gemide yaşam desteği iki kat hızlı dolar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "field": {
+    "title": "Jeofizik",
+    "description": "Numune için gereken uzaklığı 96 bloktan 48 bloğa indirir.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "focus": {
+    "title": "Odak",
+    "description": "Sahada son 60 saniye karanlıkta görürsün.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "echo": {
+    "title": "Yankı okuması",
+    "description": "Bir numune alırken ikinci bir örnek saklarsın.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  }
+}

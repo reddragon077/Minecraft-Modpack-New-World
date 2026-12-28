@@ -89,7 +89,8 @@ def audit(folder):
             old=len(got)
             for out,choices in recipes.items():
                 if any((r.startswith("newworldcore:") or (t=="crafting" and
-                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech"}))
+                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech"}
+                        or r in {"matc:prudentium_essence","matc:inferium_crystal","projecte:alchemical_coal"}))
                         and set(i)-{"_"} and set(i)-{"_"}<=got for r,t,i in choices):
                     got.add(out)
     def need(*targets):
@@ -120,6 +121,28 @@ def audit(folder):
     need("industrialforegoing:machine_frame_pity","celestech:stellar_fabricator","replication:replicator_motor")
     got.add("kubejs:synthesis_board")
     need("replication:replicator")
+    # The non-crafting workstations must really exist on the running server.
+    got.update({"minecraft:bone_meal","minecraft:wheat_seeds","minecraft:coal",
+                "mysticalagriculture:prosperity_shard","mysticalagriculture:inferium_gemstone"})
+    need("kubejs:infinity_1","matc:inferium_crystal","mysticalagriculture:prudentium_essence")
+    for product,kind in [("botania:manasteel_ingot","botania:mana_infusion"),
+                         ("botania:mana_diamond","botania:mana_infusion"),
+                         ("neovitae:tabula_rasa","neovitae:ara_vitae_recipe"),
+                         ("neovitae:tabula_robur","neovitae:ara_vitae_recipe")]:
+        assert any(t==kind for _,t,_ in recipes[product]),product
+        got.add(product)
+    for i,world in enumerate(("koz","kiragi","arsiv","yarik","yanki"),1):
+        target="kubejs:infinity_"+str(i)
+        sample="kubejs:sample_"+world
+        assert len(recipes[target])==1 and not recipes[sample]
+        assert sample in items
+        need(target)
+        if i<5: assert "kubejs:infinity_"+str(i+1) not in got
+        if i==3: assert "projecte:philosophers_stone" not in got
+        got.add(sample)
+    for out,material in [("philosophers_stone","arsiv"),("collector_mk1","yarik")]:
+        options=recipes["projecte:"+out]
+        assert len(options)==1 and "kubejs:sample_"+material in options[0][2]
     need(*(full(icon) for k,_,_,_,icon,*_ in ROWS if k not in OPTIONAL and not icon.startswith("!")))
     print(f"{len(parts)} project items, {sum(len(s.split()) for s in cards.values())} gated outputs, starter material closure checked")
 

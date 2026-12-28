@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Nabız kaydı"
+    },
+    "description": {
+      "text": "Neo Vitae Ara Vitae sunağını kur. Kılavuzdan Essentia Vitae toplamayı öğren. Kırık derin kayrağı erit. Normal Deepslate bloğunu sunakta 1.000 EV ile işle. Infinity III, Felsefe Taşı ve Tabula Robur için toplam beş levha ayır."
+    },
+    "icon": {
+      "id": "neovitae:tabula_rasa"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:tabula_rasa"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_kiragi"
+}

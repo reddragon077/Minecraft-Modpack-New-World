@@ -1,6 +1,6 @@
 # New World — Oyuncu rehberi
 
-27 Aralık 2026 • NewWorldCore `0.5.76.0-alpha-chapter-one` • Minecraft 1.21.1 / NeoForge 21.1.268
+28 Aralık 2026 • NewWorldCore `0.5.77.0-alpha-echo` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
@@ -8,10 +8,10 @@ New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm 
 
 Create ve üç eklentisi kaldırıldı. **Yeni bir dünyada başla.** Mevcut dünyanı açmadan önce ayrı bir kopyasını sakla. Masaüstü yedekleri laptopa taşınmaz.
 
-1. Çalışma masası yap, envanterden FTB Quests'i aç. [01 • Kurtarma](20_Chapter_1_Kurtarma.md) ilk geceden arşiv finaline kadar bütün ana adımları gösterir. `/nw1` araştırma özetidir.
-2. Ship Computer Link, boş anahtar ve kapsül yap. Kuvars ve inci için yüzey tarifleri var. Kapsülü açık alana yerleştir, anahtarla eşleştir ve gemiye gir.
+1. Kendi geminde uyan. [Tanık](21_Tanik_Sefer.md) rotalarını görmek için `/sefer` yaz. `/sefer beceri` ile Nabız seç. `/sefer inis` ile yüzeye in, `/sefer don` ile erken dön.
+2. Yüzeyden odun ve taş al. Envanterde FTB Quests ile [01 • Kurtarma](20_Chapter_1_Kurtarma.md) kitabını aç. Kapsül ve anahtar yedek tariflerdir. `/nw1` araştırma özetidir.
 3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Kontrolcüleri merkezdeki ışığa yerleştir. Demir kapı kapandıktan sonra laboratuvara bakır külçesi ver.
-4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-27-ae2.md) ayrı listelenir.
+4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-28-echo.md) ayrı listelenir.
 
 ## Oyuncu panelini açma
 

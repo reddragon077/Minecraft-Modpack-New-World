@@ -1,10 +1,14 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 27 Aralık 2026
+Son kayıt 28 Aralık 2026
 
-Kurulu NewWorldCore `0.5.76.0-alpha-chapter-one`. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+## Öncelik değişikliği • 28 Aralık
 
-[01 • Kurtarma](20_Chapter_1_Kurtarma.md) ilk gece, gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-27-ae2.md).
+Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide `/sefer basla` ile katılır.
+
+Masaüstünde NewWorldCore `0.5.77.0-alpha-echo` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+
+[Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
 Kabul kapsamı oyun kanıtıyla sınırlıdır. Araştırma ve üretim için bu sürümdeki ilk uygulama, önceki açık testlerin kabul edildiği anlamına gelmez.
 
@@ -252,8 +256,15 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 - [x] [Dökümhane](08_Production_Chamber.md) için 11 metal tanımı, 1/3/6 saha kaydı ve üç kademe. Demirle üç kademe .75.0 testinde, ilk kademe yeni saha ve ARS ile .76.0 testinde çalıştı.
 - [~] Diğer metalleri tek tek işleme, her yan makinenin çalışma koşulları, farklı tohumlarda uzun oyun ve doğal malzeme dengesi açık.
 
+## 28 Aralık • Tanık • [Test kaydı](../.codex/conversations/2026-12-28_desktop_echo.md)
+
+- [x] Ayrı hayatta kalma dünyasında gemide doğuş, pusula, ilk beceri puanı, üç kontrolcü bağlantısı ve 500 WE doğrulandı. Laboratuvar bakır ve 1.000 FE ile dört devre üretti.
+- [x] Hazırlanmış saha testinde kapalı arşiv, araştırma, enerji ve ikinci ödeme denetimleri çalıştı. Beş boyutta kuru zemine iniş, yakın numune reddi, uzakta numune ve dönüş doğrulandı.
+- [x] 100 görev ve 281 benzersiz kitap kimliği, yedi becerilik Sefer dalı, 320 paket girdisi ve 313 etkin JAR dosya düzeyinde denetlendi.
+- [~] Tek tohum ve hazır malzemeyle yapılan deneme, 100 görevin doğal oynanışta bitirilebildiğini veya tüm büyü makinelerinin çalıştığını kanıtlamıyor. Başlatıcıda yeniden tarama, denge, ölüm, farklı tohum ve çok oyunculu testleri açık.
+
 ## Şu anki çalışma kapısı
 
-1. Yeni kayıtta normal malzeme toplayarak oynarken ilk geceden arşive kadar darboğazları ölç. Entegre sunucu testlerinde envanter, konum, çip ve kazım sırası kısmen hazırlandı.
+1. CurseForge yeniden taraması sonrası profil denetimini çalıştır. Temiz kayıtta gemiden başlayarak dışarıda ilk odunu topla, geri dön ve ilk Infinity I ile Köz'e ulaşana kadar darboğazları ölç.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

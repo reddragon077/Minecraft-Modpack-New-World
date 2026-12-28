@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-28 — desktop — Tanık](2026-12-28_desktop_echo.md) — .77.0 and Doctor 5.8.20, ship start, seven skills, five timed expeditions, magic and ME, 100 quests. Launcher rescan and natural playthrough pending.
+
 - [2026-12-27 — desktop — Chapter 1 • Kurtarma](2026-12-27_desktop_chapter1.md) — .76.0, 51 main and 16 side quests, three ARS rooms, research, 156 project recipes covered, mining boundary and reload verified.
 
 - [2026-12-27 — desktop — playable alpha, Create removal and AE2](2026-12-27_desktop_playable.md) — .75.0, verified profile reload, 285 JARs and survival tests.

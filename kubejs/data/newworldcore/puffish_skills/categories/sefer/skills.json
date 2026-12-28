@@ -1,0 +1,44 @@
+{
+  "pulse": {
+    "definition": "pulse",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "air": {
+    "definition": "air",
+    "x": -50,
+    "y": -36,
+    "root": false
+  },
+  "tank": {
+    "definition": "tank",
+    "x": -100,
+    "y": -72,
+    "root": false
+  },
+  "charge": {
+    "definition": "charge",
+    "x": 50,
+    "y": -36,
+    "root": false
+  },
+  "field": {
+    "definition": "field",
+    "x": 100,
+    "y": -72,
+    "root": false
+  },
+  "focus": {
+    "definition": "focus",
+    "x": 0,
+    "y": 52,
+    "root": false
+  },
+  "echo": {
+    "definition": "echo",
+    "x": 0,
+    "y": 104,
+    "root": false
+  }
+}

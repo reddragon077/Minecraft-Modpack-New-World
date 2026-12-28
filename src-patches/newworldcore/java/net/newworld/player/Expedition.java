@@ -1,0 +1,422 @@
+package net.newworld.player;
+
+import java.util.*;
+import net.drgmes.dwm.common.tardis.TardisStateManager;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.*;
+import net.minecraft.resources.*;
+import net.minecraft.server.level.*;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.newworld.core.WarpEnergySystem;
+import net.newworld.core.WarpEnergySavedData;
+import net.puffish.skillsmod.api.SkillsAPI;
+import static net.newworld.player.ChapterOne.*;
+
+/** The ship stays at its real exterior. Survey transits use the owner's return beacon. */
+@EventBusSubscriber(modid="newworldcore")
+public final class Expedition {
+    private Expedition() {}
+    private static final String TAG="NewWorldEcho1";
+    private static final ResourceLocation SKILLS=ResourceLocation.parse("newworldcore:sefer");
+    private static final ResourceLocation SOURCE=ResourceLocation.parse("newworldcore:logbook");
+    private record Route(String name,String id,String material,String label,String log) {
+        String key(){return id.split(":")[1];}
+        ResourceKey<Level> world(){return ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(id));}
+    }
+    private static final List<Route> ROUTES=List.of(
+        new Route("Köz","sefer:koz","minecraft:red_sand","kızıl kum","Camlaşmış kumda bir el izi var. Avucunu bastırınca iki çizgi de aynı yerde bitiyor."),
+        new Route("Kırağı","sefer:kiragi","minecraft:snowball","kar topu","Buzun içindeki ses seni bir numarayla çağırıyor. İkinci ses cevap veriyor. Sen henüz konuşmadın."),
+        new Route("Arşiv","sefer:arsiv","minecraft:sand","kum","Kum taneleri bir yıldız haritası çiziyor. Gözlemcilerin kayıtlarında senin hücren içeriden açılmış."),
+        new Route("Yarık","sefer:yarik","minecraft:cobblestone","kırık taş","Taştan çıkan kayıt, kaçışından bir dakika önce gemiden gönderilmiş. 'Kapıyı açık bıraktım.'"),
+        new Route("Yankı","ikincievren:yanki","minecraft:dirt","toprak","Evren II • Sensörlerde iki mürettebat. Öteki yaşam sinyali gemiye ait. Seni kaçıranların dilinde adı, Tanık."));
+    private static CompoundTag state(ServerPlayer p) {
+        var data=p.getPersistentData();
+        if (!data.contains("PlayerPersisted")) data.put("PlayerPersisted",new CompoundTag());
+        var root=data.getCompound("PlayerPersisted");
+        if (!root.contains(TAG)) root.put(TAG,new CompoundTag());
+        return root.getCompound(TAG);
+    }
+    private static void say(ServerPlayer p,String text) {
+        p.sendSystemMessage(Component.literal("§b◇ TANIK §r"+text));
+    }
+    private static Item item(String id) {return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
+    private static void give(ServerPlayer p,String id,int count) {
+        var stack=new ItemStack(item(id),count);
+        if (!p.addItem(stack)) p.drop(stack,false);
+    }
+    private static TardisStateManager owner(ServerPlayer p) {
+        var link=PlayerShipLink0680.resolve(p);
+        return link.ship()!=null && link.ship().manager() instanceof TardisStateManager m && p.getUUID().equals(m.getOwner())?m:null;
+    }
+    private static boolean safe(ServerLevel level,BlockPos at) {
+        var ground=at.below();
+        if (!level.getWorldBorder().isWithinBounds(at) || level.isOutsideBuildHeight(at.above())
+                || !level.getBlockState(ground).isFaceSturdy(level,ground,Direction.UP)) return false;
+        for (var pos:List.of(ground,at,at.above())) {
+            var block=level.getBlockState(pos);
+            if (!block.getFluidState().isEmpty()) return false;
+            String path=BuiltInRegistries.BLOCK.getKey(block.getBlock()).getPath();
+            if (path.matches(".*(magma|cactus|fire|portal|powder_snow|berry|wither|campfire|pointed|doors_).*")) return false;
+        }
+        return level.noCollision(new AABB(at.getX()+.16,at.getY(),at.getZ()+.16,at.getX()+.84,at.getY()+1.95,at.getZ()+.84));
+    }
+    // Sample the noise generator without creating or ticking remote chunks.
+    private static BlockPos dryOrigin(ServerLevel w,BlockPos base) {
+        var source=w.getChunkSource();
+        var generator=source.getGenerator();
+        for(int i=0;i<48;i++) {
+            int x=base.getX()+(int)Math.round(86*Math.sqrt(i)*Math.cos(2.4*i));
+            int z=base.getZ()+(int)Math.round(86*Math.sqrt(i)*Math.sin(2.4*i));
+            var point=new BlockPos(x,0,z);
+            if (!w.getWorldBorder().isWithinBounds(point)) continue;
+            int floor=generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,w,source.randomState());
+            if (floor>w.getSeaLevel()+3) return point;
+        }
+        return base;
+    }
+    private static BlockPos surface(ServerLevel w, BlockPos base,boolean pad) {
+        // Avoid generating dozens of distant chunks on first entry into an ocean.
+        for(int i=0;i<32;i++) {
+            double r=i<16?i:Math.sqrt(i-15)*22;
+            int x=base.getX()+(int)Math.round(Math.cos(i*2.4)*r),z=base.getZ()+(int)Math.round(Math.sin(i*2.4)*r);
+            if (!w.getWorldBorder().isWithinBounds(new BlockPos(x,64,z))) continue;
+            // getHeight alone may return the minimum build height in a cold dimension.
+            w.getChunk(x>>4,z>>4);
+            var pos=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,new BlockPos(x,0,z));
+            if (!safe(w,pos) || (pad && pos.distSqr(base)>160*160)) continue;
+            if (pad && (!w.isEmptyBlock(pos) || !w.isEmptyBlock(pos.above()) || !w.isEmptyBlock(pos.above(2))
+                    || !safe(w,pos.relative(Direction.NORTH)))) continue;
+            return pos;
+        }
+        // Dense canopy, snow or ocean spawn. Place a small landing raft in clear air only.
+        if (pad || ROUTES.stream().anyMatch(r -> r.world().equals(w.dimension()))) {
+            for(int i=0;i<12;i++) {
+                w.getChunk((base.getX()+i*3)>>4,base.getZ()>>4);
+                var at=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,base.offset(i*3,0,0)).above();
+                if (w.isOutsideBuildHeight(at.below()) || !w.getWorldBorder().isWithinBounds(at.offset(1,0,1))
+                        || !w.getWorldBorder().isWithinBounds(at.offset(-1,0,-1))) continue;
+                if (w.isOutsideBuildHeight(at.above(3)) || !w.getWorldBorder().isWithinBounds(at)) continue;
+                boolean empty=true;
+                for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,2,1)))
+                    if (!w.isEmptyBlock(b)) { empty=false;break; }
+                if (!empty) continue;
+                for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,-1,1)))
+                    w.setBlock(b.immutable(),net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(),3);
+                return at;
+            }
+        }
+        return null;
+    }
+    private static boolean move(ServerPlayer p,ServerLevel w,BlockPos to,float yaw) {
+        if (!p.isAlive() || p.isRemoved() || p.isSleeping() || p.isPassenger() || p.isVehicle() || !safe(w,to)) return false;
+        p.teleportTo(w,to.getX()+.5,to.getY(),to.getZ()+.5,yaw,0);
+        if (p.serverLevel()!=w || !p.blockPosition().equals(to)) return false;
+        p.setDeltaMovement(0,0,0);
+        p.fallDistance=0;
+        return true;
+    }
+    private static boolean board(ServerPlayer p, TardisStateManager ship) {
+        if (ship==null || ship.getWorld()==null || !p.getUUID().equals(ship.getOwner())) return false;
+        var w=ship.getWorld();
+        var start=ship.getEntrancePosition();
+        var face=ship.getEntranceFacing();
+        if (start==null || face==null) return false;
+        for (int i=2;i>=1;i--) {
+            var pos=start.relative(face,i);
+            if (safe(w,pos) && move(p,w,pos,face.toYRot())) { p.clearFire(); return true; }
+        }
+        return false;
+    }
+    @SubscribeEvent
+    public static void login(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        var t=state(p);
+        if (!t.contains("mode")) {
+            // Never provision an extra ship for an existing character, even after a death.
+            boolean fresh=p.serverLevel()==p.server.overworld() && !p.isSpectator()
+                && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME))==0 && !done(p,"aboard") && !done(p,"bench");
+            t.putString("mode",fresh?"start":"legacy");
+        }
+        if (!t.getString("mode").equals("start")) say(p,"Seyir defteri §e/sefer§r • Araştırma §e/nw1");
+    }
+    private static void awaken(ServerPlayer p,CompoundTag t) {
+        var ship=owner(p);
+        if (ship==null && !t.contains("pad") && p.serverLevel()==p.server.overworld()) {
+            var w=p.serverLevel();
+            var at=surface(w,p.blockPosition().offset(4,0,4),true);
+            if (at==null) {t.putString("mode","legacy");say(p,"Güvenli iniş alanı yok. Açık araziye geç, /sefer basla.");return;}
+            var capsule=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("dwm:tardis_exterior_capsule"));
+            var block=capsule.defaultBlockState();
+            if (block.isAir() || !w.setBlock(at,block,3)) return;
+            t.putLong("pad",at.asLong());
+            capsule.setPlacedBy(w,at,block,p,new ItemStack(capsule));
+            ship=owner(p);
+            if (ship!=null) ship.init();
+        }
+        if (ship==null || (p.serverLevel()!=ship.getWorld() && !board(p,ship))) {
+            if (p.tickCount%100==0) say(p,"Bağlantı bekleniyor. Kapının iç tarafındaki iki bloğu boş bırak.");
+            return;
+        }
+        if (t.contains("pad") && !t.getBoolean("restored")) {
+            t.putBoolean("restored",true);
+            ChapterOne.bindBridge(p.serverLevel(),ship.getId(),true);
+            // Recover one calibration charge from the failed jump. Never on reload or existing ships.
+            var reserve=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
+            reserve.addEnergy(ship.getId(),500,500);
+            say(p,"Kaza kondansatöründe 500 WE kaldı. Köz için sakla.");
+        }
+        ship.setDoorsLockState(false,p);
+        ship.setDoorsOpenState(true);
+        activate(t);
+        award(p,"aboard");
+        give(p,"minecraft:bread",6);
+        give(p,"minecraft:oak_sapling",2);
+        give(p,"minecraft:dirt",2);
+        give(p,"kubejs:field_compass",1);
+        say(p,"§f00 • KAÇIŞTAN 11 SANİYE SONRA\n§7Gözlemcilerin hücresi boş. Seni getiren gemiyi çaldın. Belleğin silinmiş. Benimki hâlâ burada.");
+        say(p,"Ana elde sefer pusulasıyla havaya sağ tıkla. Seçenekler için sohbeti aç. §e/sefer");
+        menu(p);
+    }
+    private static void activate(CompoundTag t) {
+        t.putString("mode","crew");
+        t.putInt("air",480);
+    }
+    @SubscribeEvent
+    public static void compass(PlayerInteractEvent.RightClickItem e) {
+        if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getItemStack().is(item("kubejs:field_compass"))) return;
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        e.setCanceled(true);
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
+        if (p.isShiftKeyDown() && !aboard(p) && "crew".equals(state(p).getString("mode"))) recall(p,state(p));
+        else menu(p);
+    }
+    private static boolean learned(ServerPlayer p,String name) {
+        return SkillsAPI.getCategory(SKILLS).map(c->c.streamUnlockedSkills(p).anyMatch(s->name.equals(s.getId()))).orElse(false);
+    }
+    private static int capacity(ServerPlayer p) {
+        return 480+(learned(p,"pulse")?60:0)+(learned(p,"air")?120:0)+(learned(p,"tank")?180:0);
+    }
+    private static void levels(ServerPlayer p) {
+        var c=SkillsAPI.getCategory(SKILLS).orElse(null);
+        if (c==null) return;
+        int n=0;
+        for(String key:List.of("aboard","lab","grid","network","map","synthesis","complete")) if(done(p,key)) n++;
+        if (n>c.getPoints(p,SOURCE)) {
+            c.setPoints(p,SOURCE,n);
+            say(p,"§aSefer seviyesi "+n+"§r • Geliştirme seçmek için §e/sefer beceri");
+        }
+    }
+    private static String clock(int time) {return String.format(Locale.ROOT,"%d:%02d",time/60,time%60);}
+    private static boolean aboard(ServerPlayer p) {
+        return TardisStateManager.get(p.serverLevel()).map(m->p.getUUID().equals(m.getOwner())).orElse(false);
+    }
+    private static void recall(ServerPlayer p,CompoundTag t) {
+        if (aboard(p)) return;
+        if (p.isSleeping()) p.stopSleepInBed(true,true);
+        if (p.isPassenger()) p.stopRiding();
+        if (p.isVehicle()) p.ejectPassengers();
+        if (board(p,owner(p))) {
+            say(p,"Bağlantı kuruldu. Yaşam desteği gemide doluyor. §e/sefer");
+            award(p,"return_home");
+        } else if(p.tickCount%100==0 || t.getInt("air")>0) say(p,"Giriş güvenli değil. Kapının iki blok önünü boşalt. Süre dolduysa tekrar deneyeceğim.");
+    }
+    @SubscribeEvent
+    public static void tick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
+        var t=state(p);
+        if (t.getString("mode").equals("start")) {
+            if (p.tickCount==2 || p.tickCount%20==0) {
+                try { awaken(p,t); }
+                catch(Exception error) {
+                    t.putString("mode","legacy");
+                    say(p,"Köprü çevrimdışı. §e/sefer basla");
+                    System.err.println("[NewWorld] bridge provisioning "+error);
+                }
+            }
+            return;
+        }
+        if (p.tickCount%20!=0 || !"crew".equals(t.getString("mode"))) return;
+        boolean home=aboard(p);
+        if (home) levels(p);
+        if (p.isCreative() && !home) return;
+        int air=t.getInt("air"), max=capacity(p);
+        if (home) {
+            if (t.getBoolean("away")) {
+                t.putBoolean("away",false);
+                award(p,"return_home");
+            }
+            if (air==max) return;
+            air=Math.min(max,air+(learned(p,"charge")?16:8));
+        } else {
+            t.putBoolean("away",true);
+            air=Math.max(0,Math.min(air,max)-1);
+            if (air==60 || air==15) say(p,"§e"+air+" saniye§r sonra otomatik dönüş. §e/sefer don");
+            if (air>0 && air<=60 && learned(p,"focus") && !p.hasEffect(MobEffects.NIGHT_VISION))
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,Math.max(240,air*20),0,false,false));
+        }
+        t.putInt("air",air);
+        if (!home && air==0) {recall(p,t);return;}
+        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":" §7/sefer don")),true);
+    }
+    private static boolean open(ServerPlayer p,Route r) {return done(p,"route_"+r.key());}
+    static String chart(ServerPlayer p,String id) {
+        if (!aboard(p) || !"crew".equals(state(p).getString("mode"))) return "Kendi geminde /sefer basla.";
+        for (int i=0;i<ROUTES.size();i++) {
+            var r=ROUTES.get(i);
+            if (!id.equals("kubejs:infinity_"+(i+1))) continue;
+            if (open(p,r)) return r.name+" zaten açık. /sefer";
+            String gate=List.of("grid","network","map","synthesis","complete").get(i);
+            if (!done(p,gate)) return "Eksik araştırma • "+List.of("Güç devresi","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal").get(i)+" • /nw1";
+            if (i>0 && !done(p,"sample_"+ROUTES.get(i-1).key())) return "Önce "+ROUTES.get(i-1).name+" sahasında /sefer numune.";
+            int cost=i==4?2500:500;
+            var level=p.serverLevel();
+            if (WarpEnergySystem.getEnergy(level)<cost) return "Kalibrasyon için "+cost+" WE gerekiyor. Alt katta Warp odasını kontrol et.";
+            if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Külçe korunuyor.";
+            if (WarpEnergySystem.consume(level,cost)!=cost) return "Warp deposu hazır değil.";
+            p.getMainHandItem().shrink(1);
+            award(p,"route_"+r.key());
+            return r.name+" • kalıcı rota açıldı. §e/sefer "+r.key();
+        }
+        return "Külçe tanınmadı.";
+    }
+    private static String land(ServerPlayer p,Route r) {
+        var ship=owner(p);
+        if (!aboard(p) || ship==null) return "İniş için kendi gemine dön.";
+        if (state(p).getInt("air")<60) return "En az 1 dakika yaşam desteği dolsun.";
+        if (r!=null && !open(p,r)) return "Seyir arşivinde bu rotayı aç.";
+        ServerLevel w=r==null?ship.getExteriorWorld():p.server.getLevel(r.world());
+        if (w==null || w==p.serverLevel()) return "Hedef çevrimdışı.";
+        if (r==null && ROUTES.stream().anyMatch(v->v.world().equals(w.dimension())&&!open(p,v))) return "Bu dış kapı için rota henüz açılmadı.";
+        BlockPos base=r==null?ship.getCurrentExteriorPosition():p.server.overworld().getSharedSpawnPos();
+        // Give each expedition its own geographic origin, retained on further visits.
+        if (r!=null) {
+            var data=state(p);
+            int index=ROUTES.indexOf(r);
+            if (data.contains("site_"+r.key())) base=BlockPos.of(data.getLong("site_"+r.key())).offset(-2,0,-2);
+            else base=dryOrigin(w,base.offset(384*index,0,-256*index));
+            if (!w.getWorldBorder().isWithinBounds(base)) base=p.server.overworld().getSharedSpawnPos();
+        }
+        if (base==null) return "İniş sinyali alınamadı.";
+        BlockPos at=r==null?base.relative(ship.getCurrentExteriorFacing(),2):null;
+        if (r==null && !safe(w,at)) at=base.relative(ship.getCurrentExteriorFacing());
+        if (at==null || !safe(w,at)) at=surface(w,base.offset(2,0,2),false);
+        if (at==null) return "Bu konumda güvenli iniş yüzeyi yok.";
+        if (!move(p,w,at,0)) return "Geçiş engellendi. Araçtan in, kapıyı kontrol et.";
+        var t=state(p);
+        t.putBoolean("away",true);
+        if (r==null) return "Dış bağlantı kuruldu. §e/sefer don§r veya eğilerek sefer pusulasını kullan.";
+        t.putLong("site_"+r.key(),at.asLong());
+        return r.name+" • "+r.log+"\nİnişten "+radius(p)+" blok uzaklaş. Ana elde "+r.label+" ile §e/sefer numune";
+    }
+    private static int radius(ServerPlayer p) {return learned(p,"field")?48:96;}
+    private static String sample(ServerPlayer p,Route r) {
+        var t=state(p);
+        if (!open(p,r) || !t.contains("site_"+r.key())) return "Önce gemiden /sefer "+r.key()+" ile in.";
+        var site=BlockPos.of(t.getLong("site_"+r.key()));
+        int distance=(int)Math.hypot(p.getX()-site.getX(),p.getZ()-site.getZ());
+        if (distance<radius(p)) return "İnişten uzaklık "+distance+" / "+radius(p)+" blok. Ana elde "+r.label+".";
+        if (!p.getMainHandItem().is(item(r.material))) return "Ana eline "+r.label+" al.";
+        if (!p.onGround() || !p.serverLevel().canSeeSky(p.blockPosition())) return "Açık gökyüzü altında yere bas.";
+        p.getMainHandItem().shrink(1);
+        give(p,"kubejs:sample_"+r.key(),learned(p,"echo")?2:1);
+        if (!done(p,"sample_"+r.key())) {
+            // The laboratory can use the by-product of a first measurement immediately.
+            switch (r.key()) {
+                case "koz" -> give(p,"minecraft:blaze_powder",2);
+                case "kiragi" -> give(p,"mysticalagriculture:prosperity_shard",4);
+                case "arsiv" -> give(p,"minecraft:amethyst_shard",6);
+                case "yarik" -> give(p,"minecraft:echo_shard",1);
+                case "yanki" -> give(p,"minecraft:heart_of_the_sea",1);
+            }
+        }
+        award(p,"sample_"+r.key());
+        return r.name+" • Numune mühürlendi. "+(r.key().equals("yanki")?"Yolcu listesi güncellendi. Bu kez kaçarken birini de kurtardın.":"Bir sonraki külçe için gemiye dön.");
+    }
+    @SubscribeEvent
+    public static void protect(EntityTravelToDimensionEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
+        for (Route r:ROUTES) if (r.world().equals(e.getDimension()) && !open(p,r)) {
+            e.setCanceled(true);
+            say(p,"Önce seyir arşivinde "+r.name+" rotasını kalibre et.");
+            return;
+        }
+    }
+    private static void option(ServerPlayer p,String command,String label) {
+        p.sendSystemMessage(Component.literal("§3[§b"+label+"§3]  §7/sefer "+command)
+                .withStyle(style->style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/sefer "+command))));
+    }
+    static void menu(ServerPlayer p) {
+        var t=state(p);
+        if (!"crew".equals(t.getString("mode"))) {
+            say(p,"Eski kayıt • Geminde süreli keşfi açmak için /sefer basla. İlk gemin yoksa açık arazide kullan.");
+            return;
+        }
+        boolean home=aboard(p);
+        say(p,"Yaşam desteği "+clock(t.getInt("air"))+" / "+clock(capacity(p))+" • "+(home?"Köprüde dolar. Dışarıda süre bitince geri çekilirsin.":"Süre dolunca otomatik dönüş."));
+        option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
+        option(p,"beceri","Sefer becerileri");
+        for (Route r:ROUTES) {
+            if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
+            if (!home) continue;
+            if (!open(p,r)) {say(p,"Sıradaki rota • "+r.name+" / Infinity "+(ROUTES.indexOf(r)+1)+" külçesini seyir arşivine yerleştir."); break;}
+            option(p,r.key(),r.name+" • "+r.label);
+        }
+        if (!done(p,"bench")) say(p,"Envanterden görev kitabını aç. İlk seferde odun ve taş topla. Araştırma • §e/nw1");
+    }
+    private static String action(ServerPlayer p,String cmd) {
+        var t=state(p);
+        if (cmd.equals("basla") && t.getString("mode").equals("legacy")) {
+            if (aboard(p)) { activate(t);menu(p);return "Süreli keşif etkin.";}
+            if (owner(p)!=null) return "Önce kendi gemine gir.";
+            if (p.serverLevel()!=p.server.overworld() || t.contains("pad")) return "Yeni bir kapsül oluşturulmadı. Kendi geminde tekrar dene.";
+            t.putString("mode","start");
+            return "Köprü aranıyor.";
+        }
+        if (!t.getString("mode").equals("crew")) return "Yeni kayıt yükleniyor veya eski kayıt • /sefer";
+        switch (cmd) {
+            case "inis": return land(p,null);
+            case "don": recall(p,t);return "";
+            case "beceri":
+                var category=SkillsAPI.getCategory(SKILLS).orElse(null);
+                if (category==null) return "Sefer becerileri yüklenemedi.";
+                category.openScreen(p);return "";
+            default:
+                for (Route r:ROUTES) {
+                    if (cmd.equals(r.key())) return land(p,r);
+                    if (cmd.equals("numune") && p.serverLevel().dimension().equals(r.world())) return sample(p,r);
+                }
+                return "Saha kayıtları için /sefer";
+        }
+    }
+    @SubscribeEvent
+    public static void commands(RegisterCommandsEvent e) {
+        var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
+        List<String> options=new ArrayList<>(List.of("basla","don","inis","beceri","numune"));
+        for (var r:ROUTES) options.add(r.key());
+        for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{
+            var p=ctx.getSource().getPlayerOrException();
+            if (p.isSpectator() || !p.isAlive()) return 0;
+            String result=action(p,cmd);
+            if (!result.isBlank()) say(p,result);
+            return 1;
+        }));
+        e.getDispatcher().register(root);
+    }
+}

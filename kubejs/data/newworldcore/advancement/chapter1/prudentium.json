@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci hasat"
+    },
+    "description": {
+      "text": "Inferium yetiştir. MATC Inferium Crystal veya uyumlu infüzyon kristalini Inferium ile kullan. Tarifi JEI üzerinden kontrol et."
+    },
+    "icon": {
+      "id": "mysticalagriculture:prudentium_essence"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:prudentium_essence"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/inferium"
+}

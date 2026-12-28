@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Infinity 2 • Kırağı"
+    },
+    "description": {
+      "text": "Köz numunesi, iki Manasteel, bir Fluix Crystal ve bir ME bağlantı kartı. Çalışma masasında külçeyi üret. JEI'de Infinity II ara."
+    },
+    "icon": {
+      "id": "kubejs:infinity_2"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:infinity_2"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_koz"
+}

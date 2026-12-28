@@ -47,6 +47,6 @@ Başarısız tarama, yetersiz enerji veya güvenli olmayan rota; veri kaybı ya 
 
 ## Güncel geliştirme odağı
 
-[01 • Kurtarma](20_Chapter_1_Kurtarma.md) çalışma masasından başlayıp seyir arşivindeki ilk sinyale kadar ilerler. [Günlük kullanım rehberi](19_Oyuncu_Rehberi.md).
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemide başlar. Zamanı sınırlı seferler ile araştırma ve üretim birbirini besler. [Tanık](21_Tanik_Sefer.md) zinciri ilk sinyali ikinci evrene bağlar. [Günlük kullanım rehberi](19_Oyuncu_Rehberi.md).
 
 Fiziksel rezerv, tükenme, oda ve araştırma ana akışları entegre sunucuda sınandı. Uzun oyun ve açık görsel kontroller [yol haritasında](12_Gelistirme_Yol_Haritasi.md).

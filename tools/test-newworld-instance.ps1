@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$InstanceRoot
+    [string]$InstanceRoot,
+    [switch]$PendingCurseForgeScan
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $InstanceRoot).Path
@@ -23,13 +24,22 @@ if ($lock.modLoader -ne $profile.baseModLoader.name -or $lock.modLoader -ne $man
     $issues.Add("Expected loader $($lock.modLoader), found $($profile.baseModLoader.name)")
 }
 $ids = @{}
-foreach ($a in $profile.installedAddons) { $ids[[string]$a.addonID] = $a.installedFile.id }
+# CurseForge sometimes indexes the two local forks and the Modrinth pin.
+# Only exact file names are exempt. The content and complete active set are verified below.
+$localNames = @($lock.customMods.fileName) + @($lock.externalMods.fileName)
+foreach ($a in $profile.installedAddons) {
+    if ($localNames -contains $a.fileNameOnDisk) { continue }
+    if (!$PendingCurseForgeScan -and $ids.ContainsKey([string]$a.addonID)) { $issues.Add("Duplicate project $($a.addonID)") }
+    $ids[[string]$a.addonID] = $a.installedFile.id
+}
 $files = @{}
 foreach ($f in $manifest.files) { $files[[string]$f.projectID] = $f }
-if ($ids.Count -ne $lock.addons.Count -or $files.Count -ne $lock.addons.Count) { $issues.Add('Addon count differs from lock') }
+if ($files.Count -ne $lock.addons.Count -or $manifest.files.Count -ne $lock.addons.Count) { $issues.Add('Manifest count differs from lock') }
+if ($PendingCurseForgeScan) { Write-Warning 'Launcher catalogue may be stale. Checking manifest and actual file hashes, without attesting catalogue sync.' }
+elseif ($ids.Count -ne $lock.addons.Count) { $issues.Add('Catalogue count differs from lock') }
 foreach ($a in $lock.addons) {
     $id = [string]$a.projectID
-    if ($ids[$id] -ne $a.fileID -or $files[$id].fileID -ne $a.fileID -or $files[$id].required -ne $a.enabled) {
+    if ((!$PendingCurseForgeScan -and $ids[$id] -ne $a.fileID) -or $files[$id].fileID -ne $a.fileID -or $files[$id].required -ne $a.enabled) {
         $issues.Add("Profile or manifest mismatch for $($a.name)")
     }
     Test-NewWorldFile $a.category $a.fileName 'SHA1' $a.sha1
@@ -50,8 +60,8 @@ $knownRewrites = @{
         '9c6061cc910b74335fc190642beef1db067ba8f3cdf9ed1f3f6b6a286b2407e8'
     )
     'config\ftbquests\quests\chapters\01_kurtarma.snbt' = @(
-        '5df6f49e8485c1ac84b863368d65669abd533b2c367e25bf9564ea7a1ae843ef',
-        '22fa9a9afbbcf75c77418b7ec3ad81c9718dcd9f7bf8f27ff6d3cb702732381a'
+        '2f7052de2d2316d72e5d1efe8e1706615de5ad1630aa8098dfed56b93dd85ab0',
+        'a0d9e1e253ab4fcbdc885e46225ba61c3b32ea69682baaa3dbf9c1935dd0e8e9'
     )
 }
 function Get-NewWorldTextDigest([string]$Path) {
@@ -77,4 +87,4 @@ foreach ($file in Get-ChildItem -LiteralPath $shared -File -Recurse) {
     $issues.Add("Shared script or data mismatch $relative")
 }
 if ($issues.Count) { throw ($issues -join [Environment]::NewLine) }
-Write-Host "Verified $($lock.modLoader), $($ids.Count) pinned addons, $($expected.Count) active JARs, quests and KubeJS files."
+Write-Host "Verified $($lock.modLoader), $($lock.addons.Count) pinned addons, $($expected.Count) active JARs, quests and KubeJS files."

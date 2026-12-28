@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Enerji bağlayıcısı"
+    },
+    "description": {
+      "text": "Project Expansion ile bir EMC kaynağını üretim hattına bağla."
+    },
+    "icon": {
+      "id": "projectexpansion:basic_emc_link"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projectexpansion:basic_emc_link"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/philosopher"
+}

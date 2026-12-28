@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Infinity 4 • Yarık"
+    },
+    "description": {
+      "text": "Arşiv numunesi, iki Alchemical Coal, bir Engineering Processor ve bir sentez kartı. Çalışma masasında külçeyi üret. JEI'de Infinity IV ara."
+    },
+    "icon": {
+      "id": "kubejs:infinity_4"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:infinity_4"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_arsiv"
+}

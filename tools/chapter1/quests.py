@@ -11,22 +11,23 @@ CHAPTER = "36AC010000000001"
 # key, parents (first is the visual advancement parent), grid, item or !server proof icon,
 # title, log entry, field instructions, optional supplies.
 ROWS = [
-("bench", "", 0,0,"crafting_table","Kurtarma • Yabancı bir gökyüzü","Seyir kaydı kesilmiş. Kaçıştan geriye bir kapsülün devre şeması kalmış.","Odunu tahtaya çevir, dört tahtadan çalışma masası yap. Envanterdeki görev simgesiyle bu günlüğü aç. /nw1 araştırma durumunu gösterir.","bread 5"),
-("stone","bench",1,0,"furnace","İlk gece","Kapsülün gövdesini şu anda taşıyamazsın. Önce güvenli bir çalışma alanı kur.","Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak.","torch 12"),
+("aboard","",0,0,"!dwm:tardis_exterior_capsule","00 • On bir saniye","Gözlemcilerin araştırma gemisini çaldın. Son on bir saniyeyi hatırlamıyorsun.","Köprüde /sefer beceri ile Nabız seç. Ana elde sefer pusulasıyla havaya sağ tıkla. Sohbeti aç, yüzeye inmeyi seç. Süre bitince çantanla geri çekilirsin. Eski kayıtta kendi geminde /sefer basla kullan.","torch 8"),
+("return_home","aboard",0,1,"!compass","Seni geri çeken ne?","Gemiye dönüş komutunu vermeden önce ekranda adın belirdi.","Dışarıda odun ve taş ara. Eğilerek sefer pusulasına sağ tıkla, /sefer don kullan veya süren dolsun. Gemide süre yeniden dolar. Ölürsen normal dünya kuralları geçerli.","oak_log 4"),
+("bench","aboard",1,0,"crafting_table","Kurtarma • Yabancı bir gökyüzü","Kapının ötesindeki yıldızlar sana ait değil.","Dört tahtayla çalışma masası yap. Envanterde görev simgesi, /nw1 araştırma rehberi, /sefer ise saha bağlantın. Odun bulamazsan ilk dönüş ödülünü al.","bread 5"),
+("stone","bench return_home",1,1,"furnace","İlk gece","Köprüde güvendesin. Önce güvenli bir çalışma alanı kur.","Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak.","torch 12"),
 ("iron","stone",2,0,"iron_ingot","Sinyalin kaynağı","Gövdeyi tutan eski bir perçinin bileşimi tanıdık.","Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla.","raw_iron 2"),
 ("copper","stone",2,-1,"copper_ingot","İletken damar","Bakır, ana devrenin ilk katmanını oluşturacak.","Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç.","glass 4"),
 ("red","iron",3,0,"redstone","Sönen işaret","Sinyal yalnızca birkaç saniye sürüyor.","Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır.","redstone 4"),
-("gold","iron",3,1,"gold_ingot","Sahiplik izi","Kilit bir imza bekliyor.","Altın erit. Bir külçe boş anahtara, bir külçe gerekirse inci sentezine gidecek.","bread 2"),
+("gold","iron",3,1,"gold_ingot","Sahiplik izi","Kilit bir imza bekliyor.","Altın erit. İnci sentezi ve Warp parça tarifleri için birkaç külçe ayır.","bread 2"),
 ("amethyst","iron",3,-2,"amethyst_shard","Mor yankı","Kalsit tabakasının ardında çınlayan bir boşluk var.","Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla.","minecraft:glass 4"),
 ("glass","stone",2,-2,"glass","Gözlem penceresi","Yüzeydeki kum, eksik kuvarsı tamamlayabilir.","Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir.","sand 8"),
 ("quartz","red",4,0,"quartz","Keskin frekans","Sinyalde iki ayrı saat darbesi var.","Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır.","smooth_stone 3"),
 ("pearl","gold",4,1,"ender_pearl","Uzaklık katlanıyor","İç mekân, dış gövdenin hacmine sığmıyor.","Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir.","lapis_lazuli 2"),
 ("link","quartz copper",5,0,"newworldcore:ship_computer_link","İlk bağlantı","Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi.","Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap.","copper_ingot 2"),
-("key","red gold",5,2,"dwm:tardis_key_1","Boş anahtar","Kilitte henüz bir gemi numarası yok.","Altın, iki demir ve kızıltaştan boş anahtar yap. İlk eşleştirme için kapsülün yanında tut.",""),
-("capsule","link pearl glass",6,0,"dwm:tardis_exterior_capsule","Kayıp kapsül","Kayıtta kendi sesini duyuyorsun. Kapıyı açmadan önce koordinatları not et.","Dört demir, iki cam, bir gözlemci, bir Ship Computer Link ve inci kullan. Açık havada sağlam zemine yerleştir. Kapı önünü boş bırak.","cooked_beef 4"),
-("aboard","capsule key",7,0,"!dwm:tardis_exterior_capsule","Köprüye dönüş","Kapının arkasında hasarlı bir araştırma gemisi var.","Kapsül sabitlenince anahtarla sağ tıkla. Gerekirse kilidi açıp boş elle kapıyı aç. Kendi gemine gir ve birkaç saniye bekle. FE, Warp ve motor alt katta. Radar ve Mining köprüde.","torch 8"),
+("key","red gold",5,2,"dwm:tardis_key_1","Yedek anahtar","Kilitte henüz bir gemi numarası yok.","Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. /sefer don anahtar gerektirmez.",""),
+("capsule","link pearl glass",6,0,"dwm:tardis_exterior_capsule","Yedek kapsül • isteğe bağlı","Kayıp bir gövde için eski imalat planı.","Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma.",""),
 ("scope","amethyst copper",5,-2,"spyglass","Optik hizalama","Optik yuva sağlam. Lens eksik.","İki bakır ve bir ametist parçasıyla dürbün yap. Saha laboratuvarının merceği olacak.","paper 3"),
-("console","aboard scope",8,0,"kubejs:research_console","İlk oda","Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor.","Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler.","coal 4"),
+("console","scope link glass",8,0,"kubejs:research_console","İlk oda","Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor.","Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler.","coal 4"),
 ("lab","console",9,0,"!kubejs:research_console","Basınç testi","Lambanın altında bir enerji hattı var.","Demir kapıyı düğmeyle aç. İçeride zeminin ortasındaki ışığa konsolu koy. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı.","copper_ingot 2"),
 ("grid","lab",10,0,"!kubejs:grid_board","Araştırma I • Güç","İlk dört baskı için bin FE yeterli.","Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et.","coal 6"),
 ("power","grid",11,-2,"mekanismgenerators:heat_generator","Isı kaynağı","Kömürle elle şarj, uzun süreli üretime yetmeyecek.","Osmiyum erit. Heat Generator yap. Yakıtla veya yanlarına lav koyarak çalıştır. FE çıkışını önce Infuser'a doğrudan bağla.","bucket 1"),
@@ -61,7 +62,7 @@ ROWS = [
 ("synthesis","automation mined",20,2,"!kubejs:synthesis_board","Araştırma VI • Sentez","Artık gemi, çıkardığı maddeyi yeniden üretebilecek.","Laboratuvarda bir Fluix Crystal işle. 10.000 FE ile dört sentez kartı alırsın. Birini Replicator için ayır.","coal 6"),
 ("recycle","synthesis",21,2,"replication:disintegrator","Madde hesabı","Ham madde stoğu sınırsız değil.","Disintegrator ve Matter Tank üret. Boru ağına bağla. Matter değeri olan fazla ham maddeleri ayrıştır. İhtiyacın olan türü terminalde kontrol et.","glass 4"),
 ("replicator","recycle",22,2,"replication:replicator","Örüntüden maddeye","Motor ve sentez kartı kullanıma hazır.","Replicator Motor ve Replicator üret. Aynı ağa Chip Storage, Matter Tank ve Replication Terminal bağla. FE ve uygun Matter sağla. Çipteki ham metali iste.","redstone 4"),
-("end","replicator cell archive factory stellar node",23,0,"!ae2:item_storage_cell_1k","01 • İlk sinyal","Bozuk kaydın son satırı çözüldü. Bu koordinatlar yıldız haritamızda yok.","Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır.","golden_apple 1"),
+("end","replicator cell archive factory stellar node pearl",23,0,"!ae2:item_storage_cell_1k","01 • İlk sinyal","Bozuk kaydın son satırı çözüldü. Bu koordinatlar yıldız haritamızda yok.","Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır.","golden_apple 1"),
 ]
 
 SIDE = [
@@ -82,7 +83,17 @@ SIDE = [
 ("oretech","core automation",16,1,"oritech:assembler_block","İkinci atölye","Köprü ile dış atölye arasında yeni bir üretim yolu var.","Adamant, iki motor ve Machine Plating hazırlayıp Oritech Assembler yap. Eklentileri yerleştirmeden önce makine çevresinde boşluk bırak.","copper_ingot 4"),
 ("miner","synthesis",21,3,"mekanism:digital_miner","Uzak saha","Artık sabit bir endüstriyel madenci de kurabilirsin.","İlk gemi kazımından sonra Robit, atomik alaşım, lojistik sıralayıcı, ışınlanma çekirdeği ve sentez kartıyla Digital Miner yap.","gold_ingot 2")
 ]
-OPTIONAL={r[0] for r in SIDE}
+from journey import journal, SCIENCE, BRANCHES
+for index,(key,parents,item,title,hint) in enumerate(BRANCHES):
+    SIDE.append((key,parents,11+index,9,item,title,"Tanık • İsteğe bağlı deney",hint,""))
+# Interleave the branches with the discoveries that enable them.
+pending=SCIENCE+journal()
+while pending:
+    ready=[r for r in pending if set(r[1].split())<={row[0] for row in ROWS}]
+    assert ready, pending
+    ROWS.extend(ready)
+    for r in ready: pending.remove(r)
+OPTIONAL={r[0] for r in SIDE}|{"key","capsule"}
 ROWS.extend(SIDE)
 
 def uid(name):
@@ -156,7 +167,7 @@ def generate():
         if name in paths:return
         paths.add(name)
         for dep in next(row[1] for row in ROWS if row[0]==name).split():visit(dep)
-    visit("end")
+    visit("sample_yanki")
     assert paths==seen-OPTIONAL,seen-paths
     for k in OPTIONAL:
         visit(k)

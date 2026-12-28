@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Infinity 1 • Köz"
+    },
+    "description": {
+      "text": "Inferium Essence, Source Gem, iki bakır ve bir güç devresi. Çalışma masasında külçeyi üret. JEI'de Infinity I ara. İlk 500 WE gemide hazır. Harcadıysan Warp matrisini doldur."
+    },
+    "icon": {
+      "id": "kubejs:infinity_1"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:infinity_1"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/archive_room"
+}

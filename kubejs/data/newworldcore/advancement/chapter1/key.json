@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Boş anahtar"
+      "text": "Yedek anahtar"
     },
     "description": {
-      "text": "Altın, iki demir ve kızıltaştan boş anahtar yap. İlk eşleştirme için kapsülün yanında tut."
+      "text": "Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. /sefer don anahtar gerektirmez."
     },
     "icon": {
       "id": "dwm:tardis_key_1"
