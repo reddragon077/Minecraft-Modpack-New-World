@@ -2,7 +2,7 @@
 	filename: "23_ae_cells"
 	group: "1BFE9E55342B4BB7"
 	id: "1FB7295359901A93"
-	order_index: 13
+	order_index: 14
 	icon: { id: "appmek:chemical_storage_cell_1k", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Beş • Ufkun ötesi"
+    },
+    "description": {
+      "text": "Doğu tarafında X 14, Y 129, Z -1 konumundaki radara yaklaş. Radar uzaktaki adayları bulur. Yüzeyde N → Tarama ile doğrulayacaksın. Hemen yanındaki seyir terminali rota seçer."
+    },
+    "icon": {
+      "id": "newworldcore:structure_radar"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/matter_tour"
+}

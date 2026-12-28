@@ -4,26 +4,19 @@
       "text": "Daha derine"
     },
     "description": {
-      "text": "Üç kırık taş ve iki çubukla taş kazma yap. Elindeki kazma yıpranırsa gemide bir yedek bırak."
+      "text": "Fırın kaydından sonra ana elinde Sefer kazması veya kendi yaptığın bir kazma tut. Bir saniye bekle. İlk yükseltmeyi laboratuvarda yapabilirsin."
     },
     "icon": {
       "id": "minecraft:stone_pickaxe"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:stone_pickaxe"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/stone"

@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Logbook • 28 December 2026
+## Current desktop state • Bridge • 28 December 2026
+
+- [Release .79](conversations/2026-12-28_desktop_bridge.md) follows b4e009a. Use the exact core, quests, scripts, assets and ARS rooms together. Keep the same Doctor 5.8.20 and third-party pins. Development and builds stay on REDDRAGON07. Laptop REDDRAGON tests only after a closed-game backup.
+- Start with Gemi Tanıtımı. N → Sefer → Kask, then ME, Replication, radar, mining and entrance. First-time survival players need clearance. Prior field return, bench, grid or an active excursion preserves access. A repeat tour is optional. Keep the 344 older FTB IDs. Current graph has 85 main and 39 optional quests on 30 pages.
+- The armor is bound AdvancedAE equipment. Ordinary tools remain usable. An expedition tool in the main hand and its next card in the offhand upgrade it in the lab. Empty .78 rooms can acquire equipment when loaded. No blind world replacement. Compare against the handoff and test the player's own save only on the laptop.
+
+## Historical desktop state • Logbook • 28 December 2026
 
 - [Release .78 and verification](conversations/2026-12-28_desktop_logbook.md). Keep Doctor 5.8.20, Java 21, English JVM and NeoForge 21.1.268. Desktop handles builds. Laptop is the gameplay endpoint. Preserve local worlds and existing key bindings.
 - The laptop player completed the first four .77 quests. Continue that world after updating. Turkish ship panel, Sefer actions, F6, five destination chips, recipe-only toast suppression. First 32/96-block fieldwork precedes lab research. Quest book has 78 main and 38 optional tasks on 29 pages.

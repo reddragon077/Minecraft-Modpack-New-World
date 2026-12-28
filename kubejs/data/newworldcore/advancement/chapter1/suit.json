@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İki • İkinci deri"
+    },
+    "description": {
+      "text": "Gemide N → Sefer altında Kask düğmesine bas. Kart yuvalarını inceleyip ekranı kapat. Dört Quantum parçası sana bağlı. Şarj düğmesi gemiden enerji çeker. Kazma, balta, kürek ve kılıcı ise değiştirebilirsin."
+    },
+    "icon": {
+      "id": "advanced_ae:quantum_helmet"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/briefing"
+}

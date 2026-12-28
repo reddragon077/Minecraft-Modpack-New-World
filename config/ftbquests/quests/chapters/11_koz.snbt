@@ -2,7 +2,7 @@
 	filename: "11_koz"
 	group: "19281333FF027F7E"
 	id: "1B4BA8D9CC248FE9"
-	order_index: 5
+	order_index: 6
 	icon: { id: "kubejs:infinity_1", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

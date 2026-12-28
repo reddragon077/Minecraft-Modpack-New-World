@@ -17,3 +17,28 @@ StartupEvents.registry('block', event => {
       .tagBlock('minecraft:mineable/pickaxe').texture('kubejs:block/' + entry[0])
   }
 })
+
+// Tool IDs encode their harvest tier. Only the expedition lab can refit a commissioned tool.
+StartupEvents.registry('item', event => {
+  const tiers = ['stone', 'iron', 'diamond', 'netherite']
+  const titles = ['Taş', 'Demir', 'Elmas', 'Netherit']
+  const kinds = {pickaxe: 'Kazma', axe: 'Balta', shovel: 'Kürek', sword: 'Kılıç'}
+  for (const kind in kinds) {
+    for (let i = 0; i < tiers.length; ++i) {
+      event.create('expedition_' + kind + '_' + (i + 1), kind)
+        .tier(tiers[i]).tag('minecraft:' + (kind === 'sword' ? 'swords' : kind === 'shovel' ? 'shovels' : kind + 's')).displayName('Sefer • ' + kinds[kind] + ' ' + ['I','II','III','IV'][i])
+        .texture('minecraft:item/' + tiers[i] + '_' + kind)
+        .tooltip('Kesici başlık • ' + titles[i])
+        .tooltip(i < 3 ? 'Sonraki kademe • Saha laboratuvarı' : 'En yüksek kademe')
+    }
+  }
+})
+
+StartupEvents.registry('block', event => {
+  const stations = {laboratory: 'Donanım paneli', archive: 'Seyir paneli', foundry: 'Döküm paneli'}
+  for (const key in stations) {
+    event.create(key + '_panel').displayName(stations[key]).hardness(3).resistance(5)
+      .requiresTool().tagBlock('minecraft:mineable/pickaxe')
+      .texture('kubejs:block/' + key + '_panel')
+  }
+})

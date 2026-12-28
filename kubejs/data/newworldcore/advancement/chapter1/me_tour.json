@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Üç • Hatırlayan raf"
+    },
+    "description": {
+      "text": "Merkez konsolun doğusunda X 13, Y 129, Z -2 veya 2 konumundaki ME üretim terminaline yaklaş. Terminali aç. Bir eşyayı depolayıp geri almayı dene. Sürücü ve enerji kabulcüsü alt katta."
+    },
+    "icon": {
+      "id": "ae2:crafting_terminal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/suit"
+}

@@ -4,26 +4,19 @@
       "text": "Mavi oda"
     },
     "description": {
-      "text": "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Gemi panelinde Tarama ve Keşifler sekmelerini incele."
+      "text": "ARS → Kurtarma → Seyir arşivi ekle. Mavi odada paneli veya merkez konsolu kullan. Gemi panelinde Tarama ve Keşifler sekmelerini incele."
     },
     "icon": {
       "id": "kubejs:archive_console"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "kubejs:archive_console"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/grid"

@@ -2,7 +2,7 @@
 	filename: "34_projecte"
 	group: "1FECE563BFE9DA5E"
 	id: "194814A03A8DC116"
-	order_index: 27
+	order_index: 28
 	icon: { id: "projecte:philosophers_stone", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

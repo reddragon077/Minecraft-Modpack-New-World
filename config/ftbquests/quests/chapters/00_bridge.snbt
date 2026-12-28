@@ -1,0 +1,23 @@
+{
+	filename: "00_bridge"
+	group: ""
+	id: "18C30E1D8D86AF09"
+	order_index: 0
+	icon: { id: "dwm:tardis_exterior_capsule", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: false
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "183040ECB7F7D8C1", x: -1.75d, y: 0.0d, icon: { id: "dwm:tardis_exterior_capsule", count: 1 }, tasks: [ { type: "advancement", id: "18D931EFC872DB13", advancement: "newworldcore:chapter1/aboard" } ], shape: "diamond", rewards: [ { type: "item", id: "1A4F9C49A3C71C11", item: { id: "minecraft:torch", count: 2 } } ] }
+		{ id: "1DB6629971677895", x: 0.0d, y: 0.0d, icon: { id: "newworldcore:ship_computer_link", count: 1 }, tasks: [ { type: "advancement", id: "19E4168CE8EC352C", advancement: "newworldcore:chapter1/briefing" } ], dependencies: [ "183040ECB7F7D8C1" ], shape: "diamond" }
+		{ id: "126FF6EF2DDE79FF", x: 1.75d, y: 0.0d, icon: { id: "advanced_ae:quantum_helmet", count: 1 }, tasks: [ { type: "advancement", id: "1A6E3974EAC0B7BD", advancement: "newworldcore:chapter1/suit" } ], dependencies: [ "1DB6629971677895" ], shape: "diamond" }
+		{ id: "1275C578E75A421D", x: 3.5d, y: 0.0d, icon: { id: "ae2:crafting_terminal", count: 1 }, tasks: [ { type: "advancement", id: "1C2484FC7FAF193E", advancement: "newworldcore:chapter1/me_tour" } ], dependencies: [ "126FF6EF2DDE79FF" ], shape: "diamond" }
+		{ id: "139207EEE970498F", x: 5.25d, y: 0.0d, icon: { id: "replication:replication_terminal", count: 1 }, tasks: [ { type: "advancement", id: "111C805813793E5A", advancement: "newworldcore:chapter1/matter_tour" } ], dependencies: [ "1275C578E75A421D" ], shape: "diamond" }
+		{ id: "133C962C897A230B", x: 7.0d, y: 0.0d, icon: { id: "newworldcore:structure_radar", count: 1 }, tasks: [ { type: "advancement", id: "15D3C601670EBD17", advancement: "newworldcore:chapter1/radar_tour" } ], dependencies: [ "139207EEE970498F" ], shape: "diamond" }
+		{ id: "1BC3B5F1BD311584", x: 8.75d, y: 0.0d, icon: { id: "newworldcore:mining_terminal", count: 1 }, tasks: [ { type: "advancement", id: "187BB7FDDA1C7206", advancement: "newworldcore:chapter1/mining_tour" } ], dependencies: [ "133C962C897A230B" ], shape: "diamond" }
+		{ id: "1EB5D602AE9B9633", x: 10.5d, y: 0.0d, icon: { id: "dwm:tardis_ars_creator", count: 1 }, tasks: [ { type: "advancement", id: "17123D78C324BA1F", advancement: "newworldcore:chapter1/clearance" } ], dependencies: [ "1BC3B5F1BD311584" ], shape: "diamond" }
+	]
+}

@@ -2,6 +2,10 @@
 
 Son kayıt 28 Aralık 2026
 
+## Köprü eğitimi ve donanımlı odalar • 28 Aralık
+
+Oyuncu .78 laptop testinde üç boş ARS odası bildirdi. Öncelik gerçek makineler ve paneller, AE2 ve Replication dahil gemi turunu tamamlamadan ilk çıkışın kilitlenmesi, sabit Quantum zırhı ve değiştirilebilen yükseltilebilir araçlar. Mevcut dünyalarda eşya ve oda koruması gözetilecek. Önceki testlerde makineler elle eklenmişti.
+
 ## Oyuncu testi sonrası • 28 Aralık
 
 Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğruladı. Öncelik Türkçe gemi paneli, sefer işlemleri, beceri tuşu, tarif bildirimi, sıçrama çipleri ve kayıtları koruyan kademeli görev günlüğü. Eski kabul sınırları korunuyor.
@@ -10,7 +14,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.78.0-alpha-logbook` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.79.0-alpha-bridge` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -274,8 +278,14 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 - [x] Test malzemeleriyle ilk laboratuvar kilidi, beş çip, rota izinleri ve yerel numuneler tek oyunculu testte geçti. Eski eşya kayıtları uyum için aynı kaldı.
 - [~] Denemeler hazırlanmış dünyalar ve sunucu senaryolarıyla yapıldı. Uzun oyun dengesi, gerçek kullanıcı kaydında görev görünümü ve aktif kazı durdurma hâlâ kontrol edilecek.
 
+## Gemi Tanıtımı • 28 Aralık 2026 • Masaüstü
+
+- [x] [Masaüstü kaydı](../.codex/conversations/2026-12-28_desktop_bridge.md) • FTB Quests 4 grup, 30 sayfa ve 124 görev yükledi. .78'deki 344 kimlik korunuyor. Yeni kayıtta kask kartları, iki ağ, radar, madencilik ve giriş adımları tamamlanınca kilit açıldı. Tekrar turu çıkış hakkını korudu.
+- [x] ARS ile üç yeni oda kuruldu. Merkezler ve paneller şablondan geldi. Laboratuvar paneli 4.000 FE aktardı. .78 test kopyasında boş merkezler ve ilk yüksek fırın eklendi. Dört alet ayrı ayrı IV seviyesine ulaştı. Ölümden sonra adlandırılmış kask dahil dört parça geri takıldı.
+- [~] Sonuçlar tek oyunculu, otomasyon destekli. Kişisel dünyadaki değişiklikler, ağ kullanımı ve uzun süreli denge için oyuncu testi gerekiyor.
+
 ## Şu anki çalışma kapısı
 
-1. Laptopta mevcut 0.5.77 dünyasında ilk dört kaydı, Sefer ve F6'yı kontrol et. Taş kazma, meşale, fıçı ve iki yüzey izinden sonra laboratuvarı dene. Köz çipine kadar geçen süreyi ve darboğazları kaydet.
+1. Laptopta yedekli .78 dünyasında görev geçmişini kontrol et. N → Sefer ile turu tekrarla. Boş eski odalara gir, merkez ve renkli paneli dene. Ayrı bir yeni dünyada çıkış kilidini ve ilk geziyi malzeme eklemeden dene.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

@@ -132,14 +132,20 @@ public final class ChapterOne {
         award(p,"aboard");
         String in=BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString();
         if (ARCHIVE.equals(controller)) {
+            if (done(p,"grid")) award(p,"archive_room");
+            if (p.getMainHandItem().isEmpty())
+                return done(p,"grid") ? "Arşiv hazır • Kağıt ile L2, ametistle L3, sıçrama çipiyle rota." : "Arşiv bağlı • Önce laboratuvarda güç devresi bas.";
             if (in.startsWith("kubejs:infinity_")) return Expedition.chart(p,in);
             if (in.equals("minecraft:compass") || in.equals("kubejs:field_compass")) { Expedition.menu(p); return "Rota listesinden bir hedef seç."; }
             return archive(p,ship,in);
         }
         if (!done(p,"grid") && !done(p,"horizon"))
             return "Önce Hayatta Kalma ve Overworld günlüklerini izle. Açık havada kapıdan önce 32, sonra 96 blok uzaklaş.";
+        award(p,"console");
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE odasında SCAN ve INTEGRATE yap. Depo ve I/O gerekli.";
+        String refit=ExpeditionKit.refit(p);
+        if(refit!=null)return refit;
         if (p.getMainHandItem().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → 12.000 FE. Ayrıntılar /nw1";
         if (in.equals("minecraft:coal") || in.equals("minecraft:charcoal")) {
             if (LongFEEnergySystem.add(level,ship,12000,true)!=12000) return "FE deposunda 12.000 FE boş yer gerekli.";

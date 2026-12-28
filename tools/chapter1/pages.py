@@ -1,10 +1,11 @@
 """Reading order and layout. Page moves never change a quest, task or reward ID."""
 # Space-separated columns. Commas put parallel tasks in separate rows.
 PAGES = [
-    ("01_kurtarma", "", "Hayatta Kalma", "aboard return_home bench stone tool,light,stash field_pack"),
+    ("00_bridge", "", "Gemi Tanıtımı", "aboard briefing suit me_tour matter_tour radar_tour mining_tour clearance"),
+    ("01_kurtarma", "", "Hayatta Kalma", "return_home bench stone tool,light,stash field_pack"),
     ("02_overworld", "", "Overworld", "trail horizon iron,copper,glass red,gold,amethyst quartz,pearl,scope"),
     ("03_ship", "", "Geminin Hafızası", "link console lab grid archive_room map archive"),
-    ("04_rooms", "", "Gemi Donanımı", "key,capsule metals kiln casting bus node service"),
+    ("04_rooms", "", "Gemi Donanımı", "key,capsule metals,refit kiln casting bus node service"),
     ("05_signal", "", "İlk Sinyal", "automation factory,synthesis end"),
     ("11_koz", "worlds", "Köz", "alloy_koz route_koz sample_koz"),
     ("12_kiragi", "worlds", "Kırağı", "alloy_kiragi route_kiragi sample_kiragi"),

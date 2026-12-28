@@ -2,7 +2,7 @@
 	filename: "05_signal"
 	group: ""
 	id: "1110A865696DB577"
-	order_index: 4
+	order_index: 5
 	icon: { id: "kubejs:automation_board", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

@@ -4,9 +4,9 @@ StartupEvents.registry('item', event => {
   event.create('zinc_ingot').displayName('Zinc Ingot').tag('c:ingots').tag('c:ingots/zinc')
 })
 StartupEvents.registry('block', event => {
-  event.create('production_controller').displayName('Production Chamber Controller')
+  event.create('production_controller').displayName('Döküm kontrolcüsü')
     .hardness(4).resistance(6).requiresTool().tagBlock('minecraft:mineable/pickaxe')
-    .texture('minecraft:block/copper_bulb')
+    .texture('kubejs:block/production_controller')
   for (const deep of [false, true]) {
     event.create(deep ? 'deepslate_zinc_ore' : 'zinc_ore')
       .displayName(deep ? 'Deepslate Zinc Ore' : 'Zinc Ore')

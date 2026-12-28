@@ -2,7 +2,7 @@
 	filename: "14_yarik"
 	group: "19281333FF027F7E"
 	id: "1FA959317689C4AC"
-	order_index: 8
+	order_index: 9
 	icon: { id: "kubejs:infinity_4", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

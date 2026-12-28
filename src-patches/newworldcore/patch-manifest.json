@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.78.0-alpha-logbook",
+  "version": "0.5.79.0-alpha-bridge",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Furnished recovery rooms, bridge induction before shore leave, bound Quantum armor and modular expedition tools",
     "Localize the player ship screen and alerts, expose server-validated expeditions in the HUD, add a skill key, filter only recipe toasts and record two field walks",
     "Owner ship awakening, timed exploration, skill point milestones and sample-gated universe routes",
     "Chapter 1 owner-operated laboratory, archive, analysis L2/L3, integrated chamber, real extraction and ship research milestones",

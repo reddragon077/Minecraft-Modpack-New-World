@@ -1,23 +1,23 @@
 package net.newworld.player;
 
 /** A single read-only answer on the survey channel. Travel is always checked again on the server. */
-public record ExpeditionStatus(int air, int capacity, int routes, boolean home, boolean crew, boolean closeRange) {
+public record ExpeditionStatus(int air, int capacity, int routes, boolean home, boolean crew, boolean closeRange,int induction,boolean replay) {
     public static final int REQUEST = 21;
     private static final int BASE = 1_700_000_000;
     private static volatile ExpeditionStatus last;
     private static volatile long received;
 
     int encode() {
-        if (air<0 || air>capacity || capacity>840 || capacity<480 || capacity%60!=0 || routes<0 || routes>31)
+        if (induction<0 || induction>7 || air<0 || air>capacity || capacity>840 || capacity<480 || capacity%60!=0 || routes<0 || routes>31)
             throw new IllegalArgumentException("Bad expedition state");
         return BASE + (air | (capacity/60-8)<<10 | routes<<13 | (home?1:0)<<18
-                | (crew?1:0)<<19 | (closeRange?1:0)<<20);
+                | (crew?1:0)<<19 | (closeRange?1:0)<<20 | induction<<21 | (replay?1:0)<<24);
     }
     static boolean accept(int code) {
-        if (code<BASE || code>=BASE+(1<<21)) return false;
+        if (code<BASE || code>=BASE+(1<<25)) return false;
         int bits=code-BASE, max=480+60*((bits>>10)&7);
         if (max<=840 && (bits&1023)<=max) {
-            last=new ExpeditionStatus(bits&1023,max,(bits>>13)&31,(bits&262144)!=0,(bits&524288)!=0,(bits&1048576)!=0);
+            last=new ExpeditionStatus(bits&1023,max,(bits>>13)&31,(bits&262144)!=0,(bits&524288)!=0,(bits&1048576)!=0,(bits>>21)&7,(bits>>24&1)!=0);
             received=System.nanoTime();
         }
         return true;

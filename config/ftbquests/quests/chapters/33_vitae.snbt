@@ -2,7 +2,7 @@
 	filename: "33_vitae"
 	group: "1FECE563BFE9DA5E"
 	id: "159AF43C53BE5F07"
-	order_index: 26
+	order_index: 27
 	icon: { id: "neovitae:tabula_rasa", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

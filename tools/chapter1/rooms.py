@@ -1,4 +1,4 @@
-"""Build original, empty ARS modules. No player NBT or pre-equipped machines."""
+"""Build commissioned ARS rooms with an enclosed process bay, a service desk and an onward socket."""
 import gzip
 import json
 import struct
@@ -66,7 +66,7 @@ def build(key, color):
                     name = dark if y in (1, 4) else pale
                     if ((dz == 6 and dx in (2, 6)) or (dx == 7 and dz in (0, 4))):
                         name = light if y == 3 else stripe
-                    if dz == 6 and dx < 2 and y <= 3:
+                    if z == 0 and dx < 2 and y <= 3:
                         name = "air"
                 elif dx == 6 and dz in (2, 3) and y == 1:
                     name = tile
@@ -90,9 +90,56 @@ def build(key, color):
         set_at(6, 2, z, "stone_button", dict(face="wall", facing=face, powered="false"))
     set_at(7, 0, 0, "dwm:tardis_ars_destroyer", dict(facing="north", waterlogged="false"), tacIndex=0, tacIsInitial=b"\0")
     set_at(7, 2, 12, "dwm:tardis_ars_creator", dict(facing="north", waterlogged="false"), index=0, isInitial=b"\0")
-    # Like the bridge, equipment is placed onto the lit center tile. Furnaces are player supplied.
+    # Keep the control and tool benches outside the 5x4x5 pressure envelope.
+    set_at(7, 1, 6, "kubejs:"+ROOMS[key][2])
+    set_at(3, 2, 4, "kubejs:"+key+"_panel")
+    for x in (2,3,4,10,11,12):
+        set_at(x, 1, 4, dark)
+        set_at(x, 1, 9, pale)
+        set_at(x, 2, 9, pane if x in (2,4,10,12) else stripe)
+        set_at(x, 3, 9, light if x in (3,11) else dark)
+        set_at(x, 5, 4, light)
+    for x in (2,4,10,12):
+        set_at(x, 2, 4, stripe)
+        set_at(x, 3, 4, light)
+    set_at(11, 2, 4, light)
+    for z in (1,2,10,11):
+        for x in (5,9):
+            set_at(x,0,z,light)
+    # A recessed, solid rear bulkhead avoids opening onto the void before the next room exists.
+    for x in (6,8):
+        for y in (1,2,3):
+            set_at(x,y,12,light if y==3 else stripe)
+    set_at(7,1,12,dark)
+    set_at(7,3,12,dark)
+    if key=="laboratory":
+        set_at(11,1,4,"smithing_table")
+        set_at(11,2,4,"air")
+        set_at(2,2,4,"air")
+        set_at(2,1,4,"crafting_table")
+        set_at(3,1,9,"ae2:cell_workbench")
+        set_at(3,2,9,"air")
+    if key=="archive":
+        set_at(11,1,4,"cartography_table")
+        set_at(11,2,4,"air")
+        set_at(3,1,9,"bookshelf")
+        set_at(11,1,9,"bookshelf")
+        set_at(3,1,7,"lectern",dict(facing="east",has_book="false",powered="false"))
+    if key=="foundry":
+        set_at(7,1,7,"blast_furnace",dict(facing="west",lit="false"))
+        set_at(11,2,4,"air")
+        set_at(11,1,4,"stonecutter",dict(facing="north"))
+        set_at(3,1,9,"smithing_table")
+        set_at(3,2,9,"minecraft:air")
+        set_at(11,1,9,"cut_copper")
+        set_at(11,2,9,"copper_grate")
     assert len(grid) == 15*6*13
-    assert palette[grid[7, 1, 6]["state"]]["Name"] == "minecraft:air"
+    assert palette[grid[7, 1, 6]["state"]]["Name"] == "kubejs:"+ROOMS[key][2]
+    assert palette[grid[3, 2, 4]["state"]]["Name"] == "kubejs:"+key+"_panel"
+    for z in (0,1,2,3,5,10,11):
+        assert all(palette[grid[7,y,z]["state"]]["Name"]=="minecraft:air" for y in (1,2))
+    if key=="foundry":
+        assert palette[grid[7,1,7]["state"]]["Name"]=="minecraft:blast_furnace"
     ordered = sorted(grid.values(), key=lambda b: (int("nbt" in b), b["pos"][1], b["pos"][2], b["pos"][0]))
     nbt = dict(size=[15,6,13], entities=[], palette=palette, blocks=ordered, DataVersion=3955)
     return gzip.compress(b"\x0a\0\0" + encode(nbt)[1], mtime=0)

@@ -60,13 +60,16 @@ public final class ProductionChamber {
         ServerLevel level=p.serverLevel();
         var link=PlayerShipLink0680.resolve(p);
         if (link.ship()==null || !link.snapshot().allowed() || !"ON BOARD".equals(link.snapshot().reason()))
-            return "CHAMBER // OWNER ON BOARD REQUIRED";
+            return "Kendi geminde olmalısın.";
         String ship=link.ship().id();
         int machines=room(level,pos);
-        if (machines==0) return "CHAMBER // 5x4x5 SHELL + IRON DOOR + BLAST FURNACES";
+        if (machines==0) return "5×4×5 kapalı oda ve en az bir yüksek fırın gerekli.";
+        if (!ChapterOne.done(p,"metals")) return "Dökümhane bağlı • Önce laboratuvarda ham metali araştır.";
+        ChapterOne.award(p,"kiln");
+        if(p.getMainHandItem().isEmpty())return "Dökümhane hazır • "+machines+" yüksek fırın • Analiz edilen ham metali tut.";
         String input=BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString();
         String output=PRODUCTS.get(input);
-        if (output==null) return "CHAMBER // HOLD RAW METAL / SURVEY MATCHING DEPOSIT";
+        if (output==null) return "Taranan yatağın ham metalini elinde tut.";
         var db=NavigationDiscoverySavedData.get(level);
         Object row=((Map<?,?>)PlayerOverview0670.field(db,"ships")).get(ship);
         Set<String> studies=new HashSet<>();
@@ -75,23 +78,22 @@ public final class ProductionChamber {
                     && d.primaryResource!=null && PRODUCTS.containsKey(d.primaryResource)
                     && ((Number)PlayerOverview0670.field(d,"analysisLevel")).intValue()>0) studies.add(d.primaryResource);
         }
-        if (!studies.contains(input)) return "RESEARCH // VISIT AND ANALYZE " + input;
-        if (!ChapterOne.done(p,"metals")) return "Önce laboratuvarda ham metali araştır.";
+        if (!studies.contains(input)) return "Ham metalin yatağını ziyaret edip analiz et • " + input;
         int tier=Math.min(machines, studies.size()>=6 ? 3 : studies.size()>=3 ? 2 : 1);
         int batch=Math.min(p.getMainHandItem().getCount(),1 << (tier-1));
         var product=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(output));
         if (product.isEmpty()) return "CHAMBER // OUTPUT UNAVAILABLE";
         int count=batch*2;
         ItemStack stack=new ItemStack(product.get(),count);
-        if (p.getInventory().getFreeSlot()<0) return "CHAMBER // FREE AN INVENTORY SLOT";
+        if (p.getInventory().getFreeSlot()<0) return "Envanterinde bir boş yer bırak.";
         long cost=batch*(5000L-tier*1000L);
         long reserve=ShipRoomRegistry.feEmergencyReserve(ship);
-        if (LongFEEnergySystem.consume(level,ship,cost,reserve,true)!=cost) return "CHAMBER // NEED "+cost+" FE ABOVE RESERVE";
+        if (LongFEEnergySystem.consume(level,ship,cost,reserve,true)!=cost) return "Rezerv üzerinde "+cost+" FE gerekli.";
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "CHAMBER // POWER LOST";
         p.getMainHandItem().shrink(batch);
         if (!p.addItem(stack)) p.drop(stack,false);
         ChapterOne.award(p,"casting");
-        return "CHAMBER MK "+tier+" // "+count+" INGOTS / "+cost+" FE / "+studies.size()+" STUDIES";
+        return "Döküm "+tier+" • "+count+" külçe / "+cost+" FE / "+studies.size()+" analiz";
     }
 
     /** Interior is 3x2x3. The controller is the center of the lower interior layer. */

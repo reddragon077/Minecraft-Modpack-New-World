@@ -46,7 +46,7 @@ public final class Expedition {
         new Route("Arşiv","sefer:arsiv","minecraft:sand","kum","Kum taneleri bir yıldız haritası çiziyor. Gözlemcilerin kayıtlarında senin hücren içeriden açılmış."),
         new Route("Yarık","sefer:yarik","minecraft:cobblestone","kırık taş","Taştan çıkan kayıt, kaçışından bir dakika önce gemiden gönderilmiş. 'Kapıyı açık bıraktım.'"),
         new Route("Yankı","ikincievren:yanki","minecraft:dirt","toprak","Evren II • Sensörlerde iki mürettebat. Öteki yaşam sinyali gemiye ait. Seni kaçıranların dilinde adı, Tanık."));
-    private static CompoundTag state(ServerPlayer p) {
+    static CompoundTag state(ServerPlayer p) {
         var data=p.getPersistentData();
         if (!data.contains("PlayerPersisted")) data.put("PlayerPersisted",new CompoundTag());
         var root=data.getCompound("PlayerPersisted");
@@ -61,7 +61,7 @@ public final class Expedition {
         var stack=new ItemStack(item(id),count);
         if (!p.addItem(stack)) p.drop(stack,false);
     }
-    private static TardisStateManager owner(ServerPlayer p) {
+    static TardisStateManager owner(ServerPlayer p) {
         var link=PlayerShipLink0680.resolve(p);
         return link.ship()!=null && link.ship().manager() instanceof TardisStateManager m && p.getUUID().equals(m.getOwner())?m:null;
     }
@@ -168,7 +168,10 @@ public final class Expedition {
             t.putLong("pad",at.asLong());
             capsule.setPlacedBy(w,at,block,p,new ItemStack(capsule));
             ship=owner(p);
-            if (ship!=null) ship.init();
+            if (ship!=null) {
+                ship.init();
+                BridgeTraining.commission(ship);
+            }
         }
         if (ship==null || (p.serverLevel()!=ship.getWorld() && !board(p,ship))) {
             if (p.tickCount%100==0) say(p,"Bağlantı bekleniyor. Kapının iç tarafındaki iki bloğu boş bırak.");
@@ -182,16 +185,15 @@ public final class Expedition {
             reserve.addEnergy(ship.getId(),500,500);
             say(p,"Kaza kondansatöründe 500 WE kaldı. Köz için sakla.");
         }
-        ship.setDoorsLockState(false,p);
-        ship.setDoorsOpenState(true);
         activate(t);
         award(p,"aboard");
+        BridgeTraining.start(p,ship);
         give(p,"minecraft:bread",6);
         give(p,"minecraft:oak_sapling",2);
         give(p,"minecraft:dirt",2);
         give(p,"kubejs:field_compass",1);
         say(p,"§f00 • ON BİR SANİYE\n§7Adını hatırlamıyorsun. Sol avucunda bir kapı izi var. Masanın üstündeki pusula seni gösteriyor.");
-        say(p,"Envanterden Hayatta Kalma günlüğünü aç. Pusulaya sağ tıkla veya gemi panelinde Sefer sekmesini seç.");
+        say(p,"Gemi Tanıtımı günlüğünü aç. N → Sefer ile ilk kontrolü yap. Pusulaya sağ tıklayarak da açabilirsin.");
     }
     private static void activate(CompoundTag t) {
         t.putString("mode","crew");
@@ -223,7 +225,7 @@ public final class Expedition {
         }
     }
     private static String clock(int time) {return String.format(Locale.ROOT,"%d:%02d",time/60,time%60);}
-    private static boolean aboard(ServerPlayer p) {
+    static boolean aboard(ServerPlayer p) {
         return TardisStateManager.get(p.serverLevel()).map(m->p.getUUID().equals(m.getOwner())).orElse(false);
     }
     private static void recall(ServerPlayer p,CompoundTag t) {
@@ -253,12 +255,16 @@ public final class Expedition {
         }
         if (p.tickCount%20!=0 || !"crew".equals(t.getString("mode"))) return;
         boolean home=aboard(p);
+        if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
         if (home) {
+            BridgeTraining.tick(p);
             levels(p);
             if (done(p,"grid") && !done(p,"horizon")) {
                 for (String old:List.of("tool","stash","light","field_pack","trail","horizon")) award(p,old);
             }
         }
+        if (!done(p,"tool") && done(p,"stone") && p.getMainHandItem().is(net.minecraft.tags.ItemTags.PICKAXES))
+            award(p,"tool");
         if (!done(p,"field_pack") && done(p,"stone") && done(p,"tool")
                 && done(p,"stash") && done(p,"light")) award(p,"field_pack");
         if (!home && p.serverLevel()==p.server.overworld() && done(p,"field_pack") && !done(p,"horizon")) {
@@ -270,6 +276,10 @@ public final class Expedition {
                 if (distance>=32 && !done(p,"trail")) award(p,"trail");
                 else if (distance>=96 && done(p,"trail")) award(p,"horizon");
             }
+        }
+        if (!home && BridgeTraining.locked(p) && !p.isCreative()) {
+            if (board(p,owner(p))) say(p,"İlk çıkış için Gemi Tanıtımı bölümünü tamamla.");
+            return;
         }
         if (p.isCreative() && !home) return;
         int air=t.getInt("air"), max=capacity(p);
@@ -298,9 +308,10 @@ public final class Expedition {
         polls.put(p,p.tickCount);
         var tag=state(p);
         int mask=0, max=capacity(p);
+        int induction=BridgeTraining.progress(p,true);
         for(int i=0;i<ROUTES.size();i++) if(open(p,ROUTES.get(i))) mask|=1<<i;
         var status=new ExpeditionStatus(Math.clamp(tag.getInt("air"),0,max),max,mask,aboard(p),
-                "crew".equals(tag.getString("mode")),radius(p)==48);
+                "crew".equals(tag.getString("mode")),radius(p)==48,induction,tag.getInt("replay79")>0);
         PlayerFieldSurvey0504Bridge.sendResult(p,status.encode());
     }
 
@@ -328,6 +339,7 @@ public final class Expedition {
     private static String land(ServerPlayer p,Route r) {
         var ship=owner(p);
         if (!aboard(p) || ship==null) return "İniş için kendi gemine dön.";
+        if (BridgeTraining.locked(p)) return "Gemi Tanıtımı sürüyor. N → Sefer ile sıradaki istasyona bak.";
         if (state(p).getInt("air")<60) return "En az 1 dakika yaşam desteği dolsun.";
         if (r!=null && !open(p,r)) return "Seyir arşivinde bu rotayı aç.";
         ServerLevel w=r==null?ship.getExteriorWorld():p.server.getLevel(r.world());
@@ -381,6 +393,11 @@ public final class Expedition {
     @SubscribeEvent
     public static void protect(EntityTravelToDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
+        if (BridgeTraining.locked(p) && aboard(p) && !e.getDimension().equals(p.level().dimension())) {
+            e.setCanceled(true);
+            say(p,"Gemi Tanıtımı bitmeden kapı açılmıyor. N → Sefer");
+            return;
+        }
         for (Route r:ROUTES) if (r.world().equals(e.getDimension()) && !open(p,r)) {
             e.setCanceled(true);
             say(p,"Önce seyir arşivinde "+r.name+" rotasını kalibre et.");
@@ -399,7 +416,8 @@ public final class Expedition {
         }
         boolean home=aboard(p);
         say(p,"Yaşam desteği "+clock(t.getInt("air"))+" / "+clock(capacity(p))+" • "+(home?"Köprüde dolar. Dışarıda süre bitince geri çekilirsin.":"Süre dolunca otomatik dönüş."));
-        option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
+        if (home && BridgeTraining.locked(p)) say(p,"Önce Gemi Tanıtımı • N → Sefer");
+        else option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
         option(p,"beceri","Sefer becerileri");
         for (Route r:ROUTES) {
             if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
@@ -419,7 +437,9 @@ public final class Expedition {
             return "Köprü aranıyor.";
         }
         if (!t.getString("mode").equals("crew")) return "Yeni kayıt yükleniyor veya eski kayıt • /sefer";
+        if (cmd.startsWith("zirh")) return ExpeditionKit.control(p,cmd);
         switch (cmd) {
+            case "tur": return BridgeTraining.replay(p);
             case "inis": return land(p,null);
             case "don": recall(p,t);return "";
             case "beceri":
@@ -437,7 +457,7 @@ public final class Expedition {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
-        List<String> options=new ArrayList<>(List.of("basla","don","inis","beceri","numune"));
+        List<String> options=new ArrayList<>(List.of("basla","don","inis","tur","beceri","numune","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();

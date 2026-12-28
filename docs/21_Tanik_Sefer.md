@@ -8,13 +8,27 @@
 
 ## İlk sefer
 
-**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak ve bir sefer pusulasıyla uyanırsın. 0.5.77 sürümündeki yolculuğuna yedek aldıktan sonra aynı dünyada devam edebilirsin.
+**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak, sefer pusulası, dört Sefer aleti ve giyilmiş Quantum zırhıyla uyanırsın. Hayatta kalma modunda zırh sana bağlıdır. Ölümden sonra aynı parçalar geri gelir. Çantandaki aletler dünyanın normal ölüm kuralını izler.
 
-1. Envanterden **FTB Quests → Hayatta Kalma** sayfasını aç. Adını hatırlamaya çalışma. Önce saatin neden geri gittiğine bak. **F6** ile becerileri aç. Nabız ilk puanınla saha süreni dokuz dakikaya çıkarır.
-2. **N → Sefer** ekranında kalan süreyi kontrol et. **Dış kapıdan in** ile yüzeye çık. Pusulaya sağ tıklamak da Sefer ekranını açar. Kontroller → New World bölümünden tuşları değiştirebilirsin.
-3. Birkaç kütük al. **Gemiye dön** ile köprüye dön. Eğilerek pusulayı kullanmak da seni geri getirir. Süre biterse envanterinle gemiye çekilirsin. Ölürsen normal ölüm kuralları işler. Girişin önünü açık bırak.
-4. Dönüş ödülündeki dört kütükle çalışma masası ve tahta kazma yapabilirsin. Dışarıda en az 11 kırık taş topla. Fırın, taş kazma, meşale ve fıçı hazırla. Hazır meşaleyi de kullanabilirsin.
-5. **Overworld** sayfasında ilk iki iz için dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş. İki noktada da açık gökyüzünün altında birkaç saniye bekle. Sonra [Kurtarma rehberine](20_Chapter_1_Kurtarma.md) geç.
+### Gemi Tanıtımı
+
+Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. Saat geriye akarken dış kapı kilitli kalır. **N → Sefer** sıradaki istasyonu gösterir. Üst güvertede istasyonun birkaç blok yakınına gelip bir saniye bekle.
+
+1. **N → Sefer** ile yaşam desteğini ve gemi bağlantısını kontrol et. **F6** ile becerilerini aç. Nabız ilk puanınla saha süreni uzatır.
+2. **Kask** düğmesine bas. Quantum kart yuvalarını incele. Aynı ekrandan diğer parçaların kartlarını takabilir ve geminin rezervi yeterliyse **Şarj** ile en çok 4.000 FE aktarabilirsin.
+3. Doğudaki **ME üretim terminaline** git (X 13, Z ±2). Eşyayı koyup geri almayı dene. Sürücü ve enerji kabulcüsü altta. Boş sürücüye bir kez 1k hücre eklenir.
+4. Batıdaki **Replication terminaline** geç (X −12, Z ±2). Çip kayıtları saklar, tanklar maddeyi tutar. Çoğaltıcıyı ileride kuracaksın.
+5. **Yapı radarına** yaklaş (X 14, Z −1). Radar adayları bulur. Kalıcı saha kaydı için dışarıda **N → Tarama** kullanırsın.
+6. **Madencilik terminaline** git (X −14, Z −1). Kazı için el freni gerekir. Çıktılar toplama tamponuna gelir.
+7. **Girişe dön** (X 0, Y 128, Z −20). Kapı açılır ve **Hayatta Kalma** görünür. İki yandaki ARS panelleriyle [yeni odalar kurabilirsin](20_Chapter_1_Kurtarma.md).
+
+Daha önce sahadan dönmüşsen çıkış iznin korunur. **N → Sefer → Gemi turunu tekrarla** ile aynı rotayı gezebilir ve dilediğinde turu durdurabilirsin. Eski zırh parçaların çantaya taşınır. Aletler için dört, her takılı parça için bir ek yuva boşalt.
+
+### İlk saha gezisi
+
+**N → Sefer → Dış kapıdan in** ile yüzeye çık. Birkaç kütük topla ve **Gemiye dön** ile geri gel. Pusulaya sağ tıklamak Sefer menüsünü açar. Eğilerek kullanırsan geri dönersin. Süren bitince gemi seni geri çeker.
+
+Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle.
 
 **Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.
 
@@ -37,7 +51,7 @@ Mevcut Adventurer Skills ağacına ek bir Pufferfish dalıdır. Köprüye ulaşm
 
 - Source Gem için Ars Nouveau Imbuement Chamber kullan. Alternatif olarak iki ametist, iki lapis ve bir kızıltaş kullanabilirsin.
 - Inferium yetiştir, cevherini çıkar veya iki buğday tohumu, iki kemik tozu ve bir Source Gem ile iki öz yap.
-- Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini mavi odadaki konsol, birini çip için ayır.
+- Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini çip için ayır. Mavi odanın konsolu hazır gelir.
 - Alt güvertede Warp ve FE kontrolcülerini kontrol et. Bağlı değillerse **SCAN → INTEGRATE** kullan. Kapasite yetersizse Warp Capacitor ekle. Converter FE'yi WE'ye çevirir. FE ve WE göstergelerini karıştırma. Gerekirse önce jeneratörünü bağla.
 
 Çipi ana eline al. **Kendi gemindeki kapalı seyir arşivinde** merkez konsola eğilmeden sağ tıkla. Araştırma ve enerji şartları sağlandığında bir çip ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir çip gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.

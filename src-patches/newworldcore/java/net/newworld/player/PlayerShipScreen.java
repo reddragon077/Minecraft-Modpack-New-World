@@ -127,11 +127,22 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         rect(g,36,134,200,4,0xff35505d);
         rect(g,36,134,s.air()*200/s.capacity(),4,s.air()<60?GOLD:TEAL);
         put(g,s.home()?pick("Gemide  /  Saniyeler yenilenir","Aboard  /  Recharging"):pick("Sahada  /  Süre bitince dönüş","Outside  /  Auto-return"),36,146,MUTED,201);
-        boolean ready=s.air()>=60;
-        button(g,36,163,200,26,s.home()?(ready?pick("Dış kapıdan in","Land outside"):pick("1 dk dolum gerekli","Charge to 1 min")):pick("Gemiye dön","Return to ship"),
+        boolean training=s.home() && s.induction()>0;
+        boolean ready=s.air()>=60 && (!training || s.replay());
+        button(g,36,163,200,26,training && !s.replay()?pick("Tanıtım • Kapı kilitli","Induction in progress"):s.home()?(ready?pick("Dış kapıdan in","Land outside"):pick("1 dk dolum gerekli","Charge to 1 min")):pick("Gemiye dön","Return to ship"),
                 s.home()?(ready?"inis":null):"don",x,y);
-        button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
+        if(s.home() && (!training || s.replay())) {
+            button(g,36,196,200,26,s.replay()?pick("Turu bitir","End tour"):pick("Gemi turunu tekrarla","Replay ship tour"),"tur",x,y);
+        } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
         button(g,36,229,200,26,pick("Beceriler","Skills")+"   /   "+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
+        if (training) {
+            int step=s.induction();
+            put(g,pick("GEMİ TANITIMI","SHIP TOUR")+"    "+step+"/7",264,94,TEAL,244);
+            String[] lines=(tr?TOUR_TR:TOUR_EN)[step-1].split("/");
+            for(int i=0;i<lines.length;i++) put(g,lines[i],264,114+i*15,i==0?GOLD:LIGHT,245);
+            suit(g,x,y,173);
+            return;
+        }
         put(g,pick("SIÇRAMA ROTALARI","JUMP ROUTES"),264,94,TEAL,242);
         for(int i=0;i<KEYS.length;i++){
             boolean open=s.unlocked(i);
@@ -143,9 +154,38 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         if(site>=0) {
             put(g,pick("Ana el • ","Main hand • ")+(tr?SAMPLES:SAMPLES_EN)[site],264,247,GOLD,250);
             put(g,(s.closeRange()?48:96)+pick(" blok uzaklaş, gökyüzü açık olsun."," blocks away, under open sky."),264,261,MUTED,250);
+        } else if (s.home()) {
+            suit(g,x,y,240);
         } else {
             put(g,pick("Çipi seyir arşivinde konsola okut.","Use the chip at the archive console."),264,247,GOLD,250);
             put(g,pick("Açılan rotalar kalıcıdır.","Unlocked routes stay available."),264,261,MUTED,250);
+        }
+    }
+    private static final String[] TOUR_TR={
+        "Köprüye bağlan/Sefer verilerini kontrol et.",
+        "Quantum zırhını kontrol et/Aşağıdan bir zırh yuvası aç./Envanterin doluysa yer ayır.",
+        "ME üretim terminali • X 13/Orta konsolun doğusuna git./Z -2 veya 2 • Üst güverte",
+        "Replication • X -12/Batıdaki mor terminallere yaklaş./Z -2 veya 2 • Üst güverte",
+        "Yapı radarı • X 14   Z -1/Doğu paneline yaklaş./Seyir terminali hemen yanında.",
+        "Madencilik • X -14   Z -1/Batıdaki kazı terminaline yaklaş./Toplama tamponuna göz at.",
+        "Dış kapıya dön • X 0   Z -20/İki yan panel ARS odaları kurar./Girişte basınç eşitlenecek."
+    };
+    private static final String[] TOUR_EN={
+        "Connect to the ship/Check expedition data.",
+        "Inspect Quantum armor/Open an armor slot below./Leave space in your inventory.",
+        "ME crafting terminal • X 13/East of the main console./Z -2 or 2 • Upper deck",
+        "Replication • X -12/Approach the western terminals./Z -2 or 2 • Upper deck",
+        "Radar • X 14   Z -1/Approach the east panel./Navigation is next to it.",
+        "Mining • X -14   Z -1/Approach the west panel./Check the collection buffer.",
+        "Return to X 0   Z -20/ARS panels install new rooms./The exit will unlock here."
+    };
+    private void suit(GuiGraphics g,int mx,int my,int y){
+        String[] label=tr?new String[]{"Kask","Gövde","Bacak","Bot","Şarj"}:new String[]{"Head","Body","Legs","Feet","Charge"};
+        put(g,pick("QUANTUM  /  Takılı zırh","QUANTUM  /  Equipped armor"),264,y,TEAL,240);
+        for(int i=0;i<5;i++) button(g,264+i*50,y+13,48,19,label[i],i==4?"zirhsarj":"zirh"+(3-i),mx,my);
+        if(y<200) {
+            put(g,pick("Kartları parça ekranında tak.","Install cards in the armor menu."),264,y+45,MUTED,243);
+            put(g,pick("Şarj • Gemiden en çok 4.000 FE","Charge • Up to 4,000 ship FE"),264,y+61,MUTED,244);
         }
     }
     @Override public boolean mouseClicked(double mx,double my,int button) {

@@ -10,11 +10,15 @@ $circuits=@(
   @('automation_board','9EF887','..X../.XXX./XX.XX/.XXX./..X..'),
   @('synthesis_board','FF77AB','..X../.X.X./X.X.X/.X.X./..X..'),
   @('research_console','4FF5E3','.XXX./..X../.X.X./X...X/XXXXX'),
-  @('archive_console','7BBAFF','XXXXX/X.X.X/X.X.X/X.X.X/.XXX.')
+  @('archive_console','7BBAFF','XXXXX/X.X.X/X.X.X/X.X.X/.XXX.'),
+  @('laboratory_panel','4FF5E3','X...X/X...X/.XXX./..X../..X..'),
+  @('archive_panel','7BBAFF','..X../.XXX./XXXXX/.X.X./X...X'),
+  @('foundry_panel','FF9B4A','..X../.XX.X/X.XXX/X.X.X/.XXX.'),
+  @('production_controller','FF9B4A','X.X.X/.X.X./...../X...X/XXXXX')
 )
 foreach ($entry in $circuits) {
     $name,$accent,$glyph=$entry
-    $face=$name.EndsWith('console')
+    $face=$name -match '_(console|panel|controller)$'
     $map=$glyph.Split('/')
     $canvas=[Drawing.Bitmap]::new(16,16)
     try {

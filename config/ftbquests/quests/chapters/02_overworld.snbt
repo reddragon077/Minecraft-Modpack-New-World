@@ -2,10 +2,10 @@
 	filename: "02_overworld"
 	group: ""
 	id: "136E54DA6DF71AF2"
-	order_index: 1
+	order_index: 2
 	icon: { id: "minecraft:oak_sapling", count: 1 }
 	hide_quest_details_until_startable: true
-	hide_quest_until_deps_complete: false
+	hide_quest_until_deps_complete: true
 	hide_quest_until_deps_visible: true
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"

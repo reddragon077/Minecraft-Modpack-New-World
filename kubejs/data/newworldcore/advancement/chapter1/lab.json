@@ -4,7 +4,7 @@
       "text": "Basınç testi"
     },
     "description": {
-      "text": "Demir kapıyı düğmeyle aç. İçeride zeminin ortasındaki ışığa konsolu koy. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı."
+      "text": "Demir kapıyı düğmeyle aç. Konsol içeride hazır. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı."
     },
     "icon": {
       "id": "kubejs:research_console"

@@ -5,7 +5,11 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Logbook update from 0.5.77
+## Bridge update from 0.5.78
+
+For Bridge .79, build on REDDRAGON07. On REDDRAGON, close the game before updating, back up the profile and saves, and fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests with the previous release. Preserve the FTB player data, local options and maps. Archive the verified .78 JAR outside mods. Only one core may be active. Check 320 pins, 313 active JARs and 30 chapters with 124 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
+
+## Previous Logbook update from 0.5.77
 
 Desktop builds and verifies releases. Laptop runs the player tests. Close the game, fast-forward a clean clone, back up the local profile and verify the copy. Apply the new core and shared changes in `kubejs` and `config/ftbquests/quests` together. Preserve the Doctor fork, options, map, player data and worlds. All third-party pins are unchanged. A .77 world can continue. Verify the profile again after the launcher indexes the new build. The exact FTB save rewrites are recorded in `tools/chapter1/ftb-rewrites.json`.
 

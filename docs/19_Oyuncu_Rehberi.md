@@ -1,16 +1,16 @@
 # New World — Oyuncu rehberi
 
-28 Aralık 2026 • NewWorldCore `0.5.78.0-alpha-logbook` • Minecraft 1.21.1 / NeoForge 21.1.268
+28 Aralık 2026 • NewWorldCore `0.5.79.0-alpha-bridge` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 ## İlk dünyanı kur
 
-0.5.77 kaydını yedekleyip devam edebilirsin. Create içeren eski bir dünyanın tek kopyasını açma.
+0.5.78 kaydını yedekleyip devam edebilirsin. Create içeren eski bir dünyanın tek kopyasını açma.
 
-1. Kendi geminde **N → Sefer** ile [Tanık](21_Tanik_Sefer.md) rotalarını incele. **F6** ile becerileri aç. İlk yüzey gezinde birkaç kütük bul ve **Gemiye dön** ile geri dön.
-2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, taş kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
-3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Kontrolcüleri merkezdeki ışığa yerleştir. Demir kapı kapandıktan sonra laboratuvara bakır külçesi ver.
+1. **Gemi Tanıtımı** sayfasını aç. **N → Sefer → Kask** ile Quantum donanımına bak. [Köprü turunu](21_Tanik_Sefer.md) tamamlayıp girişe dönünce dışarı çıkabilirsin. **F6** ile becerileri aç.
+2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
+3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Paneli sağda, merkez konsolu demir kapının arkasında bulacaksın. Kapı kapandıktan sonra laboratuvara bakır külçesi ver.
 4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-28-echo.md) ayrı listelenir.
 
 ## Oyuncu panelini açma

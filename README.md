@@ -11,7 +11,7 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 
 ## 01 • Kurtarma
 
-**Yeni hayatta kalma dünyasında geminin içinde uyanırsın.** **N → Sefer** ile gemiden çık ve dön. **F6** becerileri açar. İlk iniş, Pufferfish becerileri, numuneler ve evren geçişi için [Tanık • Sefer rehberi](docs/21_Tanik_Sefer.md). Envanterde FTB Quests simgesi günlük, `/nw1` araştırma özetidir. [01 • Kurtarma](docs/20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
+**Yeni hayatta kalma dünyasında geminin içinde uyanırsın.** **FTB Quests → Gemi Tanıtımı** ile başla. **N → Sefer → Kask** üzerinden Quantum zırhını incele. ME, Replication, radar ve madencilik istasyonlarını gezip girişe dönünce kapı açılır. **F6** becerileri açar. İlk iniş, Pufferfish becerileri, numuneler ve evren geçişi için [Tanık • Sefer rehberi](docs/21_Tanik_Sefer.md). Envanterde FTB Quests simgesi günlük, `/nw1` araştırma özetidir. [01 • Kurtarma](docs/20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
 
 ## Güncel teknik temel
 
@@ -20,7 +20,7 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 - 311 CurseForge modu (310 etkin), 5 kaynak paketi ve 4 shader paketi
 - CC: Tweaked ve iki proje JAR dosyasıyla toplam 313 etkin mod dosyası. REMI kapalı.
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
-- Güncel alpha `0.5.78.0-alpha-logbook` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **0.5.77 kayıtlarına yedek aldıktan sonra devam edebilirsin.** Create içeren daha eski dünyaların tek kopyasını açma.
+- Güncel alpha `0.5.79.0-alpha-bridge` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **0.5.78 kayıtlarına yedek aldıktan sonra devam edebilirsin.** Create içeren daha eski dünyaların tek kopyasını açma.
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
 - Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE`
 
@@ -49,7 +49,7 @@ NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/)
 | Ship Alerts | Temel FE/geçmiş/HUD kabulü geçti | Overview uyarıları, Collection/drive kontrolleri, sınırlı oturum geçmişi; çözülenler RESOLVED |
 | Replikasyon | Alpha | Doğal kaynak tarama bilgisi, ham madde Matter değerleri ve üretim kısıtları |
 | TARDIS/gemi seyahati | Deneysel | DoctorWhoMod fork’u ile fiziksel seyahat ve NewWorldCore rota/engine bağlantıları |
-| Araştırma ve görev ilerlemesi | Chapter 1 | 78 ana ve 38 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
+| Araştırma ve görev ilerlemesi | Chapter 1 | 85 ana ve 39 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
 | Production Chamber | Alpha | 11 metal, saha analizi, 3 kademe, FE tüketimi ve sahip kontrolü |
 | Genetik gelişim | Tasarım | Uzun vadeli ilerleme katmanı; oynanabilir sistem henüz tamamlanmadı |
 

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dört • Maddenin izi"
+    },
+    "description": {
+      "text": "Batıya geç. X -12, Y 129, Z -2 veya 2 konumundaki Replication terminaline yaklaş. Alt katta tanımlama odası örüntüyü okur, çip saklar, ayrıştırıcı maddeyi tanklara yollar. İleride doğal kaynakları çoğaltacaksın."
+    },
+    "icon": {
+      "id": "replication:replication_terminal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/me_tour"
+}

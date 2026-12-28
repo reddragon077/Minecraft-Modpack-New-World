@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.79.0 • Gemi Tanıtımı • 28 Aralık 2026
+
+- İlk dış görevden önce yedi adımlı [köprü turunu](docs/21_Tanik_Sefer.md) tamamla. Daha önce sahadan döndüysen çıkış hakkın korunur. N → Sefer ile turu tekrarlayabilirsin.
+- Takılı Quantum zırhını çıkarmadan yükselt. Kazma, balta, kürek ve kılıç için laboratuvarda dört kademe var. Kendi aletlerini de kullanabilirsin.
+- [Kurtarma odaları](docs/20_Chapter_1_Kurtarma.md) panel, konsol ve çalışma tezgâhlarıyla kurulur. Dökümhanenin ilk yüksek fırını hazır gelir. Mevcut boş şablonlar yakındayken ekipman alabilir.
+- Günlükte 30 sayfa, 85 ana ve 39 yan görev var. Önceki kimlikler korunur.
+
 ## 0.5.78.0 • Seyir defteri • 28 Aralık 2026
 
 - Gemi paneli Türkçe oyun dilini izliyor. **N → Sefer** altında yaşam desteğini kontrol et, yüzeye in, gemiye dön, numune al veya açık rotanı seç. Beceri ağacını **F6** ile aç. Her iki tuşu da değiştirebilirsin.

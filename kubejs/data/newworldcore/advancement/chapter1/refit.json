@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Başlık değişimi"
+    },
+    "description": {
+      "text": "Sefer aletini ana eline, bir güç devresini diğer eline al. Laboratuvarın donanım paneline sağ tıkla. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin."
+    },
+    "icon": {
+      "id": "kubejs:expedition_pickaxe_2"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

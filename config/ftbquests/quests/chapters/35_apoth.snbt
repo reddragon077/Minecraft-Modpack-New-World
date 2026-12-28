@@ -2,7 +2,7 @@
 	filename: "35_apoth"
 	group: "1FECE563BFE9DA5E"
 	id: "1F5D76C8B30BC0CB"
-	order_index: 28
+	order_index: 29
 	icon: { id: "apotheosis:salvaging_table", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

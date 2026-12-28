@@ -2,9 +2,9 @@
 
 ## İlk odayı kurma
 
-Önce [01 • Kurtarma](20_Chapter_1_Kurtarma.md) içinde laboratuvara bakır külçesi ver. Ziyaret ettiğin ve analiz ettiğin yatağın ham metaliyle üç kalıp bas. Kontrolcü bir kalıp ve iki yüksek fırın tüketir. İçeri koyacağın en az bir fırını ayrıca üret.
+Önce [01 • Kurtarma](20_Chapter_1_Kurtarma.md) içinde laboratuvara bakır külçesi ver. Ziyaret ettiğin ve analiz ettiğin yatağın ham metaliyle üç kalıp bas.
 
-**Hazır şablon** için ARS → Rooms → New World → 01 • Kurtarma → Dökümhane seç. Kapalı bölüm hazır gelir. Aşağıdaki üçüncü adımdan devam et. Alternatif olarak elle kurabilirsin.
+**Hazır şablon** için ARS → Rooms → New World → 01 • Kurtarma → Dökümhane seç. Kontrolcü ve bir yüksek fırın hazır gelir. Sağdaki panelden fırın sayısını kontrol et ve 4. adıma geç. Kendi odanı kuruyorsan kontrolcü tarifi için bir kalıp ve iki yüksek fırın, odanın içine de en az bir yüksek fırın gerekir.
 
 1. Kendi TARDIS’inde dıştan **5 × 4 × 5** ölçülerinde tam bloklardan duvar, tavan ve taban yap. İç boşluk 3 × 2 × 3 olmalı.
 2. Bir duvarın tam ortasında tek bir demir kapı bırak. İçeri girdikten sonra kapı kapalı olmalı. İçeride taş düğme kullanabilirsin.

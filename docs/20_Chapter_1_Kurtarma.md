@@ -1,12 +1,12 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.78.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.79.0 için.
 
 ## Uyandığında
 
-1. [İlk sefer](21_Tanik_Sefer.md) için **N → Sefer** ekranını aç. **F6** ile becerilerini gör. Önce gemiden çıkıp geri dön. Dönüşten sonra çalışma masası ve fırın hazırla.
-2. FTB Quests → **Hayatta Kalma** içinde taş kazma, meşale ve fıçı kayıtlarını tamamla. **Overworld** sayfasında dış kapıdan 32 ve 96 blok uzaktaki açık hava kayıtlarını al. Bu adımlar laboratuvarı açar. Daha önce güç araştırmasını tamamlayanlar köprüde yeni kayıtları otomatik alır.
-3. 29 sayfada 78 ana, 38 isteğe bağlı görev var. Gezegenler, Teknoloji ve Büyü dalları ilerledikçe görünür. `/nw1` araştırma özetidir.
+1. **FTB Quests → Gemi Tanıtımı** ile başla. [Yedi adımlı turu](21_Tanik_Sefer.md) bitirince dış kapı açılır. İlk kısa gezide kütük ve taş al, dönünce çalışma masası ve fırın hazırla.
+2. FTB Quests → **Hayatta Kalma** içinde kazma, meşale ve fıçı kayıtlarını tamamla. **Overworld** sayfasında dış kapıdan 32 ve 96 blok uzaktaki açık hava kayıtlarını al. Bu adımlar laboratuvarı açar. Daha önce güç araştırmasını tamamlayanlar köprüde yeni kayıtları otomatik alır.
+3. 30 sayfada 85 ana, 39 isteğe bağlı görev var. Gezegenler, Teknoloji ve Büyü dalları ilerledikçe görünür. `/nw1` araştırma özetidir.
 4. Yeni tarif bildirimleri gizlidir. Tarif görüntüleyicide `@newworldcore`, `@kubejs`, `@newworldnetwork` ve `@dwm` ara. Laboratuvar kartlarının açıklamalarını oku.
 
 ## İlk gece ve yedek kapsül
@@ -20,13 +20,17 @@ Fırın kur. Demir, bakır, altın, kızıltaş, kömür ve cam topla. Ham demir
 
 ## Geminin üç yeni odası
 
-Girişin yanındaki ARS panelinde **Rooms → New World → 01 • Kurtarma** yolunu kullan. Önce laboratuvarı seç. Odanın arka panelinden zinciri uzatabilirsin. Şablon kabuğu hazırlar. Makine ve fırınları sen üretirsin. Odayı sökmeden önce makineleri ve eşyaları al.
+Girişin yanındaki ARS panelinde **Rooms → New World → 01 • Kurtarma** yolunu kullan. Önce laboratuvarı seç. Girişten bakınca sağ tarafta bakım paneli, solda çalışma masası, demir kapının arkasında merkez konsol bulunur. Kapıyı düğmeyle aç, içeri geç ve kapanmasını bekle. Arka panelden sonraki odayı ekleyebilirsin.
 
-| Oda | Merkezdeki ışığın üstüne koy | İçeri girdikten sonra |
+| Oda | Sağdaki panel ve ekipman | Merkez konsol |
 |---|---|---|
-| Turkuaz • Saha laboratuvarı | Saha laboratuvarı konsolu | Kapı kapandıktan sonra boş elle sağ tıkla. Ardından bir bakır külçesi kullan. |
-| Mavi • Seyir arşivi | Seyir arşivi | Seçili saha yapısını önce kâğıt, sonra ametistle incele. Finalde hücreyi burada göstereceksin. |
-| Turuncu • Dökümhane | Production Chamber Controller | Kontrolcünün arkasındaki iç zemine ayrıca en az bir yüksek fırın yerleştir. |
+| Turkuaz • Saha laboratuvarı | Boş elle zırhı şarj et. Demirci ve ME hücre tezgâhları da var. | Açık hava kayıtlarından sonra bakırla devre bas. |
+| Mavi • Seyir arşivi | İlk güç araştırmasından sonra sefer listesini aç. Harita masası ve kürsü içerir. | Kağıtla L2, ametistle L3 analizi yap. Sıçrama çiplerini burada okut. |
+| Turuncu • Dökümhane | Bağlı yüksek fırın sayısını kontrol et. Taş kesici solda. | Bir yüksek fırın bağlı gelir. Araştırılmış ham metali işle. |
+
+**Alet yükseltme** için kazma, balta, kürek veya kılıcı ana eline, kartı diğer eline al. Laboratuvarın sağ paneline ya da merkezine eğilmeden sağ tıkla. Her alet bağımsız gelişir. İlgili araştırmayı bitirince bir güç devresiyle taş → demir, ME bağlantı kartıyla demir → elmas, sentez kartıyla elmas → netherit geçişi yapabilirsin. Her geçiş bir kart tüketir. Kendi aletlerini de kullanabilirsin.
+
+**.78'de kurulan boş odalar** için kapıyı kapatıp girişte birkaç saniye bekle. Uygun boş bölmelere merkez, panel, tezgâh ve dökümhaneye ilk yüksek fırın eklenir. Mevcut blokların üzerine yazılmaz. Eski dekor korunur. Tam yeni iç tasarım için başka bir ARS yuvasına yeni oda kur. Dolu bir odayı sökmeden önce içindekileri güvene al.
 
 **Kendi tasarımın da çalışır.** Kendi geminde dıştan 5 × 4 × 5, içten 3 × 2 × 3 kapalı bölüm kur. Taban, duvar ve tavan tam blok olsun. Duvarın ortasında tek demir kapı kullan. Düğmeleri iki yöne koy. Konsol alt iç katın merkezindedir. İçeriyi boş tut. Taş düğmelere ve sadece dökümhanede alt katta 1–3 yüksek fırına izin var. İşlem için ana elini kullan, eğilme ve bir envanter yuvası boş bırak.
 
@@ -52,7 +56,7 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 1. Köprüde **Structure Radar** ile aday ara. `UNKNOWN STRUCTURE` uzaktan alınan bir sinyal olabilir. Dışarıda yapıya 48 blok yaklaş, **STRUCTURE SURVEY** yap. **DISCOVERIES** içinde yerinde doğrulanan `FIELD` yapısına **TARGET** ver. Hedef seçmek uçuş başlatmaz.
 2. Hedefi değiştirmeden arşivde kâğıt kullan. L1 → L2 geçişi 2.000 FE tutar. Aynı hedefte ametist parçası L2 → L3 için 6.000 FE harcar. Aynı seviyeyi tekrar istemek ücretsizdir.
 3. **Geology** taramasında başlangıç için demir veya bakır seç. Dışarıda yataktan en fazla 48 blok yatay ve 128 blok dikey uzaklıkta **Geological Survey** başlat. Normal hızda dört saniye bekle. Kaydın ziyaret edilmiş ve analizli olduğunu kontrol et.
-4. Laboratuvara aynı tür ham metali getir, kalıp bas. Bir kalıp, iki yüksek fırın, FE I/O, Ship Computer Link, demir ve kızıltaşla kontrolcüyü üret. **Odada kullanmak için üçüncü bir yüksek fırın gerekli.** İlk dökümde bir ham metal 4.000 FE ile iki külçeye dönüşür. [11 metal ve yükseltmeler](08_Production_Chamber.md).
+4. Laboratuvara aynı tür ham metali getir, kalıp bas. Dökümhanenin turuncu paneline bak. İçerideki kontrolcüde bir ham metal 4.000 FE ile iki külçeye dönüşür. [11 metal ve yükseltmeler](08_Production_Chamber.md).
 
 ## Güçten ME ağına
 

@@ -2,7 +2,7 @@
 	filename: "27_cc"
 	group: "1BFE9E55342B4BB7"
 	id: "10ED11A16B439836"
-	order_index: 19
+	order_index: 20
 	icon: { id: "computercraft:computer_normal", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

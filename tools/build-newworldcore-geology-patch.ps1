@@ -137,6 +137,24 @@ try {
     if (-not $SkillsJar) { $SkillsJar = Join-Path $MinecraftInstall ("..\Instances\New World\mods\" + $skills[0].fileName) }
     if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
+    # Pin the AE2 interfaces used for the starter cell, in-place armor menu and charging.
+    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar')) {
+        $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })
+        if ($pin.Count -ne 1) { throw "Ambiguous interface pin $pattern" }
+        $file = Join-Path (Split-Path $SkillsJar -Parent) $pin[0].fileName
+        if ((Get-FileHash -LiteralPath $file -Algorithm SHA1).Hash -ne $pin[0].sha1) { throw "Pin mismatch $pattern" }
+        $compile += $file
+        if ($pattern -like 'AdvancedAE*') {
+            $addon = [IO.Compression.ZipFile]::OpenRead($file)
+            try {
+                $api = @($addon.Entries | Where-Object { $_.FullName -like 'META-INF/jarjar/ae2addonlib-*.jar' })
+                if ($api.Count -ne 1) { throw 'Expected one embedded AdvancedAE API' }
+                $apiPath = Join-Path $workRoot 'ae2addonlib.jar'
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($api[0],$apiPath)
+                $compile += $apiPath
+            } finally { $addon.Dispose() }
+        }
+    }
     $compile += @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'mods') -Filter 'DoctorWhoMod-*.jar' -File).FullName
     $argsFile = Join-Path $workRoot 'client.args'
     $compilePath = ($compile -join [IO.Path]::PathSeparator).Replace('\','/')

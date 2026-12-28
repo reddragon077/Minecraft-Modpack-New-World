@@ -1,8 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-**0.5.78 • Sefer günlüğü** — 0.5.77 kayıtlarında görev kimlikleri korunuyor. Daha önce güç kartı basmadıysan laboratuvardan önce Hayatta Kalma ve Overworld izlerini kontrol et. Oyuncunun gerçek kaydındaki ilk dört görev, çakışan tuş atamaları ve farklı arayüz ölçekleri laptopta kontrol edilecek. Modların kendi ekranlarında ve eski fiziksel terminallerde İngilizce ifadeler kalabilir.
+**0.5.79 • Gemi Tanıtımı** — Yeni hayatta kalma kayıtlarında ilk çıkış için yedi adımı tamamla. Daha önce sahadan dönmüşsen çıkış iznin korunur. **N → Sefer → Gemi turunu tekrarla** ile aynı rotayı gezebilir ve dilediğinde turu durdurabilirsin. Eski zırh parçaların çantaya taşınır. Aletler için dört, her takılı parça için bir ek yuva boşalt.
 
-28 Aralık 2026 • NewWorldCore .78.0
+Eski odada yükseltme için ARS girişine yaklaş, demir kapıyı kapat ve oda yüklüyken dört saniye bekle. Merkez ya da panel konumu doluysa düzen korunur. Elle kurulmuş bölmeler otomatik değişmez. Yeni dekor yeni kurulan odalarda görünür. Tek oyunculu testler diğer modların tüm ekipman taşıma yöntemlerini ve çok oyunculu senaryoları kapsamıyor.
+
+28 Aralık 2026 • NewWorldCore .79.0
 
 ## Güncel açık sınırlar
 

@@ -5,18 +5,39 @@
 	quest.183040ECB7F7D8C1.title: "00 • On bir saniye"
 	quest.183040ECB7F7D8C1.quest_subtitle: "Saat on bir saniye geri gidiyor. Adını söylemeyi deniyorsun. Sesin çıkmıyor."
 	quest.183040ECB7F7D8C1.quest_desc: [ "Olduğun yerde biraz dur. Gemi panelini aç (varsayılan N). Sefer sekmesinde yaşam desteğine bak. F6 ile Nabız becerisini seçebilirsin. Kontroller → New World altında iki tuşu da değiştirebilirsin." ]
+	quest.1DB6629971677895.title: "Bir • Tanık"
+	quest.1DB6629971677895.quest_subtitle: "Ses seni adınla çağırmayı deniyor. Ekranda bir boşluk kalıyor."
+	quest.1DB6629971677895.quest_desc: [ "N ile gemi panelini aç. Özet sekmesinde FE makine enerjisini, WE sıçrama enerjisini gösterir. Sefer sekmesine geç. Yaşam desteğin içeride dolar. F6 ile becerilerini açabilirsin." ]
+	quest.126FF6EF2DDE79FF.title: "İki • İkinci deri"
+	quest.126FF6EF2DDE79FF.quest_subtitle: "Kask kilidinin içindeki çizikler sana ait. Bu giysiyle daha önce de uyanmışsın."
+	quest.126FF6EF2DDE79FF.quest_desc: [ "Gemide N → Sefer altında Kask düğmesine bas. Kart yuvalarını inceleyip ekranı kapat. Dört Quantum parçası sana bağlı. Şarj düğmesi gemiden enerji çeker. Kazma, balta, kürek ve kılıcı ise değiştirebilirsin." ]
+	quest.1275C578E75A421D.title: "Üç • Hatırlayan raf"
+	quest.1275C578E75A421D.quest_subtitle: "Boş görünen bir duvarın içinden bir çekmece sesi geliyor."
+	quest.1275C578E75A421D.quest_desc: [ "Merkez konsolun doğusunda X 13, Y 129, Z -2 veya 2 konumundaki ME üretim terminaline yaklaş. Terminali aç. Bir eşyayı depolayıp geri almayı dene. Sürücü ve enerji kabulcüsü alt katta." ]
+	quest.139207EEE970498F.title: "Dört • Maddenin izi"
+	quest.139207EEE970498F.quest_subtitle: "Karşı duvar aynı çizgiyi tersinden yazıyor."
+	quest.139207EEE970498F.quest_desc: [ "Batıya geç. X -12, Y 129, Z -2 veya 2 konumundaki Replication terminaline yaklaş. Alt katta tanımlama odası örüntüyü okur, çip saklar, ayrıştırıcı maddeyi tanklara yollar. İleride doğal kaynakları çoğaltacaksın." ]
+	quest.133C962C897A230B.title: "Beş • Ufkun ötesi"
+	quest.133C962C897A230B.quest_subtitle: "Geminin penceresi yok. Yine de ormanın altını görebiliyor."
+	quest.133C962C897A230B.quest_desc: [ "Doğu tarafında X 14, Y 129, Z -1 konumundaki radara yaklaş. Radar uzaktaki adayları bulur. Yüzeyde N → Tarama ile doğrulayacaksın. Hemen yanındaki seyir terminali rota seçer." ]
+	quest.1BC3B5F1BD311584.title: "Altı • Ambar"
+	quest.1BC3B5F1BD311584.quest_subtitle: "Paslı bir ses. Boş bir hazne. Bir zamanlar burada çalışan biri vardı."
+	quest.1BC3B5F1BD311584.quest_desc: [ "Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Toplama tamponuna bak. Kazı enerji ister ve el freni çekiliyken çalışır. Şimdilik makineyi çalıştırman gerekmiyor." ]
+	quest.1EB5D602AE9B9633.title: "Yedi • Basınç dengesi"
+	quest.1EB5D602AE9B9633.quest_subtitle: "Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor."
+	quest.1EB5D602AE9B9633.quest_desc: [ "Girişe dön. X 0, Y 128, Z -20 noktasında dur. Yanlardaki ARS panellerinden Kurtarma odaları kurulur. Dış kapı açılınca Hayatta Kalma sayfasını incele. Köprüye dönmek için Sefer sekmesini kullan." ]
 	quest.16AC4F61E36D4561.title: "01 • Eşiğin ötesi"
 	quest.16AC4F61E36D4561.quest_subtitle: "Kapının dışında bir ağacın kokusunu tanıyorsun. Adını henüz hatırlamıyorsun."
-	quest.16AC4F61E36D4561.quest_desc: [ "Sefer → Dış kapıdan in. Geminin dışına bak, birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen normal ölüm kuralları geçerli." ]
+	quest.16AC4F61E36D4561.quest_desc: [ "N → Sefer → Dış kapıdan in. Birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen Quantum zırhı korunur, diğer eşyalar normal ölüm kurallarına tabidir." ]
 	quest.12066A6447D83EA2.title: "02 • Ellerim biliyor"
 	quest.12066A6447D83EA2.quest_subtitle: "Bir tahtayı çevirince ellerin gerisini kendiliğinden yapıyor."
-	quest.12066A6447D83EA2.quest_desc: [ "Dört tahtadan bir çalışma masası yap. Girişin önünü boş bırak. İkinci çıkış için birkaç çubuk ve tahta kazma hazırla." ]
+	quest.12066A6447D83EA2.quest_desc: [ "Dört tahtadan çalışma masası yap. Girişin önünü boş bırak. Sefer aletlerini saklayabilir veya kendi yaptığın aletlerle keşfe çıkabilirsin." ]
 	quest.18CA03A46B0378D8.title: "03 • İlk gece"
 	quest.18CA03A46B0378D8.quest_subtitle: "Kapının iki yanında da gece. Yalnız birinde nefesini sayman gerekiyor."
-	quest.18CA03A46B0378D8.quest_desc: [ "Yüzeyde kazmayla en az on bir kırık taş topla. Sekiziyle fırın kur. Gerisini sakla. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy." ]
+	quest.18CA03A46B0378D8.quest_desc: [ "Sefer kazmasıyla sekiz kırık taş topla ve fırın kur. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy." ]
 	quest.1BB18A2723BA9979.title: "Daha derine"
 	quest.1BB18A2723BA9979.quest_subtitle: "Sapın üzerinde başparmağının oturduğu yerde eski bir oyuk var."
-	quest.1BB18A2723BA9979.quest_desc: [ "Üç kırık taş ve iki çubukla taş kazma yap. Elindeki kazma yıpranırsa gemide bir yedek bırak." ]
+	quest.1BB18A2723BA9979.quest_desc: [ "Fırın kaydından sonra ana elinde Sefer kazması veya kendi yaptığın bir kazma tut. Bir saniye bekle. İlk yükseltmeyi laboratuvarda yapabilirsin." ]
 	quest.1F3BBA4B69D5A02F.title: "Işığı takip et"
 	quest.1F3BBA4B69D5A02F.quest_subtitle: "Kapının üstündeki küçük ışık her dönüşünde bir kez yanıyor."
 	quest.1F3BBA4B69D5A02F.quest_desc: [ "Kömür veya odun kömürü ve bir çubukla meşale yap. Zaten meşalen varsa envanterinde bir kez taşı. Dönüş yolunu işaretle." ]
@@ -25,7 +46,7 @@
 	quest.1D758D60A148ED8B.quest_desc: [ "Altı tahta ve iki ahşap basamakla fıçı yap. İçine yedeklerini koy. Bir sonraki sayfa Overworld. Orada ilk izi ara." ]
 	quest.17880DB66CB27ED2.title: "Dışarıdan gelen ses"
 	quest.17880DB66CB27ED2.quest_subtitle: "Kendi sesin sandın. Kayıt, senden bir saniye önce nefes aldı."
-	quest.17880DB66CB27ED2.quest_desc: [ "Taş kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan." ]
+	quest.17880DB66CB27ED2.quest_desc: [ "Kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan." ]
 	quest.157C719682AD3E4E.title: "Bir • Kapı gözden kaybolunca"
 	quest.157C719682AD3E4E.quest_subtitle: "İlk kez arkanı döndüğünde kapı görünmüyor. Pusula hâlâ aynı yeri gösteriyor."
 	quest.157C719682AD3E4E.quest_desc: [ "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle." ]
@@ -67,13 +88,13 @@
 	quest.193922366B7E8DAB.quest_desc: [ "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma." ]
 	quest.1A8B291899C200FF.title: "Optik hizalama"
 	quest.1A8B291899C200FF.quest_subtitle: "Optik yuva sağlam. Lens eksik."
-	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Saha laboratuvarının merceği olacak." ]
+	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Uzakta gördüğün yapıyı incele. Laboratuvarın konumunu ARS panelinde bulacaksın." ]
 	quest.1E10F67F8B323E9F.title: "İlk oda"
 	quest.1E10F67F8B323E9F.quest_subtitle: "Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor."
-	quest.1E10F67F8B323E9F.quest_desc: [ "Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler." ]
+	quest.1E10F67F8B323E9F.quest_desc: [ "ARS → Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Sağdaki donanım panelini incele. Merkezdeki konsola kapı kapalıyken sağ tıkla." ]
 	quest.12C267AFB02AAEDB.title: "Basınç testi"
 	quest.12C267AFB02AAEDB.quest_subtitle: "Lambanın altında bir enerji hattı var."
-	quest.12C267AFB02AAEDB.quest_desc: [ "Demir kapıyı düğmeyle aç. İçeride zeminin ortasındaki ışığa konsolu koy. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı." ]
+	quest.12C267AFB02AAEDB.quest_desc: [ "Demir kapıyı düğmeyle aç. Konsol içeride hazır. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı." ]
 	quest.123A8098D99CAF1A.title: "Araştırma I • Güç"
 	quest.123A8098D99CAF1A.quest_subtitle: "İlk dört baskı için bin FE yeterli."
 	quest.123A8098D99CAF1A.quest_desc: [ "Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et." ]
@@ -94,7 +115,7 @@
 	quest.11803AC7A9425E72.quest_desc: [ "FE Node Module üret. Giriş, çıkış ve yüz seçimini Ship Network Configurator ile yap. Bir dış makinenin FE portuna bağlanmadan önce yönü kontrol et." ]
 	quest.13D157F6B18A09CA.title: "Mavi oda"
 	quest.13D157F6B18A09CA.quest_subtitle: "Ekranda ikinci bir veri türü belirdi. Yapı izleri."
-	quest.13D157F6B18A09CA.quest_desc: [ "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Gemi panelinde Tarama ve Keşifler sekmelerini incele." ]
+	quest.13D157F6B18A09CA.quest_desc: [ "ARS → Kurtarma → Seyir arşivi ekle. Mavi odada paneli veya merkez konsolu kullan. Gemi panelinde Tarama ve Keşifler sekmelerini incele." ]
 	quest.12FDE0BABE81277A.title: "Saha notları • L2"
 	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
 	quest.12FDE0BABE81277A.quest_desc: [ "Radar ile aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Keşifler listesinden aynı saha kaydını seçip Hedef düğmesine bas. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE." ]
@@ -106,7 +127,7 @@
 	quest.1AC5EDEB920B0912.quest_desc: [ "Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas." ]
 	quest.1A27EE44567AC66C.title: "Turuncu oda"
 	quest.1A27EE44567AC66C.quest_subtitle: "Kayıtlı metal artık kontrollü ortamda işlenebilir."
-	quest.1A27EE44567AC66C.quest_desc: [ "ARS → Kurtarma → Dökümhane ekle. Bir kalıp, iki yüksek fırın ve FE I/O ile kontrolcüyü üret. Ortaya yerleştir, arkaya ayrıca bir yüksek fırın koy. Kapı önünü kapatma." ]
+	quest.1A27EE44567AC66C.quest_desc: [ "ARS → Kurtarma → Dökümhane ekle. Turuncu odanın kontrolcüsü ve ilk yüksek fırını bağlı. Paneli kontrol et veya konsola dokun. Kapı önünü kapatma." ]
 	quest.14172ECFF6E3EA34.title: "İlk döküm"
 	quest.14172ECFF6E3EA34.quest_subtitle: "İki külçe ve ısı kaybı. İlk üretim döngüsü kararlı."
 	quest.14172ECFF6E3EA34.quest_desc: [ "Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar." ]
@@ -242,6 +263,9 @@
 	quest.1D0800634924A084.title: "Yankı • Saha kaydı"
 	quest.1D0800634924A084.quest_subtitle: "Köprüdeki iki yaşam izi de gerçek. Geminin adı Tanık. Bu evrende ilk kez sana bir soru soruyor. «Sence bizi arıyorlar mı?»"
 	quest.1D0800634924A084.quest_desc: [ "Toprak al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
+	quest.1CA17462817660D7.title: "Başlık değişimi"
+	quest.1CA17462817660D7.quest_subtitle: "Yan görev • Sapın içindeki kılcal kanallar yeniden parlıyor."
+	quest.1CA17462817660D7.quest_desc: [ "Sefer aletini ana eline, bir güç devresini diğer eline al. Laboratuvarın donanım paneline sağ tıkla. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
 	quest.1ED74ADFDB0BA002.title: "Köprü bilgisayarı"
 	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • Bir ekran, gemi verisini yerinde okumayı kolaylaştırır."
 	quest.1ED74ADFDB0BA002.quest_desc: [ "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin." ]
@@ -350,6 +374,7 @@
 	quest.15524A7334801304.title: "Yıldız tozu"
 	quest.15524A7334801304.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
 	quest.15524A7334801304.quest_desc: [ "Bir Ender Gem Case yap. Enkazdan topladığın taşları çantanda ayrı ayrı taşımak zorunda kalmayacaksın." ]
+	chapter.18C30E1D8D86AF09.title: "Gemi Tanıtımı"
 	chapter.36AC010000000001.title: "Hayatta Kalma"
 	chapter.136E54DA6DF71AF2.title: "Overworld"
 	chapter.1D519AE5EFFAC1AB.title: "Geminin Hafızası"

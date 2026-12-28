@@ -31,6 +31,12 @@ def check():
     ):
         assert uid(name)==quest and uid("task."+name)==task and {quest,task} <= set(ids)
     deps={k:set(parents.split()) for k,parents,*_ in ROWS}
+    chain="aboard briefing suit me_tour matter_tour radar_tour mining_tour clearance return_home".split()
+    for first,second in zip(chain,chain[1:]):
+        assert deps[second]=={first}
+    assert 'id: "36AC010000000001"' in pages['01_kurtarma']
+    assert 'hide_quest_until_deps_complete: true' in pages['01_kurtarma']
+    assert all(uid(k) in pages['00_bridge'] for k in chain[:-1])
     assert deps["field_pack"]=={"tool","light","stash"}
     assert deps["trail"]=={"field_pack"} and deps["horizon"]=={"trail"}
     assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
@@ -49,14 +55,27 @@ def check():
             assert not OPTIONAL.intersection(parents.split())
         if parents:
             assert adv["parent"]==NS+node(parents.split()[0])
-    for name,(_,color,_) in ROOMS.items():
+    for face in ["production_controller",*(room+"_panel" for room in ROOMS)]:
+        sprite=ROOT/"kubejs/assets/kubejs/textures/block"/(face+".png")
+        assert sprite.read_bytes()[:8]==bytes.fromhex("89504E470D0A1A0A")
+    for name,(_,color,controller) in ROOMS.items():
         path=ROOT/"kubejs/data/dwm/structure/tardis/ars/rooms/new_world/recovery"/(name+".nbt")
         import gzip
-        assert gzip.decompress(path.read_bytes())==gzip.decompress(build(name,color))
+        nbt=gzip.decompress(path.read_bytes())
+        assert nbt==gzip.decompress(build(name,color))
+        assert ("kubejs:"+controller).encode() in nbt and ("kubejs:"+name+"_panel").encode() in nbt
+        assert (b"minecraft:blast_furnace" in nbt)==(name=="foundry")
     print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} ARS structures checked")
 
 def audit(folder):
     items=set((folder/"items.txt").read_text("utf8").splitlines())
+    for kind in ("sword","pickaxe","axe","shovel"):
+        for tier in range(1,5):
+            assert f"kubejs:expedition_{kind}_{tier}" in items
+    for kind in ("helmet","chestplate","leggings","boots"):
+        assert "advanced_ae:quantum_"+kind in items
+    for room,(_,_,controller) in ROOMS.items():
+        assert "kubejs:"+controller in items and "kubejs:"+room+"_panel" in items
     recipes=defaultdict(list)
     for line in (folder/"recipes.txt").read_text("utf8").splitlines():
         out, rid, kind, *ingredients=line.split()
