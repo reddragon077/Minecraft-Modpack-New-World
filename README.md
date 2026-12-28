@@ -21,7 +21,7 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 - CC: Tweaked ve iki proje JAR dosyasıyla toplam 312 etkin mod dosyası. REMI kapalı.
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
 - **Tanık tableti** ile havaya sağ tıkla. Sağ kenardaki kare ana ekrana döndürür. [İstasyonları kullanma](docs/20_Chapter_1_Kurtarma.md)
-- Güncel alpha `0.5.82.1-alpha-maintenance` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **0.5.80 ve 0.5.81 kayıtlarına yedek aldıktan sonra devam edebilirsin.** Create içeren daha eski dünyaların tek kopyasını açma.
+- Güncel alpha `0.5.83.0-alpha-compat` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **0.5.80 ve 0.5.81 kayıtlarına yedek aldıktan sonra devam edebilirsin.** Create içeren daha eski dünyaların tek kopyasını açma.
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
 - Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE`
 

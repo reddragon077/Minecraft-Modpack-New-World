@@ -79,5 +79,16 @@ foreach ($file in Get-ChildItem -LiteralPath $shared -File -Recurse) {
     }
     $issues.Add("Shared script or data mismatch $relative")
 }
+# Immersive Portals rewrites the warning set in arbitrary order on exit.
+$portalFile = Join-Path $root 'config\immersive_portals.json'
+if (Test-Path -LiteralPath $portalFile -PathType Leaf) {
+    $portal = Get-Content -LiteralPath $portalFile -Raw -Encoding utf8 | ConvertFrom-Json
+    if ($portal.enableWarning -ne $true -or $portal.indirectLoadingRadiusCap -ne 6 -or
+        'many_mods' -notin $portal.disabledWarnings -or 'entityculling' -notin $portal.disabledWarnings) {
+        $issues.Add('Check the shared Immersive Portals warning settings and indirect loading radius')
+    }
+} else {
+    $issues.Add('Missing config\immersive_portals.json')
+}
 if ($issues.Count) { throw ($issues -join [Environment]::NewLine) }
-Write-Host "Verified $($lock.modLoader), $($lock.addons.Count) pinned addons, $($expected.Count) active JARs, quests and KubeJS files."
+Write-Host "Verified $($lock.modLoader), $($lock.addons.Count) pinned addons, $($expected.Count) active JARs, quests, KubeJS files and portal settings."

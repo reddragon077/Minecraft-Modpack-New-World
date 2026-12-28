@@ -1,0 +1,18 @@
+{
+  "type": "immersiveengineering:crusher",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "energy": 6000,
+  "input": {
+    "item": "scguns:raw_anthralite"
+  },
+  "result": {
+    "id": "scguns:anthralite_dust",
+    "count": 1
+  },
+  "secondaries": []
+}

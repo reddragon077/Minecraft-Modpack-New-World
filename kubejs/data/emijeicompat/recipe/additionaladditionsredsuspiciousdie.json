@@ -1,0 +1,28 @@
+{
+  "type": "emijeicompat:brewing_display",
+  "input": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:water"
+      }
+    }
+  },
+  "ingredient": {
+    "item": "additionaladditions:crimson_blossom"
+  },
+  "output": {
+    "id": "additionaladditions:red_suspicious_dye",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "additionaladditions"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "additionaladditions:red_suspicious_dye"
+    }
+  ]
+}

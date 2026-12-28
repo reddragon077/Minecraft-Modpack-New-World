@@ -1,9 +1,11 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.82.1-alpha-maintenance",
+  "version": "0.5.83.0-alpha-compat",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Adapt JEMI slot alignment and generator ingredients to the pinned JEI API and validate preview inputs",
+    "Repair optional tags, rebase portal animation on clock rewind, handle stale Jade cameras and respect portal visibility",
     "Send the scanned room origin to the active matrix menu so the client can distinguish mixed tiers",
     "Repair empty CTOV mechanic display stacks at template load, index ship UI methods and scan only loaded matrix controllers",
     "Tanik tablet, server-owned station menus, archive targeting and timed foundry batches",

@@ -5,9 +5,11 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Maintenance update to 0.5.82.1
+## Compatibility update to 0.5.83.0
 
-The desktop is the next player test machine. From .81 back up the closed instance, replace only NewWorldCore, then verify the profile using the current lock. For a later authorized .80 laptop update, include the same 24 shared files as the tablet release and install the .82.1 JAR directly. Use matching client and server core builds for the four extra room menu values. Preserve personal files. Never copy desktop worlds, test tools, options or logs across machines.
+REDDRAGON07 is the next player test machine. Keep the laptop unchanged until requested. On a closed, backed-up .81 or .82 profile with matching pins, archive the old core outside mods and install the current NewWorldCore. Copy the 68 recipe files in the aeallpattern, emijeicompat, justenoughbreeding and scguns directories under kubejs/data. Merge the two disabledWarnings entries from config/immersive_portals.json into the local equivalent, preserving unrelated settings. Retain enableWarning and the indirect loading radius cap of 6. No third-party pins change.
+
+For a future .80 laptop update include the 24 shared tablet files described below as well. Use the same core build on both ends of multiplayer for the extended matrix menu. Verify the instance with tools/test-newworld-instance.ps1. See the [compatibility checks](../.codex/conversations/2026-12-28_desktop_compat.md) before changing a JEI, EMI, Mekanism or portal pin.
 
 ## Tablet files introduced after 0.5.80
 

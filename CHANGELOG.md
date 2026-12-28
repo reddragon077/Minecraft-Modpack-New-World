@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.83.0 • Tarifler ve portallar • 28 Aralık 2026
+
+- Antralit ve kükürt işleme tarifleri Mekanism ve Immersive Engineering makinelerine döndü. SC Guns’ın iki presinde bir adet tükenmiş elmas çeliği külçesi ile bir Ars Nouveau deneyim taşı kullanarak bir külçeyi yenilersin.
+- Alex’s Mobs için altı rehber kaydı düzeltildi. Kurulu olmayan eklentilere ait 15 kayıt kendi içerikleri gelince yüklenir. Üretim kitabında 23 tarif doğru kategoriye taşındı.
+- Chipped tezgâhları, Mekanism yakıtları ve geçerli zırh süslemeleri EMI’de görüntüleniyor. Eksik bir Quark şablonu diğer önizlemeleri durdurmuyor.
+- Işınlanmanın ilk karesinde Jade eski kamera konumundan hedef aramıyor. Portal içindeki nesneler ana kameranın görünürlük hesabından etkilenmiyor. İlk saat eşitlemesinde büyük bir geri sıçrama olursa portal animasyonu sunucu saatine uyuyor.
+- Paket, Immersive Portals’ın çok sayıda mod ve Entity Culling için verdiği iki genel sohbet hatırlatmasını kapatıyor. Diğer uyarılar açık kalıyor.
+
 ## 0.5.82.1 • Matris paneli • 28 Aralık 2026
 
 - FE ve Warp ekranı, odanın sınırlarını artık açık panel üzerinden sunucudan alıyor. Böylece aynı toplam güce sahip farklı modül seviyeleri ayrı ayrı sayılabiliyor. Oda kabuğundaki bloklar sayılmaz.

@@ -2878,9 +2878,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.82.1-alpha-maintenance.jar",
-      "sha256": "c6f881dde32431e78b6d7262d2e7dfe814339cb90fdfa0173a1755384d2fe74d",
-      "size": 3855869
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.83.0-alpha-compat.jar",
+      "sha256": "9c0113db98a54ed9ff457a1af458ccdfc113ccd3973398cb28e4ccbc37aae572",
+      "size": 3864908
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar",

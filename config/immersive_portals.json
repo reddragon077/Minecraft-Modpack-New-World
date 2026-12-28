@@ -49,5 +49,8 @@
   "serverRejectClientWithoutImmPtl": true,
   "serverTeleportLogging": false,
   "enableCrossPortalInteraction": true,
-  "disabledWarnings": []
+  "disabledWarnings": [
+    "many_mods",
+    "entityculling"
+  ]
 }

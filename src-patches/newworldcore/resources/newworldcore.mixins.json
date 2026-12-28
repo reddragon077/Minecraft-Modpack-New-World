@@ -5,7 +5,18 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "VillageTemplateMixin",
-    "MatrixMenuMixin"
+    "MatrixMenuMixin",
+    "OptionalTagMixin"
+  ],
+  "client": [
+    "JadeCameraMixin",
+    "PortalClockMixin",
+    "PortalTargetMixin",
+    "PortalVisibilityMixin",
+    "JemiPlacementMixin",
+    "GeneratorIngredientMixin",
+    "TrimPreviewMixin",
+    "KubeJeiIngredientsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

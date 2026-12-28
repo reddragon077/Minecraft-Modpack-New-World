@@ -1,0 +1,24 @@
+{
+  "type": "emijeicompat:anvil_display",
+  "left": {
+    "item": "excitingenchants:melleable_swordspear"
+  },
+  "right": {
+    "id": "minecraft:iron_ingot",
+    "count": 3
+  },
+  "output": {
+    "id": "excitingenchants:repaired_swordspear",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "excitingenchants"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "excitingenchants:repaired_swordspear"
+    }
+  ]
+}

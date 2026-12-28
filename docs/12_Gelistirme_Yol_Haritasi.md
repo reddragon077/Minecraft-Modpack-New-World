@@ -4,6 +4,10 @@ Son kayıt 28 Aralık 2026
 
 ## Akşam testi öncesi bakım • 28 Aralık
 
+- [x] [Tarif ve portal testi](../.codex/conversations/2026-12-28_desktop_compat.md) iki ayrı dünyada tamamlandı. 45 hatalı kaydın 30’u yüklendi, 15’i eksik mod veya eşya için koşullu. 23 kitap kategorisi ve dört etiket düzeltildi. EMI’de Chipped ve Mekanism yakıtları doğrulandı.
+- [x] Test kapısından geçerken sandık ve zırh askısı görünür kaldı. Uzak kamera ve geri giden saat testlerinde portal hatası tekrarlanmadı. Yükleme sınırı 6.
+- [~] Masaüstünde kendi geminin kapısından geçişi ve tarif ekranını normal oynanışta dene.
+
 - [x] Aynı tohum ve beş rota ile Yankı’ya ulaşırken CTOV tamirci dükkânındaki geçersiz eşya sayısı 15’ten sıfıra indi. Yalnızca masa ve raflardaki boş eşya alanları değişir.
 - [x] Matris ekranı 24 blok sınırında yüklü kontrolcüleri arıyor. Tablet ve navigasyon, sınıf başına yöntem listesini yeniden kullanıyor. [Masaüstü testi](../.codex/conversations/2026-12-28_desktop_maintenance.md) performans ölçümünü ve kapsamını içerir.
 - [x] Üç matrisin açık paneli [oda sınırlarını sunucudan alıyor](../.codex/conversations/2026-12-28_desktop_matrix.md). FE ve Warp için karışık Mk1 ve Mk8 seviyeleri test kopyasında ayrı sayıldı.
@@ -29,7 +33,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.82.1-alpha-maintenance` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.83.0-alpha-compat` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 

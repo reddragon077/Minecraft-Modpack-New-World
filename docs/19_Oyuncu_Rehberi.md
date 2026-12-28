@@ -1,10 +1,12 @@
 # New World — Oyuncu rehberi
 
-28 Aralık 2026 • NewWorldCore `0.5.82.1-alpha-maintenance` • Minecraft 1.21.1 / NeoForge 21.1.268
+28 Aralık 2026 • NewWorldCore `0.5.83.0-alpha-compat` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 **.81’den devam ediyorsan** yeni dünya açman veya matrisleri yeniden kurman gerekmiyor. Alt güvertede FE, Motor ve Warp panellerinin modül sayfalarını aç. Bir modül değiştirirsen **Tara** düğmesini kullanıp modül listesine dön. FE ve Warp sıralamasında soldaki sayı Mk1, en sağdaki Mk8 adedini gösterir. Bu güncelleme gemi turunu ve görev ilerlemesini sıfırlamaz.
+
+**.83’te tarifleri denerken** EMI’de `@scguns` aramasıyla antralit cevherinin kullanım alanlarına bak. Mekanism zenginleştirme, arıtma ve enjeksiyon aşamalarını görebilirsin. Tükenmiş elmas çeliğini yenilemek için normal veya elektrikli preste bir Ars Nouveau deneyim taşı kullan. Chipped tezgâhında bir blok seçip çeşitleri arasında gezinebilirsin.
 
 ## İlk dünyanı kur
 

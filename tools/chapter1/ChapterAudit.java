@@ -53,6 +53,21 @@ public final class ChapterAudit {
                 }
             }
         }
+        // A successful load count cannot establish which optional integrations survived.
+        try (var out = Files.newBufferedWriter(dir.resolve("recipe-types.tsv"))) {
+            for (var holder : manager.getRecipes()) {
+                var recipe = holder.value();
+                var type = BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer());
+                out.write(holder.id() + "\t" + type);
+                out.newLine();
+            }
+        }
+        try (var out = Files.newBufferedWriter(dir.resolve("item-tags.tsv"))) {
+            for (var tag : BuiltInRegistries.ITEM.getTags().toList()) {
+                out.write(tag.getFirst().location() + "\t" + tag.getSecond().size());
+                out.newLine();
+            }
+        }
         return checked;
     }
 }

@@ -3,16 +3,18 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Maintenance .82.1 on REDDRAGON07. Main desktop player test pending.**
+State: **Compatibility .83.0 on REDDRAGON07. Main desktop player test pending.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.82.1-alpha-maintenance.jar` (3855869 bytes)
-  SHA-256 `c6f881dde32431e78b6d7262d2e7dfe814339cb90fdfa0173a1755384d2fe74d`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.83.0-alpha-compat.jar` (3864908 bytes)
+  SHA-256 `9c0113db98a54ed9ff457a1af458ccdfc113ccd3973398cb28e4ccbc37aae572`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. Use the local profile and verify the active JAR against the lock.
+- [Compatibility .83](conversations/2026-12-28_desktop_compat.md). 68 recipe overrides, the portal preferences and the core ship together. The 45 failing entries now resolve to 30 active and 15 conditional. JEMI, Mekanism and the portal guards are client mixins specific to these pinned versions.
+- The desktop fallback for .82.1 and portal configuration is in Minecraft root Backups/NewWorld-compat-20261228. Keep the verified save backup in Backups/NewWorld-maintenance-20261228.
 - [Matrix .82.1](conversations/2026-12-28_desktop_matrix.md). Use matching core builds for the extended menu. Saved the .82.0 fallback under Minecraft root `Backups/NewWorld-matrix-20261228`. Keep the .82.0 save backup listed below.
 - [Maintenance checks](conversations/2026-12-28_desktop_maintenance.md). Only the core changed from .81. The desktop backup is under Minecraft root `Backups/NewWorld-maintenance-20261228`. The launcher catalogue may lag after a manual update.
 - [Tablet verification](conversations/2026-12-28_desktop_tablet.md) · [Player guide](../docs/19_Oyuncu_Rehberi.md). All 367 FTB IDs retained across 127 quests and 30 chapters. Existing crew receive one Tanık tablet when aboard with a free slot. N opens ship controls and F6 opens skills. The right bezel key returns to the launcher. Each recovery room opens the same station from its panel or controller.
@@ -91,8 +93,8 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On REDDRAGON07, check Tanık, N, F6, the right-edge home key, all three lower matrix module lists and one foundry batch at the player's scale. Check the log after normal portal travel. Keep the cap at six. A later authorized sync from laptop .80 needs the 24 shared files and only the latest core, after a closed-game backup and clean fast-forward.
+On REDDRAGON07, check Tanık, N, F6, the right-edge home key, all three lower matrix module lists and one foundry batch at the player's scale. Check a Chipped workbench in EMI and target a chest across the normal ship door. Check the log after normal portal travel. Keep the cap at six. For a later authorized .80 laptop sync, include the 24 shared tablet files, the 68 recipe overrides, the portal preferences and the latest core. See [sync instructions](../docs/WORKSPACE_SYNC.md).
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Matrix](conversations/2026-12-28_desktop_matrix.md).
+Latest record: [Compatibility](conversations/2026-12-28_desktop_compat.md).

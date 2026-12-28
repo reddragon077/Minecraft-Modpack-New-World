@@ -1,6 +1,6 @@
 # Temel mekanikler
 
-Güncel sürüm NewWorldCore `0.5.82.1-alpha-maintenance` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
+Güncel sürüm NewWorldCore `0.5.83.0-alpha-compat` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
 
 | Mekanik | Durum | Uygulama |
 |---|---|---|
