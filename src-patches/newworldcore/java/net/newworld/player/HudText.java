@@ -10,6 +10,7 @@ final class HudText {
     interface Localizer { String localize(String value); }
     private static final Map<String,String> TR = new HashMap<>();
     private static final Pattern PHRASE;
+    private static final Pattern SEEN=Pattern.compile("LAST SEEN ([0-9]+)([smh]) AGO");
     static {
         String phrases="""
             SHIP OVERVIEW=GEMİ DURUMU
@@ -145,7 +146,15 @@ final class HudText {
             STRUCTURE=YAPI
             GEOLOGY=JEOLOJİ
             FIELD=SAHA
-            ANALYSIS L=ANALİZ L
+            ANALYSIS=ANALİZ
+            UNKNOWN STRUCTURE=BİLİNMEYEN YAPI
+            MODDED STRUCTURE=MOD YAPISI
+            GEOLOGICAL ANOMALY=JEOLOJİK ANOMALİ
+            METALLIC ANOMALY=METAL İZİ
+            RESOURCE-RICH DEPOSIT=ZENGİN MADEN YATAĞI
+            unknown signal=belirsiz sinyal
+            metallic signature=metal izi
+            resource-rich signature=yoğun maden izi
             NO FAVORITES=FAVORİ YOK
             NO DISCOVERIES=KEŞİF YOK
             Use FAV in Discoveries=Keşiflerde favoriye ekle
@@ -289,6 +298,13 @@ final class HudText {
     static String translate(String raw,boolean tr) {
         if (!tr || raw.isBlank()) return raw;
         String value=raw.indexOf(':')<0 ? raw.replace('_',' ') : raw;
+        if (value.startsWith("LAST SEEN ")) {
+            var time=SEEN.matcher(value);
+            if (time.matches()) {
+                String unit=switch(time.group(2)){case "s" -> "sn"; case "m" -> "dk"; default -> "sa";};
+                return "SON GÖRÜLME " + time.group(1) + " " + unit + " ÖNCE";
+            }
+        }
         String exact=TR.get(value);
         return exact!=null ? exact : PHRASE.matcher(value).replaceAll(m->TR.get(m.group()));
     }

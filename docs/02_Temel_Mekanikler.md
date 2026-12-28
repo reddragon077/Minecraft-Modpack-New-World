@@ -1,10 +1,11 @@
 # Temel mekanikler
 
-Güncel sürüm NewWorldCore `0.5.80.0-alpha-crew` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
+Güncel sürüm NewWorldCore `0.5.81.0-alpha-tablet` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
 
 | Mekanik | Durum | Uygulama |
 |---|---|---|
 | Gemi Tanıtımı | Alpha | Quantum kart yuvaları, ME ve Replication, radar, madencilik, üç matris ve ilk çıkış kilidi |
+| Tanık | Alpha | Tablet ve N paneli ortak gemi verisini kullanır. Üretim için bağlı oda paneline yaklaş. |
 | Donanım | Alpha | Bağlı Quantum seti ve laboratuvarda ayrı ayrı geliştirilen dört isteğe bağlı Sefer aleti |
 | Oda kontrolü ve matrix | Alpha | Kapalı oda kabukları, modül sayımı, bütünleştirme ve koruma |
 | Gemi ağı | Alpha | FE/eşya/sıvı/gaz taşıma, oda bağlantıları, öncelik ve telemetri |

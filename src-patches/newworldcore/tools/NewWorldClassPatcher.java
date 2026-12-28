@@ -174,6 +174,8 @@ public final class NewWorldClassPatcher {
         classNames.add(DISCOVERY_VALUE_OWNER);
         classNames.add(DISCOVERY_META_OWNER);
         classNames.add(GEOLOGY_SCAN_OWNER);
+        TABLETS.forEach(n->classNames.add("net/newworld/"+n));
+        SKINS.forEach(n->classNames.add("net/newworld/"+n));
         try (JarFile jar = new JarFile(baseline.toFile())) {
             for (String className : classNames) {
                 String entryName = className + ".class";
@@ -189,6 +191,119 @@ public final class NewWorldClassPatcher {
                 Files.write(output, patched);
             }
         }
+    }
+
+    // The baseline JAR supplies these client screens. Keep slot coordinates and button callbacks.
+    private static final String FRAME="net/newworld/player/TabletFrame";
+    private static final String CLIENT_SCREEN="Lnet/minecraft/client/gui/screens/Screen;";
+    private static final String GRAPHICS="Lnet/minecraft/client/gui/GuiGraphics;";
+    private static final Set<String> TABLETS=Set.of("core/RoomControllerScreen","network/FENetworkNodeScreen",
+            "mining/MiningModuleScreen","mining/MiningTerminalScreen","navigation/StructureRadarScreen",
+            "navigation/NavigationTerminalScreen","navigation/RouteComputerScreen");
+    private static final Set<String> SKINS=Set.of("navigation/NavigationScreenBase","navigation/Navigation0510RadarDualMode",
+            "navigation/Navigation0561TrueSingleRadarUi","navigation/Navigation0550TerminalV2","navigation/Navigation0558UnifiedRadarUi",
+            "navigation/Navigation0511GeologyLayoutFix","navigation/NavigationUpgradeRuntime",
+            "network/UpgradeHomeRenderer","network/UpgradeStatisticsRenderer","network/UpgradeSettingsRenderer",
+            "core/FETierOverlay","core/FEStorageOverviewOverlay","core/WarpEnergyScreenOverlay");
+    private static void tabletSkin(ClassNode node,boolean terminal){
+        int renders=0;
+        boolean room=node.name.endsWith("/RoomControllerScreen");
+        if(room){
+            inheritedPointer(node,"mouseClicked","(DDI)Z");
+            inheritedPointer(node,"mouseReleased","(DDI)Z");
+            inheritedPointer(node,"mouseDragged","(DDIDD)Z");
+        }
+        for(MethodNode m:node.methods){
+            // Only display helpers see translated text. Never rewrite a status, filter key or packet.
+            if((m.name.equals("draw") || m.name.equals("drawCentered") || m.name.equals("drawRight"))
+                    && (m.desc.equals("("+GRAPHICS+"Ljava/lang/String;III)V") && (m.access&Opcodes.ACC_STATIC)==0
+                    || (m.desc.equals("(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;III)V")
+                        || m.desc.equals("("+GRAPHICS+"Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V"))
+                        && (m.access&Opcodes.ACC_STATIC)!=0)){
+                InsnList display=new InsnList();
+                display.add(new VarInsnNode(Opcodes.ALOAD,2));
+                display.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"net/newworld/player/PanelText","label",
+                        "(Ljava/lang/String;)Ljava/lang/String;",false));
+                display.add(new VarInsnNode(Opcodes.ASTORE,2));
+                m.instructions.insert(display);
+            }
+            boolean render=terminal && m.name.equals("render") && m.desc.equals("("+GRAPHICS+"IIF)V");
+            for(AbstractInsnNode insn:m.instructions.toArray()){
+                if(insn instanceof LdcInsnNode ldc && ldc.cst instanceof Integer c)ldc.cst=switch(c){
+                    case 0xF00A1020,0xF00B1324,0xF010151C,0xF0101620,0xFF090F1E,0xFF07131F,0xFF080E1B -> 0xFF07141E;
+                    case 0xFF10171D,0xFF0C162A,0xFF101A33,0xFF0B1B28,0xFF0B1621,0xFF0A1D2A,0xFF0C1218,0xFF0C131C -> 0xFF0A1C27;
+                    case 0xFF101B35,0xFF131D25,0xFF0E202B,0xFF102832,0xFF10212A,0xFF152432,0xF0111923 -> 0xFF102632;
+                    case 0xFF283B61,0xFF243752,0xFF243858,0xFF283541,0xFF263745,0xFF183541 -> 0xFF254654;
+                    case 0xFF2BD9FF,0xFF19DAF2,0xFF2AB6C9,0xFF0AF1FF -> 0xFF63EBD1;
+                    case 0xFFE8EDF7,0xFFEAF2FF,0xFFE8F1F4,0xFFF0F5F5,0xFFF0F4F8,0xFFE8EDF2 -> 0xFFE3F5FA;
+                    case 0xFFAAB4C8,0xFF8390A8,0xFF8498A3,0xFF7895A0,0xFF7E93A1,0xFF8493A0,0xFFAAC0C8 -> 0xFF99B6C2;
+                    case 0xFF55FF88,0xFF57FF9A,0xFF57E8A1,0xFF62F28B -> 0xFF83E7AC;
+                    case 0xFFFF5261,0xFFFF5263,0xFFFF6666 -> 0xFFFF8880;
+                    default -> c;
+                };
+                if(insn instanceof LdcInsnNode ldc && ldc.cst instanceof String t)ldc.cst=switch(t){
+                    case "NEW WORLD CORE v0.5.48.4","NEW WORLD CORE v0.5.48.5" -> "TANIK";
+                    case "NEW WORLD // NAVIGATION TERMINAL" -> "TANIK   /   SEYİR TERMİNALİ";
+                    case "NEW WORLD // STRUCTURE RADAR" -> "TANIK   /   YAPI RADARI";
+                    case "NEW WORLD // ROUTE CALCULATION COMPUTER" -> "TANIK   /   ROTA BİLGİSAYARI";
+                    case "NEARBY STRUCTURE + GEOLOGICAL DETECTION SYSTEM" -> "Yapılar ve maden yatakları";
+                    case "DISCOVERY DATABASE // STRUCTURES + GEOLOGY ROUTING" -> "Keşif kayıtları ve hedef seçimi";
+                    default -> t;
+                };
+                if(terminal && insn instanceof MethodInsnNode call && call.owner.equals("net/minecraft/client/gui/components/Button$Builder")
+                        && call.name.equals("build") && call.desc.equals("()Lnet/minecraft/client/gui/components/Button;")){
+                    m.instructions.set(call,new MethodInsnNode(Opcodes.INVOKESTATIC,FRAME,"button",
+                            "(Lnet/minecraft/client/gui/components/Button$Builder;)Lnet/minecraft/client/gui/components/Button;",false));
+                }
+                if(render && insn.getOpcode()==Opcodes.RETURN){
+                    InsnList post=new InsnList();
+                    post.add(new VarInsnNode(Opcodes.ALOAD,0));post.add(new VarInsnNode(Opcodes.ALOAD,1));
+                    post.add(new VarInsnNode(Opcodes.ILOAD,2));post.add(new VarInsnNode(Opcodes.ILOAD,3));
+                    post.add(new MethodInsnNode(Opcodes.INVOKESTATIC,FRAME,"end","("+CLIENT_SCREEN+GRAPHICS+"II)V",false));
+                    m.instructions.insertBefore(insn,post);
+                }
+                if(terminal && node.name.endsWith("/RouteComputerScreen") && m.name.equals("init")
+                        && insn.getOpcode()==Opcodes.ICONST_4 && insn.getNext() instanceof VarInsnNode)
+                    m.instructions.set(insn,new LdcInsnNode(Integer.MIN_VALUE));
+            }
+            if(!terminal)continue;
+            boolean pointer=m.name.equals("mouseClicked")||m.name.equals("mouseReleased")||m.name.equals("mouseDragged")||m.name.equals("mouseScrolled");
+            if(render || pointer && m.desc.startsWith("(DD")){
+                InsnList pre=new InsnList();
+                if(render){
+                    renders++;
+                    pre.add(new VarInsnNode(Opcodes.ALOAD,0));pre.add(new VarInsnNode(Opcodes.ALOAD,1));
+                    pre.add(new MethodInsnNode(Opcodes.INVOKESTATIC,FRAME,"begin","("+CLIENT_SCREEN+GRAPHICS+")V",false));
+                }
+                for(int i=0;i<2;i++){
+                    int slot=render?2+i:1+i*2;
+                    pre.add(new VarInsnNode(Opcodes.ALOAD,0));
+                    pre.add(new VarInsnNode(render?Opcodes.ILOAD:Opcodes.DLOAD,slot));
+                    if(render)pre.add(new InsnNode(Opcodes.I2D));
+                    pre.add(new InsnNode(i==0?Opcodes.ICONST_0:Opcodes.ICONST_1));
+                    pre.add(new MethodInsnNode(Opcodes.INVOKESTATIC,FRAME,"pointer","("+CLIENT_SCREEN+"DI)D",false));
+                    if(render)pre.add(new InsnNode(Opcodes.D2I));
+                    pre.add(new VarInsnNode(render?Opcodes.ISTORE:Opcodes.DSTORE,slot));
+                }
+                m.instructions.insert(pre);
+                m.maxStack=Math.max(m.maxStack,5);
+            }
+        }
+        if(terminal && renders!=1)throw new IllegalStateException("Tablet render hook missing "+node.name);
+    }
+    private static void inheritedPointer(ClassNode node,String name,String desc){
+        if(node.methods.stream().anyMatch(m->m.name.equals(name)&&m.desc.equals(desc)))return;
+        MethodNode m=new MethodNode(Opcodes.ACC_PUBLIC,name,desc,null,null);
+        m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));
+        int i=1;
+        for(Type t:Type.getArgumentTypes(desc)){
+            m.instructions.add(new VarInsnNode(t.getOpcode(Opcodes.ILOAD),i));
+            i+=t.getSize();
+        }
+        m.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL,node.superName,name,desc,false));
+        m.instructions.add(new InsnNode(Opcodes.IRETURN));
+        m.maxLocals=m.maxStack=i;
+        node.methods.add(m);
     }
 
     private static byte[] patch(String className, byte[] original) {
@@ -328,6 +443,8 @@ public final class NewWorldClassPatcher {
             throw new IllegalStateException("Expected " + expected + " replacements in " + className
                     + " but applied " + replacements);
         }
+        String shortName=className.substring("net/newworld/".length());
+        if(TABLETS.contains(shortName)||SKINS.contains(shortName))tabletSkin(node,TABLETS.contains(shortName));
         ClassWriter writer = new ClassWriter(0);
         node.accept(writer);
         return writer.toByteArray();

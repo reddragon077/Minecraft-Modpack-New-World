@@ -1,5 +1,6 @@
 """Validate generated progression against a real server's item and recipe exports."""
 import argparse
+import zipfile
 import json
 import re
 from pathlib import Path
@@ -88,6 +89,9 @@ def check():
             assert not OPTIONAL.intersection(parents.split())
         if parents:
             assert adv["parent"]==NS+node(parents.split()[0])
+    tablet=(ROOT/"kubejs/assets/kubejs/textures/item/tanik_tablet.png").read_bytes()
+    assert tablet[:8]==bytes.fromhex("89504E470D0A1A0A")
+    assert tablet[16:24]==bytes.fromhex("0000001000000010")
     for face in ["production_controller",*(room+"_panel" for room in ROOMS)]:
         sprite=ROOT/"kubejs/assets/kubejs/textures/block"/(face+".png")
         assert sprite.read_bytes()[:8]==bytes.fromhex("89504E470D0A1A0A")
@@ -175,7 +179,12 @@ def audit(folder):
     def need(*targets):
         resolve()
         assert not set(targets)-got, sorted(set(targets)-got)
-    need("kubejs:research_console","dwm:tardis_key_1","dwm:tardis_exterior_capsule")
+    assert "kubejs:tanik_tablet" in items
+    assert ("newworldcore:echo/tanik_tablet","crafting",[
+        "minecraft:copper_ingot","minecraft:glass_pane","minecraft:copper_ingot",
+        "minecraft:redstone","minecraft:compass","minecraft:redstone",
+        "_","minecraft:copper_ingot","_"]) in recipes["kubejs:tanik_tablet"]
+    need("kubejs:tanik_tablet","kubejs:research_console","dwm:tardis_key_1","dwm:tardis_exterior_capsule")
     need("mekanismgenerators:heat_generator")
     got.add("kubejs:grid_board")
     need("mekanism:metallurgic_infuser","kubejs:archive_console")
@@ -225,10 +234,44 @@ def audit(folder):
     need(*(full(icon) for k,_,_,_,icon,*_ in ROWS if k not in OPTIONAL and not icon.startswith("!")))
     print(f"{len(parts)} project items, {sum(len(s.split()) for s in cards.values())} gated outputs, starter material closure checked")
 
+def check_tablet(core):
+    """Check the finished jar including the inherited screens patched after javac."""
+    root="net/newworld/"
+    terminals=("core/RoomControllerScreen","network/FENetworkNodeScreen","mining/MiningTerminalScreen",
+               "mining/MiningModuleScreen","navigation/NavigationTerminalScreen",
+               "navigation/StructureRadarScreen","navigation/RouteComputerScreen")
+    with zipfile.ZipFile(core) as jar:
+        def cls(name):
+            return jar.read(root+name+".class")
+        frame=cls("player/TabletFrame")
+        for name in terminals:
+            assert ("net.newworld."+name.replace("/",".")).encode() in frame,name
+            data=cls(name)
+            for marker in (b"net/newworld/player/TabletFrame",b"begin",b"end",b"pointer"):
+                assert marker in data,(name,marker)
+        for name in ("StationScreen","PlayerShipScreen","TabletHome"):
+            assert b"net/newworld/player/TabletFrame" in cls("player/"+name)
+        station=cls("player/StationScreen")
+        for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
+            assert marker in station,marker
+        plugin=cls("player/TabletRecipes")
+        for marker in (b"EmiEntrypoint", b"addScreenBoundsProvider", b"recipeBounds"):
+            assert marker in plugin,marker
+        assert b"kubejs:tanik_tablet" in cls("player/ShipControls")
+        assert b"tanik_station" in cls("player/StationProtocol")
+        assert b"station_view" in cls("player/StationProtocol$Snapshot")
+        assert b"net/newworld/navigation/ArchiveRecords" in cls("player/StationMenu")
+        assert b"discoveries" in cls("navigation/ArchiveRecords")
+        assert not any(p.startswith("probe/") for p in jar.namelist())
+    print("Tablet, ship, station and seven terminal hooks checked")
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--export",type=Path)
+    parser.add_argument("--core",type=Path)
     args=parser.parse_args()
     check()
+    if args.core:
+        check_tablet(args.core)
     if args.export:
         audit(args.export)

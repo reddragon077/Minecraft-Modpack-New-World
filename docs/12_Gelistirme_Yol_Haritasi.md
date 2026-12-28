@@ -2,6 +2,10 @@
 
 Son kayıt 28 Aralık 2026
 
+## Tanık tableti • 28 Aralık
+
+Kurtarma odalarında işlem ekranları ve taşınabilir Tanık tableti önceliklendirildi. Oda bağlantısı, araştırma, enerji ve sahiplik sunucuda kontrol edilir. Önceki aşamaların kabul kapsamı korunur.
+
 ## Oyuncu kabulü ve alt güverte • 28 Aralık
 
 Oyuncu .79 ile yeni dünyada ilk turu bitirdi. Oda yerleşimini kalabalık buldu. .80 ile Kurtarma odaları sadeleşti. Alt güvertede üç matris eğitimi ve Türkçe beceri sayfaları eklendi. Önceki kapı ve ekipman kazanımları korunuyor.
@@ -18,7 +22,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.80.0-alpha-crew` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.81.0-alpha-tablet` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -294,8 +298,14 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 - [x] F6 ve günlüğün açtığı altı sayfa, toplam 42 bağlı beceri. Hareket, kazı ve can etkileri, baskı ve yakıt değerleri test edildi. Yeni üç oda sırayla kuruldu, duvar panelleri ve eski laboratuvar paneli çalıştı.
 - [~] Oyuncunun .80 oda ve rota kabulü, tüm becerilerin doğal ilerleyişteki dengesi ve çok oyunculu kontroller açık.
 
+## Tanık tableti • Masaüstü doğrulaması • 28 Aralık 2026
+
+- [x] [Test kaydı](../.codex/conversations/2026-12-28_desktop_tablet.md) • .80 kopyasında tek tablet, sekiz uygulama, yedi eski panel ve ARS için ana ekran dönüşü. FE, Motor ve Warp matrislerinde Modüller sekmesi açıldı. Görev kimlikleri korundu.
+- [x] Üç odanın duvar paneli ve merkez konsolu aynı işlemleri açtı. Laboratuvarda devre üretimi ve kazma yükseltmesi, arşivde favoriye almadan L2 ve L3, dökümhanede iptal sonrası iki ham demir iadesi ve tamamlanan bir döküm doğrulandı.
+- [~] Tek oyunculu testler hazırlanmış malzemeler ve saha kayıtlarıyla yapıldı. Laptopta oyuncu kabulü, çok oyunculu ve diğer ekran oranları açık.
+
 ## Şu anki çalışma kapısı
 
-1. Laptopta yedekli .79 dünyasında N → Sefer → Gemi turunu tekrarla. Matris yönlendirmelerini, F6 ve Beceri günlüğünü dene. Yeni oda planını boş ARS yuvasına kur. Mevcut odaları sökme.
+1. Laptopta .80 kaydının yedeğini alıp .81 ile gemiye gir. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

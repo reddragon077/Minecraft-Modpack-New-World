@@ -5,9 +5,9 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Crew update from 0.5.79
+## Tablet update from 0.5.80
 
-For Crew .80, build on REDDRAGON07. On REDDRAGON, close the game before updating, back up the profile and saves, and fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests with the previous release. Preserve the FTB player data, local options and maps. Archive the verified .79 core and adventurerskills-EN-1.3-1.21.1-neoforge.jar outside mods. Retain Pufferfish Skills. Confirm six pages via F6. Only one core may be active. Check 319 pins, 312 active JARs and 30 chapters with 127 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
+For Tablet .81, build on REDDRAGON07. On REDDRAGON, close the game, back up the profile and saves, then fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests and the shared config/distraction_free_recipes-client.toml with .80. Preserve player data, local options and maps. Archive only the verified .80 NewWorldCore outside mods. Install the .81 core and changed shared files. Keep the same Doctor and third-party JARs. Check one active core, 319 pins, 312 active JARs, 30 chapters and 127 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
 
 ## Previous Logbook update from 0.5.77
 

@@ -168,8 +168,8 @@ public final class ExpeditionKit {
         }
         return total==0?"Şarj gerekmedi veya FE rezervi yetersiz.":"Quantum şarjı • "+total+" FE aktarıldı.";
     }
-    static String refit(ServerPlayer p){
-        var stack=p.getMainHandItem();
+    static String refit(ServerPlayer p, StationSlots tray){
+        var stack=tray.input();
         String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if(!id.startsWith(TOOL))return null;
         int level=id.charAt(id.length()-1)-'0';
@@ -180,14 +180,16 @@ public final class ExpeditionKit {
         String[] material={"kubejs:grid_board","kubejs:network_board","kubejs:synthesis_board"};
         String[] cards={"güç devresi","ME bağlantı kartı","sentez kartı"};
         if(!done(p,gate[i]))return "Gerekli araştırma • "+steps[i];
-        var card=p.getOffhandItem();
-        if(!card.is(item(material[i])))return "Alet ana elde, "+cards[i]+" diğer elde olmalı. Bir kart harcanır.";
+        var card=tray.card();
+        if(!card.is(item(material[i])))return "Kart yuvasına "+cards[i]+" koy.";
         var next=item(id.substring(0,id.length()-1)+(level+1));
         if(next==Items.AIR || stack.getCount()!=1)return "Başlık bulunamadı.";
         // Preserve custom name, enchants and other patches, using the new tier's tool defaults.
         var result=stack.transmuteCopy(next,1);
         result.set(DataComponents.UNBREAKABLE,new Unbreakable(true));
-        p.setItemInHand(InteractionHand.MAIN_HAND,result);
+        if(!tray.output().isEmpty())return "Önce ürünü al.";
+        tray.setItem(2,result);
+        tray.removeItem(0,1);
         card.shrink(1);
         award(p,"refit");
         return "Alet güncellendi • "+result.getHoverName().getString();

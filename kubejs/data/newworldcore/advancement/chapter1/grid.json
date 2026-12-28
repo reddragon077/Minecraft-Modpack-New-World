@@ -4,7 +4,7 @@
       "text": "Araştırma I • Güç"
     },
     "description": {
-      "text": "Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Mühendislik → Isı geri kazanımı ile bu miktar 13.200 FE olur. Günlükteki tüm maliyetler beceri indirimlerinden önceki değerlerdir. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et."
+      "text": "Girdi’ye bakır külçesi koy, Baskı yap’a bas. Ürün’ü Shift + tık ile al. Kömür veya odun kömürü koyarsan FE üret düğmesi açılır. Bir kömür 12.000 FE, Isı geri kazanımı ile 13.200 FE verir. Maliyetler beceri indirimlerinden önceki değerlerdir. Gerekirse FE matrisini tara ve entegre et."
     },
     "icon": {
       "id": "kubejs:grid_board"

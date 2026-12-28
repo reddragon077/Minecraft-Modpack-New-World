@@ -26,14 +26,16 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     private long requested;
     private boolean tr, journal;
     public PlayerShipScreen(){this(0);}
-    PlayerShipScreen(int initial) {
+    PlayerShipScreen(int initial){this(initial,false);}
+    PlayerShipScreen(int initial,boolean diary) {
         super(Component.translatable("key.newworldcore.player_ship_interface"));
         tab=initial;
+        journal=diary;
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public String localize(String value){return HudText.translate(value,tr);}
     private String pick(String turkish,String english){return tr?turkish:english;}
-    private float scale(){return Math.min(1f,Math.min(width/(W+4f),height/(H+4f)));}
+    private float scale(){return TabletFrame.fit(this,W,H);}
     private int left(){return (width-W)/2;}
     private int top(){return (height-H)/2;}
     private int px(double x){return (int)Math.floor((x-width/2f)/scale()+width/2f);}
@@ -59,11 +61,14 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         g.pose().scale(scale(),scale(),1);
         g.pose().translate(-width/2f,-height/2f,0);
         try {
-            rect(g,0,0,W,H,0xff081219);
+            TabletFrame.frame(g,left(),top(),W,H,TEAL,TabletFrame.home(W,H,x,y));
+            rect(g,0,0,W,H,TabletFrame.BG);
             rect(g,7,6,525,34,0xff071118);
             rect(g,7,6,3,34,TEAL);
-            put(g,pick("NEW WORLD  /  GEMİ PANELİ","NEW WORLD  /  SHIP INTERFACE"),18,12,LIGHT,268);
-            put(g,pick("TANIK   •   KÖPRÜ BAĞLANTISI","TANIK   •   BRIDGE LINK"),18,26,MUTED,268);
+            rect(g,16,11,54,24,x>=16 && x<70 && y>=11 && y<35?0xff235568:0xff143440);
+            put(g,pick("‹ Ana","‹ Home"),23,19,TEAL,46);
+            put(g,pick("TANIK   /   GEMİ PANELİ","TANIK   /   SHIP PANEL"),80,12,LIGHT,210);
+            put(g,pick("Köprü bağlantısı","Bridge link"),80,26,MUTED,209);
             for(int i=0;i<TAB_EN.length;i++){
                 int id=PlayerDiscoveries0650.tabAtIndex(i), start=10+i*75;
                 boolean active=id==tab, hover=x>=start && x<start+70 && y>=46 && y<68;
@@ -222,6 +227,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         if(button!=0) return false;
         int sx=px(mx),sy=py(my),x=sx-left(),y=sy-top();
         try {
+            if(TabletFrame.home(W,H,x,y)||(x>=16 && x<70 && y>=11 && y<35)){ TabletFrame.homeScreen(this);return true; }
             if(PlayerDiscoveries0650.selectHeader(this,x,y)){
                 actions.clear(); journal=false; requested=0; return true;
             }

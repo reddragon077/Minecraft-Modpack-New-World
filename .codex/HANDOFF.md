@@ -3,19 +3,19 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Crew .80. Verify the .79 profile backup before laptop acceptance.**
+State: **Tablet .81. Desktop release. Laptop player acceptance pending.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.80.0-alpha-crew.jar` (3794803 bytes)
-  SHA-256 `c43b62857c248bc0b4d030ba65a157f3767bee5197555c04b44949e032c510b4`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.81.0-alpha-tablet.jar` (3846567 bytes)
+  SHA-256 `79b863d215d0d458b379b23a1b4d28aace554397163b5cc5767bd1586508b1a7`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. The two local paths are in `machines/`.
-- [Desktop verification](conversations/2026-12-28_desktop_crew.md) · [Player guide](../docs/21_Tanik_Sefer.md). 127 quests on 30 pages, 10 ship lessons, 42 skills on six pages. All 361 previous FTB IDs retained. With .79 clearance the three matrix lessons get credit automatically. Replay is optional. Mid-tour saves still need the remaining lessons.
+- [Desktop verification](conversations/2026-12-28_desktop_tablet.md) · [Player guide](../docs/19_Oyuncu_Rehberi.md). All 367 FTB IDs retained across 127 quests and 30 chapters. Existing crew receive one Tanık tablet when aboard with a free slot. N opens ship controls and F6 opens skills. The right bezel key returns to the launcher. Each recovery room opens the same station from its panel or controller.
 - The launcher catalogue can lag. Check 319 pins, 312 active JARs, quests and KubeJS. Back up before any profile change. No personal save is required on the desktop. Keep gameplay and testing on the laptop, source changes and builds on REDDRAGON07.
-- [Bridge .79](conversations/2026-12-28_desktop_bridge.md) at 1e2c749 passed the player's fresh start. Preserve existing ARS construction. Only new rooms use .80 geometry. Retain Pufferfish Skills and remove the separate Adventurer Skills JAR. Keep existing Sefer allocations. The other five pages use player statistics and advancements.
+- [Crew .80](conversations/2026-12-28_desktop_crew.md) at f206800 added the lower matrix tour, reworked ARS rooms and six Turkish skill pages. No change to Doctor, third-party libraries, ARS structures, player-specific configuration or worlds in .81. Keep the .80 backup in Backups/NewWorld-tablet-20261228.
 
 ## Previous build • 28 December
 
@@ -89,8 +89,8 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On the laptop, protect saves and progress, check for local edits and use a clean fast-forward. Update only the 36 changed shared files plus the core. Archive the .79 core and the verified Adventurer Skills JAR outside mods. Keep local key bindings, maps and player data. Test F6, N → Sefer → Beceri günlüğü and replay on the old save. From mining, sneak twice at X 0 Z −20, visit FE, Motor and Warp on Y 110, then jump twice. Add a fresh ARS room in an empty slot. Check item transfer, lighting, workstation access and a natural first outing.
+After a backed-up .80 → .81 fast-forward and closed-game sync of the 24 shared paths and core on REDDRAGON, check Tanık, N, F6, both station access blocks, a first-field record, recipe preview, one foundry batch and the right-edge home key at the player's GUI scale. Preserve progress, keys, maps and saves. See the newest session record before touching the profile.
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Crew](conversations/2026-12-28_desktop_crew.md).
+Latest record: [Tablet](conversations/2026-12-28_desktop_tablet.md).

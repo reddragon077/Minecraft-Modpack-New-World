@@ -18,16 +18,19 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 @EventBusSubscriber(modid="newworldcore")
 public final class RecoveryRooms {
     private RecoveryRooms(){}
-    private record Bay(String key,String controller,String desk,String help){}
+    private record Bay(String key,String controller,String desk){}
     private static final List<Bay> BAYS=List.of(
-        new Bay("laboratory","research_console","smithing_table","Bakır → güç devresi. Kömür → FE. Alet yükseltmek için ana elde alet, diğer elde kart."),
-        new Bay("archive","archive_console","cartography_table","Kağıt → yapı analizi. Ametist → L3. Çipi merkezdeki konsola okut."),
-        new Bay("foundry","production_controller","stonecutter","Ham metali merkezde işle. İlk fırın bağlı. İki ek fırınla kapasiteyi artırabilirsin."));
+        new Bay("laboratory","research_console","smithing_table"),
+        new Bay("archive","archive_console","cartography_table"),
+        new Bay("foundry","production_controller","stonecutter"));
     private static String id(ServerLevel w,BlockPos pos){
         return BuiltInRegistries.BLOCK.getKey(w.getBlockState(pos).getBlock()).toString();
     }
-    private static boolean fits(ServerLevel w,BlockPos pos,Bay b){
-        return id(w,pos).equals("kubejs:"+b.controller()) && ProductionChamber.checkRoom(w,pos,b.key().equals("foundry"))>0;
+    static boolean matches(ServerLevel w,BlockPos access,BlockPos center,int kind){
+        Bay b=BAYS.get(kind);
+        return w.hasChunkAt(access) && w.hasChunkAt(center)
+                && (access.equals(center) || id(w,access).equals("kubejs:"+b.key()+"_panel"))
+                && id(w,center).equals("kubejs:"+b.controller());
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void use(PlayerInteractEvent.RightClickBlock e){
@@ -41,24 +44,11 @@ public final class RecoveryRooms {
             for(var z:Direction.Plane.HORIZONTAL){
                 // .80 wall console faces the bay. .78/.79 service stands used a diagonal offset.
                 var pos=e.getPos().relative(z,11).below();
-                if(!p.level().hasChunkAt(pos) || !fits(p.serverLevel(),pos,b)){
+                if(!matches(p.serverLevel(),e.getPos(),pos,BAYS.indexOf(b))){
                     pos=e.getPos().relative(z,2).relative(z.getCounterClockWise(),4).below();
-                    if(!p.level().hasChunkAt(pos) || !fits(p.serverLevel(),pos,b))continue;
+                    if(!matches(p.serverLevel(),e.getPos(),pos,BAYS.indexOf(b)))continue;
                 }
-                String result=b.help();
-                if(b.key().equals("laboratory")){
-                    if(ChapterOne.done(p,"horizon"))ChapterOne.award(p,"console");
-                    String refit=ExpeditionKit.refit(p);
-                    if(refit!=null)result=refit;
-                    else if(p.getMainHandItem().isEmpty())result=ExpeditionKit.charge(p)+" "+result;
-                }else if(b.key().equals("archive") && ChapterOne.done(p,"grid")){
-                    ChapterOne.award(p,"archive_room");
-                    Expedition.menu(p);
-                }else if(b.key().equals("foundry")){
-                    if(ChapterOne.done(p,"metals"))ChapterOne.award(p,"kiln");
-                    result="Bağlı fırın • "+ProductionChamber.room(p.serverLevel(),pos)+" / 3 • "+result;
-                }
-                p.sendSystemMessage(Component.literal("§b◇ "+result));
+                StationMenu.open(p,e.getPos(),pos,BAYS.indexOf(b));
                 return;
             }
             p.sendSystemMessage(Component.literal("§eKapıyı kapat. Merkez konsolu ve oda duvarlarını kontrol et."));

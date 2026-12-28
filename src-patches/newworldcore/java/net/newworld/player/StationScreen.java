@@ -1,0 +1,323 @@
+package net.newworld.player;
+
+import java.util.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import static net.newworld.player.StationMenu.*;
+import static net.newworld.player.TabletFrame.*;
+
+@EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
+public final class StationScreen extends AbstractContainerScreen<StationMenu> {
+    @SubscribeEvent public static void register(RegisterMenuScreensEvent event){
+        event.register(StationProtocol.menu,StationScreen::new);
+        // Reserve the tablet header only. Inventory/quest sidebar preferences are untouched.
+        dev.ftb.mods.ftblibrary.api.client.FTBLibraryClientApi.get().addSidebarScreenBlacklist(
+                StationScreen.class.getName(), "net.newworld.core.RoomControllerScreen");
+    }
+    private static final int W=400,H=250;
+    private static final String[] RESEARCH={"Güç","Metal","Örüntü","ME ağı","Otomasyon","Sentez"};
+    private static final String[] MATERIAL={"Bakır külçesi","Analizli ham metal","Kızıltaş","Basic Control Circuit","Logic Processor","Fluix Crystal"};
+    private static final String[] GATES={"İki saha izini tamamla.","Yatağa git ve analiz et.","Metal araştırması gerekli.","Metal araştırması gerekli.","ME ve ilk döküm gerekli.","Örüntü, otomasyon ve ilk kazım."};
+    private static final int[] COST={1000,3000,3000,5000,8000,10000};
+    private static final int[] YIELD={4,3,4,6,6,4};
+    private static final String[] PLANETS={"Köz","Kırağı","Arşiv","Yarık","Yankı"};
+    private static final String[] REQUIRE={"Güç","ME ağı","L2 analizi","Sentez","İlk sinyal"};
+    private final List<Hit> buttons=new ArrayList<>();
+    private record Hit(int x,int y,int w,int h,int id){
+        boolean hit(int a,int b){return a>=x && a<x+w && b>=y && b<y+h;}
+    }
+    private int mx,my,detail;
+    private String lastInput="";
+    private static int recipe(String item){
+        return switch(item){
+            case "minecraft:copper_ingot" -> 0;
+            case "minecraft:redstone" -> 2;
+            case "mekanism:basic_control_circuit" -> 3;
+            case "ae2:logic_processor" -> 4;
+            case "ae2:fluix_crystal" -> 5;
+            default -> ProductionChamber.PRODUCTS.containsKey(item)?1:-1;
+        };
+    }
+    private String tip;
+    private boolean buttonDown;
+    private final int tint;
+    public StationScreen(StationMenu m,Inventory inv,Component name){
+        super(m,inv,name);
+        imageWidth=W;imageHeight=H;
+        tint=m.kind==LAB?MINT:m.kind==ARCHIVE?BLUE:GOLD;
+    }
+    // Leave room above the frame for HUD shortcuts and below it for the recipe bar.
+    // Budget both strips in logical GUI pixels before mapping slots and mouse coordinates.
+    private float scale(){
+        return Math.min(fit(this,W,H),Math.max(1,height-98)/(H+20f));
+    }
+    dev.emi.emi.api.widget.Bounds recipeBounds(){
+        float k=scale();
+        int w=(int)Math.ceil((W+32)*k),h=(int)Math.ceil((H+20)*k);
+        return new dev.emi.emi.api.widget.Bounds((width-w)/2,(height-h)/2,w,h);
+    }
+    private int x(double x){return local(x,width,scale());}
+    private int y(double y){return local(y,height,scale());}
+    private String amount(long v){return String.format(Locale.ROOT,"%,d",v).replace(',','.');}
+    private void txt(GuiGraphics g,String s,int a,int b,int w,int c){
+        title(g,font,s,a,b,w,c);
+        if(font.width(s)>w && new Hit(a,b,w,10,0).hit(mx,my))tip=s;
+    }
+    private void bar(GuiGraphics g,int x,int y,int w,double ratio,int c){
+        box(g,x,y,w,3,LINE);
+        box(g,x,y,(int)(w*Math.clamp(ratio,0,1)),3,c);
+    }
+    private void btn(GuiGraphics g,String name,int x,int y,int w,int h,int id,boolean enabled,boolean active){
+        Hit a=new Hit(x,y,w,h,id);
+        boolean hot=enabled && a.hit(mx,my);
+        if(enabled)buttons.add(a);
+        round(g,x,y,w,h,hot?tint:active?0xff1c4654:enabled?0xff153544:DEEP);
+        if(active)box(g,x+3,y+h-2,w-6,2,tint);
+        txt(g,name,x+Math.max(3,(w-font.width(name))/2),y+(h-8)/2,w-5,hot?BG:!enabled?0xff738893:active?tint:INK);
+    }
+    @Override public void render(GuiGraphics g,int mouseX,int mouseY,float d){
+        int sx=x(mouseX),sy=y(mouseY);
+        mx=sx-leftPos;my=sy-topPos;tip=null;buttons.clear();
+        g.fill(0,0,width,height,0x99040a10);
+        // NeoForge renders inventory extensions inside super.render. Keep them, the
+        // carried item and the real mouse position in ordinary GUI coordinates.
+        super.render(g,mouseX,mouseY,d);
+        if(tip!=null && menu.getCarried().isEmpty())g.renderTooltip(font,Component.literal(tip),mouseX,mouseY);
+        else renderTooltip(g,mouseX,mouseY);
+    }
+    @Override public void renderBackground(GuiGraphics g,int x,int y,float d){
+        push(this,g,scale());
+        try{renderBg(g,d,x,y);}finally{g.pose().popPose();}
+    }
+    private void pushSlots(GuiGraphics g){
+        // The slot pass is already translated to the top-left of the inventory.
+        float cx=width/2f-leftPos,cy=height/2f-topPos,k=scale();
+        g.pose().pushPose();
+        g.pose().translate(cx,cy,0);
+        g.pose().scale(k,k,1);
+        g.pose().translate(-cx,-cy,0);
+    }
+    @Override protected void renderSlot(GuiGraphics g,Slot slot){
+        pushSlots(g);
+        try{super.renderSlot(g,slot);}finally{g.pose().popPose();}
+    }
+    @Override protected void renderSlotHighlight(GuiGraphics g,Slot slot,int x,int y,float delta){
+        pushSlots(g);
+        try{super.renderSlotHighlight(g,slot,x,y,delta);}finally{g.pose().popPose();}
+    }
+    @Override protected boolean isHovering(int left,int top,int w,int h,double x,double y){
+        return super.isHovering(left,top,w,h,x(x),y(y));
+    }
+    @Override protected boolean hasClickedOutside(double x,double y,int l,int t,int button){
+        int a=x(x)-l,b=y(y)-t;
+        return a < -16 || a >= W+16 || b < -10 || b >= H+10;
+    }
+    @Override protected void renderLabels(GuiGraphics g,int x,int y){}
+    @Override protected void renderBg(GuiGraphics g,float d,int x,int y){
+        g.pose().pushPose();g.pose().translate(leftPos,topPos,0);
+        try{
+            frame(g,0,0,W,H,tint,home(W,H,mx,my));
+            box(g,0,0,W,H,BG);
+            box(g,0,0,W,30,DEEP);
+            TabletHome.icon(g,11,6,menu.kind==LAB?6:menu.kind==ARCHIVE?3:5,tint);
+            txt(g,"TANIK    /    "+TITLES[menu.kind],37,11,180,INK);
+            var v=menu.view;
+            boolean online=v.getInt("machines")>0;
+            box(g,237,12,5,5,online?MINT:CORAL);
+            txt(g,v.isEmpty()?"Bağlanıyor":online?"Bağlı":"Oda açık",247,11,71,online?MINT:SUB);
+            btn(g,"Ana ekran",315,6,57,18,-1,true,false);
+            btn(g,"×",375,6,17,18,-2,true,false);
+            round(g,10,37,193,82,CARD);round(g,10,125,193,101,CARD);
+            round(g,210,37,180,82,CARD);round(g,210,125,180,101,DEEP);
+            txt(g,"ENVANTER",22,130,65,SUB);
+            txt(g,"Shift + tık • aktar",98,130,99,SUB);
+            for(int i=0;i<menu.slots.size();i++){
+                var s=menu.slots.get(i);
+                if(!s.isActive())continue;
+                int a=i<3?3:1;
+                box(g,s.x-a,s.y-a,16+2*a,16+2*a,i<3?tint:LINE);
+                box(g,s.x-a+1,s.y-a+1,14+2*a,14+2*a,BG);
+            }
+            txt(g,"Girdi",231,46,43,SUB);
+            if(new Hit(230,43,31,42,0).hit(mx,my) && menu.tray.input().isEmpty())
+                tip=switch(menu.kind){
+                    case LAB -> "Araştırma malzemesi, kömür veya Sefer aleti";
+                    case ARCHIVE -> "Kâğıt, ametist parçası, sıçrama çipi veya 1k ME hücresi";
+                    default -> "Ziyaret edip analiz ettiğin yatağın ham metali";
+                };
+            if(menu.kind==LAB)txt(g,"Kart",285,46,36,SUB);
+            if(menu.kind!=ARCHIVE){
+                txt(g,"Ürün",335,46,41,SUB);
+                if(menu.kind==LAB)txt(g,"+",267,68,14,tint);
+                else box(g,269,71,46,1,tint);
+                txt(g,"→",318,68,14,tint);
+            }
+            if(menu.kind==ARCHIVE){
+                txt(g,"Kâğıt • Ametist • Çip",266,49,118,INK);
+                txt(g,"Final • 1k ME hücresi",266,65,119,SUB);
+            }
+            boolean ready=online && !menu.tray.input().isEmpty() && menu.tray.output().isEmpty();
+            var id=StationMenu.key(menu.tray.input());
+            boolean chip=id.startsWith("kubejs:infinity_");
+            int index=menu.kind==LAB?recipe(id):-1;
+            if(!id.equals(lastInput)){
+                if(index>=0)detail=index;
+                if(menu.kind==ARCHIVE){
+                    if(chip)detail=Math.clamp(Character.digit(id.charAt(id.length()-1),10),1,5);
+                    else if(id.equals("minecraft:paper") || id.equals("minecraft:amethyst_shard"))detail=0;
+                }
+                lastInput=id;
+            }
+            boolean preview=index>=0 && detail!=index && menu.tray.output().isEmpty();
+            String label=menu.kind==ARCHIVE?(chip?"Kaydet • "+PLANETS[Math.clamp(Character.digit(id.charAt(id.length()-1),10)-1,0,4)]:id.contains("storage_cell")?"Hücreyi doğrula":"Analiz et"):
+                    menu.kind==FOUNDRY?(menu.busy()?"İptal et":"Dökümü başlat"):
+                    id.startsWith("kubejs:expedition_")?"Yükselt":id.endsWith("coal")?"FE üret":preview?"Girdiyi gör":"Baskı yap";
+            btn(g,label,221,91,menu.kind==LAB?75:158,20,menu.busy()?CANCEL:preview?40:APPLY,ready||menu.busy(),true);
+            if(menu.kind==LAB)btn(g,"Zırhı şarj et",302,91,78,20,CHARGE,online,false);
+            long energy=v.getLong("energy");
+            txt(g,"ENERJİ",220,134,49,SUB);
+            txt(g,amount(energy)+" FE",270,134,115,tint);
+            if(new Hit(220,144,160,9,0).hit(mx,my))tip=amount(energy)+" / "+amount(v.getLong("capacity"))+" FE";
+            bar(g,220,147,160,(double)energy/Math.max(1,v.getLong("capacity")),tint);
+            txt(g,"Rezerv   "+amount(v.getLong("reserve"))+" FE",220,156,163,SUB);
+            box(g,220,170,160,1,LINE);
+            switch(menu.kind){
+                case LAB -> laboratory(g,v,id);
+                case ARCHIVE -> archive(g,v);
+                case FOUNDRY -> foundry(g,v);
+            }
+            String text=v.getString("status");
+            if(preview)text="Tarif önizlemesi • Girdi yuvasında "+RESEARCH[index]+" malzemesi var.";
+            if(text.isBlank())text=online?"Malzemeyi yuvaya koy. Kapatınca eşyalar çantana döner.":"Kapıyı kapat. Bölmeyi ve makineleri kontrol et.";
+            txt(g,text,13,234,377,online?INK:GOLD);
+        }finally{g.pose().popPose();}
+    }
+    private void laboratory(GuiGraphics g,CompoundTag v,String item){
+        txt(g,"ARAŞTIRMA",20,44,86,tint);
+        txt(g,"Tarifleri incele",108,44,87,SUB);
+        for(int i=0;i<6;i++){
+            int a=17+(i%3)*61,b=59+(i/3)*26;
+            boolean unlocked=v.getBoolean(NODES[i]);
+            if(i%3!=0)box(g,a-3,b+10,3,2,v.getBoolean(NODES[i-1])?MINT:LINE);
+            if(i==3){
+                int c=v.getBoolean("metals")?MINT:LINE;
+                box(g,a+29,b-3,62,1,c);
+                box(g,a+29,b-3,1,3,c);
+                box(g,a+90,b-4,1,2,c);
+            }
+            if(i==5)box(g,a+29,b-4,1,4,v.getBoolean("patterns")?MINT:LINE);
+            btn(g,RESEARCH[i],a,b,58,22,20+i,true,detail==i);
+            if(unlocked)box(g,a+4,b+3,4,2,MINT);
+        }
+        if(!menu.tray.output().isEmpty()){
+            var result=menu.tray.output();
+            txt(g,"ÜRÜN HAZIR",220,179,165,tint);
+            txt(g,result.getCount()+" × "+result.getHoverName().getString(),220,195,165,INK);
+            txt(g,"Shift + tık ile çantana aktar.",220,210,165,SUB);
+        }else if(item.startsWith("kubejs:expedition_")){
+            int i=Character.digit(item.charAt(item.length()-1),10);
+            txt(g,"ALET YÜKSELTME",220,179,165,tint);
+            txt(g,switch(i){case 1->"Güç devresi";case 2->"ME bağlantı kartı";case 3->"Sentez kartı";default->"Son kademe";},220,195,165,INK);
+            txt(g,i==4?"Yükseltme tamamlandı":"Bir kart • Mevcut ad korunur",220,210,165,SUB);
+        }else if(item.endsWith("coal")){
+            txt(g,"ISI GERİ KAZANIMI",220,179,163,tint);
+            txt(g,"1 kömür  →  "+amount(v.getInt("fuel"))+" FE",220,196,164,INK);
+        }else{
+            int i=detail;
+            txt(g,MATERIAL[i]+"  ›  "+RESEARCH[i],220,178,164,tint);
+            txt(g,YIELD[i]+" adet   /   "+amount(COST[i]*v.getInt("press")/100)+" FE",220,193,164,INK);
+            boolean unlocked=v.getBoolean(NODES[i]);
+            txt(g,unlocked?"Araştırıldı • Tekrar basılabilir":GATES[i],220,209,164,unlocked?MINT:SUB);
+        }
+    }
+    private void archive(GuiGraphics g,CompoundTag v){
+        int pages=Math.max(1,(v.getInt("records")+2)/3);
+        btn(g,detail==0 && pages>1?"Kayıt "+(v.getInt("page")+1)+"/"+pages:"Kayıtlar",16,42,68,17,30,true,detail==0);
+        btn(g,"Gezegenler",87,42,71,17,31,true,detail!=0);
+        if(detail==0){
+            int page=v.getInt("page"),n=v.getInt("records");
+            btn(g,"‹",161,42,16,17,PREV,page>0,false);
+            btn(g,"›",180,42,16,17,NEXT,n>3*(page+1),false);
+            if(n==0){
+                txt(g,"Saha kaydı bulunamadı.",21,73,170,INK);
+                txt(g,"Yapının yanında tarama yap.",21,90,174,SUB);
+            }
+            for(int i=0;i<3;i++){
+                String row=v.getString("row"+i);
+                if(row.isEmpty())continue;
+                btn(g,row,16,62+18*i,180,16,SELECT+i,true,v.getInt("selected")==i+1);
+                if(new Hit(16,62+18*i,180,16,0).hit(mx,my))tip=row+" • "+v.getString("xyz"+i);
+            }
+        }else{
+            for(int i=0;i<5;i++){
+                int a=16+(i%3)*61,b=63+24*(i/3);
+                btn(g,PLANETS[i],a,b,58,21,32+i,true,detail==i+1);
+                if(v.getBoolean("route"+i))box(g,a+3,b+3,4,3,MINT);
+            }
+        }
+        if(detail!=0){
+            int i=detail-1;
+            txt(g,PLANETS[i]+"   /   "+amount(v.getLong("we"))+" WE",220,178,163,tint);
+            txt(g,v.getBoolean("route"+i)?"Kayıtlı • Sefer’den in":REQUIRE[i]+"  •  "+(i==4?"2.500":"500")+" WE",220,193,164,INK);
+            txt(g,i==0?"İlk sıçrama":PLANETS[i-1]+" numunesi "+(v.getBoolean("sample"+(i-1))?"✓":"gerekli"),220,209,165,SUB);
+        }else{
+            txt(g,v.contains("target")?v.getString("target"):"Soldan hedef seç",220,178,164,tint);
+            txt(g,"L2  •  Kâğıt  /  "+amount(v.getInt("paper"))+" FE",220,193,164,INK);
+            txt(g,"L3  •  Ametist  /  "+amount(v.getInt("crystal"))+" FE",220,209,164,SUB);
+        }
+    }
+    private void foundry(GuiGraphics g,CompoundTag v){
+        int tier=v.getInt("tier"),n=v.getInt("machines"),count=v.getInt("studies");
+        txt(g,"DÖKÜM HATTI",20,46,90,tint);
+        txt(g,"Kademe "+tier+" / 3",118,46,83,INK);
+        for(int i=0;i<3;i++){
+            int a=20+i*59;
+            round(g,a,63,54,29,i<tier?0xff584426:BG);
+            txt(g,(i+1)+" fırın",a+6,68,47,i<n?GOLD:SUB);
+            txt(g,(i==0?1:i*3)+" metal",a+6,80,47,count>=(i==0?1:i*3)?MINT:SUB);
+        }
+        txt(g,n+" bağlı fırın   /   "+count+" metal analizi",20,100,176,INK);
+        int batch=tier==0?0:Math.min(menu.tray.input().getCount(),1<<(tier-1));
+        txt(g,batch==0?count==0?"Önce bir yatağı analiz et":"Ham metal yerleştir":!v.getBoolean("accepted")?"Önce yatağı analiz et":batch+" ham   →   "+batch*2+" külçe",220,178,164,tint);
+        txt(g,amount(v.getLong("unit")*Math.max(1,batch))+" FE   /   3 saniye",220,194,163,INK);
+        bar(g,220,212,158,menu.busy()?1-(double)v.getInt("time")/DURATION:menu.tray.output().isEmpty()?0:1,tint);
+    }
+    @Override public boolean mouseClicked(double x,double y,int b){
+        int sx=x(x),sy=y(y),a=sx-leftPos,c=sy-topPos;
+        buttonDown=false;
+        if(home(W,H,a,c)){
+            if(b==0 && menu.getCarried().isEmpty())homeScreen(this);
+            return true;
+        }
+        if(b==0 && menu.getCarried().isEmpty()){
+            for(var btn:buttons)if(btn.hit(a,c)){
+                buttonDown=true;
+                int id=btn.id;
+                if(id==40)detail=Math.max(0,recipe(StationMenu.key(menu.tray.input())));
+                else if(id==-2)onClose();
+                else if(id==-1)homeScreen(this);
+                else if(id>=30)detail=id==30?0:Math.max(1,id-31);
+                else if(id>=20)detail=id-20;
+                else minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);
+                return true;
+            }
+        }
+        return super.mouseClicked(x,y,b);
+    }
+    @Override public boolean mouseReleased(double x,double y,int b){
+        if(buttonDown){buttonDown=false;return true;}
+        return super.mouseReleased(x,y,b);
+    }
+    @Override public boolean mouseDragged(double x,double y,int b,double dx,double dy){
+        return buttonDown || super.mouseDragged(x,y,b,dx,dy);
+    }
+}

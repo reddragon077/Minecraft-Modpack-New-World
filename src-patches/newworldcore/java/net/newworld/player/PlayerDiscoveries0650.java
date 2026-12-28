@@ -557,7 +557,7 @@ public final class PlayerDiscoveries0650 {
                     index == view.selected ? 0xff173a4b : (row % 2 == 0 ? 0xff102733 : 0xff0d222d));
             if (index >= filtered.size()) continue;
             DiscoveryView item = filtered.get(index);
-            text(screen, graphics, fit(item.label, 26), listX + 6, y + 4,
+            recordLabel(screen, graphics, item, 26, listX + 6, y + 4,
                     item.visited() ? 0xff80ffc2 : 0xffdceaf3);
             text(screen, graphics, "WAYPOINT".equals(item.kind) ? "--" : "L" + item.analysis, listX + 236, y + 4, analysisColor(item.analysis));
             text(screen, graphics, item.favorite() ? "*" : shortKind(item.kind), listX + 268, y + 4,
@@ -574,7 +574,7 @@ public final class PlayerDiscoveries0650 {
                 text(screen, graphics, "Use FAV in Discoveries", detailX + 10, top + 160, 0xff8fa8b8);
             }
         } else {
-            text(screen, graphics, fit(selected.label, 24), detailX + 10, top + 134, 0xff80ffc2);
+            recordLabel(screen, graphics, selected, 24, detailX + 10, top + 134, 0xff80ffc2);
             text(screen, graphics, fit(selected.kind + " // " + selected.source, 25), detailX + 10, top + 149, 0xff8fa8b8);
             text(screen, graphics, "WAYPOINT".equals(selected.kind) ? "SAVED COORDINATES" : "ANALYSIS L" + selected.analysis + "/3", detailX + 10, top + 164, analysisColor(selected.analysis));
             text(screen, graphics, fit(selected.primary, 24), detailX + 10, top + 179, 0xffdceaf3);
@@ -734,6 +734,13 @@ public final class PlayerDiscoveries0650 {
         fill(graphics, x, y, x + width, y + 18, background);
         if (enabled) fill(graphics, x, y + 16, x + width, y + 18, accent);
         text(screen, graphics, label, x + 5, y + 5, enabled ? (selected ? 0xffffe58a : 0xff7ff7ff) : 0xff5f7079);
+    }
+
+    private static void recordLabel(Object screen, Object graphics, DiscoveryView item, int limit, int x, int y, int color) throws Exception {
+        String label=item.label;
+        // Waypoints belong to the player, even when a name matches a stock geology label.
+        if (!"WAYPOINT".equals(item.kind) && screen instanceof HudText.Localizer lang) label=lang.localize(label);
+        call(screen,"text",graphics,fit(label,limit),x,y,color);
     }
 
     private static void text(Object screen, Object graphics, String value, int x, int y, int color) throws Exception {

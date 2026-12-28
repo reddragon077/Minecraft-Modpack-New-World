@@ -34,11 +34,11 @@ import static net.newworld.player.ChapterOne.*;
 public final class Expedition {
     private Expedition() {}
     private static final String TAG="NewWorldEcho1";
-    private record Route(String name,String id,String material,String label,String log) {
+    record Route(String name,String id,String material,String label,String log) {
         String key(){return id.split(":")[1];}
         ResourceKey<Level> world(){return ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(id));}
     }
-    private static final List<Route> ROUTES=List.of(
+    static final List<Route> ROUTES=List.of(
         new Route("Köz","sefer:koz","minecraft:red_sand","kızıl kum","Camlaşmış kumda bir el izi var. Avucunu bastırınca iki çizgi de aynı yerde bitiyor."),
         new Route("Kırağı","sefer:kiragi","minecraft:snowball","kar topu","Buzun içindeki ses seni bir numarayla çağırıyor. İkinci ses cevap veriyor. Sen henüz konuşmadın."),
         new Route("Arşiv","sefer:arsiv","minecraft:sand","kum","Kum taneleri bir yıldız haritası çiziyor. Gözlemcilerin kayıtlarında senin hücren içeriden açılmış."),
@@ -190,8 +190,18 @@ public final class Expedition {
         give(p,"minecraft:oak_sapling",2);
         give(p,"minecraft:dirt",2);
         give(p,"kubejs:field_compass",1);
+        issueTablet(p,t);
         say(p,"§f00 • ON BİR SANİYE\n§7Adını hatırlamıyorsun. Sol avucunda bir kapı izi var. Masanın üstündeki pusula seni gösteriyor.");
-        say(p,"Gemi Tanıtımı günlüğünü aç. N → Sefer ile ilk kontrolü yap. Pusulaya sağ tıklayarak da açabilirsin.");
+        say(p,"Gemi Tanıtımı günlüğünü aç. N → Sefer ile ilk kontrolü yap. Tanık tabletine sağ tıklayıp Sefer’i açabilirsin.");
+    }
+    private static void issueTablet(ServerPlayer p,CompoundTag t){
+        if(t.getBoolean("tablet81"))return;
+        var tablet=item("kubejs:tanik_tablet");
+        if(tablet==Items.AIR)return;
+        if(p.getInventory().countItem(tablet)==0){
+            if(p.getInventory().getFreeSlot()<0 || !p.addItem(new ItemStack(tablet)))return;
+        }
+        t.putBoolean("tablet81",true);
     }
     private static void activate(CompoundTag t) {
         t.putString("mode","crew");
@@ -199,6 +209,11 @@ public final class Expedition {
     }
     @SubscribeEvent
     public static void compass(PlayerInteractEvent.RightClickItem e) {
+        if (e.getItemStack().is(item("kubejs:tanik_tablet"))) {
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            e.setCanceled(true);
+            return;
+        }
         if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getItemStack().is(item("kubejs:field_compass"))) return;
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
@@ -246,6 +261,7 @@ public final class Expedition {
         if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
         if (home) {
             BridgeTraining.tick(p);
+            issueTablet(p,t);
             if (done(p,"grid") && !done(p,"horizon")) {
                 for (String old:List.of("tool","stash","light","field_pack","trail","horizon")) award(p,old);
             }
@@ -305,21 +321,21 @@ public final class Expedition {
     }
 
     private static boolean open(ServerPlayer p,Route r) {return done(p,"route_"+r.key());}
-    static String chart(ServerPlayer p,String id) {
+    static String chart(ServerPlayer p,String id,ItemStack chip) {
         if (!aboard(p) || !"crew".equals(state(p).getString("mode"))) return "Kendi geminde /sefer basla.";
         for (int i=0;i<ROUTES.size();i++) {
             var r=ROUTES.get(i);
             if (!id.equals("kubejs:infinity_"+(i+1))) continue;
-            if (open(p,r)) return r.name+" zaten açık. /sefer";
+            if (open(p,r)) return r.name+" zaten açık.";
             String gate=List.of("grid","network","map","synthesis","complete").get(i);
             if (!done(p,gate)) return "Eksik araştırma • "+List.of("Güç devresi","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal").get(i)+" • /nw1";
-            if (i>0 && !done(p,"sample_"+ROUTES.get(i-1).key())) return "Önce "+ROUTES.get(i-1).name+" sahasında /sefer numune.";
+            if (i>0 && !done(p,"sample_"+ROUTES.get(i-1).key())) return "Önce "+ROUTES.get(i-1).name+" sahasında numune al.";
             int cost=i==4?2500:500;
             var level=p.serverLevel();
             if (WarpEnergySystem.getEnergy(level)<cost) return "Kalibrasyon için "+cost+" WE gerekiyor. Alt katta Warp odasını kontrol et.";
             if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Çip korunuyor.";
             if (WarpEnergySystem.consume(level,cost)!=cost) return "Warp deposu hazır değil.";
-            p.getMainHandItem().shrink(1);
+            chip.shrink(1);
             award(p,"route_"+r.key());
             return r.name+" • Hesaplama kaydedildi. Gemi paneli → Sefer → "+r.name;
         }

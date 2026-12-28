@@ -4,7 +4,7 @@
       "text": "Yankı • Frekansı sabitle"
     },
     "description": {
-      "text": "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 2.500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Yankı ile in. Tekrar iniş ücretsiz."
+      "text": "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 2.500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Yankı ile in. Tekrar iniş ücretsiz."
     },
     "icon": {
       "id": "kubejs:archive_console"

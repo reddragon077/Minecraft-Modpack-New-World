@@ -4,7 +4,7 @@
       "text": "İlk döküm"
     },
     "description": {
-      "text": "Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar."
+      "text": "Kapı kapalıyken dökümhanenin Girdi yuvasına araştırdığın ham metali koy. Dökümü başlat ve üç saniye bekle. Kapatırsan döküm iptal olur. İlk kademede 4.000 FE ile iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar."
     },
     "icon": {
       "id": "kubejs:production_controller"

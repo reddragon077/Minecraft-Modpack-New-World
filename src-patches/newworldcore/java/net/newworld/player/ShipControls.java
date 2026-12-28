@@ -29,6 +29,11 @@ public final class ShipControls {
 
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST)
     public static void compass(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        if(e.getLevel().isClientSide() && !e.getEntity().isSpectator() &&
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).toString().equals("kubejs:tanik_tablet")){
+            Minecraft.getInstance().setScreen(new TabletHome());
+            return;
+        }
         if (!e.getLevel().isClientSide() || e.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND
                 || e.getEntity().isShiftKeyDown() || e.getEntity().isSpectator()) return;
         if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).toString().equals("kubejs:field_compass"))

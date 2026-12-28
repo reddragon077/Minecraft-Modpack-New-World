@@ -1,21 +1,25 @@
 # New World — Oyuncu rehberi
 
-28 Aralık 2026 • NewWorldCore `0.5.80.0-alpha-crew` • Minecraft 1.21.1 / NeoForge 21.1.268
+28 Aralık 2026 • NewWorldCore `0.5.81.0-alpha-tablet` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 ## İlk dünyanı kur
 
-0.5.79 kaydını yedekleyip devam edebilirsin. Create içeren eski bir dünyanın tek kopyasını açma.
+0.5.80 kaydını yedekleyip devam edebilirsin. Create içeren eski bir dünyanın tek kopyasını açma.
 
 1. **Gemi Tanıtımı** sayfasını aç. **N → Sefer → Kask** ile Quantum donanımına bak. [Gemi turunda](21_Tanik_Sefer.md) madencilikten sonra alt güvertedeki üç matrisi gez. Girişe dönünce dışarı çıkabilirsin. **F6** beceri ağacını, **N → Sefer → Beceri günlüğü** altı sayfadaki puan kaynaklarını gösterir.
 2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
-3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Paneli sağda, merkez konsolu demir kapının arkasında bulacaksın. Kapı kapandıktan sonra laboratuvara bakır külçesi ver.
-4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-28-echo.md) ayrı listelenir.
+3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Paneli sağda, merkez konsolu demir kapının arkasında bulacaksın. Kapı kapandıktan sonra laboratuvarda Girdi’ye bakır külçesi koy ve Baskı yap’a bas.
+4. Metal ve yapıları Tarama ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-28-echo.md) ayrı listelenir.
 
 ## Oyuncu panelini açma
 
-Kontroller → New World bölümünde gemi paneli ve beceri tuşlarını değiştirebilirsin. Panel, gemi terminallerinin taşınabilir özetidir; ayrıntılı motor, routing ve upgrade yönetimi fiziksel terminallerde kalır.
+Envanterde **Tanık • Gemi tableti** adlı mavi ekranlı tableti bul. CelesTech’in Holotablet’i ayrı bir eşya. Tanık’ı eline alıp havaya sağ tıkla. Sekiz simge gemi panelini, seferleri, taramayı, keşifleri, seyri, madenciliği, beceri günlüğünü ve acil dönüş kontrollerini açar. Sağ kenardaki kareye basarak ana ekrana dön. Ana ekrandaki aynı tuş tableti kapatır. N ve F6 çalışmaya devam eder. FTB kısayollarına normal envanterden ulaşabilirsin. Oda ve matris ekranlarında başlığı kapatmamak için gizlenirler.
+
+Alttaki üç oda kartına dokununca kullanım ipucu görünür. İşlem yapmak için kendi geminde ilgili duvar paneline veya merkez konsola yaklaş. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Kapatınca istasyondaki eşyalar sana döner. Çantanda yer yoksa yere düşebilecek eşyaları kontrol et.
+
+Eski mürettebat gemiye döndüğünde boş bir çanta yuvasına bir kez tablet alır. Yedeğini yapmak için çalışma masasında üst sıraya bakır külçesi, ince cam, bakır külçesi diz. Ortaya pusula, iki yanına kızıltaş, alt ortasına bir bakır külçesi daha koy.
 
 Üstteki Ship Link satırı bağlantıyı gösterir: `ON BOARD`, `CONNECTED`, `DIMENSIONAL` veya `LOST`. Varsayılan aynı-boyut menzili 5000 bloktur; boyutlar arası bağlantı config politikasına bağlıdır. Bağlantı kaybında güncel gemi verileri kullanılamayabilir ve uzaktan eylemler engellenir. Acil dönüşün ayrı güvenlik kuralları vardır.
 

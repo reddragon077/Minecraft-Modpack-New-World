@@ -137,8 +137,8 @@ try {
     if (-not $SkillsJar) { $SkillsJar = Join-Path $MinecraftInstall ("..\Instances\New World\mods\" + $skills[0].fileName) }
     if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
-    # Pin the AE2 interfaces used for the starter cell, in-place armor menu and charging.
-    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar')) {
+    # Pin the AE2 equipment interfaces and client sidebar APIs used by the tablet.
+    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar')) {
         $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })
         if ($pin.Count -ne 1) { throw "Ambiguous interface pin $pattern" }
         $file = Join-Path (Split-Path $SkillsJar -Parent) $pin[0].fileName

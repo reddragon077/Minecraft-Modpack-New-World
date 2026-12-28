@@ -1,5 +1,9 @@
 # Chapter 1 development
 
+Tanık tablet graphics are original. Run `./tools/chapter1/tablet-sprite.ps1` to regenerate the 16 px item from the project root. Check the assembled core with `python -B tools/chapter1/check.py --core path/to/NewWorldCore.jar`. Keep the KubeJS item, recipe and tooltip together. For station changes verify input, card and output transfer, closure and cancellation against a copy of an existing world. Use a visited, surveyed structure without a favourite flag for the archive. Preserve the 367 FTB IDs.
+
+The tablet client uses the pinned FTB Library and EMI JARs beside the skills JAR. The build verifies both against pack-lock. During screen checks keep the inventory sidebar enabled, open the FE controller and a station at GUI scales 2 and 3, and confirm the sidebar stays in the inventory and the recipe control clears the tablet key.
+
 Run from the repository root with Python 3.12. All generated paths are repository relative. The checked-in files go directly into a pack, so players need no Python installation.
 
 ```powershell

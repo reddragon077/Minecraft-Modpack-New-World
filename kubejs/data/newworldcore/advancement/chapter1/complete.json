@@ -4,7 +4,7 @@
       "text": "01 • İlk sinyal"
     },
     "description": {
-      "text": "Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır."
+      "text": "Seyir arşivinin Girdi yuvasına 1k ME Item Storage Cell koy. Hücreyi doğrula’ya bas. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için gemin, ağın ve örüntü arşivin hazır."
     },
     "icon": {
       "id": "ae2:item_storage_cell_1k"

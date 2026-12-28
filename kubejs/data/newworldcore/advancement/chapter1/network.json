@@ -4,7 +4,7 @@
       "text": "Araştırma III • ME"
     },
     "description": {
-      "text": "Laboratuvara Basic Control Circuit ver. 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse aynı işlemi tekrarla."
+      "text": "Laboratuvarda Girdi’ye Basic Control Circuit yerleştir. Baskı yap ile 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse tekrarla."
     },
     "icon": {
       "id": "kubejs:network_board"

@@ -8,7 +8,13 @@
 
 ## İlk sefer
 
-**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak, sefer pusulası, dört Sefer aleti ve giyilmiş Quantum zırhıyla uyanırsın. Hayatta kalma modunda zırh sana bağlıdır. Ölümden sonra aynı parçalar geri gelir. Çantandaki aletler dünyanın normal ölüm kuralını izler.
+**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak, sefer pusulası, Tanık tableti, dört Sefer aleti ve giyilmiş Quantum zırhıyla uyanırsın. Hayatta kalma modunda zırh sana bağlıdır. Ölümden sonra aynı parçalar geri gelir. Çantandaki aletler dünyanın normal ölüm kuralını izler.
+
+**Tanık tabletini** eline alıp havaya sağ tıkla. Sekiz simge gemi panelini, seferleri, taramayı, keşifleri, seyri, madenciliği, beceri günlüğünü ve acil dönüş kontrollerini açar. Sağ kenardaki kareye basarak ana ekrana dön. Ana ekrandaki aynı tuş tableti kapatır. N ve F6 çalışmaya devam eder.
+
+Alttaki üç oda kartına dokununca kullanım ipucu görünür. İşlem yapmak için kendi geminde ilgili duvar paneline veya merkez konsola yaklaş. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Kapatınca istasyondaki eşyalar sana döner. Çantanda yer yoksa yere düşebilecek eşyaları kontrol et.
+
+Eski mürettebat gemiye döndüğünde boş bir çanta yuvasına bir kez tablet alır. Yedeğini yapmak için çalışma masasında üst sıraya bakır külçesi, ince cam, bakır külçesi diz. Ortaya pusula, iki yanına kızıltaş, alt ortasına bir bakır külçesi daha koy.
 
 ### Gemi Tanıtımı
 
@@ -70,7 +76,7 @@ Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End
 - Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini çip için ayır. Mavi odanın konsolu hazır gelir.
 - Alt güvertede Warp ve FE kontrolcülerini kontrol et. Bağlı değillerse **SCAN → INTEGRATE** kullan. Kapasite yetersizse Warp Capacitor ekle. Converter FE'yi WE'ye çevirir. FE ve WE göstergelerini karıştırma. Gerekirse önce jeneratörünü bağla.
 
-Çipi ana eline al. **Kendi gemindeki kapalı seyir arşivinde** merkez konsola eğilmeden sağ tıkla. Araştırma ve enerji şartları sağlandığında bir çip ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir çip gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.
+**Kendi gemindeki kapalı seyir arşivinde** panele veya merkez konsola sağ tıkla. Çipi Girdi’ye koy. Gezegenler sekmesinde şartları incele. Kaydet düğmesindeki hedefi kontrol edip onayla. Araştırma ve enerji şartları sağlandığında bir çip ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir çip gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.
 
 ## Saha zinciri
 

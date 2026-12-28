@@ -1,6 +1,6 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.80.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.81.0 için.
 
 ## Uyandığında
 
@@ -20,27 +20,27 @@ Fırın kur. Demir, bakır, altın, kızıltaş, kömür ve cam topla. Ham demir
 
 ## Geminin üç yeni odası
 
-Girişin yanındaki ARS panelinde **Rooms → New World → 01 • Kurtarma** yolunu kullan. Önce laboratuvarı seç. Yeni odada sağ duvar boyunca tek tezgâh ve panel var. Soldaki camlı bölmeye düğmeyle gir, kapı kapanınca merkez konsolu kullan. Ortadaki açık yol, sonraki odayı ekleyen arka panele çıkar. Daha önce kurduğun .79 odaları kendi düzenini korur.
+Girişin yanındaki ARS panelinde **Rooms → New World → 01 • Kurtarma** yolunu kullan. Önce laboratuvarı seç. Yeni odada sağ duvar boyunca tek tezgâh ve panel var. Soldaki camlı bölmeye düğmeyle gir, kapı kapanınca merkez konsolu kullan. Ortadaki açık yol, sonraki odayı ekleyen arka panele çıkar. Daha önce kurduğun odalar kendi düzenini korur. Panel ve konsol aynı işlem ekranını açar. Malzemeyi Shift + tık ile aktarabilirsin. Döküm sürerken ekranı kapatırsan işlem iptal olur.
 
-| Oda | Sağdaki panel ve ekipman | Merkez konsol |
+| Oda | Duvar paneli ve merkez konsol | İlk işlem |
 |---|---|---|
-| Turkuaz • Saha laboratuvarı | Boş elle zırhı şarj et. Demirci ve ME hücre tezgâhları da var. | Açık hava kayıtlarından sonra bakırla devre bas. |
-| Mavi • Seyir arşivi | İlk güç araştırmasından sonra sefer listesini aç. Harita masası ve kürsü içerir. | Kağıtla L2, ametistle L3 analizi yap. Sıçrama çiplerini burada okut. |
-| Turuncu • Dökümhane | Bağlı yüksek fırın sayısını kontrol et. Taş kesici tezgâh sırasındadır. | Bir yüksek fırın bağlı gelir. Araştırılmış ham metali işle. |
+| Turkuaz • Saha laboratuvarı | Altı araştırmanın koşullarını incele, aletlerini yükselt veya zırhı şarj et. | Girdi’ye bakır külçesi koy. Baskı yap ile devre bas. Kömür koyarsan FE üret açılır. |
+| Mavi • Seyir arşivi | Saha kayıtlarını incele. Gezegenler sekmesinde WE ve numune koşullarını gör. | Kayıtlar’dan yapıyı seç. Kâğıtla L2, ametistle L3 analizi yap. |
+| Turuncu • Dökümhane | Bağlı yüksek fırınları, analiz sayısını ve maliyeti kontrol et. | Ham metali koy. Dökümü başlat ve çubuk dolunca külçeleri al. |
 
-**Alet yükseltme** için kazma, balta, kürek veya kılıcı ana eline, kartı diğer eline al. Laboratuvarın sağ paneline ya da merkezine eğilmeden sağ tıkla. Her alet bağımsız gelişir. İlgili araştırmayı bitirince bir güç devresiyle taş → demir, ME bağlantı kartıyla demir → elmas, sentez kartıyla elmas → netherit geçişi yapabilirsin. Her geçiş bir kart tüketir. Kendi aletlerini de kullanabilirsin.
+**Alet yükseltme** için laboratuvarda **Girdi** yuvasına bir Sefer aleti yerleştir. **Kart** yuvasına yükseltme kartını koy, **Yükselt** düğmesine bas ve aleti Ürün yuvasından al. Her alet bağımsız gelişir. İlgili araştırmayı bitirince bir güç devresiyle taş → demir, ME bağlantı kartıyla demir → elmas, sentez kartıyla elmas → netherit geçişi yapabilirsin. Her geçiş bir kart tüketir. Kendi aletlerini de kullanabilirsin.
 
 **.78'de kurulan boş odalar** için kapıyı kapatıp girişte birkaç saniye bekle. Uygun boş bölmelere merkez, panel, tezgâh ve dökümhaneye ilk yüksek fırın eklenir. Mevcut blokların üzerine yazılmaz. Eski dekor korunur. Tam yeni iç tasarım için başka bir ARS yuvasına yeni oda kur. Dolu bir odayı sökmeden önce içindekileri güvene al.
 
-**Kendi tasarımın da çalışır.** Kendi geminde dıştan 5 × 4 × 5, içten 3 × 2 × 3 kapalı bölüm kur. Taban, duvar ve tavan tam blok olsun. Duvarın ortasında tek demir kapı kullan. Düğmeleri iki yöne koy. Konsol alt iç katın merkezindedir. İçeriyi boş tut. Taş düğmelere ve sadece dökümhanede alt katta 1–3 yüksek fırına izin var. İşlem için ana elini kullan, eğilme ve bir envanter yuvası boş bırak.
+**Kendi tasarımın da çalışır.** Kendi geminde dıştan 5 × 4 × 5, içten 3 × 2 × 3 kapalı bölüm kur. Taban, duvar ve tavan tam blok olsun. Duvarın ortasında tek demir kapı kullan. Düğmeleri iki yöne koy. Konsol alt iç katın merkezindedir. İçeriyi boş tut. Taş düğmelere ve sadece dökümhanede alt katta 1–3 yüksek fırına izin var. Konsola eğilmeden sağ tıkla. Malzemeyi açılan ekrana yerleştir.
 
 ## Araştırma ağacı ve enerji
 
-Gemi FE'si ile uçuşta kullanılan WE ayrı. Laboratuvara kömür veya odun kömürü verirsen **12.000 FE** yüklenir. Depoda bu kadar yer yoksa yakıt sende kalır. FE I/O uyarısı alırsan alt kattaki FE odasında depo ve I/O'yu kontrol et, **SCAN → INTEGRATE** yap. Acil enerji payının üstünde yeterli FE olmalı.
+Gemi FE'si ile uçuşta kullanılan WE ayrı. Laboratuvara kömür veya odun kömürü verirsen **12.000 FE** yüklenir. Depoda bu kadar yer yoksa yakıt sende kalır. FE I/O uyarısı alırsan alt kattaki FE odasında depo ve I/O'yu kontrol et, **Tara → Bütünleştir** yap. Acil enerji payının üstünde yeterli FE olmalı.
 
-Her satır tek bir girdinin laboratuvardaki karşılığını gösterir. İhtiyacın oldukça aynı deneyi yeniden yap.
+Her satır tek bir girdinin laboratuvardaki karşılığını gösterir. Araştırma kutularıyla tarifleri incele. Basılacak ürünü Girdi belirler. Başka bir tarif açıkken Girdiyi gör düğmesiyle kendi malzemene dön. İhtiyacın oldukça aynı deneyi yeniden yap.
 
-| Araştırma | Ön koşul ve ana eldeki girdi | Çıktı | FE | Başlıca kullanım |
+| Araştırma | Ön koşul ve Girdi yuvası | Çıktı | FE | Başlıca kullanım |
 |---|---|---|---:|---|
 | I • Güç | Hazır oda + bakır külçesi | 4 güç devresi | 1.000 | Infuser, erken Oritech, bilgisayar, gemi ağı |
 | II • Metal | Güç + yerinde doğruladığın yatağın ham metali | 3 döküm kalıbı | 3.000 | Dökümhane, Raw Replica alternatifi |
@@ -54,7 +54,7 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 ## Bir yapı ve bir metal bul
 
 1. Köprüde **Structure Radar** ile aday ara. `UNKNOWN STRUCTURE` uzaktan alınan bir sinyal olabilir. Dışarıda yapıya 48 blok yaklaş, **STRUCTURE SURVEY** yap. **DISCOVERIES** içinde yerinde doğrulanan `FIELD` yapısına **TARGET** ver. Hedef seçmek uçuş başlatmaz.
-2. Hedefi değiştirmeden arşivde kâğıt kullan. L1 → L2 geçişi 2.000 FE tutar. Aynı hedefte ametist parçası L2 → L3 için 6.000 FE harcar. Aynı seviyeyi tekrar istemek ücretsizdir.
+2. Seyir arşivinde **Kayıtlar** sekmesinde aynı yapıyı seç. Girdi’ye kâğıt yerleştir, **Analiz et** düğmesine bas. L1 → L2 geçişi 2.000 FE tutar. Aynı hedefte ametist parçası L2 → L3 için 6.000 FE harcar. Aynı seviyeyi tekrar istemek ücretsizdir.
 3. **Geology** taramasında başlangıç için demir veya bakır seç. Dışarıda yataktan en fazla 48 blok yatay ve 128 blok dikey uzaklıkta **Geological Survey** başlat. Normal hızda dört saniye bekle. Kaydın ziyaret edilmiş ve analizli olduğunu kontrol et.
 4. Laboratuvara aynı tür ham metali getir, kalıp bas. Dökümhanenin turuncu paneline bak. İçerideki kontrolcüde bir ham metal 4.000 FE ile iki külçeye dönüşür. [11 metal ve yükseltmeler](08_Production_Chamber.md).
 
@@ -79,7 +79,7 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 
 Kazım ve otomasyon tamamlanınca laboratuvarda Fluix kullan. Disintegrator, Matter Tank, Replicator Motor, Replicator ve Replication Terminal'i aynı ağa bağla. FE ve uygun Matter sağlayıp öğrendiğin ham metali iste.
 
-**Ana teknoloji görevlerini bitirip seyir arşivine 1k ME eşya hücresiyle sağ tıkla.** Hücre sende kalır. FTB Quests üzerinden ilk sinyal ödülünü al. [Yankı Sıçrama Çipi ile evren geçişi](21_Tanik_Sefer.md) artık araştırma açısından mümkün. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
+**Ana teknoloji görevlerini bitirip seyir arşivinde Girdi’ye 1k ME eşya hücresi koy. Hücreyi doğrula’ya bas.** Hücre sende kalır. FTB Quests üzerinden ilk sinyal ödülünü al. [Yankı Sıçrama Çipi ile evren geçişi](21_Tanik_Sefer.md) artık araştırma açısından mümkün. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
 
 ## Takılırsan
 

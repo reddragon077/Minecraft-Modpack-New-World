@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.81.0 • Tanık tableti • 28 Aralık 2026
+
+- Havaya sağ tıkla. Sekiz gemi işlevi tablette, ana ekran tuşu sağ kenarda. N ve F6 kısayolları korunuyor.
+- Laboratuvar, seyir arşivi ve dökümhanede duvar paneliyle merkez konsol aynı ekranı açıyor. Eşyanı işlem yuvasına koy, maliyeti kontrol et ve düğmeye bas. Döküm sürerken kapatmak işlemi iptal ediyor.
+- Radar, seyir, rota, iki madencilik ekranı, matris ve ağ düğümü ortak çerçeveyi kullanıyor. Tarif aramasının yardım yazısı envanter ekranlarında kapalı. Mevcut ARS odaları ve görev kimlikleri korunuyor.
+
 ## 0.5.80.0 • Mürettebat • 28 Aralık 2026
 
 - F6 ile açılan altı Türkçe sayfada 42 beceri var. Puan koşulları için N → Sefer → Beceri günlüğü’nü aç. Eski Sefer seçimleri korunur. İngilizce Adventurer Skills kaldırıldı.

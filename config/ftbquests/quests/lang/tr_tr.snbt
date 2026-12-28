@@ -4,10 +4,10 @@
 	chapter_group.1FECE563BFE9DA5E.title: "Büyü"
 	quest.183040ECB7F7D8C1.title: "00 • On bir saniye"
 	quest.183040ECB7F7D8C1.quest_subtitle: "Saat on bir saniye geri gidiyor. Adını söylemeyi deniyorsun. Sesin çıkmıyor."
-	quest.183040ECB7F7D8C1.quest_desc: [ "Olduğun yerde biraz dur. Gemi panelini aç (varsayılan N). Sefer sekmesinde yaşam desteğine bak. F6 ile Nabız becerisini seçebilirsin. Kontroller → New World altında iki tuşu da değiştirebilirsin." ]
+	quest.183040ECB7F7D8C1.quest_desc: [ "Tanık tabletini eline alıp havaya sağ tıkla. Sefer’de yaşam desteğine bak. N ile gemi panelini, F6 ile becerileri açabilirsin. Tuşlar Kontroller → New World altında." ]
 	quest.1DB6629971677895.title: "Bir • Tanık"
 	quest.1DB6629971677895.quest_subtitle: "Ses seni adınla çağırmayı deniyor. Ekranda bir boşluk kalıyor."
-	quest.1DB6629971677895.quest_desc: [ "N ile gemi panelini aç. Özet sekmesinde FE makine enerjisini, WE sıçrama enerjisini gösterir. Sefer sekmesine geç. Yaşam desteğin içeride dolar. F6 ile becerileri aç. Üstteki altı simge ayrı beceri sayfalarıdır. Puan koşulları için N → Sefer → Beceri günlüğü." ]
+	quest.1DB6629971677895.quest_desc: [ "Gemi ekranında FE makine enerjisini, WE sıçrama enerjisini gösterir. Sağ kenardaki kareyle tablete dön. Sefer’i aç. Yaşam desteğin içeride dolar. Beceriler’de altı dal var. Puan koşullarını Sefer → Beceri günlüğü’nde bulabilirsin." ]
 	quest.126FF6EF2DDE79FF.title: "İki • İkinci deri"
 	quest.126FF6EF2DDE79FF.quest_subtitle: "Kask kilidinin içindeki çizikler sana ait. Bu giysiyle daha önce de uyanmışsın."
 	quest.126FF6EF2DDE79FF.quest_desc: [ "Gemide N → Sefer altında Kask düğmesine bas. Kart yuvalarını inceleyip ekranı kapat. Dört Quantum parçası sana bağlı. Şarj düğmesi gemiden enerji çeker. Kazma, balta, kürek ve kılıcı ise değiştirebilirsin." ]
@@ -100,13 +100,13 @@
 	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Uzakta gördüğün yapıyı incele. Laboratuvarın konumunu ARS panelinde bulacaksın." ]
 	quest.1E10F67F8B323E9F.title: "İlk oda"
 	quest.1E10F67F8B323E9F.quest_subtitle: "Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor."
-	quest.1E10F67F8B323E9F.quest_desc: [ "ARS → Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Sağ duvardaki paneli incele. Karşısındaki camlı bölmeye gir ve kapı kapanınca konsola sağ tıkla." ]
+	quest.1E10F67F8B323E9F.quest_desc: [ "ARS → Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Duvardaki panele veya camlı bölmedeki konsola sağ tıkla. İkisi aynı istasyona bağlı." ]
 	quest.12C267AFB02AAEDB.title: "Basınç testi"
 	quest.12C267AFB02AAEDB.quest_subtitle: "Lambanın altında bir enerji hattı var."
-	quest.12C267AFB02AAEDB.quest_desc: [ "Demir kapıyı düğmeyle aç. Konsol içeride hazır. Kapı kapalıyken boş elle sağ tıkla. Odayı elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı." ]
+	quest.12C267AFB02AAEDB.quest_desc: [ "Demir kapıyı düğmeyle aç. Kapı kapanınca panelde Bağlı ışığını ara. Bölmeyi elle kurarsan dışı 5×4×5, içi 3×2×3 olmalı." ]
 	quest.123A8098D99CAF1A.title: "Araştırma I • Güç"
 	quest.123A8098D99CAF1A.quest_subtitle: "İlk dört baskı için bin FE yeterli."
-	quest.123A8098D99CAF1A.quest_desc: [ "Konsola bakır külçesiyle sağ tıkla. Bir envanter yuvasını boş bırak. Kömür veya odun kömürü başına 12.000 FE yükleyebilirsin. Mühendislik → Isı geri kazanımı ile bu miktar 13.200 FE olur. Günlükteki tüm maliyetler beceri indirimlerinden önceki değerlerdir. Gerekirse FE Matrix kontrolcüsünü tarayıp entegre et." ]
+	quest.123A8098D99CAF1A.quest_desc: [ "Girdi’ye bakır külçesi koy, Baskı yap’a bas. Ürün’ü Shift + tık ile al. Kömür veya odun kömürü koyarsan FE üret düğmesi açılır. Bir kömür 12.000 FE, Isı geri kazanımı ile 13.200 FE verir. Maliyetler beceri indirimlerinden önceki değerlerdir. Gerekirse FE matrisini tara ve entegre et." ]
 	quest.1B5E3243B905F392.title: "Isı kaynağı"
 	quest.1B5E3243B905F392.quest_subtitle: "Kömürle elle şarj, uzun süreli üretime yetmeyecek."
 	quest.1B5E3243B905F392.quest_desc: [ "Osmiyum erit. Heat Generator yap. Yakıtla veya yanlarına lav koyarak çalıştır. FE çıkışını önce Infuser'a doğrudan bağla." ]
@@ -127,22 +127,22 @@
 	quest.13D157F6B18A09CA.quest_desc: [ "ARS → Kurtarma → Seyir arşivi ekle. Mavi odada paneli veya merkez konsolu kullan. Gemi panelinde Tarama ve Keşifler sekmelerini incele." ]
 	quest.12FDE0BABE81277A.title: "Saha notları • L2"
 	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
-	quest.12FDE0BABE81277A.quest_desc: [ "Radar ile aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Keşifler listesinden aynı saha kaydını seçip Hedef düğmesine bas. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE." ]
+	quest.12FDE0BABE81277A.quest_desc: [ "Radarda aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Seyir arşivinde Kayıtlar’dan aynı hedefi seç. Girdi’ye kâğıt koy. Analiz et’e bas. 2.000 FE gerekir." ]
 	quest.1B5DDF8D8AFFD0C5.title: "Derin analiz • L3"
 	quest.1B5DDF8D8AFFD0C5.quest_subtitle: "Ametist, işaretin son yankısını ayırdı."
-	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Aynı L2 yapısını hedefte tut. Arşivde ametist parçası kullan. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
+	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Kayıtlar’da aynı L2 yapısını seç. Kâğıdın yerine ametist parçası koyup Analiz et’e bas. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
 	quest.1AC5EDEB920B0912.title: "Araştırma II • Metal"
 	quest.1AC5EDEB920B0912.quest_subtitle: "Radar bir olasılık veriyor. Saha ölçümü bu olasılığı kayda çevirir."
-	quest.1AC5EDEB920B0912.quest_desc: [ "Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas." ]
+	quest.1AC5EDEB920B0912.quest_desc: [ "Köprüde yapı radarının Jeoloji sekmesinde demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvarda Girdi’ye aynı ham metali koy. 3.000 FE ile üç kalıp bas." ]
 	quest.1A27EE44567AC66C.title: "Turuncu oda"
 	quest.1A27EE44567AC66C.quest_subtitle: "Kayıtlı metal artık kontrollü ortamda işlenebilir."
 	quest.1A27EE44567AC66C.quest_desc: [ "ARS → Kurtarma → Dökümhane ekle. Turuncu odanın kontrolcüsü ve ilk yüksek fırını bağlı. Paneli kontrol et veya konsola dokun. Kapı önünü kapatma." ]
 	quest.14172ECFF6E3EA34.title: "İlk döküm"
 	quest.14172ECFF6E3EA34.quest_subtitle: "İki külçe ve ısı kaybı. İlk üretim döngüsü kararlı."
-	quest.14172ECFF6E3EA34.quest_desc: [ "Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar." ]
+	quest.14172ECFF6E3EA34.quest_desc: [ "Kapı kapalıyken dökümhanenin Girdi yuvasına araştırdığın ham metali koy. Dökümü başlat ve üç saniye bekle. Kapatırsan döküm iptal olur. İlk kademede 4.000 FE ile iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar." ]
 	quest.1CFCDA5AF31F3D89.title: "Araştırma III • ME"
 	quest.1CFCDA5AF31F3D89.quest_subtitle: "Gemi artık veri ve malzemeyi ayrı hatlarda taşıyabilir."
-	quest.1CFCDA5AF31F3D89.quest_desc: [ "Laboratuvara Basic Control Circuit ver. 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse aynı işlemi tekrarla." ]
+	quest.1CFCDA5AF31F3D89.quest_desc: [ "Laboratuvarda Girdi’ye Basic Control Circuit yerleştir. Baskı yap ile 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse tekrarla." ]
 	quest.1D76032351F6EAA6.title: "Yüklü kristal"
 	quest.1D76032351F6EAA6.quest_subtitle: "Bir pusula göktaşı arayabilir. Aynı makine kristalleri de yükler."
 	quest.1D76032351F6EAA6.quest_desc: [ "Charger yap ve FE bağla. Pusulayı şarj edip göktaşı bul. Certus için alternatif olarak kuvars, ametist ve ME kartı kullanabilirsin." ]
@@ -205,7 +205,7 @@
 	quest.1D831FD9F65F902B.quest_desc: [ "Replicator Motor ve Replicator üret. Aynı ağa Chip Storage, Matter Tank ve Replication Terminal bağla. FE ve uygun Matter sağla. Çipteki ham metali iste." ]
 	quest.1E648FDC1262528D.title: "01 • İlk sinyal"
 	quest.1E648FDC1262528D.quest_subtitle: "Bozuk kaydın son satırı çözüldü. Bu koordinatlar yıldız haritamızda yok."
-	quest.1E648FDC1262528D.quest_desc: [ "Seyir arşivine 1k ME Item Storage Cell ile sağ tıkla. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için geminin, ağın ve örüntü arşivin hazır." ]
+	quest.1E648FDC1262528D.quest_desc: [ "Seyir arşivinin Girdi yuvasına 1k ME Item Storage Cell koy. Hücreyi doğrula’ya bas. Hücre sende kalır. /nw1 eksik araştırmaları gösterir. Yeni rota için gemin, ağın ve örüntü arşivin hazır." ]
 	quest.1109FBFB0CDCB6F5.title: "Işık sıkıştırma"
 	quest.1109FBFB0CDCB6F5.quest_subtitle: "Mor kristal, köprüdeki kesik sinyali saklayabiliyor."
 	quest.1109FBFB0CDCB6F5.quest_desc: [ "Ars Nouveau Imbuement Chamber içinde lapis veya ametist işle. Alternatif tarif için ametist, lapis ve kızıltaş kullan." ]
@@ -220,7 +220,7 @@
 	quest.15340869A5472360.quest_desc: [ "Inferium Essence, Source Gem, iki bakır ve bir güç devresi. Çalışma masasında Köz için sıçrama çipini programla. Çip, ışınlanma hesabını saklar. İlk 500 WE gemide hazır. Harcadıysan Warp matrisini doldur." ]
 	quest.1F2705A45E4C845B.title: "Köz • Frekansı sabitle"
 	quest.1F2705A45E4C845B.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
-	quest.1F2705A45E4C845B.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Köz ile in. Tekrar iniş ücretsiz." ]
+	quest.1F2705A45E4C845B.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Köz ile in. Tekrar iniş ücretsiz." ]
 	quest.1ED305CBCFE643D3.title: "Köz • Saha kaydı"
 	quest.1ED305CBCFE643D3.quest_subtitle: "Camın içindeki el izi senin. Fakat cam, kaçışından yıllar önce soğumuş."
 	quest.1ED305CBCFE643D3.quest_desc: [ "Kızıl kum al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
@@ -232,7 +232,7 @@
 	quest.14C2E3D5B478D7A9.quest_desc: [ "Köz numunesi, iki Manasteel, bir Fluix Crystal ve bir ME bağlantı kartı. Çalışma masasında Kırağı için sıçrama çipini programla. Çip, ışınlanma hesabını saklar." ]
 	quest.17A7E04AF86C9D60.title: "Kırağı • Frekansı sabitle"
 	quest.17A7E04AF86C9D60.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
-	quest.17A7E04AF86C9D60.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Kırağı ile in. Tekrar iniş ücretsiz." ]
+	quest.17A7E04AF86C9D60.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Kırağı ile in. Tekrar iniş ücretsiz." ]
 	quest.18F793BDB400F064.title: "Kırağı • Saha kaydı"
 	quest.18F793BDB400F064.quest_subtitle: "İkinci ses, hücre kapısının kilit kodunu sayıyor. Sayılar kalp atışınla aynı hızda."
 	quest.18F793BDB400F064.quest_desc: [ "Kar topu al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
@@ -247,7 +247,7 @@
 	quest.10C82E3F2774865D.quest_desc: [ "Kırağı numunesi, iki Tabula Rasa, bir Logic Processor ve bir Prudentium Essence. Çalışma masasında Arşiv için sıçrama çipini programla. Çip, ışınlanma hesabını saklar." ]
 	quest.12D2CB268D4EF7BE.title: "Arşiv • Frekansı sabitle"
 	quest.12D2CB268D4EF7BE.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
-	quest.12D2CB268D4EF7BE.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Arşiv ile in. Tekrar iniş ücretsiz." ]
+	quest.12D2CB268D4EF7BE.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Arşiv ile in. Tekrar iniş ücretsiz." ]
 	quest.1B92627B56848AF4.title: "Arşiv • Saha kaydı"
 	quest.1B92627B56848AF4.quest_subtitle: "Sana ait satırın altında küçük bir işaret var. Hücrenin kilidi içeriden açılmış."
 	quest.1B92627B56848AF4.quest_desc: [ "Kum al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
@@ -259,7 +259,7 @@
 	quest.15736C58466721D6.quest_desc: [ "Arşiv numunesi, iki Alchemical Coal, bir Engineering Processor ve bir sentez kartı. Çalışma masasında Yarık için sıçrama çipini programla. Çip, ışınlanma hesabını saklar." ]
 	quest.1E92CE04F2B98589.title: "Yarık • Frekansı sabitle"
 	quest.1E92CE04F2B98589.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
-	quest.1E92CE04F2B98589.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Yarık ile in. Tekrar iniş ücretsiz." ]
+	quest.1E92CE04F2B98589.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Yarık ile in. Tekrar iniş ücretsiz." ]
 	quest.184D373D993223EF.title: "Yarık • Saha kaydı"
 	quest.184D373D993223EF.quest_subtitle: "Bu kez silinmeden önce okuyorsun. Kapıyı sen açmadın. Seni taşıyan gemi açtı."
 	quest.184D373D993223EF.quest_desc: [ "Kırık taş al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
@@ -268,13 +268,13 @@
 	quest.13B7B766E5CE08C3.quest_desc: [ "Yarık numunesi, iki Mana Diamond, Tabula Robur ve bir ME 1k Storage Component. Çalışma masasında Yankı için sıçrama çipini programla. Çip, ışınlanma hesabını saklar." ]
 	quest.1DA087EAC510E760.title: "Yankı • Frekansı sabitle"
 	quest.1DA087EAC510E760.quest_subtitle: "Bir kez eşleşen hedefi gemi unutmaz."
-	quest.1DA087EAC510E760.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 2.500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Yankı ile in. Tekrar iniş ücretsiz." ]
+	quest.1DA087EAC510E760.quest_desc: [ "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 2.500 WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → Yankı ile in. Tekrar iniş ücretsiz." ]
 	quest.1D0800634924A084.title: "Yankı • Saha kaydı"
 	quest.1D0800634924A084.quest_subtitle: "Köprüdeki iki yaşam izi de gerçek. Geminin adı Tanık. Bu evrende ilk kez sana bir soru soruyor. «Sence bizi arıyorlar mı?»"
 	quest.1D0800634924A084.quest_desc: [ "Toprak al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan." ]
 	quest.1CA17462817660D7.title: "Başlık değişimi"
 	quest.1CA17462817660D7.quest_subtitle: "Yan görev • Sapın içindeki kılcal kanallar yeniden parlıyor."
-	quest.1CA17462817660D7.quest_desc: [ "Sefer aletini ana eline, bir güç devresini diğer eline al. Laboratuvarın donanım paneline sağ tıkla. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
+	quest.1CA17462817660D7.quest_desc: [ "Laboratuvarda Girdi’ye sefer aletini, Kart’a bir güç devresi koy. Yükselt’e basıp Ürün’ü al. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
 	quest.1ED74ADFDB0BA002.title: "Köprü bilgisayarı"
 	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • Bir ekran, gemi verisini yerinde okumayı kolaylaştırır."
 	quest.1ED74ADFDB0BA002.quest_desc: [ "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin." ]

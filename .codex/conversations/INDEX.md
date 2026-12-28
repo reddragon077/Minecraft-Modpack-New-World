@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-28 — desktop — Tablet](2026-12-28_desktop_tablet.md) — .81.0, Tanık launcher, shared ship controls, three local station menus, field archive selection and inventory safety.
+
 - [2026-12-28 — desktop — Crew](2026-12-28_desktop_crew.md) — .80.0, six Turkish skill pages, ten ship lessons including lower matrices, clear ARS passages and .79 compatibility.
 
 - [2026-12-28 — desktop — Bridge](2026-12-28_desktop_bridge.md) — .79.0, seven ship lessons, equipped recovery rooms, bound Quantum armor and four tool upgrade tracks. Desktop verification and laptop acceptance steps.

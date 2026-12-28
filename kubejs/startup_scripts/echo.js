@@ -1,4 +1,6 @@
 StartupEvents.registry('item', event => {
+  event.create('tanik_tablet').displayName('Tanık • Gemi tableti').maxStackSize(1)
+    .tooltip('Sağ tık • Ana ekran').tooltip('İşlem yapmak için odanın paneline bağlan.')
   event.create('field_compass').displayName('Sefer pusulası').maxStackSize(1)
     .tooltip('Sağ tık • Gemi paneli → Sefer').tooltip('Eğil + sağ tık • Gemiye dön')
     .texture('minecraft:item/compass_16')

@@ -48,15 +48,29 @@ public final class ProductionChamber {
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.mayBuild()) return;
-        try {
-            p.displayClientMessage(Component.literal(run(p,e.getPos())),true);
-        } catch (Exception ex) {
-            System.err.println("[NewWorld] Chamber link failed: "+ex);
-            p.displayClientMessage(Component.literal("CHAMBER // LINK UNAVAILABLE"),true);
-        }
+        StationMenu.open(p,e.getPos(),e.getPos(),StationMenu.FOUNDRY);
     }
 
-    private static String run(ServerPlayer p, BlockPos pos) throws Exception {
+    static Set<String> surveyed(ServerLevel level,String ship) throws Exception {
+        var db=NavigationDiscoverySavedData.get(level);
+        Object row=((Map<?,?>)PlayerOverview0670.field(db,"ships")).get(ship);
+        Set<String> studies=new HashSet<>();
+        if (row!=null) for(Object item:((Map<?,?>)PlayerOverview0670.field(row,"discoveries")).values()) {
+            if (item instanceof Discovery d && "GEOLOGY".equals(d.kind) && d.visited
+                    && d.primaryResource!=null && PRODUCTS.containsKey(d.primaryResource)
+                    && ((Number)PlayerOverview0670.field(d,"analysisLevel")).intValue()>0) studies.add(d.primaryResource);
+        }
+        return studies;
+    }
+
+    static int tier(int machines,int studies){
+        return Math.min(machines, studies>=6 ? 3 : studies>=3 ? 2 : 1);
+    }
+    static long price(ServerPlayer p,int tier,int batch){
+        return batch*(5000L-tier*1000L)*CrewSkills.efficiency(p,"kiln","casting")/100;
+    }
+
+    static String run(ServerPlayer p, BlockPos pos,StationSlots tray, boolean preview) throws Exception {
         ServerLevel level=p.serverLevel();
         var link=PlayerShipLink0680.resolve(p);
         if (link.ship()==null || !link.snapshot().allowed() || !"ON BOARD".equals(link.snapshot().reason()))
@@ -66,32 +80,26 @@ public final class ProductionChamber {
         if (machines==0) return "5×4×5 kapalı oda ve en az bir yüksek fırın gerekli.";
         if (!ChapterOne.done(p,"metals")) return "Dökümhane bağlı • Önce laboratuvarda ham metali araştır.";
         ChapterOne.award(p,"kiln");
-        if(p.getMainHandItem().isEmpty())return "Dökümhane hazır • "+machines+" yüksek fırın • Analiz edilen ham metali tut.";
-        String input=BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString();
+        if(tray.input().isEmpty())return "Dökümhane hazır • "+machines+" yüksek fırın • Analizli ham metali yerleştir.";
+        String input=BuiltInRegistries.ITEM.getKey(tray.input().getItem()).toString();
         String output=PRODUCTS.get(input);
-        if (output==null) return "Taranan yatağın ham metalini elinde tut.";
-        var db=NavigationDiscoverySavedData.get(level);
-        Object row=((Map<?,?>)PlayerOverview0670.field(db,"ships")).get(ship);
-        Set<String> studies=new HashSet<>();
-        if (row!=null) for(Object item:((Map<?,?>)PlayerOverview0670.field(row,"discoveries")).values()) {
-            if (item instanceof Discovery d && "GEOLOGY".equals(d.kind) && d.visited
-                    && d.primaryResource!=null && PRODUCTS.containsKey(d.primaryResource)
-                    && ((Number)PlayerOverview0670.field(d,"analysisLevel")).intValue()>0) studies.add(d.primaryResource);
-        }
+        if (output==null) return "Taranan yatağın ham metalini yerleştir.";
+        var studies=surveyed(level,ship);
         if (!studies.contains(input)) return "Ham metalin yatağını ziyaret edip analiz et • " + input;
-        int tier=Math.min(machines, studies.size()>=6 ? 3 : studies.size()>=3 ? 2 : 1);
-        int batch=Math.min(p.getMainHandItem().getCount(),1 << (tier-1));
+        int tier=tier(machines,studies.size());
+        int batch=Math.min(tray.input().getCount(),1 << (tier-1));
         var product=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(output));
-        if (product.isEmpty()) return "CHAMBER // OUTPUT UNAVAILABLE";
+        if (product.isEmpty()) return "Ürün bulunamadı.";
         int count=batch*2;
         ItemStack stack=new ItemStack(product.get(),count);
-        if (p.getInventory().getFreeSlot()<0) return "Envanterinde bir boş yer bırak.";
-        long cost=batch*(5000L-tier*1000L)*CrewSkills.efficiency(p,"kiln","casting")/100;
+        if (!tray.output().isEmpty()) return "Önce ürünü al.";
+        long cost=price(p,tier,batch);
         long reserve=ShipRoomRegistry.feEmergencyReserve(ship);
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,true)!=cost) return "Rezerv üzerinde "+cost+" FE gerekli.";
+        if(preview)return null;
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "CHAMBER // POWER LOST";
-        p.getMainHandItem().shrink(batch);
-        if (!p.addItem(stack)) p.drop(stack,false);
+        tray.input().shrink(batch);
+        tray.setItem(2,stack);
         ChapterOne.award(p,"casting");
         return "Döküm "+tier+" • "+count+" külçe / "+cost+" FE / "+studies.size()+" analiz";
     }

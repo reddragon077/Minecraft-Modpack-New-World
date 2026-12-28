@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Crew • 28 December 2026
+## Current desktop state • Tablet • 28 December 2026
+
+- [Tanık .81](conversations/2026-12-28_desktop_tablet.md) builds on f206800. The personal tablet launches eight applications. N, F6 and the compass keep their functions. The right-edge square returns to the launcher. Keep station processing local and server-owned. Both access blocks use the same per-player tray. Existing ships keep their rooms, inventory, clearance and skill points. All 367 FTB IDs stay in place.
+- For .80 to .81 sync, preserve worlds and change only NewWorldCore, KubeJS, quest text and the recipe help setting. Never install the test probe. The archive must use visited FIELD records including non-favourites. Avoid the favourites-only terminal list.
+- Build and verify on REDDRAGON07, personal play on REDDRAGON. See HANDOFF for the current hashes, acceptance limits and backup. The tablet work does not change the 14-stage order.
+
+## Historical desktop state • Crew • 28 December 2026
 
 - [Crew .80](conversations/2026-12-28_desktop_crew.md) follows 1e2c749. The player completed .79 induction. Respect old clearance and Sefer choices. Do not automatically replace built rooms. Replay teaches the real lower FE, Engine and Warp controllers. The new bay faces a wall service desk.
 - Pufferfish Skills is required. Remove only Adventurer Skills project 1397003. Six Turkish pages have separate budgets up to seven. Use the journal for sources and F6 for choices. The old English selections have no equivalent transfer. The 30 chapters hold 88 main and 39 side quests.

@@ -17,7 +17,7 @@ def journal():
             ("alloy_"+key,parent+" "+deps,x,6,"kubejs:infinity_"+tier,name+" • Sıçrama Çipi",story,
              materials+". Çalışma masasında "+name+" için sıçrama çipini programla. Çip, ışınlanma hesabını saklar."+(" İlk 500 WE gemide hazır. Harcadıysan Warp matrisini doldur." if i==0 else ""),""),
             ("route_"+key,"alloy_"+key+" "+gate,x+1,6,"!kubejs:archive_console",name+" • Frekansı sabitle","Bir kez eşleşen hedefi gemi unutmaz.",
-             "Alt güvertedeki Warp matrisine kapasite ve FE sağla. "+("2.500" if i==4 else "500")+" WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → "+name+" ile in. Tekrar iniş ücretsiz.","bread 3"),
+             "Alt güvertedeki Warp matrisine kapasite ve FE sağla. "+("2.500" if i==4 else "500")+" WE depola. Seyir arşivinde Gezegenler’i aç. Çipi Girdi’ye koy ve Kaydet’e bas. Gemi paneli → Sefer → "+name+" ile in. Tekrar iniş ücretsiz.","bread 3"),
             ("sample_"+key,"route_"+key,x+2,6,"!kubejs:sample_"+key,name+" • Saha kaydı",reveal,
              local+" al. İnişten en az 96 blok uzaklaşıp açık havada yerde dur. Malzemeyi ana elinde tut. Gemi paneli → Sefer → Numune al. Aynı panelde Gemiye dön seçeneğini kullan.","golden_apple 1" if i==4 else "torch 8")
         ])

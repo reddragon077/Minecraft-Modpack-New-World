@@ -10,6 +10,8 @@ ServerEvents.recipes(event => {
     craft('alloy_' + tier, k + 'infinity_' + tier, [' A ', 'BCB', ' D '],
       { A: binder, B: outer, C: sample, D: core })
   }
+  craft('tanik_tablet', k+'tanik_tablet', ['CGC', 'RPR', ' C '],
+    { C: m+'copper_ingot', G: m+'glass_pane', R: m+'redstone', P: m+'compass' })
   event.shapeless(k+'field_compass', [m+'compass',m+'copper_ingot']).id('newworldcore:echo/field_compass')
   // Köz exposes terracotta even on tall mesas without any natural red sand.
   event.shapeless(m+'red_sand', [m+'terracotta',m+'sand']).id('newworldcore:echo/mesa_sand')

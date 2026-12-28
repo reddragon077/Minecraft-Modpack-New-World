@@ -9,7 +9,7 @@
 1. Kendi TARDIS’inde dıştan **5 × 4 × 5** ölçülerinde tam bloklardan duvar, tavan ve taban yap. İç boşluk 3 × 2 × 3 olmalı.
 2. Bir duvarın tam ortasında tek bir demir kapı bırak. İçeri girdikten sonra kapı kapalı olmalı. İçeride taş düğme kullanabilirsin.
 3. Zeminin üstündeki orta kareye `kubejs:production_controller` yerleştir. Aynı iç katın kalan karelerine 1–3 adet yüksek fırın koy. Üst kat boş kalmalı.
-4. Gemide FE depola. İlgili metalin yatağını ziyaret et ve analizini yap. Ham maddeyi ana elde tutarak eğilmeden kontrolcüye sağ tıkla. En az bir boş envanter yuvası bırak.
+4. Gemide FE depola. Ziyaret edip analiz ettiğin yatağın ham metalini hazırla. Kapı kapanınca kontrolcüye veya duvar paneline eğilmeden sağ tıkla. Ham metali **Girdi** yuvasına koy. Kapasiteyi ve FE maliyetini kontrol et. **Dökümü başlat** düğmesine bas. 60 sunucu tiki boyunca ekranda kal. İptal eder veya paneli erken kapatırsan girdi ve döküm enerjisi harcanmaz. Külçeleri **Ürün** yuvasından al.
 
 | Kademe | Farklı analizli ve ziyaret edilmiş metal | Yüksek fırın | Tek işlemde en çok | Ham madde başına FE |
 |---|---:|---:|---|---:|
