@@ -5,9 +5,9 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Maintenance update to 0.5.82
+## Maintenance update to 0.5.82.1
 
-The desktop is the next player test machine. From .81 back up the closed instance, replace only NewWorldCore, then verify the profile using the current lock. For a later authorized .80 laptop update, include the same 24 shared files as the tablet release and install the .82 JAR directly. Preserve personal files. Never copy desktop worlds, test tools, options or logs across machines.
+The desktop is the next player test machine. From .81 back up the closed instance, replace only NewWorldCore, then verify the profile using the current lock. For a later authorized .80 laptop update, include the same 24 shared files as the tablet release and install the .82.1 JAR directly. Use matching client and server core builds for the four extra room menu values. Preserve personal files. Never copy desktop worlds, test tools, options or logs across machines.
 
 ## Tablet files introduced after 0.5.80
 

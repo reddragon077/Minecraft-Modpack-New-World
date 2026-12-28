@@ -23,7 +23,7 @@ python -B -X utf8 tools/chapter1/check.py
 
 Use an isolated test profile and the locked CTOV 3.6.4 and PneumaticCraft 8.2.24 builds. On the server thread load the 21 templates matching `ctov:village/*/jobsite/mechanic` through the structure manager. Check `filterBlocks` for both `pneumaticcraft:display_table` and `pneumaticcraft:display_shelf`. Expect 78 tables and two shelves with empty `Item` compounds, all using the display table entity ID. Put a diamond stack into a test tag, reapply `VillageTables.repair`, compare the full tag, and restore the test tag. Never run this on personal saves. Repeat the five test routes on seed 881122 through Yankı (1202, 73, -989) and check for invalid air stacks.
 
-For a matrix change, check FE, engine and Warp on the module page. Verify the normal display fallback separately from a client fixture with the actual room bounds. Compare all four families and eight tiers against the previous scan at the same position. Keep both test probes and profiler output outside the release.
+Run `MatrixOriginCheck.java` with Java 21, the built core and the NeoForge client compile classpath to check signed and partial changes in the four extra values. For a matrix change, check FE, engine and Warp on the module page. Verify the normal display fallback separately from a client fixture with the actual room bounds. On .82.1 and later compare the three live menu origins and dimensions with server bounds before placing Mk1 and Mk8 in the interior of the FE and Warp rooms. Do not inject bounds into the menu for this check. Compare all four families and eight tiers against the reference. Keep both test probes and profiler output outside the release.
 
 ## Audit a live registry
 

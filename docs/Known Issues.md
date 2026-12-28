@@ -1,5 +1,7 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+**Tarif yükleme** — .81 ve .82’de Minecraft aynı 45 üçüncü taraf tarif kaydını okuyamadı. Bunların 25’i SC Guns, 14’ü EMI JEI Compat, 6’sı Just Enough Breeding ile ilgili. Bu entegrasyonlarda bazı işlemler ve rehber kayıtları eksik olabilir. New World’ün 193 üretim örneği ayrı denetlendi.
+
 **0.5.82 • Bakım** — Yankı’daki CTOV tamirci dükkânının masa ve raflarında yeni üretilen yapılar için boş eşya hatası düzeltildi. Önceden üretilmiş köylere işlem uygulanmaz. Otomatik testte ardışık ışınlanma sırasında Jade ve Immersive Portals bir kez `Raycast too far` kaydetti. Normal oyunda tekrarı doğrulanmadı. EMI çeviri kayıtları ve üçüncü taraf güncelleme denetimi uyarıları sürüyor. SC Guns ve GeodeJEI eksik eşya başvuruları nedeniyle bazı araç ve kristal etiketleri yüklenemiyor. GUI ölçeği 3 iken görev bildirimleri geçici olarak tabletin sağ üstünü kapatabiliyor.
 
 **0.5.81 • Tanık** — Tableti almak için gemide bir envanter yuvası boşalt. Paneli açmak üretimi başlatmaz. Elinde imleçle taşıdığın eşyayı yuvaya geri bırak. Döküm tamamlanmadan ekranı kapatırsan işlem durur. New World dışındaki modların kendi ekranları farklı görünebilir. Doctor ekranlarında yeterli boşluk varsa dış çerçeve ve dönüş tuşu görünür.

@@ -3,16 +3,17 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Maintenance .82 on REDDRAGON07. Main desktop player test pending.**
+State: **Maintenance .82.1 on REDDRAGON07. Main desktop player test pending.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.82.0-alpha-maintenance.jar` (3853315 bytes)
-  SHA-256 `8b720f0a223b8a5437c430fa74383e67c17b4119a47aa931aa2845e8f65f9ae8`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.82.1-alpha-maintenance.jar` (3855869 bytes)
+  SHA-256 `c6f881dde32431e78b6d7262d2e7dfe814339cb90fdfa0173a1755384d2fe74d`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. Use the local profile and verify the active JAR against the lock.
+- [Matrix .82.1](conversations/2026-12-28_desktop_matrix.md). Use matching core builds for the extended menu. Saved the .82.0 fallback under Minecraft root `Backups/NewWorld-matrix-20261228`. Keep the .82.0 save backup listed below.
 - [Maintenance checks](conversations/2026-12-28_desktop_maintenance.md). Only the core changed from .81. The desktop backup is under Minecraft root `Backups/NewWorld-maintenance-20261228`. The launcher catalogue may lag after a manual update.
 - [Tablet verification](conversations/2026-12-28_desktop_tablet.md) · [Player guide](../docs/19_Oyuncu_Rehberi.md). All 367 FTB IDs retained across 127 quests and 30 chapters. Existing crew receive one Tanık tablet when aboard with a free slot. N opens ship controls and F6 opens skills. The right bezel key returns to the launcher. Each recovery room opens the same station from its panel or controller.
 - The launcher catalogue can lag. Check 319 pins, 312 active JARs, quests and KubeJS. Back up before any profile change. The player will run the main test on the desktop. No laptop change was made for this release.
@@ -94,4 +95,4 @@ On REDDRAGON07, check Tanık, N, F6, the right-edge home key, all three lower ma
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Maintenance](conversations/2026-12-28_desktop_maintenance.md).
+Latest record: [Matrix](conversations/2026-12-28_desktop_matrix.md).

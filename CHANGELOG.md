@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.82.1 • Matris paneli • 28 Aralık 2026
+
+- FE ve Warp ekranı, odanın sınırlarını artık açık panel üzerinden sunucudan alıyor. Böylece aynı toplam güce sahip farklı modül seviyeleri ayrı ayrı sayılabiliyor. Oda kabuğundaki bloklar sayılmaz.
+- Kayıt formatı ve üretim kuralları aynı. İstemci ve sunucuda aynı NewWorldCore sürümünü kullan.
+
 ## 0.5.82.0 • Bakım • 28 Aralık 2026
 
 - Yankı’daki tamirci dükkânlarında boş masa ve rafların geçersiz eşya yüklemesi giderildi. Eski köyler ve oyuncu envanteri korunur.

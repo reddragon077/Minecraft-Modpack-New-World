@@ -4,7 +4,8 @@
   "package": "net.newworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "VillageTemplateMixin"
+    "VillageTemplateMixin",
+    "MatrixMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -270,7 +270,9 @@ def check_tablet(core):
             assert b"net/newworld/core/MethodIndex" in cls(name), name
         config = "newworldcore.mixins.json"
         assert config.encode() in jar.read("META-INF/neoforge.mods.toml")
-        assert "VillageTemplateMixin" in json.loads(jar.read(config))["mixins"]
+        assert {"VillageTemplateMixin", "MatrixMenuMixin"} <= set(json.loads(jar.read(config))["mixins"])
+        assert b"net/newworld/core/MatrixOrigin" in cls("core/MatrixDisplayScan")
+        assert b"addDataSlots" in cls("mixin/MatrixMenuMixin")
         assert b"loadFromResource" in cls("mixin/VillageTemplateMixin")
         for block in (b"pneumaticcraft:display_table", b"pneumaticcraft:display_shelf"):
             assert block in cls("core/VillageTables"), block

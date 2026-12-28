@@ -16,6 +16,19 @@ public final class MatrixDisplayScan {
         var chunks = level.getChunkSource();
         BlockPos origin = mc.player.blockPosition();
         int x = origin.getX(), y = origin.getY(), z = origin.getZ();
+        // The client block entity may have only its own location until the menu data arrives.
+        if (mc.player.containerMenu instanceof RoomControllerMenu menu && menu.type() == type
+                && (Object) menu instanceof MatrixOrigin synced) {
+            var min = synced.newworldcore$origin();
+            int sx = menu.sizeX(), sy = menu.sizeY(), sz = menu.sizeZ();
+            if (valid(sx) && valid(sy) && valid(sz)) {
+                var max = min.offset(sx - 1, sy - 1, sz - 1);
+                if (x >= min.getX() - RADIUS && x <= max.getX() + RADIUS
+                        && y >= min.getY() - RADIUS && y <= max.getY() + RADIUS
+                        && z >= min.getZ() - RADIUS && z <= max.getZ() + RADIUS)
+                    return count(level, type, min.offset(1, 1, 1), max.offset(-1, -1, -1));
+            }
+        }
         RoomControllerBlockEntity closest = null;
         int distance = Integer.MAX_VALUE;
         for (int cx = (x - RADIUS) >> 4; cx <= (x + RADIUS) >> 4; cx++) {
@@ -37,8 +50,13 @@ public final class MatrixDisplayScan {
             }
         }
         if (closest == null) return null;
-        var min = closest.scanMin();
-        var max = closest.scanMax();
+        return count(level, type, closest.scanMin(), closest.scanMax());
+    }
+
+    // Same outer size limits as RoomControllerBlockEntity.detectCandidate.
+    private static boolean valid(int size) { return size >= 5 && size <= 17; }
+
+    private static int[][] count(net.minecraft.world.level.Level level, RoomType type, BlockPos min, BlockPos max) {
         if (min == null || max == null || !level.hasChunksAt(min, max)) return null;
         int[][] counts = new int[4][8];
         for (var pos : BlockPos.betweenClosed(min, max)) {

@@ -4,6 +4,8 @@ Last synchronized: 2026-12-28
 
 ## Current desktop state • Maintenance • 28 December 2026
 
+- [Matrix follow-up .82.1](conversations/2026-12-28_desktop_matrix.md) on f94a167. Keep room menu data 0–21 intact. Append four words for the active controller's scan origin, then use the synchronized sizes and count interior blocks. Do not assume client block entities have the server's bounds.
+
 - [Maintenance .82](conversations/2026-12-28_desktop_maintenance.md) follows 97e1002. Only the core changes on .81. CTOV mechanic tables and shelves share one entity ID. Keep the template filter narrow. Matrix lookup stays client-side and must never trigger a chunk load. Reflection caches must contain no per-player decisions or values.
 - The player will run the main test on REDDRAGON07. Keep the laptop unchanged for this release unless asked. For a later .80 laptop sync use the .81 shared file set and the latest core. The previous machine policy below is historical.
 
