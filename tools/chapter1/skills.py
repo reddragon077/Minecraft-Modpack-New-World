@@ -39,13 +39,13 @@ PAGES = {
         ("impact","Darbe dağılımı","Düşme hasarın %20 azalır.","hay_block","generic.fall_damage_multiplier",-.2)
     ]),
     "muhendislik": ("Mühendislik","redstone","deepslate_tiles",[
-        ("fuel","Isı geri kazanımı","Laboratuvarda kömürden 13.200 FE üret.","coal",None,0),
+        ("fuel","Reaktör bağlantısı","Powah yardımcı hattının aktarım tavanı %10 artar.","coal",None,0),
         ("press","Hassas baskı","Araştırma kartları ve kalıplar %10 az FE harcar.","copper_ingot",None,0),
         ("yield","Seri baskı","Kart ve kalıp baskı maliyetindeki indirim %20 olur.","comparator",None,0),
         ("charge","Akım denetimi","Aynı FE ile Quantum parçalarına %25 daha fazla AE yükle.","redstone_torch",None,0),
         ("regulator","Akım düzenleyici","Şarj kazancı %50 olur. Rezerv korunur.","repeater",None,0),
-        ("kiln","Fırın yalıtımı","Döküm işlemi %10 az FE harcar.","blast_furnace",None,0),
-        ("casting","Kapalı döküm","Döküm maliyetindeki indirim %20 olur.","iron_ingot",None,0)
+        ("kiln","Besleme hattı","Dökümhaneye cevher aktarımı %10 az FE harcar.","hopper",None,0),
+        ("casting","Kapalı döküm","Cevher aktarımındaki indirim %20 olur.","iron_ingot",None,0)
     ])
 }
 

@@ -56,6 +56,8 @@ def check():
     rows=set()
     ids=re.findall(r'\bid: "([0-9A-F]{16})"',graph)
     assert len(ids)==len(set(ids))
+    for key in ("kiln","casting"):
+        assert uid("reward."+key) in ids and uid("task."+key) in ids
     # Stable opening progress across the .77 → .78 page split.
     for name, quest, task in (
         ("aboard","183040ECB7F7D8C1","18D931EFC872DB13"),
@@ -72,6 +74,10 @@ def check():
     assert 'hide_quest_until_deps_complete: true' in pages['01_kurtarma']
     assert all(uid(k) in pages['00_bridge'] for k in chain[:-1])
     assert deps["field_pack"]=={"tool","light","stash"}
+    from industry import QUANTITIES
+    assert {"pmw_cast","kiln"} <= deps["casting"] and "power" in deps["metals"]
+    assert {"pmw_table","pmw_control","pmw_base"} <= deps["kiln"]
+    assert all(len(grid.split())>=3 for _,group,_,grid in PAGES if group in {"tech","magic"})
     assert deps["trail"]=={"field_pack"} and deps["horizon"]=={"trail"}
     assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
     for k, parents, x,y, icon, title, log, helptext, reward in ROWS:
@@ -79,6 +85,8 @@ def check():
         rows.add((x,y))
         keys.add(k)
         adv=json.loads((ADV/(node(k)+".json")).read_bytes())
+        if k in QUANTITIES:
+            assert adv["criteria"]["verified"]["conditions"]["items"][0]["count"]=={"min":QUANTITIES[k]}
         assert adv["display"]["icon"]["id"]==full(icon.lstrip("!"))
         assert (adv["criteria"]["verified"]["trigger"]=="minecraft:impossible")==icon.startswith("!")
         assert title.encode() in en and log.encode() in en and helptext.encode() in en
@@ -101,7 +109,7 @@ def check():
         nbt=gzip.decompress(path.read_bytes())
         assert nbt==gzip.decompress(build(name,color))
         assert ("kubejs:"+controller).encode() in nbt and ("kubejs:"+name+"_panel").encode() in nbt
-        assert (b"minecraft:blast_furnace" in nbt)==(name=="foundry")
+        assert b"minecraft:blast_furnace" not in nbt
     print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} ARS structures checked")
 
 def audit(folder):
@@ -172,7 +180,7 @@ def audit(folder):
             old=len(got)
             for out,choices in recipes.items():
                 if any((r.startswith("newworldcore:") or (t=="crafting" and
-                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech"}
+                        r.split(":")[0] in {"ae2","replication","mekanism","mekanismgenerators","celestech","productivemetalworks"}
                         or r in {"matc:prudentium_essence","matc:inferium_crystal","projecte:alchemical_coal"}))
                         and set(i)-{"_"} and set(i)-{"_"}<=got for r,t,i in choices):
                     got.add(out)
@@ -185,10 +193,19 @@ def audit(folder):
         "minecraft:redstone","minecraft:compass","minecraft:redstone",
         "_","minecraft:copper_ingot","_"]) in recipes["kubejs:tanik_tablet"]
     need("kubejs:tanik_tablet","kubejs:research_console","dwm:tardis_key_1","dwm:tardis_exterior_capsule")
-    need("mekanismgenerators:heat_generator")
+    assert {"powah:reactor_starter","powah:uraninite"} <= items
+    got.update({"minecraft:clay_ball","minecraft:bucket"})
+    need("productivemetalworks:fire_clay")
+    assert any(t=="smelting" for _,t,_ in recipes["productivemetalworks:fire_brick"])
+    got.add("productivemetalworks:fire_brick")
+    need("productivemetalworks:black_foundry_controller","productivemetalworks:black_foundry_drain",
+         "productivemetalworks:black_foundry_tank","productivemetalworks:liquid_heating_coil",
+         "productivemetalworks:foundry_tap","productivemetalworks:casting_table")
     got.add("kubejs:grid_board")
     need("mekanism:metallurgic_infuser","kubejs:archive_console")
     got.update({"mekanism:basic_control_circuit","mekanism:alloy_infused","mekanism:ingot_steel","kubejs:metal_die"})
+    assert any(r=="productivemetalworks:casting/cast/ingot" for r,_,_ in recipes["productivemetalworks:ingot_cast"])
+    got.add("productivemetalworks:ingot_cast")
     need("replication:raw_replica","mekanism:steel_casing","kubejs:production_controller")
     got.update({"replication:replica_ingot","kubejs:network_board","kubejs:pattern_board"})
     need("replication:identification_chamber","replication:matter_tank","replication:chip_storage",
@@ -198,12 +215,12 @@ def audit(folder):
     # Only grant machine intermediates once their input, machine and press are available.
     for out, kind in [("charged_certus_quartz_crystal","charger"),("certus_quartz_dust","inscriber"),
                       ("fluix_crystal","transform"),("fluix_dust","inscriber"),("silicon","smelting"),
-                      ("logic_processor","inscriber"),("engineering_processor","inscriber")]:
+                      ("printed_silicon","inscriber"),("logic_processor","inscriber"),("engineering_processor","inscriber")]:
         assert any(t==("ae2:"+kind if kind!="smelting" else kind) for _,t,_ in recipes["ae2:"+out]),out
     got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon"})
     need("ae2:logic_processor_press","ae2:engineering_processor_press","ae2:silicon_press",
          "ae2:calculation_processor_press","ae2:energy_acceptor","ae2:fluix_glass_cable")
-    got.update({"ae2:logic_processor","ae2:engineering_processor"})
+    got.update({"ae2:logic_processor","ae2:engineering_processor","ae2:printed_silicon"})
     need("ae2:terminal","ae2:drive","ae2:item_storage_cell_1k","celestech:holotablet")
     got.add("kubejs:automation_board")
     need("industrialforegoing:machine_frame_pity","celestech:stellar_fabricator","replication:replicator_motor")
@@ -254,6 +271,12 @@ def check_tablet(core):
         station=cls("player/StationScreen")
         for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
             assert marker in station,marker
+        assert b"addGuiContainerHandler" in cls("player/TabletJei")
+        assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
+        assert b"foundry_tap" in cls("player/ProductionChamber")
+        assert b"getMultiblockData" in cls("player/ProductionChamber")
+        assert b"powah:reactor_starter" in cls("player/StarterPower")
+        assert b"getMultiblockData" in cls("player/StationMenu")
         plugin=cls("player/TabletRecipes")
         for marker in (b"EmiEntrypoint", b"addScreenBoundsProvider", b"recipeBounds"):
             assert marker in plugin,marker

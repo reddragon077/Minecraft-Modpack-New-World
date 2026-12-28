@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İki iletken"
+    },
+    "description": {
+      "text": "Elektrum külçesi hazırla. Envanterinde Oritech külçesini doğrula, diğer modların varyantlarını ayrı tut."
+    },
+    "icon": {
+      "id": "oritech:electrum_ingot"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "oritech:electrum_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/oretech"
+}

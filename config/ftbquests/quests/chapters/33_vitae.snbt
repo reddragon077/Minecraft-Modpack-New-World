@@ -2,7 +2,7 @@
 	filename: "33_vitae"
 	group: "1FECE563BFE9DA5E"
 	id: "159AF43C53BE5F07"
-	order_index: 27
+	order_index: 29
 	icon: { id: "neovitae:tabula_rasa", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,7 +11,10 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "10B6E41500B2024F", x: -1.75d, y: 0.0d, icon: { id: "neovitae:tabula_rasa", count: 1 }, tasks: [ { type: "advancement", id: "15ACAB2357076DCE", advancement: "newworldcore:chapter1/vitae" } ], dependencies: [ "18F793BDB400F064" ] }
-		{ id: "1BB37F0C1352BDB5", x: 0.0d, y: 0.0d, icon: { id: "neovitae:tabula_robur", count: 1 }, tasks: [ { type: "advancement", id: "10987F4820FBD68C", advancement: "newworldcore:chapter1/robur" } ], dependencies: [ "10B6E41500B2024F" ] }
+		{ id: "10B6E41500B2024F", x: 0.0d, y: -0.875d, icon: { id: "neovitae:tabula_rasa", count: 1 }, tasks: [ { type: "advancement", id: "15ACAB2357076DCE", advancement: "newworldcore:chapter1/vitae" } ], dependencies: [ "18F793BDB400F064" ] }
+		{ id: "175092E75C3F6737", x: -1.75d, y: 0.0d, icon: { id: "neovitae:ara_vitae", count: 1 }, tasks: [ { type: "advancement", id: "17D68C7C198BA660", advancement: "newworldcore:chapter1/vita_altar" } ], dependencies: [ "18F793BDB400F064" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1BB37F0C1352BDB5", x: 1.75d, y: 0.0d, icon: { id: "neovitae:tabula_robur", count: 1 }, tasks: [ { type: "advancement", id: "10987F4820FBD68C", advancement: "newworldcore:chapter1/robur" } ], dependencies: [ "10B6E41500B2024F" ] }
+		{ id: "1AFB6DCDDACCDADE", x: 0.0d, y: 0.875d, icon: { id: "neovitae:blood_orb_weak", count: 1 }, tasks: [ { type: "advancement", id: "14203D21A0591E95", advancement: "newworldcore:chapter1/vita_orb" } ], dependencies: [ "175092E75C3F6737" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1D8CAE881B5083C3", x: 3.5d, y: 0.0d, icon: { id: "neovitae:tabula_animata", count: 1 }, tasks: [ { type: "advancement", id: "198FDE57AEE39791", advancement: "newworldcore:chapter1/vita_tier" } ], dependencies: [ "1BB37F0C1352BDB5", "1AFB6DCDDACCDADE" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

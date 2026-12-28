@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Basınç hattı"
+    },
+    "description": {
+      "text": "Basınç borusu üret. Kompresör ile hazne arasındaki hattı kısa tut. Basınç uyarısını izle."
+    },
+    "icon": {
+      "id": "pneumaticcraft:pressure_tube"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:pressure_tube",
+            "count": {
+              "min": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/air"
+}

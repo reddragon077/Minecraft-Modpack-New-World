@@ -7,8 +7,8 @@ ItemEvents.modifyTooltips(event => {
     network_board: 'Laboratuvar • Metal araştırması → Basic Control Circuit + 5.000 FE → 6',
     automation_board: 'Laboratuvar • Döküm ve ME → Logic Processor + 8.000 FE → 6',
     synthesis_board: 'Laboratuvar • Otomasyon ve ilk kazım → Fluix Crystal + 10.000 FE → 4',
-    production_controller: 'Dökümhane • Merkeze kur, arkaya 1–3 yüksek fırın koy. /nw1',
-    research_console: 'ARS → Kurtarma • Merkeze kur. Girdi’ye bakır veya kömür yerleştir. /nw1',
+    production_controller: 'Dökümhane • 10 blok içinde PMW çoklu bloğu kur. Musluk ve kalıplı masa kullan. /nw1',
+    research_console: 'ARS → Kurtarma • Merkeze kur. Bakır → devre. Kızıltaş bloğu + FE → WE. /nw1',
     archive_console: 'ARS → Kurtarma • Kayıtlar’dan hedef seç. Kâğıt, ardından ametist. /nw1'
   }
   for (const key in info) event.add('kubejs:' + key, Text.aqua(info[key]))

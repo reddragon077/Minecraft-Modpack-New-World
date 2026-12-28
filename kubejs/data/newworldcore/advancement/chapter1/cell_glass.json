@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kasayı gör"
+    },
+    "description": {
+      "text": "Kuvars tozunu camla birleştir. Sıradaki hücreler için boş gövdeleri yedekte tut."
+    },
+    "icon": {
+      "id": "ae2:quartz_glass"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:quartz_glass"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/ae_part"
+}

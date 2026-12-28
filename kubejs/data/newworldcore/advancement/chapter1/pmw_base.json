@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sıcak taban"
+    },
+    "description": {
+      "text": "Boş kova, bakır ve ateş tuğlasıyla sıvı ısıtma bobini yap. Atölyenin açık kısmında konsola en fazla 10 blok uzakta yere koy."
+    },
+    "icon": {
+      "id": "productivemetalworks:liquid_heating_coil"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:liquid_heating_coil"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/refractory"
+}

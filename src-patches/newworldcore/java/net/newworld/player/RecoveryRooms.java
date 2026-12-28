@@ -87,11 +87,9 @@ public final class RecoveryRooms {
                     || !w.getBlockState(start.relative(z,4).above()).is(Blocks.IRON_DOOR))continue;
             if(id(w,panel).equals("kubejs:"+b.key()+"_panel")) {tag.putBoolean(key,true);return;}
             if(ProductionChamber.checkRoom(w,center,false)==0)continue;
-            if(!free(w,center) || !free(w,panel) || !free(w,desk) || !free(w,panel.below())
-                    || (b.key().equals("foundry") && !free(w,center.relative(z))))continue;
+            if(!free(w,center) || !free(w,panel) || !free(w,desk) || !free(w,panel.below()))continue;
             // The uncommissioned .78 bay had open air at its desk and no controller.
             place(w,center,"kubejs:"+b.controller());
-            if(b.key().equals("foundry"))place(w,center.relative(z),"minecraft:blast_furnace");
             place(w,panel.below(),"newworldshipdecor:ship_hull_dark_normal");
             place(w,panel,"kubejs:"+b.key()+"_panel");
             place(w,desk,"minecraft:"+b.desk());

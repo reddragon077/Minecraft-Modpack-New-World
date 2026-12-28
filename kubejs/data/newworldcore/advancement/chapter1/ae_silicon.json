@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kristal külü"
+    },
+    "description": {
+      "text": "Inscriber içinde kuvarsı toza çevir. JEI’de silikonun eritme tarifini aç ve uygun tozu fırınla. Bir kısmını cam için sakla."
+    },
+    "icon": {
+      "id": "ae2:silicon"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:silicon"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/press"
+}

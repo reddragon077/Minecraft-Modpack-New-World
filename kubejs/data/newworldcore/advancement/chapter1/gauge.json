@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İbreyi oku"
+    },
+    "description": {
+      "text": "Manometre üret ve hattın basıncını izle. İlk denemede kompresöre az yakıt koy."
+    },
+    "icon": {
+      "id": "pneumaticcraft:pressure_gauge"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:pressure_gauge"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/tube"
+}

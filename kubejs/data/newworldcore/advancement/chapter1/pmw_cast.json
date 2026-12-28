@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk negatif"
+    },
+    "description": {
+      "text": "Boş masaya bir külçe koy. Haznede dört çelik külçesini erit. Sıvı 360 mB olunca musluğu aç. Soğuma bitince şablon külçe tüketilir. Kalıbı eline alıp tekrar masaya yerleştir."
+    },
+    "icon": {
+      "id": "productivemetalworks:ingot_cast"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:ingot_cast"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/kiln"
+}

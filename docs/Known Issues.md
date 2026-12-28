@@ -1,5 +1,7 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+**0.5.84 • Atölyeler** — JEI listesi ve tarif ekranı açıldı. EMI eklentileri kurulu, yalnızca EMI’ye özgü ekranlar JEI’ye otomatik aktarılmıyor. JEI ilk yüklemede beş saniyelik süre uyarısı ve AStages yeniden yükleme iletileri kaydedildi. Uzun oyun belleği, gerçek oyuncu ilerlemesi, çok oyunculu kullanım ve tüm metal çeşitleri açık testler. [Test ayrıntıları](../.codex/conversations/2026-12-28_desktop_industry.md)
+
 **0.5.83 • Tarif ve portal uyumu** — .82.1 sürümündeki 45 bozuk tariften 30’u yükleniyor. Pakette bulunmayan içerikler için 15 kayıt koşullu. Ortak alet ve GeodeJEI etiketlerindeki zorunlu başvurular düzeltildi. Geçerli şablonu olmayan Quark boş rün tarifi zırh önizlemesinde atlanıyor. [Kontrol kaydı](../.codex/conversations/2026-12-28_desktop_compat.md) kapsamı ve tekrar deneme adımlarını içerir.
 
 **Diğer mod kayıtları** — Bazı özel makineler vanilla tarif kitabında kendi kategorisini tanıtmıyor. Örneğin Avaritia’nın uç portalı çerçevesi kaydı bir tarif kitabı uyarısıdır. Ender IO bazı boş sonuçlu GeOre pişirme tariflerini içe aktaramıyor. EMI arama takma adlarında eksik çeviriler, Wares ile SC Guns ganimet tablolarında eski biçimler ve bazı sürüm denetimi uyarıları sürüyor. Bunlar ayrı takip edilmeli.

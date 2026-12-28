@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sızdırmaz gövde"
+    },
+    "description": {
+      "text": "Macunla yalıtım çubuklarını üret, ardından dielektrik kasayı birleştir. Çubuk yönü için JEI’deki tarife bak."
+    },
+    "icon": {
+      "id": "powah:dielectric_casing"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:dielectric_casing"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/paste"
+}

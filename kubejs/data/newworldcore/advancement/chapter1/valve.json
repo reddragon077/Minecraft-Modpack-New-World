@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Odaya giriş"
+    },
+    "description": {
+      "text": "Basınç odası vanasını bir yüzün ortasına yerleştir. Duvarı tamamladıktan sonra boruyu bağla."
+    },
+    "icon": {
+      "id": "pneumaticcraft:pressure_chamber_valve"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:pressure_chamber_valve"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pressure_wall"
+}

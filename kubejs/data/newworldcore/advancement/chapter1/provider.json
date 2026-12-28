@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sipariş teslimi"
+    },
+    "description": {
+      "text": "Örüntü sağlayıcıyı moleküler birleştiricinin yanına koy. Kodlanmış örüntüyü tak, terminalden küçük bir sipariş ver."
+    },
+    "icon": {
+      "id": "ae2:pattern_provider"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:pattern_provider"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/assembler"
+}

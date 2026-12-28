@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci hayat"
+    },
+    "description": {
+      "text": "Yüksek fırını ateş tuğlalarıyla çevrele. Siyah kontrolcüyü üret. Yüksek fırın burada yalnızca tarif bileşeni."
+    },
+    "icon": {
+      "id": "productivemetalworks:black_foundry_controller"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:black_foundry_controller"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/refractory"
+}

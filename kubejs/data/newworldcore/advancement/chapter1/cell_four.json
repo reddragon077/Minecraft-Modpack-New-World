@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Büyük yığınlar"
+    },
+    "description": {
+      "text": "4k eşya hücresi üret. Bir maddeye ayrılmış yüksek hacimli stokla küçük karışık stokları farklı hücrelere dağıt."
+    },
+    "icon": {
+      "id": "ae2:item_storage_cell_4k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:item_storage_cell_4k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cell"
+}

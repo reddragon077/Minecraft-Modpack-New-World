@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Hava kilidi"
+    },
+    "description": {
+      "text": "Arayüz üret. Hazneyi açmadan malzemeyi içeri göndermek ve ürünü almak için yönleri ayrı ayarla."
+    },
+    "icon": {
+      "id": "pneumaticcraft:pressure_chamber_interface"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:pressure_chamber_interface"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/valve"
+}

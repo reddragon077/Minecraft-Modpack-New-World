@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Tarlanın ritmi"
+    },
+    "description": {
+      "text": "Tarımsal kaynak bağını ekinlerin ve kavanozun yakınına kur. Büyüme sırasında kavanozu gözle."
+    },
+    "icon": {
+      "id": "ars_nouveau:agronomic_sourcelink"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:agronomic_sourcelink"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/jar_a"
+}

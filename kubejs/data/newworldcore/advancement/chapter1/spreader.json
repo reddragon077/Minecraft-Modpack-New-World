@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yeşil atış"
+    },
+    "description": {
+      "text": "Mana yayıcısı kur. Orman asasıyla havuza yönlendir ve ilk atışın hedefine ulaştığını gör."
+    },
+    "icon": {
+      "id": "botania:mana_spreader"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:mana_spreader"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pool"
+}

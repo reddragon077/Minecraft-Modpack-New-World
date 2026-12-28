@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Veri henüz kutusuz"
+    },
+    "description": {
+      "text": "Dört Certus kristali, dört kızıltaş ve mantık işlemcisini birleştir. Bileşeni gövdeye takmadan önce çantana al."
+    },
+    "icon": {
+      "id": "ae2:cell_component_1k"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:cell_component_1k"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/logic"
+}

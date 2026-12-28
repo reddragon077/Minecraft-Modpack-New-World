@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Numune günlüğü"
+    },
+    "description": {
+      "text": "Bir temel analiz çipi yap. Saha taramasını tabletin kayıtlarıyla karşılaştır."
+    },
+    "icon": {
+      "id": "celestech:basic_analysis_chip"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "celestech:basic_analysis_chip"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/circuit_c"
+}

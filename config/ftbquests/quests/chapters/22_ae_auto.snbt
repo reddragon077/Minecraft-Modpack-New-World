@@ -2,7 +2,7 @@
 	filename: "22_ae_auto"
 	group: "1BFE9E55342B4BB7"
 	id: "14BA70606934EE66"
-	order_index: 13
+	order_index: 14
 	icon: { id: "ae2netanalyser:network_analyser", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,10 +11,14 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1F6FACEAE97F07A7", x: -1.75d, y: -0.875d, icon: { id: "ae2netanalyser:network_analyser", count: 1 }, tasks: [ { type: "advancement", id: "1FD04B106D82EB94", advancement: "newworldcore:chapter1/analyser" } ], dependencies: [ "1A017398912EE5B3" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1DF53FFD1ADC9A89", item: { id: "minecraft:redstone", count: 3 } } ] }
-		{ id: "1732C1E25C9F21A6", x: -1.75d, y: 0.875d, icon: { id: "ae2:crafting_unit", count: 1 }, tasks: [ { type: "advancement", id: "18B555FDABC0DDF4", advancement: "newworldcore:chapter1/cpu" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1F533D43A46DBE1F", item: { id: "minecraft:redstone", count: 3 } } ] }
-		{ id: "1BF83F5A2FA04E60", x: 0.0d, y: 0.875d, icon: { id: "ae2:molecular_assembler", count: 1 }, tasks: [ { type: "advancement", id: "1B5129FCD1B67A62", advancement: "newworldcore:chapter1/assembler" } ], dependencies: [ "1732C1E25C9F21A6" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1E08A511BFAE323F", item: { id: "minecraft:glass", count: 4 } } ] }
-		{ id: "1B3B634B8A9B3EC4", x: 0.0d, y: -0.875d, icon: { id: "ae2:wireless_access_point", count: 1 }, tasks: [ { type: "advancement", id: "1A64ED30D96EA282", advancement: "newworldcore:chapter1/wireless" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1997A81EAF4F73CB", item: { id: "minecraft:redstone", count: 2 } } ] }
-		{ id: "10D84339293EBEB0", x: 1.75d, y: 0.0d, icon: { id: "ae2:controller", count: 1 }, tasks: [ { type: "advancement", id: "1BA80504B6160933", advancement: "newworldcore:chapter1/controller" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "15FBBE450E2EC87C", item: { id: "minecraft:gold_ingot", count: 1 } } ] }
+		{ id: "1F6FACEAE97F07A7", x: -1.75d, y: -1.75d, icon: { id: "ae2netanalyser:network_analyser", count: 1 }, tasks: [ { type: "advancement", id: "1FD04B106D82EB94", advancement: "newworldcore:chapter1/analyser" } ], dependencies: [ "1A017398912EE5B3" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1DF53FFD1ADC9A89", item: { id: "minecraft:redstone", count: 3 } } ] }
+		{ id: "16F1E1F8B3BD7D82", x: -1.75d, y: 1.75d, icon: { id: "ae2:crafting_terminal", count: 1 }, tasks: [ { type: "advancement", id: "12C5DFD277FD9227", advancement: "newworldcore:chapter1/craft_term" } ], dependencies: [ "17683C43C7975892" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1732C1E25C9F21A6", x: -1.75d, y: 0.0d, icon: { id: "ae2:crafting_unit", count: 1 }, tasks: [ { type: "advancement", id: "18B555FDABC0DDF4", advancement: "newworldcore:chapter1/cpu" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1F533D43A46DBE1F", item: { id: "minecraft:redstone", count: 3 } } ] }
+		{ id: "1B3B634B8A9B3EC4", x: 0.0d, y: -1.75d, icon: { id: "ae2:wireless_access_point", count: 1 }, tasks: [ { type: "advancement", id: "1A64ED30D96EA282", advancement: "newworldcore:chapter1/wireless" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1997A81EAF4F73CB", item: { id: "minecraft:redstone", count: 2 } } ] }
+		{ id: "10D84339293EBEB0", x: 1.75d, y: -0.875d, icon: { id: "ae2:controller", count: 1 }, tasks: [ { type: "advancement", id: "1BA80504B6160933", advancement: "newworldcore:chapter1/controller" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "15FBBE450E2EC87C", item: { id: "minecraft:gold_ingot", count: 1 } } ] }
+		{ id: "1BF83F5A2FA04E60", x: 0.0d, y: 0.0d, icon: { id: "ae2:molecular_assembler", count: 1 }, tasks: [ { type: "advancement", id: "1B5129FCD1B67A62", advancement: "newworldcore:chapter1/assembler" } ], dependencies: [ "1732C1E25C9F21A6" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1E08A511BFAE323F", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "18C3F821AD1EE8A1", x: 0.0d, y: 1.75d, icon: { id: "ae2:blank_pattern", count: 1 }, tasks: [ { type: "advancement", id: "198A11C9075A0B77", advancement: "newworldcore:chapter1/pattern_blank" } ], dependencies: [ "1732C1E25C9F21A6" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1ED62A37552C804C", x: 1.75d, y: 0.875d, icon: { id: "ae2:pattern_encoding_terminal", count: 1 }, tasks: [ { type: "advancement", id: "10EFF293CE6D50E1", advancement: "newworldcore:chapter1/pattern_term" } ], dependencies: [ "18C3F821AD1EE8A1" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1470C81F0D3F1350", x: 3.5d, y: 0.0d, icon: { id: "ae2:pattern_provider", count: 1 }, tasks: [ { type: "advancement", id: "1295896D85C1ED46", advancement: "newworldcore:chapter1/provider" } ], dependencies: [ "1BF83F5A2FA04E60", "1ED62A37552C804C" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

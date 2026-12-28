@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Taş çanak"
+    },
+    "description": {
+      "text": "Taç yaprağı çanağını hazırla. Su ve tohumla ilk saf papatyayı yetiştir."
+    },
+    "icon": {
+      "id": "botania:apothecary_default"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:apothecary_default"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_koz"
+}

@@ -18,7 +18,7 @@ import static net.newworld.player.ChapterOne.*;
 /** Server-owned, short-lived station. No world storage and no client-specified recipes. */
 public final class StationMenu extends AbstractContainerMenu {
     static final int LAB=0, ARCHIVE=1, FOUNDRY=2;
-    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4, CANCEL=7, DURATION=60;
+    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4;
     static final String[] NODES={"grid","metals","patterns","network","automation","synthesis"};
     static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi","Dökümhane"};
     final int kind;
@@ -31,8 +31,6 @@ public final class StationMenu extends AbstractContainerMenu {
     private String feedback="", target;
     private int feedbackUntil;
     private int page, nextUpdate, lastButton=-1;
-    private long start=-1;
-    private ItemStack pending=ItemStack.EMPTY;
     private final String[] keys=new String[3];
 
     static void open(ServerPlayer p,BlockPos access,BlockPos center,int kind){
@@ -50,8 +48,7 @@ public final class StationMenu extends AbstractContainerMenu {
         level=operator==null?null:operator.serverLevel();
         ship=operator==null?"":Expedition.owner(operator).getId();
         addSlot(new Slot(tray,0,236,64){
-            public boolean mayPlace(ItemStack s){return !busy() && accepts(s);}
-            public boolean mayPickup(Player p){return !busy();}
+            public boolean mayPlace(ItemStack s){return accepts(s);}
         });
         addSlot(new Slot(tray,1,287,64){
             public boolean mayPlace(ItemStack s){return kind==LAB && isCard(s);}
@@ -78,7 +75,7 @@ public final class StationMenu extends AbstractContainerMenu {
                 || id.equals("minecraft:amethyst_shard") || id.equals("ae2:item_storage_cell_1k");
         if(ProductionChamber.PRODUCTS.containsKey(id))return true;
         return kind==LAB && (id.startsWith("kubejs:expedition_") || switch(id){
-            case "minecraft:copper_ingot","minecraft:coal","minecraft:charcoal","minecraft:redstone",
+            case "minecraft:copper_ingot","minecraft:redstone_block","minecraft:redstone",
                  "mekanism:basic_control_circuit","ae2:logic_processor","ae2:fluix_crystal" -> true;
             default -> false;
         });
@@ -94,7 +91,6 @@ public final class StationMenu extends AbstractContainerMenu {
     @Override public void removed(Player p){
         super.removed(p);
         if(operator!=null)clearContainer(p,tray);
-        start=-1;
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
         if(index<0 || index>=slots.size())return ItemStack.EMPTY;
@@ -105,7 +101,7 @@ public final class StationMenu extends AbstractContainerMenu {
         boolean moved;
         if(index<3)moved=moveItemStackTo(s,3,slots.size(),true);
         else if(kind==LAB && isCard(s))moved=moveItemStackTo(s,1,2,false);
-        else if(!busy() && accepts(s))moved=moveItemStackTo(s,0,1,false);
+        else if(accepts(s))moved=moveItemStackTo(s,0,1,false);
         else moved=index<30?moveItemStackTo(s,30,39,false):moveItemStackTo(s,3,30,false);
         if(!moved)return ItemStack.EMPTY;
         if(s.isEmpty())from.setByPlayer(ItemStack.EMPTY);
@@ -113,11 +109,8 @@ public final class StationMenu extends AbstractContainerMenu {
         from.onTake(p,s);
         return copy;
     }
-    boolean busy(){return operator==null?view.getInt("time")>0:start>=0;}
     private int machines(){return ProductionChamber.checkRoom(level,center,kind==FOUNDRY);}
     private void finish(String message){
-        start=-1;
-        pending=ItemStack.EMPTY;
         feedbackUntil=operator.tickCount+120;
         feedback=message.replace(" • /nw1","").replace(" /nw1","").replace("CHAMBER // POWER LOST","Enerji kesildi.");
         tray.setChanged();
@@ -129,29 +122,18 @@ public final class StationMenu extends AbstractContainerMenu {
         feedbackUntil=operator.tickCount+120;
         nextUpdate=0;
         try {
-            if(busy()){
-                if(id!=CANCEL)return false;
-                finish("Döküm iptal edildi. Malzeme korunuyor.");
-            }else if(machines()==0){
+            if(machines()==0){
                 finish("Kapıyı kapat. Bölmeyi ve makineleri kontrol et.");
             }else if(id==CHARGE && kind==LAB){
                 finish(ExpeditionKit.charge(operator));
             }else if(id==APPLY){
                 if(!tray.output().isEmpty())finish("Önce ürünü al.");
+                else if(kind==FOUNDRY)finish(ProductionChamber.run(operator,center,tray));
                 else if(tray.input().isEmpty())finish("Malzeme yuvasına bir eşya koy.");
                 else if(kind==ARCHIVE && Set.of("minecraft:paper","minecraft:amethyst_shard").contains(key(tray.input()))
                         && (target==null || target.isEmpty() || ArchiveRecords.select(NavigationDiscoverySavedData.get(level),ship,target)==null))
                     finish("Kayıtlar’dan taradığın yapıyı seç.");
-                else if(kind!=FOUNDRY)finish(ChapterOne.run(operator,center,tray));
-                else {
-                    String error=ProductionChamber.run(operator,center,tray,true);
-                    if(error!=null)finish(error);
-                    else {
-                        start=level.getGameTime();
-                        pending=tray.input().copy();
-                        feedback="Döküm sürüyor. Kapatırsan işlem iptal edilir.";
-                    }
-                }
+                else finish(ChapterOne.run(operator,center,tray));
             }else if(kind==ARCHIVE && id>=PREV && id<SELECT+3){
                 if(id==PREV || id==NEXT){
                     page=Math.max(0,page+(id==NEXT?1:-1));
@@ -205,33 +187,32 @@ public final class StationMenu extends AbstractContainerMenu {
         CompoundTag data=new CompoundTag();
         int count=machines();
         if(count>0){
-            if(kind==LAB && (done(operator,"grid") || done(operator,"horizon"))){
+            if(kind==LAB && ShipConstruction.surveyed(operator)){
                 award(operator,"console");
                 award(operator,"lab");
-            }else if(kind==ARCHIVE && done(operator,"grid"))award(operator,"archive_room");
-            else if(kind==FOUNDRY && done(operator,"metals"))award(operator,"kiln");
+            }else if(kind==ARCHIVE && done(operator,"grid") && done(operator,"power"))award(operator,"archive_room");
         }
         data.putInt("machines",count);
         data.putLong("energy",LongFEEnergySystem.getEnergy(level,ship));
         data.putLong("capacity",LongFEEnergySystem.getCapacity(level,ship));
         data.putLong("reserve",ShipRoomRegistry.feEmergencyReserve(ship));
-        if(!busy() && operator.tickCount>feedbackUntil)feedback="";
+        if(operator.tickCount>feedbackUntil)feedback="";
         data.putString("status",feedback);
         for(String node:NODES)data.putBoolean(node,done(operator,node));
         if(kind==ARCHIVE)archive(data);
         if(kind==LAB){
             data.putInt("press",CrewSkills.efficiency(operator,"press","yield"));
-            data.putInt("fuel",CrewSkills.has(operator,"muhendislik","fuel")?13200:12000);
+            data.putInt("convert",10*WarpEnergySystem.costForShip(ship));
             for(String gate:List.of("casting","mined","horizon"))data.putBoolean(gate,done(operator,gate));
         }
         if(kind==FOUNDRY){
             var set=ProductionChamber.surveyed(level,ship);
-            int tier=ProductionChamber.tier(count,set.size());
+            var foundry=count==0?null:ProductionChamber.controller(level,center);
+            if(foundry!=null && done(operator,"metals"))award(operator,"kiln");
+            data.putInt("volume",foundry==null?0:foundry.getMultiblockData().volume());
             data.putInt("studies",set.size());
-            data.putInt("tier",tier);
             data.putBoolean("accepted",set.contains(key(tray.input())));
-            data.putLong("unit",ProductionChamber.price(operator,tier,1));
-            data.putInt("time",busy()?(int)Math.max(1,DURATION-(level.getGameTime()-start)):0);
+            data.putLong("unit",ProductionChamber.price(operator));
         }
         if(!data.equals(view)){
             view=data;
@@ -242,11 +223,7 @@ public final class StationMenu extends AbstractContainerMenu {
         if(operator!=null && operator.containerMenu==this && operator.tickCount>=nextUpdate){
             if(!stillValid(operator)){super.broadcastChanges();return;}
             try {
-                if(busy()){
-                    if(machines()==0 || !ItemStack.matches(pending,tray.input()))finish("Oda veya malzeme değişti. Döküm iptal edildi.");
-                    else if(level.getGameTime()-start>=DURATION)finish(ProductionChamber.run(operator,center,tray,false));
-                }
-                nextUpdate=operator.tickCount+(busy()?1:10);
+                nextUpdate=operator.tickCount+10;
                 refresh();
             }catch(Exception e){
                 failure(e);

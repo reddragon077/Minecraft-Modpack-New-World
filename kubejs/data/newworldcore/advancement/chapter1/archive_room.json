@@ -4,7 +4,7 @@
       "text": "Mavi oda"
     },
     "description": {
-      "text": "ARS → Kurtarma → Seyir arşivi ekle. Mavi odada paneli veya merkez konsolu kullan. Gemi panelinde Tarama ve Keşifler sekmelerini incele."
+      "text": "Çalışan reaktörü doğrula. ARS → Kurtarma → Seyir arşivi için 9.000 FE, 25 WE, 8 demir, 6 bakır ve 4 kızıltaş ayır. Mavi paneli aç."
     },
     "icon": {
       "id": "kubejs:archive_console"

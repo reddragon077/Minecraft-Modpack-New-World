@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Geri al"
+    },
+    "description": {
+      "text": "Sökme mührü üret. Yedek eşyadaki taşı hasarsız geri almak için JEI’de malzeme sırasını incele."
+    },
+    "icon": {
+      "id": "apotheosis:sigil_of_withdrawal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "apotheosis:sigil_of_withdrawal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/gemcut"
+}

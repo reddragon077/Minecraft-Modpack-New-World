@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Okunabilir satırlar"
+    },
+    "description": {
+      "text": "Sıradan mürekkep hazırla. İlk parşömenin okulunu seçerken mananı ve bekleme süresini incele."
+    },
+    "icon": {
+      "id": "irons_spellbooks:common_ink"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "irons_spellbooks:common_ink"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/spell"
+}

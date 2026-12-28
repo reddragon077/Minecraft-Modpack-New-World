@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Ağacı kesmeden"
+    },
+    "description": {
+      "text": "Sıvı çıkarıcıyı bir kütüğe bakacak şekilde yerleştir. Lateks birikene kadar kütüğün ön yüzünü değiştirme."
+    },
+    "icon": {
+      "id": "industrialforegoing:fluid_extractor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialforegoing:fluid_extractor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/factory"
+}

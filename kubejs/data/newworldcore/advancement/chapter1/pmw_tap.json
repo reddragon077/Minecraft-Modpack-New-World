@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Bir damla bile kaybolmasın"
+    },
+    "description": {
+      "text": "Tahliyenin dış yüzüne musluğu tak. Musluğun hemen altında masa için boşluk bırak. Lavı tanka doldur."
+    },
+    "icon": {
+      "id": "productivemetalworks:foundry_tap"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:foundry_tap"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pmw_out"
+}

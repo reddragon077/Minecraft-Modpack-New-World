@@ -2,7 +2,7 @@
 	filename: "30_ars"
 	group: "1FECE563BFE9DA5E"
 	id: "1CB5E6C0ACDA5034"
-	order_index: 23
+	order_index: 25
 	icon: { id: "ars_nouveau:source_gem", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -13,5 +13,9 @@
 	quests: [
 		{ id: "1109FBFB0CDCB6F5", x: -1.75d, y: 0.0d, icon: { id: "ars_nouveau:source_gem", count: 1 }, tasks: [ { type: "advancement", id: "16EC04BF505ADC45", advancement: "newworldcore:chapter1/source_gem" } ], dependencies: [ "123A8098D99CAF1A" ], rewards: [ { type: "item", id: "15EB68743543C29F", item: { id: "minecraft:wheat_seeds", count: 4 } } ] }
 		{ id: "14C1EE97270F65BB", x: 0.0d, y: 0.0d, icon: { id: "ars_nouveau:imbuement_chamber", count: 1 }, tasks: [ { type: "advancement", id: "1C6D5B5B7DDA7F08", advancement: "newworldcore:chapter1/imbuement" } ], dependencies: [ "1109FBFB0CDCB6F5" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "155B71A7548A57AE", x: 1.75d, y: 0.0d, icon: { id: "ars_nouveau:source_jar", count: 1 }, tasks: [ { type: "advancement", id: "1784EF4F70B58656", advancement: "newworldcore:chapter1/jar_a" } ], dependencies: [ "14C1EE97270F65BB" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "14F932BF05D9FAD0", x: 3.5d, y: 0.0d, icon: { id: "ars_nouveau:agronomic_sourcelink", count: 1 }, tasks: [ { type: "advancement", id: "19F70EF21CD822CD", advancement: "newworldcore:chapter1/field_a" } ], dependencies: [ "155B71A7548A57AE" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "160C3C701F41B7AC", x: 5.25d, y: 0.0d, icon: { id: "ars_nouveau:arcane_pedestal", count: 1 }, tasks: [ { type: "advancement", id: "1700299C65180476", advancement: "newworldcore:chapter1/ped_a" } ], dependencies: [ "14F932BF05D9FAD0" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1AE899D9F63C57D3", x: 7.0d, y: 0.0d, icon: { id: "ars_nouveau:enchanting_apparatus", count: 1 }, tasks: [ { type: "advancement", id: "168EB8A9A1EA0245", advancement: "newworldcore:chapter1/altar_a" } ], dependencies: [ "160C3C701F41B7AC" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

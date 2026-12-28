@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Bağ tozu"
+    },
+    "description": {
+      "text": "Düşük kovalans tozunu hazırla. Bir sonraki saklama ve dönüşüm tarifleri için bir kısmını ayır."
+    },
+    "icon": {
+      "id": "projecte:low_covalence_dust"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "projecte:low_covalence_dust"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/philosopher"
+}

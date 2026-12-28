@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Tarla deneyi"
+    },
+    "description": {
+      "text": "Inferium tohumu yap. Yanındaki sıraya normal buğday ek ve iki ürünün gelişimini izle."
+    },
+    "icon": {
+      "id": "mysticalagriculture:inferium_seeds"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:inferium_seeds"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/inferium"
+}

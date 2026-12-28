@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci şebeke"
+    },
+    "description": {
+      "text": "Bir madde borusu üret. FE kablosu ve madde borusu için iki ayrı yüz bırak. Tanımlama odasıyla depoya ortak bir hat çek."
+    },
+    "icon": {
+      "id": "replication:matter_network_pipe"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:matter_network_pipe",
+            "count": {
+              "min": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/replica"
+}

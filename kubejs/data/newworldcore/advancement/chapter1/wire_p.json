@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk dal"
+    },
+    "description": {
+      "text": "Başlangıç kablosu yap. Kurulu reaktörden güç alan kabloya bir dal ekle. FE depolarının çalışmasını kesmeden bir makine besle."
+    },
+    "icon": {
+      "id": "powah:energy_cable_starter"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:energy_cable_starter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/paste"
+}

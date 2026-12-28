@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Enerji sınırı"
+    },
+    "description": {
+      "text": "Enerji kabul birimi üret. Bir yüzünü FE kaynağına, diğerini ME hattına ayır. Gemi turunda gördüğün hattı örnek al."
+    },
+    "icon": {
+      "id": "ae2:energy_acceptor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:energy_acceptor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/press"
+}

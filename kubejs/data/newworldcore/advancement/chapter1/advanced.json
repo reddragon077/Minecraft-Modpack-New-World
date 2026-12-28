@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci nesil devre"
+    },
+    "description": {
+      "text": "Temel devreyi alaşımlarla yükselt. Sonraki makine hattını ayrı bir enerji küpünden besle."
+    },
+    "icon": {
+      "id": "mekanism:advanced_control_circuit"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:advanced_control_circuit"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/enrich"
+}

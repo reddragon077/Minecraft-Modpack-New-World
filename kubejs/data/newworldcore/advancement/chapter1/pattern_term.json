@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kaydı mühürle"
+    },
+    "description": {
+      "text": "Örüntü kodlama terminali üret. Bir üretim tarifi yaz ve çıktı adedini denetle."
+    },
+    "icon": {
+      "id": "ae2:pattern_encoding_terminal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:pattern_encoding_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pattern_blank"
+}

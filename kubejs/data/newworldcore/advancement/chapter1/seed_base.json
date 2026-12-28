@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İlk tohum tabanı"
+    },
+    "description": {
+      "text": "Prosperity parçaları ve buğday tohumuyla tabanı hazırla. İlk hasadı yeniden ekim için ayır."
+    },
+    "icon": {
+      "id": "mysticalagriculture:prosperity_seed_base"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:prosperity_seed_base"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/inferium"
+}

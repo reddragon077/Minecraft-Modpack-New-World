@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Zayıf küre"
+    },
+    "description": {
+      "text": "İlk kan küresini üret. Kişisel ağın ile sunak deposunun farklı olduğunu kontrol et."
+    },
+    "icon": {
+      "id": "neovitae:blood_orb_weak"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:blood_orb_weak"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/vita_altar"
+}

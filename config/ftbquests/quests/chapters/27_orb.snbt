@@ -2,8 +2,8 @@
 	filename: "27_orb"
 	group: "1BFE9E55342B4BB7"
 	id: "17FB26A09DC82B2C"
-	order_index: 21
-	icon: { id: "powah:energizing_orb", count: 1 }
+	order_index: 22
+	icon: { id: "powah:reactor_starter", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
 	hide_quest_until_deps_visible: true
@@ -11,7 +11,12 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1E0A2B754CAE2031", x: -1.75d, y: 0.0d, icon: { id: "powah:energizing_orb", count: 1 }, tasks: [ { type: "advancement", id: "12EBBE854FDDCCE4", advancement: "newworldcore:chapter1/orb" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1C7B4A394BDDC2C3", item: { id: "minecraft:coal", count: 3 } } ] }
-		{ id: "1DB8C1C55324B4C9", x: 0.0d, y: 0.0d, icon: { id: "powah:energizing_rod_starter", count: 1 }, tasks: [ { type: "advancement", id: "146D943A71F4BC88", advancement: "newworldcore:chapter1/rod" } ], dependencies: [ "1E0A2B754CAE2031" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1B5E3243B905F392", x: -1.75d, y: 0.0d, icon: { id: "powah:reactor_starter", count: 1 }, tasks: [ { type: "advancement", id: "1F7053DD4C5759C0", advancement: "newworldcore:chapter1/power" } ], dependencies: [ "123A8098D99CAF1A" ], shape: "diamond", rewards: [ { type: "item", id: "1C56E2830A4C37C4", item: { id: "minecraft:bucket", count: 1 } } ] }
+		{ id: "1A77CD63DFC36F0E", x: 0.0d, y: 0.0d, icon: { id: "powah:dielectric_paste", count: 1 }, tasks: [ { type: "advancement", id: "1D0DA232F2C9FDBD", advancement: "newworldcore:chapter1/paste" } ], dependencies: [ "1B5E3243B905F392" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1A0BC46D0B0D9568", x: 1.75d, y: -0.875d, icon: { id: "powah:dielectric_casing", count: 1 }, tasks: [ { type: "advancement", id: "1E98A412A7FEBC41", advancement: "newworldcore:chapter1/casing_p" } ], dependencies: [ "1A77CD63DFC36F0E" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1B48C2D4A91D175A", x: 1.75d, y: 0.875d, icon: { id: "powah:energy_cable_starter", count: 1 }, tasks: [ { type: "advancement", id: "1F3AF9B0946404B6", advancement: "newworldcore:chapter1/wire_p" } ], dependencies: [ "1A77CD63DFC36F0E" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E0A2B754CAE2031", x: 3.5d, y: 0.0d, icon: { id: "powah:energizing_orb", count: 1 }, tasks: [ { type: "advancement", id: "12EBBE854FDDCCE4", advancement: "newworldcore:chapter1/orb" } ], dependencies: [ "123A8098D99CAF1A", "1A0BC46D0B0D9568" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1C7B4A394BDDC2C3", item: { id: "minecraft:coal", count: 3 } } ] }
+		{ id: "1DB8C1C55324B4C9", x: 5.25d, y: 0.0d, icon: { id: "powah:energizing_rod_starter", count: 1 }, tasks: [ { type: "advancement", id: "146D943A71F4BC88", advancement: "newworldcore:chapter1/rod" } ], dependencies: [ "1E0A2B754CAE2031" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "10A8496747BAFC71", x: 7.0d, y: 0.0d, icon: { id: "powah:steel_energized", count: 1 }, tasks: [ { type: "advancement", id: "1D4DA99A535306C6", advancement: "newworldcore:chapter1/hotsteel" } ], dependencies: [ "1DB8C1C55324B4C9", "1B48C2D4A91D175A" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

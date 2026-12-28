@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kalıbın izi"
+    },
+    "description": {
+      "text": "Silikon kalıbı ve silikonu Inscriber’a koy. Çıkan baskıyı ayır. İşlemciyi kapatırken kalıbı çıkarman gerekecek."
+    },
+    "icon": {
+      "id": "ae2:printed_silicon"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:printed_silicon"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/ae_silicon"
+}

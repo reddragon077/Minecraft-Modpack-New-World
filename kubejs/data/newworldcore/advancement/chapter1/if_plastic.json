@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Esnek gövde"
+    },
+    "description": {
+      "text": "Küçük parçaları kuru kauçuk hâline getir ve erit. İlk plastik levhayı ilerideki makine kasasına ayır."
+    },
+    "icon": {
+      "id": "industrialforegoing:plastic"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialforegoing:plastic"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/if_latex"
+}

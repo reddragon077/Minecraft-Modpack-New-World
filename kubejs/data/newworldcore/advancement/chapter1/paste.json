@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Yalıtım"
+    },
+    "description": {
+      "text": "Dielektrik macun hazırla. İlk reaktör gemide kurulu, bu parçaları onun dağıtım hattı için kullan."
+    },
+    "icon": {
+      "id": "powah:dielectric_paste"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:dielectric_paste",
+            "count": {
+              "min": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/power"
+}

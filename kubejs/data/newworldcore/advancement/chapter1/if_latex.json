@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İki ayrı sıvı"
+    },
+    "description": {
+      "text": "Lateks işleme birimini kur. Su ile lateksi ayrı hatlardan besle ve küçük kauçuk parçalarını biriktir."
+    },
+    "icon": {
+      "id": "industrialforegoing:latex_processing_unit"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialforegoing:latex_processing_unit"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/if_extract"
+}

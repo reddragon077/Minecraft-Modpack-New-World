@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Isıya dayanıklı harç"
+    },
+    "description": {
+      "text": "Kıyıdan kil ve kum topla. Beş kil topuyla dört kumu dama düzeninde birleştir. Seri üretim için birkaç parti hazırla."
+    },
+    "icon": {
+      "id": "productivemetalworks:fire_clay"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:fire_clay"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

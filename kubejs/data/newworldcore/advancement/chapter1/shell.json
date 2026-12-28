@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Bir makinenin iskeleti"
+    },
+    "description": {
+      "text": "Çelik, cam ve osmiyumla kasayı tamamla. Harcamadan önce stoktaki güç devrelerini say."
+    },
+    "icon": {
+      "id": "mekanism:steel_casing"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:steel_casing"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/steel"
+}

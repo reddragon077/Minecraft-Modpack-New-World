@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Tel makarası"
+    },
+    "description": {
+      "text": "Bakır tel makarası hazırlayıp iki direk arasında bir boşluk bırak. Kabloyu yürüme hizasının üzerinden geçir."
+    },
+    "icon": {
+      "id": "immersiveengineering:wirecoil_copper"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:wirecoil_copper"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cut_ie"
+}

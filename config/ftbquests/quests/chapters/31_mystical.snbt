@@ -2,7 +2,7 @@
 	filename: "31_mystical"
 	group: "1FECE563BFE9DA5E"
 	id: "198F7485AE6B842C"
-	order_index: 25
+	order_index: 27
 	icon: { id: "mysticalagriculture:inferium_essence", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -12,7 +12,11 @@
 	quest_links: [  ]
 	quests: [
 		{ id: "15340E0E71AD40EC", x: -1.75d, y: 0.0d, icon: { id: "mysticalagriculture:inferium_essence", count: 1 }, tasks: [ { type: "advancement", id: "1D644B6FFF3E6AF9", advancement: "newworldcore:chapter1/inferium" } ], dependencies: [ "1109FBFB0CDCB6F5" ], rewards: [ { type: "item", id: "1459F78C213503BA", item: { id: "minecraft:bone_meal", count: 4 } } ] }
-		{ id: "14E4D60E54C6B49F", x: 0.0d, y: -0.875d, icon: { id: "mysticalagriculture:prudentium_essence", count: 1 }, tasks: [ { type: "advancement", id: "163861C2F3ED1CB1", advancement: "newworldcore:chapter1/prudentium" } ], dependencies: [ "15340E0E71AD40EC" ] }
-		{ id: "1C4BABF876693B1A", x: 0.0d, y: 0.875d, icon: { id: "mysticalagriculture:infusion_altar", count: 1 }, tasks: [ { type: "advancement", id: "1605B1E13589F434", advancement: "newworldcore:chapter1/altar" } ], dependencies: [ "15340E0E71AD40EC" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "14E4D60E54C6B49F", x: 0.0d, y: -1.75d, icon: { id: "mysticalagriculture:prudentium_essence", count: 1 }, tasks: [ { type: "advancement", id: "163861C2F3ED1CB1", advancement: "newworldcore:chapter1/prudentium" } ], dependencies: [ "15340E0E71AD40EC" ] }
+		{ id: "1C4BABF876693B1A", x: 0.0d, y: 0.0d, icon: { id: "mysticalagriculture:infusion_altar", count: 1 }, tasks: [ { type: "advancement", id: "1605B1E13589F434", advancement: "newworldcore:chapter1/altar" } ], dependencies: [ "15340E0E71AD40EC" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E8E6938A4EFDF81", x: 0.0d, y: 1.75d, icon: { id: "mysticalagriculture:prosperity_seed_base", count: 1 }, tasks: [ { type: "advancement", id: "1B6EBA189156CCC9", advancement: "newworldcore:chapter1/seed_base" } ], dependencies: [ "15340E0E71AD40EC" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "160E3230BC1A1F77", x: 1.75d, y: -0.875d, icon: { id: "mysticalagriculture:inferium_seeds", count: 1 }, tasks: [ { type: "advancement", id: "1CDC935A93ADF730", advancement: "newworldcore:chapter1/farm" } ], dependencies: [ "15340E0E71AD40EC" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "12E3F8ED6E292482", x: 1.75d, y: 0.875d, icon: { id: "mysticalagriculture:infusion_pedestal", count: 1 }, tasks: [ { type: "advancement", id: "1AE46C55491F0811", advancement: "newworldcore:chapter1/dais" } ], dependencies: [ "1C4BABF876693B1A", "1E8E6938A4EFDF81" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1B399810D366F574", x: 3.5d, y: 0.0d, icon: { id: "mysticalagriculture:tertium_essence", count: 1 }, tasks: [ { type: "advancement", id: "1B7A2AB15A772A42", advancement: "newworldcore:chapter1/tier3" } ], dependencies: [ "160E3230BC1A1F77", "14E4D60E54C6B49F" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

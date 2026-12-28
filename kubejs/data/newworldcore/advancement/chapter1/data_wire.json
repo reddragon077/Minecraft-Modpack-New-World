@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Veri yolu"
+    },
+    "description": {
+      "text": "İki modem arasına ağ kablosu döşe. Bilgisayardaki peripherals komutuyla bağlı cihazları gör."
+    },
+    "icon": {
+      "id": "computercraft:cable"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "computercraft:cable",
+            "count": {
+              "min": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/modem"
+}

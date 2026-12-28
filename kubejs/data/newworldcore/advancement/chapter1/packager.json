@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Paketle"
+    },
+    "description": {
+      "text": "Paketleyici üret. Ağdan gelen aynı tarife ait parçaları tek iş emrinde birleştir."
+    },
+    "icon": {
+      "id": "packagedauto:packager"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packagedauto:packager"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/encoder"
+}

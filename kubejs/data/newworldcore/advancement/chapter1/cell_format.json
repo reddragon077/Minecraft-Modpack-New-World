@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Neyi tutacağını seç"
+    },
+    "description": {
+      "text": "Hücre tezgâhı kur. Bir boş hücreyi sadece sık gelen kazı ürünleriyle bölümle. Mevcut dolu hücreyi biçimlendirme."
+    },
+    "icon": {
+      "id": "ae2:cell_workbench"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:cell_workbench"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cell_four"
+}

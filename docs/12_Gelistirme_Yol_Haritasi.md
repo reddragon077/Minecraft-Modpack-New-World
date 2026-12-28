@@ -2,6 +2,12 @@
 
 Son kayıt 28 Aralık 2026
 
+## Oyuncu geri bildirimi • 28 Aralık
+
+- [x] [Atölye testi](../.codex/conversations/2026-12-28_desktop_industry.md) • JEI arama ve tarif ekranı açıldı. EMI kurulu, ikinci arama dizini kapalı. 10 GiB Java belleğinde son dört genç nesil temizliği sonrası 6.363–6.419 MiB ölçüldü.
+- [x] Gemi turu ve eski 367 FTB kimliği korundu. 32 sayfa ve 213 görev yüklendi. ARS maliyetleri, tek Powah Starter ve [PMW dökümü](08_Production_Chamber.md) ayrı test dünyasında doğrulandı.
+- [~] Oyuncu testinde hayatta kalma temposu, mevcut kayıt, portal, JEI eklentileri ve uzun oturum belleği kontrol edilecek. Oda çizimleri oyuncudan gelecek. Mekanism reaktör odası sonraki aşamada.
+
 ## Akşam testi öncesi bakım • 28 Aralık
 
 - [x] [Tarif ve portal testi](../.codex/conversations/2026-12-28_desktop_compat.md) iki ayrı dünyada tamamlandı. 45 hatalı kaydın 30’u yüklendi, 15’i eksik mod veya eşya için koşullu. 23 kitap kategorisi ve dört etiket düzeltildi. EMI’de Chipped ve Mekanism yakıtları doğrulandı.
@@ -33,7 +39,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.83.0-alpha-compat` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.84.0-alpha-industry` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -317,6 +323,6 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. Masaüstünde .82 ile gemiye gir. FE, Motor ve Warp matrislerinde modül listesini aç. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
+1. Oyuncunun yeni önceliklerine göre JEI, mod sayfaları, ücretli ARS, döküm ve mevcut reaktörü doğrula. Masaüstünde gemiye gir. FE, Motor ve Warp matrislerinde modül listesini aç. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

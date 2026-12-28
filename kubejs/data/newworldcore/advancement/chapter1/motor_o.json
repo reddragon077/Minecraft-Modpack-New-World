@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Dönüş mili"
+    },
+    "description": {
+      "text": "Oritech motoru üret. Bir makineye ayır, ikincisinin bileşenlerini JEI’ye sabitle."
+    },
+    "icon": {
+      "id": "oritech:motor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "oritech:motor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/core"
+}

@@ -4,7 +4,7 @@
       "text": "Metalurji"
     },
     "description": {
-      "text": "Güç devresiyle Metallurgic Infuser üret. Yan ayarlarda enerji girişini jeneratöre çevir. Kızıltaş haznesi ile malzeme girişini ayır."
+      "text": "Bir güç devresiyle Metallurgic Infuser üret. Enerji girişini Powah hattına çevir. Kızıltaş haznesi ile malzeme girişini ayır."
     },
     "icon": {
       "id": "mekanism:metallurgic_infuser"

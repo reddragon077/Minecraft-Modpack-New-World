@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Su buharı kesilene kadar"
+    },
+    "description": {
+      "text": "Harçları fırınla. Tuğlaları hemen blok yapma. Kontrolcü, tahliye ve tank için tekli tuğla gerekiyor."
+    },
+    "icon": {
+      "id": "productivemetalworks:fire_brick"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:fire_brick",
+            "count": {
+              "min": 8
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/clay_mix"
+}

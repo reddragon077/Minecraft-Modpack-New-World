@@ -61,6 +61,7 @@ public final class ChapterOne {
             var level=p.serverLevel();
             if (!done(p,"aboard") || p.tickCount%200==0) bindBridge(level,ship,false);
             award(p,"aboard");
+            StarterPower.poll(p,ship);
             if (!done(p,"mined") && done(p,"patterns") && !PlayerMining0700.sample(p).yields().isEmpty()) award(p,"mined");
         } catch (Exception ex) { report(ex); }
     }
@@ -90,9 +91,9 @@ public final class ChapterOne {
                     "field_pack Hayatta Kalma • Fırın, taş kazma, meşale ve fıçı hazırla.",
                     "horizon Overworld • Dış kapıdan açık havada önce 32, sonra 96 blok uzaklaş.",
                     "lab ARS → Kurtarma → Saha laboratuvarı. Paneli aç, kapı kapalıyken bağlantıya bak.",
-                    "grid Laboratuvar • Bakır külçesi → devre kartları. Kömür → FE.",
+                    "grid Laboratuvar • Bakır külçesi → devre kartları. Çalışan Powah → FE. Warp matrisi → WE.",
                     "metals Laboratuvar • Jeolojik tarama + aynı ham metal → döküm kalıpları.",
-                    "casting Dökümhane • Kontrolcü, 1–3 yüksek fırın ve aynı ham metal.",
+                    "casting Dökümhane • PMW çoklu blok, musluk ve kalıplı masa. Soğuyunca panelden al.",
                     "patterns Laboratuvar • Kızıltaş → tanımlama çipleri. Replication ağını kur.",
                     "network Laboratuvar • Mekanism Basic Control Circuit → ME kartları.",
                     "map Seyir arşivi • Kayıtlar’dan yapı seç. Kâğıt → L2.",
@@ -131,6 +132,7 @@ public final class ChapterOne {
         award(p,"aboard");
         String in=BuiltInRegistries.ITEM.getKey(tray.input().getItem()).toString();
         if (ARCHIVE.equals(controller)) {
+            if (!done(p,"power") && !done(p,"archive_room")) return "Önce Powah reaktörünü çalıştır.";
             if (done(p,"grid")) award(p,"archive_room");
             if (tray.input().isEmpty())
                 return done(p,"grid") ? "Arşiv hazır • Kağıt ile L2, ametistle L3, sıçrama çipiyle rota." : "Arşiv bağlı • Önce laboratuvarda güç devresi bas.";
@@ -138,24 +140,29 @@ public final class ChapterOne {
             if (in.equals("minecraft:compass") || in.equals("kubejs:field_compass")) return "Gezegenler sekmesinden rota koşullarını incele.";
             return archive(p,ship,in,tray.input());
         }
-        if (!done(p,"grid") && !done(p,"horizon"))
-            return "Önce Hayatta Kalma ve Overworld günlüklerini izle. Açık havada kapıdan önce 32, sonra 96 blok uzaklaş.";
+        if (!ShipConstruction.surveyed(p))
+            return "Saha ölçümü için ufuk, dürbün, gemi bağlantısı ve cam görevlerini bitir.";
         award(p,"console");
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE matrisini tara ve bütünleştir. Depo ve I/O gerekli.";
         String refit=ExpeditionKit.refit(p,tray);
         if(refit!=null)return refit;
-        int fuel=CrewSkills.has(p,"muhendislik","fuel")?13200:12000;
-        if (tray.input().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → "+fuel+" FE. Ayrıntılar /nw1";
-        if (in.equals("minecraft:coal") || in.equals("minecraft:charcoal")) {
-            if (LongFEEnergySystem.add(level,ship,fuel,true)!=fuel) return "FE deposunda "+fuel+" FE boş yer gerekli.";
-            if (LongFEEnergySystem.add(level,ship,fuel,false)!=fuel) return "Şarj başarısız.";
+        if (tray.input().isEmpty()) return "Bakır → devre. FE için Powah, WE için Warp matrisi.";
+        if (in.equals("minecraft:redstone_block")) {
+            int cost=10*WarpEnergySystem.costForShip(ship);
+            int stored=WarpEnergySystem.getEnergy(level);
+            int max=WarpEnergySystem.capacityForShip(ship);
+            if (max<stored+10) return "Warp matrisinde 10 WE boş yer gerekli.";
+            if (cost<=0 || !power(p,ship,cost,true) || !power(p,ship,cost,false)) return "Rezerv üstü "+cost+" FE gerekiyor.";
+            var bank=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
+            bank.addEnergy(ship,10,max);
             tray.input().shrink(1);
-            return "+"+fuel+" FE • "+LongFEEnergySystem.getEnergy(level,ship)+" FE";
+            return "Yedek dönüşüm • "+cost+" FE ve bir kızıltaş bloğu → 10 WE";
         }
         if (in.equals("minecraft:copper_ingot")) return print(p,tray,ship,"grid","grid_board",4,1000);
-        if (!done(p,"grid")) return "Bakır külçesiyle başla. Kömürle şarj et. /nw1";
+        if (!done(p,"grid")) return "Bakır külçesiyle başla. Powah reaktörünü besle. /nw1";
         if (ProductionChamber.PRODUCTS.containsKey(in)) {
+            if (!done(p,"power") && !done(p,"metals")) return "Önce alt kattaki Powah reaktörünü çalıştır.";
             var row=NavigationDiscoverySavedData.get(level).state(ship);
             for (var item:((Map<?,?>)PlayerOverview0670.field(row,"discoveries")).values()) {
                 if (item instanceof Discovery d && "GEOLOGY".equals(d.kind) && d.visited
@@ -207,7 +214,7 @@ public final class ChapterOne {
         }
         int cost=second?6000:2000;
         if(CrewSkills.has(p,"kesif",second?"decode":"survey"))cost=cost*80/100;
-        if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return "FE yetersiz. Laboratuvarda kömür kullan.";
+        if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return "FE yetersiz. Powah reaktörünü kontrol et.";
         if (!Navigation0610DiscoveryRuntime.upgradeAnalysis(db,ship,key,next,System.currentTimeMillis(),"FIELD")) {
             LongFEEnergySystem.add(p.serverLevel(),ship,cost,false);
             return "Hedef güncellenemedi.";
@@ -225,7 +232,7 @@ public final class ChapterOne {
         var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("kubejs:"+output));
         if (item.isEmpty() || entry(p,node)==null) return "Paket verisi eksik.";
         if (!tray.output().isEmpty()) return "Önce ürünü al.";
-        if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return cost+" FE gerekli. Laboratuvarda kömür kullan.";
+        if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return cost+" FE gerekli. Powah reaktörünü kontrol et.";
         tray.input().shrink(1);
         ItemStack result=new ItemStack(item.get(),amount);
         String text=amount+" × "+result.getHoverName().getString()+" • "+cost+" FE";

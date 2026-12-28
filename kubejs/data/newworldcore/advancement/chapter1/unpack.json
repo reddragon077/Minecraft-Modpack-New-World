@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İstasyon teslimi"
+    },
+    "description": {
+      "text": "Paket açıcıyı hedef makineye bağla. Dolu paketin üretime tek seferde gittiğini izle."
+    },
+    "icon": {
+      "id": "packagedauto:unpackager"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packagedauto:unpackager"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/packager"
+}

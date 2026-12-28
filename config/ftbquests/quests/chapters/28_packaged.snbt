@@ -2,8 +2,8 @@
 	filename: "28_packaged"
 	group: "1BFE9E55342B4BB7"
 	id: "17D7F9CA47FEA3AA"
-	order_index: 22
-	icon: { id: "packagedexcrafting:basic_crafter", count: 1 }
+	order_index: 23
+	icon: { id: "packagedauto:package_component", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
 	hide_quest_until_deps_visible: true
@@ -11,8 +11,12 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1D5EA6AE7700FE82", x: -1.75d, y: 0.0d, icon: { id: "packagedexcrafting:basic_crafter", count: 1 }, tasks: [ { type: "advancement", id: "18B51371455B2177", advancement: "newworldcore:chapter1/extended" } ], dependencies: [ "186B99531D38D7BD", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "174151EB7F6A851B", x: 0.0d, y: 0.0d, icon: { id: "packageddraconic:fusion_crafter", count: 1 }, tasks: [ { type: "advancement", id: "16693AE11BD891F6", advancement: "newworldcore:chapter1/fusion" } ], dependencies: [ "1D5EA6AE7700FE82", "184D373D993223EF" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1E06833EBF9622F9", x: 1.75d, y: 0.0d, icon: { id: "packagedavaritia:extreme_crafter", count: 1 }, tasks: [ { type: "advancement", id: "1096D6F3430F6ACD", advancement: "newworldcore:chapter1/extreme" } ], dependencies: [ "1D5EA6AE7700FE82", "1D0800634924A084" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1928F93BEF6DE50F", x: -1.75d, y: 0.0d, icon: { id: "packagedauto:package_component", count: 1 }, tasks: [ { type: "advancement", id: "1984BE59AD1F9A1D", advancement: "newworldcore:chapter1/pack_comp" } ], dependencies: [ "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E5960E28CA3BA98", x: 0.0d, y: 0.0d, icon: { id: "packagedauto:encoder", count: 1 }, tasks: [ { type: "advancement", id: "1C8FAA02CBCFD17E", advancement: "newworldcore:chapter1/encoder" } ], dependencies: [ "1928F93BEF6DE50F" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "18969FD8756CC0F5", x: 1.75d, y: 0.0d, icon: { id: "packagedauto:packager", count: 1 }, tasks: [ { type: "advancement", id: "14C1FE0CFF093D7C", advancement: "newworldcore:chapter1/packager" } ], dependencies: [ "1E5960E28CA3BA98" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "165B906B241D7226", x: 3.5d, y: 0.0d, icon: { id: "packagedauto:unpackager", count: 1 }, tasks: [ { type: "advancement", id: "1A55552B8CF36FB9", advancement: "newworldcore:chapter1/unpack" } ], dependencies: [ "18969FD8756CC0F5" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1D5EA6AE7700FE82", x: 5.25d, y: 0.0d, icon: { id: "packagedexcrafting:basic_crafter", count: 1 }, tasks: [ { type: "advancement", id: "18B51371455B2177", advancement: "newworldcore:chapter1/extended" } ], dependencies: [ "186B99531D38D7BD", "1B995FDFCA3115FB", "165B906B241D7226" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "174151EB7F6A851B", x: 7.0d, y: -0.875d, icon: { id: "packageddraconic:fusion_crafter", count: 1 }, tasks: [ { type: "advancement", id: "16693AE11BD891F6", advancement: "newworldcore:chapter1/fusion" } ], dependencies: [ "1D5EA6AE7700FE82", "184D373D993223EF" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E06833EBF9622F9", x: 7.0d, y: 0.875d, icon: { id: "packagedavaritia:extreme_crafter", count: 1 }, tasks: [ { type: "advancement", id: "1096D6F3430F6ACD", advancement: "newworldcore:chapter1/extreme" } ], dependencies: [ "1D5EA6AE7700FE82", "1D0800634924A084" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

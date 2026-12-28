@@ -4,7 +4,7 @@
       "text": "Araştırma II • Metal"
     },
     "description": {
-      "text": "Köprüde yapı radarının Jeoloji sekmesinde demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvarda Girdi’ye aynı ham metali koy. 3.000 FE ile üç kalıp bas."
+      "text": "Jeoloji sekmesinde demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvarda Girdi’ye aynı ham metali koy. ARS dökümhanesi için 12 demir, 8 bakır, 6 kızıltaş, 15.000 FE ve 40 WE ayır. 3.000 FE ile üç kalıp bas."
     },
     "icon": {
       "id": "kubejs:metal_die"

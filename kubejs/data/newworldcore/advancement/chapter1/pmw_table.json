@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kalıp tezgâhı"
+    },
+    "description": {
+      "text": "Musluğun tam altına döküm masası koy. Küvet blok döker, ilk işin için masa gerekiyor."
+    },
+    "icon": {
+      "id": "productivemetalworks:casting_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:casting_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pmw_tap"
+}

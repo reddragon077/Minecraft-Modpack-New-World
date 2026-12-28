@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.83.0-alpha-compat",
+  "version": "0.5.84.0-alpha-industry",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Use native JEI with EMI installed, ship construction costs, Powah starter and Productive Metalworks commissioning",
     "Adapt JEMI slot alignment and generator ingredients to the pinned JEI API and validate preview inputs",
     "Repair optional tags, rebase portal animation on clock rewind, handle stale Jade cameras and respect portal visibility",
     "Send the scanned room origin to the active matrix menu so the client can distinguish mixed tiers",

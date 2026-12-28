@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yakıtı ayır"
+    },
+    "description": {
+      "text": "Camı sekiz ateş tuğlasıyla çevrele. Siyah tank lav içindir. Erimiş cevher haznede kalacak."
+    },
+    "icon": {
+      "id": "productivemetalworks:black_foundry_tank"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:black_foundry_tank"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/refractory"
+}

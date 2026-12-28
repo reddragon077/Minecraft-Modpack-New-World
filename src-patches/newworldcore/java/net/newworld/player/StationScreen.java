@@ -26,7 +26,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     private static final int W=400,H=250;
     private static final String[] RESEARCH={"Güç","Metal","Örüntü","ME ağı","Otomasyon","Sentez"};
     private static final String[] MATERIAL={"Bakır külçesi","Analizli ham metal","Kızıltaş","Basic Control Circuit","Logic Processor","Fluix Crystal"};
-    private static final String[] GATES={"İki saha izini tamamla.","Yatağa git ve analiz et.","Metal araştırması gerekli.","Metal araştırması gerekli.","ME ve ilk döküm gerekli.","Örüntü, otomasyon ve ilk kazım."};
+    private static final String[] GATES={"Saha ölçümünü tamamla.","Powah ve yatak analizi.","Metal araştırması gerekli.","Metal araştırması gerekli.","ME ve ilk döküm gerekli.","Örüntü, otomasyon ve ilk kazım."};
     private static final int[] COST={1000,3000,3000,5000,8000,10000};
     private static final int[] YIELD={4,3,4,6,6,4};
     private static final String[] PLANETS={"Köz","Kırağı","Arşiv","Yarık","Yankı"};
@@ -150,9 +150,9 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             txt(g,"Girdi",231,46,43,SUB);
             if(new Hit(230,43,31,42,0).hit(mx,my) && menu.tray.input().isEmpty())
                 tip=switch(menu.kind){
-                    case LAB -> "Araştırma malzemesi, kömür veya Sefer aleti";
+                    case LAB -> "Araştırma malzemesi, kızıltaş bloğu veya Sefer aleti";
                     case ARCHIVE -> "Kâğıt, ametist parçası, sıçrama çipi veya 1k ME hücresi";
-                    default -> "Ziyaret edip analiz ettiğin yatağın ham metali";
+                    default -> "Bir ham metal gönder. Boş yuvayla külçeyi al.";
                 };
             if(menu.kind==LAB)txt(g,"Kart",285,46,36,SUB);
             if(menu.kind!=ARCHIVE){
@@ -165,7 +165,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
                 txt(g,"Kâğıt • Ametist • Çip",266,49,118,INK);
                 txt(g,"Final • 1k ME hücresi",266,65,119,SUB);
             }
-            boolean ready=online && !menu.tray.input().isEmpty() && menu.tray.output().isEmpty();
+            boolean ready=online && (menu.kind==FOUNDRY || !menu.tray.input().isEmpty()) && menu.tray.output().isEmpty();
             var id=StationMenu.key(menu.tray.input());
             boolean chip=id.startsWith("kubejs:infinity_");
             int index=menu.kind==LAB?recipe(id):-1;
@@ -179,9 +179,9 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             }
             boolean preview=index>=0 && detail!=index && menu.tray.output().isEmpty();
             String label=menu.kind==ARCHIVE?(chip?"Kaydet • "+PLANETS[Math.clamp(Character.digit(id.charAt(id.length()-1),10)-1,0,4)]:id.contains("storage_cell")?"Hücreyi doğrula":"Analiz et"):
-                    menu.kind==FOUNDRY?(menu.busy()?"İptal et":"Dökümü başlat"):
-                    id.startsWith("kubejs:expedition_")?"Yükselt":id.endsWith("coal")?"FE üret":preview?"Girdiyi gör":"Baskı yap";
-            btn(g,label,221,91,menu.kind==LAB?75:158,20,menu.busy()?CANCEL:preview?40:APPLY,ready||menu.busy(),true);
+                    menu.kind==FOUNDRY?(menu.tray.input().isEmpty()?"Külçeyi al":"PMW’ye gönder"):
+                    id.startsWith("kubejs:expedition_")?"Yükselt":id.equals("minecraft:redstone_block")?"WE yükle":preview?"Girdiyi gör":"Baskı yap";
+            btn(g,label,221,91,menu.kind==LAB?75:158,20,preview?40:APPLY,ready,true);
             if(menu.kind==LAB)btn(g,"Zırhı şarj et",302,91,78,20,CHARGE,online,false);
             long energy=v.getLong("energy");
             txt(g,"ENERJİ",220,134,49,SUB);
@@ -197,6 +197,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             }
             String text=v.getString("status");
             if(preview)text="Tarif önizlemesi • Girdi yuvasında "+RESEARCH[index]+" malzemesi var.";
+            if(text.isBlank() && menu.kind==FOUNDRY && online)text="Musluğu aç. Soğuyunca girdi boşken Külçeyi al’a bas.";
             if(text.isBlank())text=online?"Malzemeyi yuvaya koy. Kapatınca eşyalar çantana döner.":"Kapıyı kapat. Bölmeyi ve makineleri kontrol et.";
             txt(g,text,13,234,377,online?INK:GOLD);
         }finally{g.pose().popPose();}
@@ -228,9 +229,9 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             txt(g,"ALET YÜKSELTME",220,179,165,tint);
             txt(g,switch(i){case 1->"Güç devresi";case 2->"ME bağlantı kartı";case 3->"Sentez kartı";default->"Son kademe";},220,195,165,INK);
             txt(g,i==4?"Yükseltme tamamlandı":"Bir kart • Mevcut ad korunur",220,210,165,SUB);
-        }else if(item.endsWith("coal")){
-            txt(g,"ISI GERİ KAZANIMI",220,179,163,tint);
-            txt(g,"1 kömür  →  "+amount(v.getInt("fuel"))+" FE",220,196,164,INK);
+        }else if(item.equals("minecraft:redstone_block")){
+            txt(g,"1 kızıltaş bloğu • Warp",220,179,163,tint);
+            txt(g,amount(v.getInt("convert"))+" FE  →  10 WE",220,196,164,INK);
         }else{
             int i=detail;
             txt(g,MATERIAL[i]+"  ›  "+RESEARCH[i],220,178,164,tint);
@@ -276,20 +277,16 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
         }
     }
     private void foundry(GuiGraphics g,CompoundTag v){
-        int tier=v.getInt("tier"),n=v.getInt("machines"),count=v.getInt("studies");
-        txt(g,"DÖKÜM HATTI",20,46,90,tint);
-        txt(g,"Kademe "+tier+" / 3",118,46,83,INK);
-        for(int i=0;i<3;i++){
-            int a=20+i*59;
-            round(g,a,63,54,29,i<tier?0xff584426:BG);
-            txt(g,(i+1)+" fırın",a+6,68,47,i<n?GOLD:SUB);
-            txt(g,(i==0?1:i*3)+" metal",a+6,80,47,count>=(i==0?1:i*3)?MINT:SUB);
-        }
-        txt(g,n+" bağlı fırın   /   "+count+" metal analizi",20,100,176,INK);
-        int batch=tier==0?0:Math.min(menu.tray.input().getCount(),1<<(tier-1));
-        txt(g,batch==0?count==0?"Önce bir yatağı analiz et":"Ham metal yerleştir":!v.getBoolean("accepted")?"Önce yatağı analiz et":batch+" ham   →   "+batch*2+" külçe",220,178,164,tint);
-        txt(g,amount(v.getLong("unit")*Math.max(1,batch))+" FE   /   3 saniye",220,194,163,INK);
-        bar(g,220,212,158,menu.busy()?1-(double)v.getInt("time")/DURATION:menu.tray.output().isEmpty()?0:1,tint);
+        int volume=v.getInt("volume");
+        txt(g,"PRODUCTIVE METALWORKS",20,46,177,tint);
+        txt(g,volume>0?"Hazne hacmi  •  "+volume:"Çoklu blok bekleniyor",20,63,177,volume>0?MINT:GOLD);
+        txt(g,"Kontrolcü en fazla 10 blokta",20,77,177,INK);
+        txt(g,"Lav tankı ve ısıtma bobini",20,90,177,SUB);
+        txt(g,"Tahliye › musluk › masa",20,103,177,SUB);
+        txt(g,"Analizli metal  •  "+v.getInt("studies"),220,178,164,tint);
+        txt(g,menu.tray.input().isEmpty()?"Masadan soğuk külçe al":v.getBoolean("accepted")?
+                "1 ham  /  "+amount(v.getLong("unit"))+" FE":"Önce yatağı analiz et",220,194,163,INK);
+        txt(g,"Külçe kalıbı masada kalır",220,209,164,SUB);
     }
     @Override public boolean mouseClicked(double x,double y,int b){
         int sx=x(x),sy=y(y),a=sx-leftPos,c=sy-topPos;

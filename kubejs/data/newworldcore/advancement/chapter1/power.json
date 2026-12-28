@@ -1,29 +1,22 @@
 {
   "display": {
     "title": {
-      "text": "Isı kaynağı"
+      "text": "Sessiz makine güvertesi"
     },
     "description": {
-      "text": "Osmiyum erit. Heat Generator yap. Yakıtla veya yanlarına lav koyarak çalıştır. FE çıkışını önce Infuser'a doğrudan bağla."
+      "text": "Alt katta 7 / 110 / −27 konumundaki hazır Powah Starter reaktörüne uraninit koy. Kömür, kızıltaş ve su verimi destekler. Üretimi aç ve yanında bekle. Görev aktif üretimi okur. Sonraki yük için ham uraniniti erit."
     },
     "icon": {
-      "id": "mekanismgenerators:heat_generator"
+      "id": "powah:reactor_starter"
     },
-    "frame": "task",
+    "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": false,
+    "show_toast": true,
     "hidden": false
   },
   "criteria": {
     "verified": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "mekanismgenerators:heat_generator"
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "parent": "newworldcore:chapter1/grid"

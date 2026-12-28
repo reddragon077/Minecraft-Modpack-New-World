@@ -2,7 +2,7 @@
 	filename: "27_aux"
 	group: "1BFE9E55342B4BB7"
 	id: "1A56148C54389D5E"
-	order_index: 18
+	order_index: 19
 	icon: { id: "immersiveengineering:workbench", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -13,5 +13,8 @@
 	quests: [
 		{ id: "10D16919C7074B97", x: -1.75d, y: 0.0d, icon: { id: "immersiveengineering:workbench", count: 1 }, tasks: [ { type: "advancement", id: "1C2142D4B8BF86BA", advancement: "newworldcore:chapter1/workshop" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "14EBBEB23EEAD607", item: { id: "minecraft:iron_ingot", count: 2 } } ] }
 		{ id: "1EA3F8146E4BC201", x: 0.0d, y: 0.0d, icon: { id: "immersiveengineering:hammer", count: 1 }, tasks: [ { type: "advancement", id: "11AEC551FE1DD3D9", advancement: "newworldcore:chapter1/hammer" } ], dependencies: [ "10D16919C7074B97" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1C033EAB71F4F8D7", x: 1.75d, y: 0.0d, icon: { id: "immersiveengineering:wirecutter", count: 1 }, tasks: [ { type: "advancement", id: "1FD7F834CE1443A3", advancement: "newworldcore:chapter1/cut_ie" } ], dependencies: [ "1EA3F8146E4BC201" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "18F59774556E1135", x: 3.5d, y: 0.0d, icon: { id: "immersiveengineering:wirecoil_copper", count: 1 }, tasks: [ { type: "advancement", id: "1EDC7DC540F815F4", advancement: "newworldcore:chapter1/coil_ie" } ], dependencies: [ "1C033EAB71F4F8D7" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "10ECB721E941EAF9", x: 5.25d, y: 0.0d, icon: { id: "immersiveengineering:connector_lv", count: 1 }, tasks: [ { type: "advancement", id: "166359F2E4DDD927", advancement: "newworldcore:chapter1/conn_ie" } ], dependencies: [ "18F59774556E1135" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

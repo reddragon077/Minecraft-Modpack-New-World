@@ -2,8 +2,8 @@
 	filename: "23_ae_cells"
 	group: "1BFE9E55342B4BB7"
 	id: "1FB7295359901A93"
-	order_index: 14
-	icon: { id: "appmek:chemical_storage_cell_1k", count: 1 }
+	order_index: 15
+	icon: { id: "ae2:quartz_glass", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
 	hide_quest_until_deps_visible: true
@@ -11,11 +11,14 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1E0962571A0889A0", x: -1.75d, y: -0.875d, icon: { id: "appmek:chemical_storage_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "125CC2365512E9DD", advancement: "newworldcore:chapter1/chemical" } ], dependencies: [ "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "19D8EAE95E2531AB", item: { id: "minecraft:glass", count: 4 } } ] }
-		{ id: "1BAF306E7032A06E", x: 0.0d, y: -0.875d, icon: { id: "apprep:matter_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "10B8886F78B13166", advancement: "newworldcore:chapter1/matter" } ], dependencies: [ "1B995FDFCA3115FB", "1C7D5D776C1CF898" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1BAD467DF639E652", item: { id: "minecraft:redstone", count: 3 } } ] }
-		{ id: "1AC491A386CEA536", x: -1.75d, y: 0.875d, icon: { id: "appliedpneumatics:air_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "1373F4A1EFB33F15", advancement: "newworldcore:chapter1/compressed" } ], dependencies: [ "1B995FDFCA3115FB", "12FB32AE425C6939" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "143A09401E422C03", item: { id: "minecraft:iron_ingot", count: 2 } } ] }
-		{ id: "10C93E984715CA55", x: 0.0d, y: 0.875d, icon: { id: "arseng:source_storage_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "1BFDC9D1D10680D5", advancement: "newworldcore:chapter1/source_cell" } ], dependencies: [ "1109FBFB0CDCB6F5", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1FC7C580F20B433E", x: 1.75d, y: -0.875d, icon: { id: "appliedbotanicalmachinery:mana_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "18B395B93E650086", advancement: "newworldcore:chapter1/bot_cell" } ], dependencies: [ "1D771484FE0EBC91", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1FD06336B7A70F4D", x: 1.75d, y: 0.875d, icon: { id: "bmaddon:life_essence_storage_cell_1m", count: 1 }, tasks: [ { type: "advancement", id: "1B09FFC819C8F303", advancement: "newworldcore:chapter1/bio_cell" } ], dependencies: [ "10B6E41500B2024F", "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1EBFA5D2E31B35E0", x: -1.75d, y: 0.0d, icon: { id: "ae2:quartz_glass", count: 1 }, tasks: [ { type: "advancement", id: "17E9E64029DA7AA9", advancement: "newworldcore:chapter1/cell_glass" } ], dependencies: [ "14AEDC8680407586" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E0962571A0889A0", x: 0.0d, y: -1.75d, icon: { id: "appmek:chemical_storage_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "125CC2365512E9DD", advancement: "newworldcore:chapter1/chemical" } ], dependencies: [ "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "19D8EAE95E2531AB", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "1BAF306E7032A06E", x: 1.75d, y: -1.75d, icon: { id: "apprep:matter_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "10B8886F78B13166", advancement: "newworldcore:chapter1/matter" } ], dependencies: [ "1B995FDFCA3115FB", "1C7D5D776C1CF898" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1BAD467DF639E652", item: { id: "minecraft:redstone", count: 3 } } ] }
+		{ id: "1AC491A386CEA536", x: 0.0d, y: 0.0d, icon: { id: "appliedpneumatics:air_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "1373F4A1EFB33F15", advancement: "newworldcore:chapter1/compressed" } ], dependencies: [ "1B995FDFCA3115FB", "12FB32AE425C6939" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "143A09401E422C03", item: { id: "minecraft:iron_ingot", count: 2 } } ] }
+		{ id: "10C93E984715CA55", x: 1.75d, y: 0.0d, icon: { id: "arseng:source_storage_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "1BFDC9D1D10680D5", advancement: "newworldcore:chapter1/source_cell" } ], dependencies: [ "1109FBFB0CDCB6F5", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1FC7C580F20B433E", x: 3.5d, y: -0.875d, icon: { id: "appliedbotanicalmachinery:mana_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "18B395B93E650086", advancement: "newworldcore:chapter1/bot_cell" } ], dependencies: [ "1D771484FE0EBC91", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1FD06336B7A70F4D", x: 3.5d, y: 0.875d, icon: { id: "bmaddon:life_essence_storage_cell_1m", count: 1 }, tasks: [ { type: "advancement", id: "1B09FFC819C8F303", advancement: "newworldcore:chapter1/bio_cell" } ], dependencies: [ "10B6E41500B2024F", "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1CC73B1982CB0D1E", x: 0.0d, y: 1.75d, icon: { id: "ae2:item_storage_cell_4k", count: 1 }, tasks: [ { type: "advancement", id: "147F3B73D030F8BF", advancement: "newworldcore:chapter1/cell_four" } ], dependencies: [ "1B995FDFCA3115FB", "1EBFA5D2E31B35E0" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1348EB1F445BDC0F", x: 1.75d, y: 1.75d, icon: { id: "ae2:cell_workbench", count: 1 }, tasks: [ { type: "advancement", id: "1D394707DE362DCC", advancement: "newworldcore:chapter1/cell_format" } ], dependencies: [ "1CC73B1982CB0D1E" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

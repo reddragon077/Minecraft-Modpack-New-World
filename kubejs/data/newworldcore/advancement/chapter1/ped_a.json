@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Çemberin ilk taşı"
+    },
+    "description": {
+      "text": "Büyülü kaideyi yap. Merkezin çevresinde sekiz bileşene yer bırak."
+    },
+    "icon": {
+      "id": "ars_nouveau:arcane_pedestal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:arcane_pedestal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/field_a"
+}

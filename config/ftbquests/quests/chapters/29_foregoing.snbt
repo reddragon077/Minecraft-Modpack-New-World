@@ -1,0 +1,18 @@
+{
+	filename: "29_foregoing"
+	group: "1BFE9E55342B4BB7"
+	id: "1E3148DF218C1214"
+	order_index: 24
+	icon: { id: "industrialforegoing:fluid_extractor", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "15CD103A188462AB", x: -1.75d, y: 0.0d, icon: { id: "industrialforegoing:fluid_extractor", count: 1 }, tasks: [ { type: "advancement", id: "12A5B92C00EAB7C4", advancement: "newworldcore:chapter1/if_extract" } ], dependencies: [ "1077C9DAC1B816E1" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "18AB5C66CB3C186C", x: 0.0d, y: 0.0d, icon: { id: "industrialforegoing:latex_processing_unit", count: 1 }, tasks: [ { type: "advancement", id: "19D0B9B6F5FB3249", advancement: "newworldcore:chapter1/if_latex" } ], dependencies: [ "15CD103A188462AB" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "17322A9CD268A515", x: 1.75d, y: 0.0d, icon: { id: "industrialforegoing:plastic", count: 1 }, tasks: [ { type: "advancement", id: "1A535043DD07C0FE", advancement: "newworldcore:chapter1/if_plastic" } ], dependencies: [ "18AB5C66CB3C186C" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

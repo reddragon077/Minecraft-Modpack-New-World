@@ -1,12 +1,12 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.83.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.84.0 için.
 
 ## Uyandığında
 
 1. **FTB Quests → Gemi Tanıtımı** ile başla. [On adımlı turu](21_Tanik_Sefer.md) bitirince dış kapı açılır. İlk kısa gezide kütük ve taş al, dönünce çalışma masası ve fırın hazırla.
 2. FTB Quests → **Hayatta Kalma** içinde kazma, meşale ve fıçı kayıtlarını tamamla. **Overworld** sayfasında dış kapıdan 32 ve 96 blok uzaktaki açık hava kayıtlarını al. Bu adımlar laboratuvarı açar. Daha önce güç araştırmasını tamamlayanlar köprüde yeni kayıtları otomatik alır.
-3. 30 sayfada 88 ana, 39 isteğe bağlı görev var. Gezegenler, Teknoloji ve Büyü dalları ilerledikçe görünür. `/nw1` araştırma özetidir.
+3. 32 sayfada 109 ana, 104 isteğe bağlı görev var. Gezegenler, Teknoloji ve Büyü dalları ilerledikçe görünür. `/nw1` araştırma özetidir.
 4. Yeni tarif bildirimleri gizlidir. Tarif görüntüleyicide `@newworldcore`, `@kubejs`, `@newworldnetwork` ve `@dwm` ara. Laboratuvar kartlarının açıklamalarını oku.
 
 ## İlk gece ve yedek kapsül
@@ -18,32 +18,50 @@ Fırın kur. Demir, bakır, altın, kızıltaş, kömür ve cam topla. Ham demir
 - **İlk gemi zaten senin.** Kapsül ve boş anahtar yalnızca yedek planıdır. Aktif geminin yanına ikinci kapsül yerleştirme. İlk sistemler köprüde, FE ve Warp alt kattadır.
 - **Yalnız gemisiz eski kayıtlar için** kapsülü açık alanda düz zemine koy, girişini boş bırak. Anahtarla eşleştir, kilidi ve kapıyı aç. İçeri girince birkaç saniye bekle. Bağlantı satırında **ON BOARD** görmelisin. İlk sistemler köprüde, FE ve motor odaları alt kattadır.
 
+## ARS araştırması ve maliyetler
+
+Saha ölçümü için **Ufuk, dürbün, Ship Computer Link ve cam** kayıtlarını bitir. İlk laboratuvarın araştırması gemi dışında tamamlanır. Kurulu laboratuvar veya güç devresi kaydın varsa bu erişim korunur. Yeni istasyonlar için ARS’de oda seçtikten sonra **onay düğmesinin üzerine gel**. Araştırmayı ve fiyatı görürsün.
+
+| Yapı | Gereken kayıt | FE | WE | Demir külçesi | Bakır külçesi | Kızıltaş |
+|---|---|---:|---:|---:|---:|---:|
+| Koridor veya merdiven | Saha ölçümü | 1.250 | 5 | 2 | 1 | 1 |
+| Saha laboratuvarı | Saha ölçümü | 5.000 | 15 | 6 | 4 | 2 |
+| Seyir arşivi | Güç ve reaktör | 9.000 | 25 | 8 | 6 | 4 |
+| Dökümhane | Metal ve reaktör | 15.000 | 40 | 12 | 8 | 6 |
+| Standart oda, kademe başına | Güç, 4 ve üstü için ayrıca metal ve reaktör | 4.000 | 10 | 4 | 2 | 1 |
+
+Standart odalarda dar, küçük, orta, büyük, çok büyük ve dev boyutlar sırasıyla 1–6 kat maliyetlidir. Gemi sahibi olarak malzemeleri ana envanterinde tut. FE acil rezervi korunur. Kurulum başarısız olursa ödeme geri döner. Kurulu odalar ücretlendirilmez. Yaratıcı modda kendi geminde tasarım ücretsizdir.
+
 ## Geminin üç yeni odası
 
 Girişin yanındaki ARS panelinde **Rooms → New World → 01 • Kurtarma** yolunu kullan. Önce laboratuvarı seç. Yeni odada sağ duvar boyunca tek tezgâh ve panel var. Soldaki camlı bölmeye düğmeyle gir, kapı kapanınca merkez konsolu kullan. Ortadaki açık yol, sonraki odayı ekleyen arka panele çıkar. Daha önce kurduğun odalar kendi düzenini korur. Panel ve konsol aynı işlem ekranını açar. Malzemeyi Shift + tık ile aktarabilirsin. Döküm sürerken ekranı kapatırsan işlem iptal olur.
 
 | Oda | Duvar paneli ve merkez konsol | İlk işlem |
 |---|---|---|
-| Turkuaz • Saha laboratuvarı | Altı araştırmanın koşullarını incele, aletlerini yükselt veya zırhı şarj et. | Girdi’ye bakır külçesi koy. Baskı yap ile devre bas. Kömür koyarsan FE üret açılır. |
+| Turkuaz • Saha laboratuvarı | Altı araştırmanın koşullarını incele, aletlerini yükselt veya zırhı şarj et. | Girdi’ye bakır külçesi koy. Baskı yap ile devre bas. Kızıltaş bloğuyla yedek WE yükle. |
 | Mavi • Seyir arşivi | Saha kayıtlarını incele. Gezegenler sekmesinde WE ve numune koşullarını gör. | Kayıtlar’dan yapıyı seç. Kâğıtla L2, ametistle L3 analizi yap. |
-| Turuncu • Dökümhane | Bağlı yüksek fırınları, analiz sayısını ve maliyeti kontrol et. | Ham metali koy. Dökümü başlat ve çubuk dolunca külçeleri al. |
+| Turuncu • Dökümhane | PMW haznesinin hacmini ve saha analizini kontrol et. | Ham metali gönder. Musluğu aç. Boş girdiyle soğuyan külçeyi al. |
 
 **Alet yükseltme** için laboratuvarda **Girdi** yuvasına bir Sefer aleti yerleştir. **Kart** yuvasına yükseltme kartını koy, **Yükselt** düğmesine bas ve aleti Ürün yuvasından al. Her alet bağımsız gelişir. İlgili araştırmayı bitirince bir güç devresiyle taş → demir, ME bağlantı kartıyla demir → elmas, sentez kartıyla elmas → netherit geçişi yapabilirsin. Her geçiş bir kart tüketir. Kendi aletlerini de kullanabilirsin.
 
-**.78'de kurulan boş odalar** için kapıyı kapatıp girişte birkaç saniye bekle. Uygun boş bölmelere merkez, panel, tezgâh ve dökümhaneye ilk yüksek fırın eklenir. Mevcut blokların üzerine yazılmaz. Eski dekor korunur. Tam yeni iç tasarım için başka bir ARS yuvasına yeni oda kur. Dolu bir odayı sökmeden önce içindekileri güvene al.
+**.78'de kurulan boş odalar** için kapıyı kapatıp girişte birkaç saniye bekle. Uygun boş bölmelere merkez, panel ve tezgâh eklenir. Mevcut blokların üzerine yazılmaz. Eski dekor korunur. Tam yeni iç tasarım için başka bir ARS yuvasına yeni oda kur. Dolu bir odayı sökmeden önce içindekileri güvene al.
 
-**Kendi tasarımın da çalışır.** Kendi geminde dıştan 5 × 4 × 5, içten 3 × 2 × 3 kapalı bölüm kur. Taban, duvar ve tavan tam blok olsun. Duvarın ortasında tek demir kapı kullan. Düğmeleri iki yöne koy. Konsol alt iç katın merkezindedir. İçeriyi boş tut. Taş düğmelere ve sadece dökümhanede alt katta 1–3 yüksek fırına izin var. Konsola eğilmeden sağ tıkla. Malzemeyi açılan ekrana yerleştir.
+**Kendi tasarımın da çalışır.** Kendi geminde dıştan 5 × 4 × 5, içten 3 × 2 × 3 kapalı bölüm kur. Taban, duvar ve tavan tam blok olsun. Duvarın ortasında tek demir kapı kullan. Düğmeleri iki yöne koy. Konsol alt iç katın merkezindedir. İçeriyi boş tut. Taş düğmeler kullanılabilir. Eski dökümhanedeki yüksek fırınlar kalabilir. PMW yapısını kapalı bölümün dışında tut. Konsola eğilmeden sağ tıkla. Malzemeyi açılan ekrana yerleştir.
 
 ## Araştırma ağacı ve enerji
 
-Gemi FE'si ile uçuşta kullanılan WE ayrı. Laboratuvara kömür veya odun kömürü verirsen **12.000 FE** yüklenir. Depoda bu kadar yer yoksa yakıt sende kalır. FE I/O uyarısı alırsan alt kattaki FE odasında depo ve I/O'yu kontrol et, **Tara → Bütünleştir** yap. Acil enerji payının üstünde yeterli FE olmalı.
+**Gemiye güç ver.** Alt güvertedeki mevcut Powah Starter reaktörü X 7, Y 110, Z −27 konumunda. İlk yakıt paketi gemi sahibine bir defa 8 uraninit, 4 kömür ve 4 kızıltaş verir. Uraninit yakıtını yerleştir, kömür ve kızıltaş ekle, su koy. Güç devresinden sonra üretim açıkken güvertede birkaç saniye bekle. Enerji kablosunu koru. Reaktör tamponundaki fazla FE, giriş modülü bağlıysa yardımcı hat üzerinden gemiye aktarılır. Reaktör bağlantısı becerisi yardımcı hat sınırını %10 yükseltir.
+
+**WE’yi yenile.** Sıçrama ve ARS aynı depoyu kullanır. İlk 500 WE inşaattan sonra Köz’e yetmez. Warp matrisine güç ver. Gerektiğinde laboratuvarın girdisine bir kızıltaş bloğu koy. Paneldeki FE bedeli matrisin güncel dönüşüm fiyatının 10 katıdır. Depoda yer varsa **WE yükle** ile 10 WE alırsın. İlk ayarda 100.000 FE gerekir.
+
+FE I/O uyarısı alırsan alt kattaki FE odasında depo ve I/O'yu kontrol et, **Tara → Bütünleştir** yap. Acil enerji payının üstünde yeterli FE olmalı.
 
 Her satır tek bir girdinin laboratuvardaki karşılığını gösterir. Araştırma kutularıyla tarifleri incele. Basılacak ürünü Girdi belirler. Başka bir tarif açıkken Girdiyi gör düğmesiyle kendi malzemene dön. İhtiyacın oldukça aynı deneyi yeniden yap.
 
 | Araştırma | Ön koşul ve Girdi yuvası | Çıktı | FE | Başlıca kullanım |
 |---|---|---|---:|---|
 | I • Güç | Hazır oda + bakır külçesi | 4 güç devresi | 1.000 | Infuser, erken Oritech, bilgisayar, gemi ağı |
-| II • Metal | Güç + yerinde doğruladığın yatağın ham metali | 3 döküm kalıbı | 3.000 | Dökümhane, Raw Replica alternatifi |
+| II • Metal | Güç ve çalışan Powah + yerinde doğruladığın yatağın ham metali | 3 döküm kalıbı | 3.000 | Dökümhane, Raw Replica alternatifi |
 | III • ME | Metal + Basic Control Circuit | 6 ME bağlantı kartı | 5.000 | Inscriber, ME Drive, Terminal, alternatif kalıplar |
 | IV • Örüntü | Metal + kızıltaş | 4 tanımlama kartı | 3.000 | Identification Chamber, Mining Module, Replication Terminal |
 | V • Otomasyon | ME ve ilk döküm + Logic Processor | 6 otomasyon kartı | 8.000 | Pity Machine Frame, Stellar Fabricator, otomatik üretim, Replicator Motor |
@@ -56,11 +74,11 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 1. Köprüde **Structure Radar** ile aday ara. `UNKNOWN STRUCTURE` uzaktan alınan bir sinyal olabilir. Dışarıda yapıya 48 blok yaklaş, **STRUCTURE SURVEY** yap. **DISCOVERIES** içinde yerinde doğrulanan `FIELD` yapısına **TARGET** ver. Hedef seçmek uçuş başlatmaz.
 2. Seyir arşivinde **Kayıtlar** sekmesinde aynı yapıyı seç. Girdi’ye kâğıt yerleştir, **Analiz et** düğmesine bas. L1 → L2 geçişi 2.000 FE tutar. Aynı hedefte ametist parçası L2 → L3 için 6.000 FE harcar. Aynı seviyeyi tekrar istemek ücretsizdir.
 3. **Geology** taramasında başlangıç için demir veya bakır seç. Dışarıda yataktan en fazla 48 blok yatay ve 128 blok dikey uzaklıkta **Geological Survey** başlat. Normal hızda dört saniye bekle. Kaydın ziyaret edilmiş ve analizli olduğunu kontrol et.
-4. Laboratuvara aynı tür ham metali getir, kalıp bas. Dökümhanenin turuncu paneline bak. İçerideki kontrolcüde bir ham metal 4.000 FE ile iki külçeye dönüşür. [11 metal ve yükseltmeler](08_Production_Chamber.md).
+4. Laboratuvara aynı tür ham metali getir ve metal araştırmasını tamamla. [Dökümhanede](08_Production_Chamber.md) PMW haznesini kur. Panelden gönderilen bir ham metal için temel aktarım bedeli 500 FE. Erime ve döküm için yakıt ve külçe kalıbı da gerekiyor.
 
 ## Güçten ME ağına
 
-- Osmiyum erit. Heat Generator'ı önce doğrudan Metallurgic Infuser'a bağla. Kızıltaşla osmiyumdan Basic Control Circuit, demirden Infused Alloy yap. İnfüzyon türünü değiştirirken hazneyi kontrol et. Kömürle demiri iki kez işle ve çelik tozunu erit.
+- Osmiyum erit. Powah hattından Metallurgic Infuser'a güç ver. Kızıltaşla osmiyumdan Basic Control Circuit, demirden Infused Alloy yap. İnfüzyon türünü değiştirirken hazneyi kontrol et. Kömürle demiri iki kez işle ve çelik tozunu erit.
 - Basic Universal Cable ve FE Node Module üret. Ship Network Configurator ile yön ve kanalı ayarlayabilirsin.
 - Laboratuvarda ME kartlarını bas. Charger'a FE ver. Certus için göktaşı ara veya ME kartı, iki kuvars ve iki ametist kullan. Yüklü Certus, kızıltaş ve Nether kuvarsını birlikte suya atarak Fluix elde et.
 - Inscriber kur. Dört baskı kalıbını göktaşından çıkarabilir veya ME kartı, demir ve ilgili malzemeyle yapabilirsin. Certus tozunu eritip silikon elde et. Basılı mantık devresi, kızıltaş ve basılı silikondan Logic Processor üret. Engineering Processor için elmas kullan.

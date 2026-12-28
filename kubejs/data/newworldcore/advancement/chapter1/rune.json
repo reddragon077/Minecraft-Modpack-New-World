@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Rün çizgileri"
+    },
+    "description": {
+      "text": "Rün sunağını yap. Mana beslemesini ayrı yayıcıya bağla. İlk rün için yaşayan taşı yanında tut."
+    },
+    "icon": {
+      "id": "botania:runic_altar"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:runic_altar"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/mana"
+}

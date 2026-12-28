@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Compatibility • 28 December 2026
+## Current desktop state • Workshops • 28 December 2026
+
+- [Workshops .84](conversations/2026-12-28_desktop_industry.md) follows 76da50e. Desktop deployed. Leave laptop untouched until requested. JEI is primary, EMI stays installed. Avoid duplicate recipe imports and the second search index. Recheck JEI and EMI mixins against any upgrade.
+- 32 chapters, 213 tasks. The tour and original IDs persist. Add workshop steps through tools/chapter1/industry.py, pages.py and quests.py. Verify exact normalized FTB rewrites after exiting a test world.
+- ARS charges owner inventory, FE over reserve and WE. Survival progression uses the single existing Powah reactor, then native PMW smelting and casting. The owner supplies future room blueprints. Hold the Mekanism reactor room for later. [Prices](../docs/20_Chapter_1_Kurtarma.md) · [Build diagram](../docs/08_Production_Chamber.md).
+
+## Historical desktop state • Compatibility • 28 December 2026
 
 - [Compatibility .83](conversations/2026-12-28_desktop_compat.md) follows 3d6f232. Ship the core, 68 scoped data overrides and the two Immersive Portals chat preferences together. The native recipe manager and EMI viewer need separate checks. Re-evaluate the overrides and the client mixins before changing third-party versions. ChapterAudit exports recipe types and tag sizes for tools/chapter1/check_compat.py.
 

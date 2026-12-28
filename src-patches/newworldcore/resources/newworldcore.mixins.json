@@ -6,7 +6,8 @@
   "mixins": [
     "VillageTemplateMixin",
     "MatrixMenuMixin",
-    "OptionalTagMixin"
+    "OptionalTagMixin",
+    "ArsPaymentMixin"
   ],
   "client": [
     "JadeCameraMixin",
@@ -14,8 +15,13 @@
     "PortalTargetMixin",
     "PortalVisibilityMixin",
     "JemiPlacementMixin",
-    "GeneratorIngredientMixin",
+    "JeiPluginMixin",
+    "NativeJeiMixin",
+    "IdleEmiSearchMixin",
     "TrimPreviewMixin",
+    "JeiTrimMixin",
+    "ArsEntryAccess",
+    "ArsQuoteMixin",
     "KubeJeiIngredientsMixin"
   ],
   "injectors": {

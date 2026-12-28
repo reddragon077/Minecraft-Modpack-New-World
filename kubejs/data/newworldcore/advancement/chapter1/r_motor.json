@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Hareketli çekirdek"
+    },
+    "description": {
+      "text": "Replicator motorunu üret. Ayrıştırıcıyı boşaltmadan önce hedef nesnenin madde dağılımını terminalde kontrol et."
+    },
+    "icon": {
+      "id": "replication:replicator_motor"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:replicator_motor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/recycle"
+}

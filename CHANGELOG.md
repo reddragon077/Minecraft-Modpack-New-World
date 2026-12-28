@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.84.0 • Atölyeler • 28 Aralık 2026
+
+- Ana tarif görünümü JEI oldu. EMI eklentileri yüklü kalıyor. EMI kapalıyken ikinci arama dizini hazırlanmaz.
+- Tur aynı sırada. Atölyelere 21 ana ve 65 yan görev eklendi. Kitap 32 sayfada 213 göreve çıktı. Eski görev, adım ve ödül kimlikleri korundu.
+- ARS, oda ve bağlantı inşasında araştırma, enerji ve malzeme denetliyor. Onay düğmesi fiyatı gösteriyor. Kurulu odalardan geriye dönük ücret alınmıyor.
+- Makine güvertesindeki Powah reaktörünü ilk yakıtla çalıştır. Laboratuvarda kızıltaş bloğuyla FE’den WE’ye yedek dönüşüm yapabilirsin.
+- Döküm paneli gerçek Productive Metalworks haznesiyle çalışıyor. Eski odalara ait bloklar korunuyor. [Kurulum adımları](docs/08_Production_Chamber.md)
+
 ## 0.5.83.0 • Tarifler ve portallar • 28 Aralık 2026
 
 - Antralit ve kükürt işleme tarifleri Mekanism ve Immersive Engineering makinelerine döndü. SC Guns’ın iki presinde bir adet tükenmiş elmas çeliği külçesi ile bir Ars Nouveau deneyim taşı kullanarak bir külçeyi yenilersin.

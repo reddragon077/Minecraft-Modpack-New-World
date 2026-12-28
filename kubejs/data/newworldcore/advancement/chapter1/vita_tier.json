@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Canlı levha"
+    },
+    "description": {
+      "text": "Canlı levhayı üret. Geliştirmeye başlamadan önce sunak seviyesini ve gereken kaynağı kontrol et."
+    },
+    "icon": {
+      "id": "neovitae:tabula_animata"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:tabula_animata"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/robur"
+}

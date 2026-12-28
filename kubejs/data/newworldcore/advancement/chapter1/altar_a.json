@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Daireyi tamamla"
+    },
+    "description": {
+      "text": "Büyü aygıtını üret. Merkezin altına gerekli çekirdeği ekle ve tek bir tarifle çemberi dene."
+    },
+    "icon": {
+      "id": "ars_nouveau:enchanting_apparatus"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:enchanting_apparatus"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/ped_a"
+}

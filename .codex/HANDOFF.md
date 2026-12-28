@@ -3,16 +3,21 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Compatibility .83.0 on REDDRAGON07. Main desktop player test pending.**
+State: **Workshops .84.0 on REDDRAGON07. Desktop playtest pending. Laptop unchanged.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.83.0-alpha-compat.jar` (3864908 bytes)
-  SHA-256 `9c0113db98a54ed9ff457a1af458ccdfc113ccd3973398cb28e4ccbc37aae572`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.84.0-alpha-industry.jar` (3880862 bytes)
+  SHA-256 `978691d0537ce58d3cefba6891bd0be505812631570b5521def802f87bd42b57`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. Use the local profile and verify the active JAR against the lock.
+- [Workshops .84](conversations/2026-12-28_desktop_industry.md) uses JEI, retains native EMI plugins and skips its hidden search. Keep the book, skills, foundry NBT, tooltip script, viewer settings and core together. 213 quests, 32 chapters, all 367 predecessor IDs retained. Verified desktop recovery archive under Minecraft root `Backups/NewWorld-industry-20261228` has saves and 39 replaced files. Do not use the old blast furnace instructions.
+- [Construction costs and power](../docs/20_Chapter_1_Kurtarma.md) · [PMW setup](../docs/08_Production_Chamber.md). Keep the existing starter at (7,110,-27). The player will provide future room layouts. Defer Mekanism reactor room.
+
+## Earlier desktop checks
+
 - [Compatibility .83](conversations/2026-12-28_desktop_compat.md). 68 recipe overrides, the portal preferences and the core ship together. The 45 failing entries now resolve to 30 active and 15 conditional. JEMI, Mekanism and the portal guards are client mixins specific to these pinned versions.
 - The desktop fallback for .82.1 and portal configuration is in Minecraft root Backups/NewWorld-compat-20261228. Keep the verified save backup in Backups/NewWorld-maintenance-20261228.
 - [Matrix .82.1](conversations/2026-12-28_desktop_matrix.md). Use matching core builds for the extended menu. Saved the .82.0 fallback under Minecraft root `Backups/NewWorld-matrix-20261228`. Keep the .82.0 save backup listed below.
@@ -93,8 +98,6 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On REDDRAGON07, check Tanık, N, F6, the right-edge home key, all three lower matrix module lists and one foundry batch at the player's scale. Check a Chipped workbench in EMI and target a chest across the normal ship door. Check the log after normal portal travel. Keep the cap at six. For a later authorized .80 laptop sync, include the 24 shared tablet files, the 68 recipe overrides, the portal preferences and the latest core. See [sync instructions](../docs/WORKSPACE_SYNC.md).
+On REDDRAGON07, test JEI R/U, the first grid board, the installed Powah starter, one paid ARS room and a PMW pour at the player’s scale. Check Tanık, N, F6, the home key, three matrix lists and the usual ship door. Observe the after-GC baseline over a long trip before further memory tuning. Preserve the accepted portal cap of 6. Keep the exterior entrance enabled.
 
-For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
-
-Latest record: [Compatibility](conversations/2026-12-28_desktop_compat.md).
+For any later authorized laptop update follow the [sync instructions](../docs/WORKSPACE_SYNC.md), including the earlier tablet and compatibility overlays. [Latest record](conversations/2026-12-28_desktop_industry.md).

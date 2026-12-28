@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Satır satır"
+    },
+    "description": {
+      "text": "Kodlayıcı üret. Girdi miktarlarıyla çıktı adedini önce tek üretim için kaydet."
+    },
+    "icon": {
+      "id": "packagedauto:encoder"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packagedauto:encoder"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pack_comp"
+}

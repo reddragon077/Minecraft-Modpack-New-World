@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yedek devre"
+    },
+    "description": {
+      "text": "Temel Celestech devresini üret. Baskı devrelerini kopyalamadan önce hangi makinenin hangi devreyi kabul ettiğini JEI’de incele."
+    },
+    "icon": {
+      "id": "celestech:basic_circuit"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "celestech:basic_circuit"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/tablet"
+}

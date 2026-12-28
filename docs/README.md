@@ -2,7 +2,7 @@
 
 Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konuşma kararları bağlam sağlar; çalışan özellikler yalnızca mevcut dosya ve testlerle doğrulanır.
 
-28 Aralık 2026 • 0.5.83.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
+28 Aralık 2026 • 0.5.84.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
 | Belge | Konu | Güncel durum |
 |---|---|---|
@@ -14,7 +14,7 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 | [05_LORE.md](05_LORE.md) | Evren kuralları | Taslak |
 | [06_Gezegenler.md](06_Gezegenler.md) | Dünya ve boyut planı | Tasarım |
 | [07_Teknolojiler.md](07_Teknolojiler.md) | Teknoloji katmanları ve mod rolleri | Aktif tasarım |
-| [08_Production_Chamber.md](08_Production_Chamber.md) | Dökümhane ve üretim kademeleri | Chapter 1 |
+| [08_Production_Chamber.md](08_Production_Chamber.md) | PMW çoklu bloğu ve külçe dökümü | Chapter 1 |
 | [09_Replikatör.md](09_Replikat%C3%B6r.md) | Matter ve bilgi tabanlı üretim | Alpha |
 | [10_Genetik.md](10_Genetik.md) | Biyolojik gelişim | Gelecek tasarımı |
 | [11_Warp.md](11_Warp.md) | Seyahat, motor ve rota sistemi | Deneysel alpha |

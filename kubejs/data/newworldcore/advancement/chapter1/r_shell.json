@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kapalı üretim"
+    },
+    "description": {
+      "text": "Replicator muhafazası üret. Boru hattını sonradan sökmemek için makinenin servis yüzünü boş bırak."
+    },
+    "icon": {
+      "id": "replication:replicator_enclosure"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:replicator_enclosure"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/r_motor"
+}

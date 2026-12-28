@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Alçak gerilim"
+    },
+    "description": {
+      "text": "Alçak gerilim konnektörü hazırla. İki konnektörü makarayla bağla. Aktarımı küçük bir yükle dene."
+    },
+    "icon": {
+      "id": "immersiveengineering:connector_lv"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:connector_lv"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/coil_ie"
+}

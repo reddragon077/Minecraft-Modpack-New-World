@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Çalışma masası ağda"
+    },
+    "description": {
+      "text": "ME üretim terminali yap. Elindeki üretim masasından bir tarifi ağa taşı. Yanlışlıkla ağdaki tüm stoğu kullanma."
+    },
+    "icon": {
+      "id": "ae2:crafting_terminal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:crafting_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/terminal"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Keskin uç"
+    },
+    "description": {
+      "text": "Tel makası üret. Bakır levhayı ilk telin için kullan. Makası tezgâhta kaybetmemek için dayanıklılığını izle."
+    },
+    "icon": {
+      "id": "immersiveengineering:wirecutter"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:wirecutter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/hammer"
+}

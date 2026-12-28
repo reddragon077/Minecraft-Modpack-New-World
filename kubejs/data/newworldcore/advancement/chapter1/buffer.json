@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Fazla gücü tut"
+    },
+    "description": {
+      "text": "Enerji küpü yap. Girişi Powah tarafına, çıkışı makinelerine yönlendir. Reaktör dururken hat beslenebilmeli."
+    },
+    "icon": {
+      "id": "mekanism:basic_energy_cube"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:basic_energy_cube"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/circuit"
+}

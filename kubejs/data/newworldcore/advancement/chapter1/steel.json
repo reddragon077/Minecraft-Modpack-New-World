@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "İki kez karbon"
+    },
+    "description": {
+      "text": "Önce demiri karbonla zenginleştir. Aynı işlemi zengin demire uygula, çelik tozunu erit. Kalıp için dört çelik külçesi, şablon için bir demir külçesi ayır."
+    },
+    "icon": {
+      "id": "mekanism:ingot_steel"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:ingot_steel",
+            "count": {
+              "min": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/infuser"
+}

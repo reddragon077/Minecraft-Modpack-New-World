@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Workshop update to 0.5.84.0
+
+REDDRAGON07 is the active test endpoint. Keep the laptop untouched until requested. With the game closed, back up the saves and changed files, archive the .83 core outside mods and use the core pinned in pack-lock.json. Apply the changed KubeJS files, FTB book and config/emi.css together. Merge only the viewer settings from that CSS into a personalized file. Preserve options and maps. The ARS charge applies on the server and the display mixin on the client. Both endpoints need the same core. Check tools/test-newworld-instance.ps1 after the first launch. No third-party pins changed.
+
 ## Compatibility update to 0.5.83.0
 
 REDDRAGON07 is the next player test machine. Keep the laptop unchanged until requested. On a closed, backed-up .81 or .82 profile with matching pins, archive the old core outside mods and install the current NewWorldCore. Copy the 68 recipe files in the aeallpattern, emijeicompat, justenoughbreeding and scguns directories under kubejs/data. Merge the two disabledWarnings entries from config/immersive_portals.json into the local equivalent, preserving unrelated settings. Retain enableWarning and the indirect loading radius cap of 6. No third-party pins change.

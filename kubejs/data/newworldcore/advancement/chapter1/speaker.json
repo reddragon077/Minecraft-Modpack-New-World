@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sesli uyarı"
+    },
+    "description": {
+      "text": "Hoparlör üret ve bilgisayara bağla. Ekranda görülen düşük stok için kısa bir sesli uyarı tasarla."
+    },
+    "icon": {
+      "id": "computercraft:speaker"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "computercraft:speaker"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/monitor"
+}

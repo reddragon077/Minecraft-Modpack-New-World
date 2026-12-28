@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Hazneyi değiştir"
+    },
+    "description": {
+      "text": "Karbonu bitir veya boşalt. Kızıltaş ve demiri birleştir. Bir alaşımı kablo işleri için sakla."
+    },
+    "icon": {
+      "id": "mekanism:alloy_infused"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:alloy_infused",
+            "count": {
+              "min": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/infuser"
+}

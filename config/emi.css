@@ -4,7 +4,7 @@
 	/**
 	 * Whether EMI is enabled and visible.
 	 */
-	enabled: true;
+	enabled: false;
 
 	/**
 	 * Whether cheating in items is enabled.
@@ -103,12 +103,12 @@
 	/**
 	 * Whether the EMI config button should be visible.
 	 */
-	emi-config-button-visibility: shown;
+	emi-config-button-visibility: hidden;
 
 	/**
 	 * Whether the recipe tree button should be visible.
 	 */
-	recipe-tree-button-visibility: auto;
+	recipe-tree-button-visibility: hidden;
 
 	/**
 	 * The maximum height the recipe screen will grow to be if space is available in
@@ -310,12 +310,12 @@
 	/**
 	 * Toggle the visibility of EMI.
 	 */
-	toggle-visibility: "ctrl key.keyboard.o";
+	toggle-visibility: "key.keyboard.unknown";
 
 	/**
 	 * Focuses the search bar.
 	 */
-	focus-search: "ctrl key.keyboard.f";
+	focus-search: "key.keyboard.unknown";
 
 	/**
 	 * Clears the search bar.
@@ -325,20 +325,20 @@
 	/**
 	 * Display the recipes for creating a stack.
 	 */
-	view-recipes: "key.keyboard.r";
+	view-recipes: "key.keyboard.unknown";
 	view-recipes: "key.mouse.left";
 
 	/**
 	 * Display the recipes that can be created using a stack.
 	 */
-	view-uses: "key.keyboard.u";
+	view-uses: "key.keyboard.unknown";
 	view-uses: "key.mouse.right";
 
 	/**
 	 * Favorite the item to display on the side of the screen opposite of recipies for
 	 * quick access.
 	 */
-	favorite: "key.keyboard.a";
+	favorite: "key.keyboard.unknown";
 
 	/**
 	 * Set the default recipe for a given stack in the output of a recipe to that

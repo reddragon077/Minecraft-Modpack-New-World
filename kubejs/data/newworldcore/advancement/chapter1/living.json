@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Odunun nabzı"
+    },
+    "description": {
+      "text": "Saf papatyanın çevresine kütükler yerleştir. Dönüşünce yaşayan odunu topla. Taşla ikinci turu yap."
+    },
+    "icon": {
+      "id": "botania:livingwood"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:livingwood"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/basin"
+}

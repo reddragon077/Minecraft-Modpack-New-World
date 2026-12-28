@@ -1,6 +1,11 @@
 package net.newworld.player;
 
 import java.util.*;
+import cy.jdkdigital.productivemetalworks.common.block.entity.CastingBlockEntity;
+import cy.jdkdigital.productivemetalworks.common.block.entity.FoundryControllerBlockEntity;
+import cy.jdkdigital.productivemetalworks.common.block.entity.FoundryDrainBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -9,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.bus.api.EventPriority;
@@ -63,45 +67,97 @@ public final class ProductionChamber {
         return studies;
     }
 
-    static int tier(int machines,int studies){
-        return Math.min(machines, studies>=6 ? 3 : studies>=3 ? 2 : 1);
-    }
-    static long price(ServerPlayer p,int tier,int batch){
-        return batch*(5000L-tier*1000L)*CrewSkills.efficiency(p,"kiln","casting")/100;
+    static long price(ServerPlayer p) {
+        return 500L*CrewSkills.efficiency(p,"kiln","casting")/100;
     }
 
-    static String run(ServerPlayer p, BlockPos pos,StationSlots tray, boolean preview) throws Exception {
-        ServerLevel level=p.serverLevel();
+    // Search loaded block entities only while the station is open. Never ticket
+    // chunks. The closest formed controller on this deck wins.
+    static FoundryControllerBlockEntity controller(ServerLevel level,BlockPos pos) {
+        FoundryControllerBlockEntity best=null;
+        double distance=121;
+        for (int x=(pos.getX()-10)>>4;x<=(pos.getX()+10)>>4;x++) {
+            for (int z=(pos.getZ()-10)>>4;z<=(pos.getZ()+10)>>4;z++) {
+                var chunk=level.getChunkSource().getChunkNow(x,z);
+                if (chunk==null) continue;
+                for (var be:chunk.getBlockEntities().values()) {
+                    if (!(be instanceof FoundryControllerBlockEntity foundry) || be.isRemoved()) continue;
+                    var at=be.getBlockPos();
+                    double d=at.distSqr(pos);
+                    if (d>100 || d>=distance || Math.abs(pos.getY()-at.getY())>2) continue;
+                    var data=foundry.getMultiblockData();
+                    if (data==null || data.volume()<1 || !at.equals(data.controllerPos())) continue;
+                    distance=d;
+                    best=foundry;
+                }
+            }
+        }
+        return best;
+    }
+
+    // The casting table holds a preview during cooling. Only extract a finished
+    // item from a table fed by a tap on this controller's own drain.
+    private static String collect(ServerPlayer p,StationSlots tray,FoundryControllerBlockEntity foundry,Set<String> studies) {
+        var level=p.serverLevel();
+        for (var drain:foundry.getMultiblockData().peripherals()) {
+            if (!level.hasChunkAt(drain) || !(level.getBlockEntity(drain) instanceof FoundryDrainBlockEntity)) continue;
+            for (var dir:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                var tap=drain.relative(dir);
+                if (!level.hasChunkAt(tap)) continue;
+                var state=level.getBlockState(tap);
+                if (!BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals("productivemetalworks:foundry_tap")
+                        || state.getValue(BlockStateProperties.HORIZONTAL_FACING)!=dir) continue;
+                if (!(level.getBlockEntity(tap.below()) instanceof CastingBlockEntity table)
+                        || table.isCooling() || !BuiltInRegistries.BLOCK.getKey(table.getBlockState().getBlock())
+                            .toString().equals("productivemetalworks:casting_table")) continue;
+                var handler=table.getItemHandler();
+                var sample=handler.extractItem(0,1,true);
+                if (sample.isEmpty()) continue;
+                String result=BuiltInRegistries.ITEM.getKey(sample.getItem()).toString();
+                if (studies.stream().noneMatch(raw->result.equals(PRODUCTS.get(raw)))) continue;
+                var stack=handler.extractItem(0,1,false);
+                if (stack.isEmpty()) continue;
+                tray.setItem(2,stack);
+                table.setChanged();
+                table.sync(level);
+                ChapterOne.award(p,"casting");
+                return "Külçe döküm masasından alındı.";
+            }
+        }
+        return "Analizli metal • Musluğu aç. Külçe kalıplı masada soğuyunca tekrar dene.";
+    }
+
+    static String run(ServerPlayer p, BlockPos pos,StationSlots tray) throws Exception {
+        var level=p.serverLevel();
         var link=PlayerShipLink0680.resolve(p);
-        if (link.ship()==null || !link.snapshot().allowed() || !"ON BOARD".equals(link.snapshot().reason()))
-            return "Kendi geminde olmalısın.";
-        String ship=link.ship().id();
-        int machines=room(level,pos);
-        if (machines==0) return "5×4×5 kapalı oda ve en az bir yüksek fırın gerekli.";
-        if (!ChapterOne.done(p,"metals")) return "Dökümhane bağlı • Önce laboratuvarda ham metali araştır.";
+        if (link.ship()==null || !link.snapshot().allowed() || !"ON BOARD".equals(link.snapshot().reason())
+                || Expedition.owner(p)==null || checkRoom(level,pos,true)==0) return "Kendi gemindeki bölmeyi kapat.";
+        var foundry=controller(level,pos);
+        if (foundry==null) return "En fazla 10 blok ötede çalışan PMW çoklu blok yapısı gerekli.";
+        if (!ChapterOne.done(p,"metals")) return "Önce laboratuvarda ham metali araştır.";
         ChapterOne.award(p,"kiln");
-        if(tray.input().isEmpty())return "Dökümhane hazır • "+machines+" yüksek fırın • Analizli ham metali yerleştir.";
-        String input=BuiltInRegistries.ITEM.getKey(tray.input().getItem()).toString();
-        String output=PRODUCTS.get(input);
-        if (output==null) return "Taranan yatağın ham metalini yerleştir.";
-        var studies=surveyed(level,ship);
-        if (!studies.contains(input)) return "Ham metalin yatağını ziyaret edip analiz et • " + input;
-        int tier=tier(machines,studies.size());
-        int batch=Math.min(tray.input().getCount(),1 << (tier-1));
-        var product=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(output));
-        if (product.isEmpty()) return "Ürün bulunamadı.";
-        int count=batch*2;
-        ItemStack stack=new ItemStack(product.get(),count);
         if (!tray.output().isEmpty()) return "Önce ürünü al.";
-        long cost=price(p,tier,batch);
+        String ship=link.ship().id();
+        var studies=surveyed(level,ship);
+        if (tray.input().isEmpty()) return collect(p,tray,foundry,studies);
+        String input=BuiltInRegistries.ITEM.getKey(tray.input().getItem()).toString();
+        if (!studies.contains(input)) return "Ham metalin yatağını ziyaret edip analiz et.";
+        if (foundry.getCoilType()==cy.jdkdigital.productivemetalworks.util.CoilType.FLUID && foundry.getFuel().isEmpty())
+            return "Önce döküm tankına lav koy.";
+        var handler=foundry.getItemHandler();
+        var one=tray.input().copyWithCount(1);
+        if (!ItemHandlerHelper.insertItemStacked(handler,one.copy(),true).isEmpty()) return "PMW girişi dolu veya metal desteklenmiyor.";
+        long cost=price(p);
         long reserve=ShipRoomRegistry.feEmergencyReserve(ship);
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,true)!=cost) return "Rezerv üzerinde "+cost+" FE gerekli.";
-        if(preview)return null;
-        if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "CHAMBER // POWER LOST";
-        tray.input().shrink(batch);
-        tray.setItem(2,stack);
-        ChapterOne.award(p,"casting");
-        return "Döküm "+tier+" • "+count+" külçe / "+cost+" FE / "+studies.size()+" analiz";
+        if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "Aktarım için enerji yetersiz.";
+        if (!ItemHandlerHelper.insertItemStacked(handler,one,false).isEmpty()) {
+            LongFEEnergySystem.add(level,ship,cost,false);
+            return "PMW girdiyi reddetti.";
+        }
+        tray.input().shrink(1);
+        foundry.setChanged();
+        return "1 ham metal aktarıldı. Tankı besle ve musluğu aç.";
     }
 
     /** Interior is 3x2x3. The controller is the center of the lower interior layer. */
@@ -110,7 +166,7 @@ public final class ProductionChamber {
     }
 
     static int checkRoom(ServerLevel level,BlockPos pos,boolean production) {
-        int furnaces=0, doors=0;
+        int doors=0;
         BlockPos entrance=null;
         for(int y=-1;y<=2;y++) for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
             BlockPos at=pos.offset(x,y,z);
@@ -126,12 +182,10 @@ public final class ProductionChamber {
                     doors++;
                 } else if (!state.isCollisionShapeFullBlock(level,at)) return 0;
             } else if (x!=0 || y!=0 || z!=0) {
-                if (production && state.is(Blocks.BLAST_FURNACE) && y==0) furnaces++;
-                else if (!state.isAir() && !state.is(Blocks.STONE_BUTTON)) return 0;
+                if (production && state.is(Blocks.BLAST_FURNACE) && y==0) continue; // existing saves
+                if (!state.isAir() && !state.is(Blocks.STONE_BUTTON)) return 0;
             }
         }
-        if (doors!=2) return 0;
-        if (!production) return 1;
-        return furnaces>=1 && furnaces<=3 ? furnaces : 0;
+        return doors==2 ? 1 : 0;
     }
 }

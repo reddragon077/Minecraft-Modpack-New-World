@@ -4,7 +4,7 @@
       "text": "İlk döküm"
     },
     "description": {
-      "text": "Kapı kapalıyken dökümhanenin Girdi yuvasına araştırdığın ham metali koy. Dökümü başlat ve üç saniye bekle. Kapatırsan döküm iptal olur. İlk kademede 4.000 FE ile iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar."
+      "text": "Taranmış ham demiri panelden 500 FE karşılığında hazneye gönder. 180 mB demir eriyince musluğu aç. Külçe masada soğuyunca panelin girdi yuvasını boşalt ve Külçeyi al’a bas. İkinci külçe için musluğu tekrar aç."
     },
     "icon": {
       "id": "kubejs:production_controller"

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yaşam sunağı"
+    },
+    "description": {
+      "text": "Ara Vitae üret. Kaynağın boşalma hızını küçük bir denemeyle izle ve geri dönüş için sağlığını koru."
+    },
+    "icon": {
+      "id": "neovitae:ara_vitae"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:ara_vitae"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/sample_kiragi"
+}

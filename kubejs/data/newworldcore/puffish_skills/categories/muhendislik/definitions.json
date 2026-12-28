@@ -1,7 +1,7 @@
 {
   "fuel": {
-    "title": "Isı geri kazanımı",
-    "description": "Laboratuvarda kömürden 13.200 FE üret.",
+    "title": "Reaktör bağlantısı",
+    "description": "Powah yardımcı hattının aktarım tavanı %10 artar.",
     "icon": {
       "type": "item",
       "data": {
@@ -90,12 +90,12 @@
     "rewards": []
   },
   "kiln": {
-    "title": "Fırın yalıtımı",
-    "description": "Döküm işlemi %10 az FE harcar.",
+    "title": "Besleme hattı",
+    "description": "Dökümhaneye cevher aktarımı %10 az FE harcar.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:blast_furnace"
+        "item": "minecraft:hopper"
       }
     },
     "size": 1.25,
@@ -109,7 +109,7 @@
   },
   "casting": {
     "title": "Kapalı döküm",
-    "description": "Döküm maliyetindeki indirim %20 olur.",
+    "description": "Cevher aktarımındaki indirim %20 olur.",
     "icon": {
       "type": "item",
       "data": {

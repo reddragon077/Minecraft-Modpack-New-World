@@ -79,6 +79,24 @@ foreach ($file in Get-ChildItem -LiteralPath $shared -File -Recurse) {
     }
     $issues.Add("Shared script or data mismatch $relative")
 }
+# Keep client-specific layout choices. Only the primary viewer and the
+# overlapping shortcuts must match the pack after EMI normalizes its CSS.
+$emiPath=Join-Path $root 'config\emi.css'
+if (Test-Path -LiteralPath $emiPath -PathType Leaf) {
+    $css=[IO.File]::ReadAllText($emiPath)
+    if ($css -match '(?m)^\s*view-(recipes|uses):\s*"key\.keyboard\.(r|u)";') {
+        $issues.Add('R and U are reserved for JEI')
+    }
+    foreach ($setting in 'enabled: false;', 'emi-config-button-visibility: hidden;', 'recipe-tree-button-visibility: hidden;',
+                         'toggle-visibility: "key.keyboard.unknown";',
+                         'favorite: "key.keyboard.unknown";','focus-search: "key.keyboard.unknown";') {
+        if ($css -notmatch ('(?m)^\s*'+[regex]::Escape($setting)+'\s*$')) {
+            $issues.Add("Check the JEI/EMI preference $setting")
+        }
+    }
+} else {
+    $issues.Add('Missing config\emi.css')
+}
 # Immersive Portals rewrites the warning set in arbitrary order on exit.
 $portalFile = Join-Path $root 'config\immersive_portals.json'
 if (Test-Path -LiteralPath $portalFile -PathType Leaf) {
@@ -91,4 +109,4 @@ if (Test-Path -LiteralPath $portalFile -PathType Leaf) {
     $issues.Add('Missing config\immersive_portals.json')
 }
 if ($issues.Count) { throw ($issues -join [Environment]::NewLine) }
-Write-Host "Verified $($lock.modLoader), $($lock.addons.Count) pinned addons, $($expected.Count) active JARs, quests, KubeJS files and portal settings."
+Write-Host "Verified $($lock.modLoader), $($lock.addons.Count) pinned addons, $($expected.Count) active JARs, quests, KubeJS files, JEI preferences and portal settings."

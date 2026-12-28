@@ -102,8 +102,6 @@ def build(key, color):
     }[key],5):
         props = dict(facing="east") if block in ("lectern","stonecutter") else None
         set_at(1,1,z,block,props)
-    if key=="foundry":
-        set_at(12,1,6,"blast_furnace",dict(facing="north",lit="false"))
     def block_at(x,y,z):
         return palette[grid[x,y,z]["state"]]["Name"]
     assert len(grid)==15*6*13
@@ -117,7 +115,7 @@ def build(key, color):
     assert block_at(9,1,6)=="minecraft:iron_door"
     assert block_at(8,2,5)==block_at(10,2,5)=="minecraft:stone_button"
     if key=="foundry":
-        assert block_at(12,1,6)=="minecraft:blast_furnace"
+        assert block_at(12,1,6)=="minecraft:air"
     ordered = sorted(grid.values(), key=lambda b: (int("nbt" in b), b["pos"][1], b["pos"][2], b["pos"][0]))
     nbt = dict(size=[15,6,13], entities=[], palette=palette, blocks=ordered, DataVersion=3955)
     return gzip.compress(b"\x0a\0\0" + encode(nbt)[1], mtime=0)

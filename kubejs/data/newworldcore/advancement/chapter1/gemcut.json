@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Taşın yüzleri"
+    },
+    "description": {
+      "text": "Mücevher kesme masası kur. Birbirinin aynı iki taşı ayır ve yükseltme için eksik parçaları kontrol et."
+    },
+    "icon": {
+      "id": "apotheosis:gem_cutting_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "apotheosis:gem_cutting_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/gem_case"
+}

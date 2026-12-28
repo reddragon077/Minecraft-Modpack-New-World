@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Akış yönü"
+    },
+    "description": {
+      "text": "Sekiz tuğladan siyah tahliye oluştur. Bobinin bir üstündeki hava bloğunu dört yandan kontrolcü, tank, tahliye ve ateş tuğlası bloğuyla sar. Üstü açık kalsın."
+    },
+    "icon": {
+      "id": "productivemetalworks:black_foundry_drain"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivemetalworks:black_foundry_drain"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pmw_tank"
+}

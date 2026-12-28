@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kaynağı sakla"
+    },
+    "description": {
+      "text": "Kaynak kavanozu üret. İmbuement odasına yakın konumda boş kapasite ayır."
+    },
+    "icon": {
+      "id": "ars_nouveau:source_jar"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:source_jar"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/imbuement"
+}

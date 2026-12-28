@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kitaba işle"
+    },
+    "description": {
+      "text": "Yazı masası üret. Parşömeni kalıcı kitabına işlemeden önce boş bir yuva ayır."
+    },
+    "icon": {
+      "id": "irons_spellbooks:inscription_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "irons_spellbooks:inscription_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/scroll"
+}

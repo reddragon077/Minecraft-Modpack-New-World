@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Rengi yoğunlaştır"
+    },
+    "description": {
+      "text": "Simyacı kazanını kur. Mürekkep dönüştürme tarifinin gerektirdiği sıvıyı JEI’de kontrol et."
+    },
+    "icon": {
+      "id": "irons_spellbooks:alchemist_cauldron"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "irons_spellbooks:alchemist_cauldron"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/scribe"
+}

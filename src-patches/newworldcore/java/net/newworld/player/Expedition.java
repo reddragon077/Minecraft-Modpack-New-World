@@ -55,7 +55,7 @@ public final class Expedition {
         p.sendSystemMessage(Component.literal("§b◇ TANIK §r"+text));
     }
     private static Item item(String id) {return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
-    private static void give(ServerPlayer p,String id,int count) {
+    static void give(ServerPlayer p,String id,int count) {
         var stack=new ItemStack(item(id),count);
         if (!p.addItem(stack)) p.drop(stack,false);
     }
@@ -181,7 +181,7 @@ public final class Expedition {
             // Recover one calibration charge from the failed jump. Never on reload or existing ships.
             var reserve=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
             reserve.addEnergy(ship.getId(),500,500);
-            say(p,"Kaza kondansatöründe 500 WE kaldı. Köz için sakla.");
+            say(p,"Kaza kondansatöründe 500 WE kaldı. ARS ve Köz için Warp matrisini besle.");
         }
         activate(t);
         award(p,"aboard");

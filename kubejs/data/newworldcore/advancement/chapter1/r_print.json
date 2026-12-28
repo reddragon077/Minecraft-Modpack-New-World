@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yedek desen"
+    },
+    "description": {
+      "text": "Madde planını hazırla. Önce ucuz bir örnekle doğrula, sonra nadir malzemenin kaydını sakla."
+    },
+    "icon": {
+      "id": "replication:matter_blueprint"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:matter_blueprint"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/replicator"
+}

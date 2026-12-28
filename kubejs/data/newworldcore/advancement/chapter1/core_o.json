@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci çekirdek"
+    },
+    "description": {
+      "text": "İkinci seviye makine çekirdeğini hazırla. İlk devrenin yerini yeni çekirdeğin hangi parçalarının aldığını karşılaştır."
+    },
+    "icon": {
+      "id": "oritech:machine_core_2"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "oritech:machine_core_2"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/motor_o"
+}

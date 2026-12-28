@@ -1,0 +1,33 @@
+{
+  "display": {
+    "title": {
+      "text": "Sekiz yön"
+    },
+    "description": {
+      "text": "İnfüzyon kaidelerini üret. Sunağın gösterdiği noktalara yerleştir ve merkezdeki tohum için yolu açık tut."
+    },
+    "icon": {
+      "id": "mysticalagriculture:infusion_pedestal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:infusion_pedestal",
+            "count": {
+              "min": 8
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/altar"
+}

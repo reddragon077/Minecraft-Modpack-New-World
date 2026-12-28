@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Aradaki dil"
+    },
+    "description": {
+      "text": "Replication terminalini çip deposunun ağına bağla. Tanımlama odasında örnek bir nesne okut, adını terminalde ara."
+    },
+    "icon": {
+      "id": "replication:replication_terminal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "replication:replication_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/identify"
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kuru zenginleştirme"
+    },
+    "description": {
+      "text": "Bir zenginleştirme odası kur. İki ham demirin toplam çıktısını dökümhanenin iki ham demirden aldığı sıvı miktarıyla karşılaştır."
+    },
+    "icon": {
+      "id": "mekanism:enrichment_chamber"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:enrichment_chamber"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/shell"
+}

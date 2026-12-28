@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci okuma"
+    },
+    "description": {
+      "text": "Gelişmiş analiz çipini üret. Aynı örneği iki aşamada izleyebilmek için temel çipten bir yedek bırak."
+    },
+    "icon": {
+      "id": "celestech:advanced_analysis_chip"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "celestech:advanced_analysis_chip"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stellar"
+}

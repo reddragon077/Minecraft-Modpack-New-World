@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İş emri"
+    },
+    "description": {
+      "text": "Paket bileşeni üret. İlk toplu iş için üçten fazla malzeme isteyen bir tarif seç."
+    },
+    "icon": {
+      "id": "packagedauto:package_component"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "packagedauto:package_component"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/automation"
+}

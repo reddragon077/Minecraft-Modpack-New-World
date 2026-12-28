@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sığ göl"
+    },
+    "description": {
+      "text": "Yaşayan taşla mana havuzu yap. Üretici çiçekler için yanına alan bırak."
+    },
+    "icon": {
+      "id": "botania:mana_pool"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:mana_pool"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/living"
+}

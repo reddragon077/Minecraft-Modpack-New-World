@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Boş örüntü"
+    },
+    "description": {
+      "text": "Boş örüntü üret. İlk kayıt için ağında malzemeleri bulunan basit bir tahta tarifi seç."
+    },
+    "icon": {
+      "id": "ae2:blank_pattern"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:blank_pattern"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cpu"
+}

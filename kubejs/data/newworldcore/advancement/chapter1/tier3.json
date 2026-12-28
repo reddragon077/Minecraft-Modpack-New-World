@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Üçüncü katman"
+    },
+    "description": {
+      "text": "Kristalin kalan kullanımlarını kontrol et. Tertium özü üretip daha yüksek seviye tohumlar için sakla."
+    },
+    "icon": {
+      "id": "mysticalagriculture:tertium_essence"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:tertium_essence"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/farm"
+}

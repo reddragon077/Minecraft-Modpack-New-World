@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Aynı anda iki metal"
+    },
+    "description": {
+      "text": "Enerji verilen çubukların menzilindeki küreye demir ve altın bırak. Dönüşüm bitene kadar küreyi boşaltma."
+    },
+    "icon": {
+      "id": "powah:steel_energized"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:steel_energized"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/rod"
+}

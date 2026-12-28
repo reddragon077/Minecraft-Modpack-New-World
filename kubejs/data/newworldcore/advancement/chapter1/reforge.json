@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci şans"
+    },
+    "description": {
+      "text": "Basit yeniden dövme masasını kur. İlk deneyi yedek bir aletle yap. Sefer zırhına dokunma."
+    },
+    "icon": {
+      "id": "apotheosis:simple_reforging_table"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "apotheosis:simple_reforging_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/salvage"
+}
