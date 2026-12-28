@@ -1,10 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-**0.5.79 • Gemi Tanıtımı** — Yeni hayatta kalma kayıtlarında ilk çıkış için yedi adımı tamamla. Daha önce sahadan dönmüşsen çıkış iznin korunur. **N → Sefer → Gemi turunu tekrarla** ile aynı rotayı gezebilir ve dilediğinde turu durdurabilirsin. Eski zırh parçaların çantaya taşınır. Aletler için dört, her takılı parça için bir ek yuva boşalt.
+**0.5.80 • Mürettebat** — Yeni hayatta kalma kaydında ilk çıkış için on adımı tamamla. .79’da aldığın çıkış izni korunur. Matris derslerini görmek için **N → Sefer → Gemi turunu tekrarla** seç. Yeni oda planı yalnızca yeni kurduğun ARS odalarında görünür. İngilizce ağaçtaki seçimler taşınmaz. Sefer puanları korunur. Beş yeni sayfa kendi istatistiklerin ve görevlerinden hesaplanır.
 
 Eski odada yükseltme için ARS girişine yaklaş, demir kapıyı kapat ve oda yüklüyken dört saniye bekle. Merkez ya da panel konumu doluysa düzen korunur. Elle kurulmuş bölmeler otomatik değişmez. Yeni dekor yeni kurulan odalarda görünür. Tek oyunculu testler diğer modların tüm ekipman taşıma yöntemlerini ve çok oyunculu senaryoları kapsamıyor.
 
-28 Aralık 2026 • NewWorldCore .79.0
+28 Aralık 2026 • NewWorldCore .80.0
 
 ## Güncel açık sınırlar
 

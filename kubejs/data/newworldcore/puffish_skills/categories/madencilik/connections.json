@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "edge",
+        "cut"
+      ],
+      [
+        "cut",
+        "deep"
+      ],
+      [
+        "edge",
+        "leverage"
+      ],
+      [
+        "leverage",
+        "vein"
+      ],
+      [
+        "edge",
+        "reach"
+      ],
+      [
+        "reach",
+        "seabed"
+      ]
+    ]
+  }
+}

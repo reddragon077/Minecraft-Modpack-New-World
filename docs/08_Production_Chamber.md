@@ -4,7 +4,7 @@
 
 Önce [01 • Kurtarma](20_Chapter_1_Kurtarma.md) içinde laboratuvara bakır külçesi ver. Ziyaret ettiğin ve analiz ettiğin yatağın ham metaliyle üç kalıp bas.
 
-**Hazır şablon** için ARS → Rooms → New World → 01 • Kurtarma → Dökümhane seç. Kontrolcü ve bir yüksek fırın hazır gelir. Sağdaki panelden fırın sayısını kontrol et ve 4. adıma geç. Kendi odanı kuruyorsan kontrolcü tarifi için bir kalıp ve iki yüksek fırın, odanın içine de en az bir yüksek fırın gerekir.
+**Hazır şablon** için ARS → Rooms → New World → 01 • Kurtarma → Dökümhane seç. Kontrolcü ve bir yüksek fırın hazır gelir. Sağ duvardaki panelden fırın sayısını kontrol et ve 4. adıma geç. Kendi odanı kuruyorsan kontrolcü tarifi için bir kalıp ve iki yüksek fırın, odanın içine de en az bir yüksek fırın gerekir.
 
 1. Kendi TARDIS’inde dıştan **5 × 4 × 5** ölçülerinde tam bloklardan duvar, tavan ve taban yap. İç boşluk 3 × 2 × 3 olmalı.
 2. Bir duvarın tam ortasında tek bir demir kapı bırak. İçeri girdikten sonra kapı kapalı olmalı. İçeride taş düğme kullanabilirsin.
@@ -16,6 +16,8 @@
 | Mk I | 1 | 1 | 1 ham → 2 külçe | 4.000 |
 | Mk II | 3 | 2 | 2 ham → 4 külçe | 3.000 |
 | Mk III | 6 | 3 | 4 ham → 8 külçe | 2.000 |
+
+Tablo temel maliyeti gösterir. Mühendislik sayfasındaki Fırın yalıtımı maliyeti %10, Kapalı döküm toplam %20 düşürür. Mk I bu iki beceriyle ham metal başına 3.200 FE harcar.
 
 En düşük karşılanan sınır geçerlidir. Örneğin üç fırının ve bir analizli metalin varsa Mk I çalışır. Gemi acil enerji payı korunur. Oda her işlemde yeniden doğrulanır. Sökülürse bekleyen işlem veya gizli envanter kalmaz.
 

@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-28 — desktop — Crew](2026-12-28_desktop_crew.md) — .80.0, six Turkish skill pages, ten ship lessons including lower matrices, clear ARS passages and .79 compatibility.
+
 - [2026-12-28 — desktop — Bridge](2026-12-28_desktop_bridge.md) — .79.0, seven ship lessons, equipped recovery rooms, bound Quantum armor and four tool upgrade tracks. Desktop verification and laptop acceptance steps.
 
 - [2026-12-28 — desktop — Logbook](2026-12-28_desktop_logbook.md) — .78.0, Turkish HUD, Sefer and F6, route chips, survival opening, 29 quest pages and .77 test migration.

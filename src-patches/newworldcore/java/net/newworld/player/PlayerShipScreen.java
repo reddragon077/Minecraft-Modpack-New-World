@@ -24,7 +24,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     private int tab;
     private String status="Ready.";
     private long requested;
-    private boolean tr;
+    private boolean tr, journal;
     public PlayerShipScreen(){this(0);}
     PlayerShipScreen(int initial) {
         super(Component.translatable("key.newworldcore.player_ship_interface"));
@@ -118,6 +118,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             button(g,26,132,212,26,pick("Sefere katıl","Join crew"),"basla",x,y);
             return;
         }
+        if(journal){drawJournal(g,x,y);return;}
         String here=minecraft.level.dimension().location().toString();
         int site=-1;
         for(int i=0;i<KEYS.length;i++) if(here.equals((i==4?"ikincievren:":"sefer:")+KEYS[i])) site=i;
@@ -134,10 +135,11 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         if(s.home() && (!training || s.replay())) {
             button(g,36,196,200,26,s.replay()?pick("Turu bitir","End tour"):pick("Gemi turunu tekrarla","Replay ship tour"),"tur",x,y);
         } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
-        button(g,36,229,200,26,pick("Beceriler","Skills")+"   /   "+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
+        button(g,36,229,111,26,pick("Beceri günlüğü","Skill log"),"journal",x,y);
+        button(g,151,229,85,26,pick("Ağaç ","Tree ")+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
         if (training) {
             int step=s.induction();
-            put(g,pick("GEMİ TANITIMI","SHIP TOUR")+"    "+step+"/7",264,94,TEAL,244);
+            put(g,pick("GEMİ TANITIMI","SHIP TOUR")+"    "+step+"/"+TOUR_TR.length,264,94,TEAL,244);
             String[] lines=(tr?TOUR_TR:TOUR_EN)[step-1].split("/");
             for(int i=0;i<lines.length;i++) put(g,lines[i],264,114+i*15,i==0?GOLD:LIGHT,245);
             suit(g,x,y,173);
@@ -161,6 +163,28 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             put(g,pick("Açılan rotalar kalıcıdır.","Unlocked routes stay available."),264,261,MUTED,250);
         }
     }
+    private static final String[] LEVELS={
+        "Köprü, lab, güç, ME, L2, sentez, ilk sinyal",
+        "Yol (m) • 100, 400, 1000, 2500, 5000, 10000, 20000",
+        "Taş kaz • 16, 64, 192, 512, 1024, 2048, 4096",
+        "İki iz, L2, L3, Köz, Kırağı ve Arşiv numuneleri",
+        "Dönüş, hazırlık, demir, altın, inci, Köz ve Yarık",
+        "FE, motor, Warp, güç, metal, ME ve sentez"
+    };
+    private void drawJournal(GuiGraphics g,int mx,int my){
+        put(g,"BECERİ GÜNLÜĞÜ   /   Her seviye o sayfaya bir puan verir.",24,86,TEAL,394);
+        button(g,421,81,94,18,pick("‹ Sefer","‹ Voyage"),"journal",mx,my);
+        for(int i=0;i<SkillJournal.PAGES.length;i++){
+            int y=105+i*29;
+            rect(g,24,y,491,26,i%2==0?0xff102732:0xff10212d);
+            int level=SkillJournal.level(i);
+            put(g,SkillJournal.NAMES[i],30,y+5,LIGHT,91);
+            for(int j=0;j<7;j++)rect(g,30+10*j,y+18,8,3,j<level?TEAL:0xff385766);
+            put(g,level+"/7",111,y+9,GOLD,28);
+            put(g,LEVELS[i],142,y+9,LIGHT,293);
+            button(g,439,y+3,72,20,pick("Aç  ›","Open  ›"),"beceri"+SkillJournal.PAGES[i],mx,my);
+        }
+    }
     private static final String[] TOUR_TR={
         "Köprüye bağlan/Sefer verilerini kontrol et.",
         "Quantum zırhını kontrol et/Aşağıdan bir zırh yuvası aç./Envanterin doluysa yer ayır.",
@@ -168,7 +192,10 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         "Replication • X -12/Batıdaki mor terminallere yaklaş./Z -2 veya 2 • Üst güverte",
         "Yapı radarı • X 14   Z -1/Doğu paneline yaklaş./Seyir terminali hemen yanında.",
         "Madencilik • X -14   Z -1/Batıdaki kazı terminaline yaklaş./Toplama tamponuna göz at.",
-        "Dış kapıya dön • X 0   Z -20/İki yan panel ARS odaları kurar./Girişte basınç eşitlenecek."
+        "FE matrisi • X 0   Z -15/Asansör X 0 Z -20 • İki kez eğil./Y 110'da güney kapısına yaklaş.",
+        "Motor • X -5   Z -20/Alt katta asansörün batısına git./Y 110 • Motor kapısına yaklaş.",
+        "Warp • X 12   Z -20/Doğu koridorunun sonuna yürü./Y 110 • Sıçrama enerjisi burada.",
+        "Giriş • X 0   Z -20/Asansörde iki kez zıpla./Y 128'de kapı açılacak."
     };
     private static final String[] TOUR_EN={
         "Connect to the ship/Check expedition data.",
@@ -177,7 +204,10 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         "Replication • X -12/Approach the western terminals./Z -2 or 2 • Upper deck",
         "Radar • X 14   Z -1/Approach the east panel./Navigation is next to it.",
         "Mining • X -14   Z -1/Approach the west panel./Check the collection buffer.",
-        "Return to X 0   Z -20/ARS panels install new rooms./The exit will unlock here."
+        "FE matrix • X 0   Z -15/Lift X 0 Z -20 • Sneak twice./Approach the south door at Y 110.",
+        "Engine • X -5   Z -20/Walk west of the lift at Y 110./Approach the engine door.",
+        "Warp • X 12   Z -20/Walk east at Y 110./Go to the end of the hall.",
+        "Entrance • X 0   Z -20/Jump twice on the lift./The door will unlock at Y 128."
     };
     private void suit(GuiGraphics g,int mx,int my,int y){
         String[] label=tr?new String[]{"Kask","Gövde","Bacak","Bot","Şarj"}:new String[]{"Head","Body","Legs","Feet","Charge"};
@@ -193,10 +223,11 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         int sx=px(mx),sy=py(my),x=sx-left(),y=sy-top();
         try {
             if(PlayerDiscoveries0650.selectHeader(this,x,y)){
-                actions.clear(); requested=0; return true;
+                actions.clear(); journal=false; requested=0; return true;
             }
             if (tab==6) {
                 for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
+                    if(a.key().equals("journal")){journal=!journal;actions.clear();return true;}
                     onClose();
                     if (minecraft.getConnection()!=null) minecraft.getConnection().sendCommand("sefer "+a.key());
                     return true;

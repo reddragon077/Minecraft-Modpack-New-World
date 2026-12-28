@@ -12,7 +12,7 @@
 
 ### Gemi Tanıtımı
 
-Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. Saat geriye akarken dış kapı kilitli kalır. **N → Sefer** sıradaki istasyonu gösterir. Üst güvertede istasyonun birkaç blok yakınına gelip bir saniye bekle.
+Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → Sefer** sıradaki istasyonu gösterir. Kendi geminde belirtilen katta istasyona birkaç blok yaklaş ve bir saniye bekle. İlk turda dış kapı son adıma kadar kilitli kalır.
 
 1. **N → Sefer** ile yaşam desteğini ve gemi bağlantısını kontrol et. **F6** ile becerilerini aç. Nabız ilk puanınla saha süreni uzatır.
 2. **Kask** düğmesine bas. Quantum kart yuvalarını incele. Aynı ekrandan diğer parçaların kartlarını takabilir ve geminin rezervi yeterliyse **Şarj** ile en çok 4.000 FE aktarabilirsin.
@@ -20,9 +20,12 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. Saat ger
 4. Batıdaki **Replication terminaline** geç (X −12, Z ±2). Çip kayıtları saklar, tanklar maddeyi tutar. Çoğaltıcıyı ileride kuracaksın.
 5. **Yapı radarına** yaklaş (X 14, Z −1). Radar adayları bulur. Kalıcı saha kaydı için dışarıda **N → Tarama** kullanırsın.
 6. **Madencilik terminaline** git (X −14, Z −1). Kazı için el freni gerekir. Çıktılar toplama tamponuna gelir.
-7. **Girişe dön** (X 0, Y 128, Z −20). Kapı açılır ve **Hayatta Kalma** görünür. İki yandaki ARS panelleriyle [yeni odalar kurabilirsin](20_Chapter_1_Kurtarma.md).
+7. Girişteki **asansörün** ortasında (X 0, Z −20) iki kez eğil. Y 124'te tuşu bırakıp yeniden bas. Y 110'da güneye yürü. **FE matrisi** kapısına yaklaş (X 0, Z −15). Makine ve zırh enerjisi buradan gelir. Acil dönüş için ayrılan payı harcayamazsın.
+8. Asansöre dönüp batıdaki **Motor matrisi** kapısına git (X −5, Z −20). İtki ve menzil burada izlenir. Kalkıştan önce motoru ve el frenini kontrol et.
+9. Aynı katta doğuya, **Warp matrisi** kapısına yürü (X 12, Z −20). Dönüştürücü FE harcayarak WE üretir. Köz için 500 WE ayır.
+10. **Asansöre dön** (X 0, Z −20). İki kez zıplayıp Y 128'e çık. Girişteki kapı açılır ve **Hayatta Kalma** görünür. Yanlardaki ARS panelleriyle [yeni odalar kurabilirsin](20_Chapter_1_Kurtarma.md).
 
-Daha önce sahadan dönmüşsen çıkış iznin korunur. **N → Sefer → Gemi turunu tekrarla** ile aynı rotayı gezebilir ve dilediğinde turu durdurabilirsin. Eski zırh parçaların çantaya taşınır. Aletler için dört, her takılı parça için bir ek yuva boşalt.
+**.79'da çıkış izni aldıysan** üç yeni matris görevi tamamlanmış sayılır. Kapı tekrar kilitlenmez. **N → Sefer → Gemi turunu tekrarla** ile dersleri yerinde dinleyebilir ve turu dilediğin an durdurabilirsin. Daha eski bir kayıtta takılı zırh parçalarının çantaya taşınması ve dört alet için yeterince yer aç.
 
 ### İlk saha gezisi
 
@@ -34,9 +37,22 @@ Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. 
 
 **Yüzeyde 8 dakika** ile başlarsın. Gemi dışında geçen her 20 sunucu tikinde bir saniye düşer. Son 60 ve 15 saniyede uyarı gelir. Çevrimdışıyken sayaç durur. Gemide her saniye 8 saniye geri kazanırsın. Menüden iniş için en az 60 saniyelik yük gerekir. Kapı önü engelliyse otomatik dönüş tekrar denenir. Ayrı Emergency panelinin 30 dakikalık kurtarma beklemesi kullanılmaz.
 
-## Sefer becerileri
+## Mürettebat becerileri
 
-Mevcut Adventurer Skills ağacına ek bir Pufferfish dalıdır. Köprüye ulaşma, laboratuvarı doğrulama, güç devresi, ME kartı, L2, sentez ve ilk sinyal birer puan verir. Puanlar kendi geminde güncellenir.
+**F6** ile becerileri aç. Üst sıradaki her simge ayrı bir sayfadır. Ortadaki beceriyi seçtikten sonra üç dala ayrılan yollardan ilerle. **N → Sefer → Beceri günlüğü** toplam kazanılan puanları gösterir. Bir sayfanın **Aç** düğmesiyle kalan puanlarını görebilirsin. Her sayfa en fazla yedi puan verir.
+
+| Sayfa | Bir puan kazandıran adımlar | Örnek kazanımlar |
+|---|---|---|
+| Sefer | Köprü, laboratuvar, güç devresi, ME kartı, L2, sentez, ilk sinyal | Saha süresi ve numuneler |
+| Hareket | Yürüyerek, koşarak veya eğilerek toplam 100, 400, 1.000, 2.500, 5.000, 10.000 ve 20.000 metre git | Hız, basamak yüksekliği, güvenli iniş |
+| Madencilik | Toplam 16, 64, 192, 512, 1.024, 2.048 ve 4.096 taş kaz | Kırma hızı, erişim, su altında kazı |
+| Keşif | İlk iki saha izi, L2 ve L3, Köz, Kırağı ve Arşiv numuneleri | Yüzme, şans, analiz enerjisi |
+| Sağlık | İlk dönüş, saha hazırlığı, demir, altın, inci, Köz ve Yarık numuneleri | Üç ek kalp, darbe ve yanma direnci |
+| Mühendislik | FE, Motor ve Warp dersleri, güç, metal, ME ve sentez | Kömürden 13.200 FE, verimli baskı, şarj ve döküm |
+
+Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End taşı Madencilik için sayılır. Önceki hareket ve kazı istatistiklerin ile görevlerin hesaba katılır. Sefer seçimlerin korunur. Kaldırılan İngilizce Adventurer Skills ağacının puanları yeni sayfalara aktarılmaz.
+
+### Sefer yolları
 
 | Dal | İlk düğüm | Sonraki düğüm |
 |---|---|---|

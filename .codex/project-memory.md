@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Bridge • 28 December 2026
+## Current desktop state • Crew • 28 December 2026
+
+- [Crew .80](conversations/2026-12-28_desktop_crew.md) follows 1e2c749. The player completed .79 induction. Respect old clearance and Sefer choices. Do not automatically replace built rooms. Replay teaches the real lower FE, Engine and Warp controllers. The new bay faces a wall service desk.
+- Pufferfish Skills is required. Remove only Adventurer Skills project 1397003. Six Turkish pages have separate budgets up to seven. Use the journal for sources and F6 for choices. The old English selections have no equivalent transfer. The 30 chapters hold 88 main and 39 side quests.
+- Work and build on REDDRAGON07. Test personal saves on REDDRAGON. Keep the same Doctor, loader, Java 21 and English JVM locale. See HANDOFF for current hashes and backup steps.
+
+## Historical desktop state • Bridge • 28 December 2026
 
 - [Release .79](conversations/2026-12-28_desktop_bridge.md) follows b4e009a. Use the exact core, quests, scripts, assets and ARS rooms together. Keep the same Doctor 5.8.20 and third-party pins. Development and builds stay on REDDRAGON07. Laptop REDDRAGON tests only after a closed-game backup.
 - Start with Gemi Tanıtımı. N → Sefer → Kask, then ME, Replication, radar, mining and entrance. First-time survival players need clearance. Prior field return, bench, grid or an active excursion preserves access. A repeat tour is optional. Keep the 344 older FTB IDs. Current graph has 85 main and 39 optional quests on 30 pages.

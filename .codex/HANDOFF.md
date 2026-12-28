@@ -3,19 +3,19 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Bridge .79. Test the backed-up .78 save and an independent new survival start on the laptop.**
+State: **Crew .80. Verify the .79 profile backup before laptop acceptance.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.79.0-alpha-bridge.jar` (3787395 bytes)
-  SHA-256 `7f65cb926953e3d32612118dabb9be5326154396a3fd511952d33c00189a80de`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.80.0-alpha-crew.jar` (3794803 bytes)
+  SHA-256 `c43b62857c248bc0b4d030ba65a157f3767bee5197555c04b44949e032c510b4`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. The two local paths are in `machines/`.
-- [Session and test boundaries](conversations/2026-12-28_desktop_bridge.md) · [Player guide](../docs/21_Tanik_Sefer.md). 124 quests on 30 pages. Seven ship lessons precede first shore leave. All 344 older FTB IDs are retained. An existing field return, bench, grid or away flag preserves access.
-- The launcher catalogue can lag. Check 320 pins, 313 active JARs, quests and KubeJS. Back up before any profile change. No personal save is required on the desktop. Keep gameplay and testing on the laptop, source changes and builds on REDDRAGON07.
-- [Logbook .78](conversations/2026-12-28_desktop_logbook.md) at b4e009a brought the Turkish player panel, F6, chips and quest pages. The player reported three empty ARS rooms on that version. Use the equipped templates in this release.
+- [Desktop verification](conversations/2026-12-28_desktop_crew.md) · [Player guide](../docs/21_Tanik_Sefer.md). 127 quests on 30 pages, 10 ship lessons, 42 skills on six pages. All 361 previous FTB IDs retained. With .79 clearance the three matrix lessons get credit automatically. Replay is optional. Mid-tour saves still need the remaining lessons.
+- The launcher catalogue can lag. Check 319 pins, 312 active JARs, quests and KubeJS. Back up before any profile change. No personal save is required on the desktop. Keep gameplay and testing on the laptop, source changes and builds on REDDRAGON07.
+- [Bridge .79](conversations/2026-12-28_desktop_bridge.md) at 1e2c749 passed the player's fresh start. Preserve existing ARS construction. Only new rooms use .80 geometry. Retain Pufferfish Skills and remove the separate Adventurer Skills JAR. Keep existing Sefer allocations. The other five pages use player statistics and advancements.
 
 ## Previous build • 28 December
 
@@ -89,8 +89,8 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On laptop, verify the backup and clean fast-forward before playing. Allow 4–8 free inventory slots. Enter the ship, check prior progress, visit old untouched recovery rooms with closed doors and use N → Sefer → Gemi turunu tekrarla. Separately test a new survival world, the ME deposit/withdrawal, the Replication terminal and the first excursion without test items. Check the time to reach Köz.
+On the laptop, protect saves and progress, check for local edits and use a clean fast-forward. Update only the 36 changed shared files plus the core. Archive the .79 core and the verified Adventurer Skills JAR outside mods. Keep local key bindings, maps and player data. Test F6, N → Sefer → Beceri günlüğü and replay on the old save. From mining, sneak twice at X 0 Z −20, visit FE, Motor and Warp on Y 110, then jump twice. Add a fresh ARS room in an empty slot. Check item transfer, lighting, workstation access and a natural first outing.
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Bridge](conversations/2026-12-28_desktop_bridge.md).
+Latest record: [Crew](conversations/2026-12-28_desktop_crew.md).

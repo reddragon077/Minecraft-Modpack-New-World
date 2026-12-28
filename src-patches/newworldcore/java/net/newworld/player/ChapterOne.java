@@ -146,12 +146,13 @@ public final class ChapterOne {
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE odasında SCAN ve INTEGRATE yap. Depo ve I/O gerekli.";
         String refit=ExpeditionKit.refit(p);
         if(refit!=null)return refit;
-        if (p.getMainHandItem().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → 12.000 FE. Ayrıntılar /nw1";
+        int fuel=CrewSkills.has(p,"muhendislik","fuel")?13200:12000;
+        if (p.getMainHandItem().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → "+fuel+" FE. Ayrıntılar /nw1";
         if (in.equals("minecraft:coal") || in.equals("minecraft:charcoal")) {
-            if (LongFEEnergySystem.add(level,ship,12000,true)!=12000) return "FE deposunda 12.000 FE boş yer gerekli.";
-            if (LongFEEnergySystem.add(level,ship,12000,false)!=12000) return "Şarj başarısız.";
+            if (LongFEEnergySystem.add(level,ship,fuel,true)!=fuel) return "FE deposunda "+fuel+" FE boş yer gerekli.";
+            if (LongFEEnergySystem.add(level,ship,fuel,false)!=fuel) return "Şarj başarısız.";
             p.getMainHandItem().shrink(1);
-            return "+12.000 FE • "+LongFEEnergySystem.getEnergy(level,ship)+" FE";
+            return "+"+fuel+" FE • "+LongFEEnergySystem.getEnergy(level,ship)+" FE";
         }
         if (in.equals("minecraft:copper_ingot")) return print(p,ship,"grid","grid_board",4,1000);
         if (!done(p,"grid")) return "Bakır külçesiyle başla. Kömürle şarj et. /nw1";
@@ -206,6 +207,7 @@ public final class ChapterOne {
             return d.label+" • L"+next+" kayıtlı. Malzeme harcanmadı.";
         }
         int cost=second?6000:2000;
+        if(CrewSkills.has(p,"kesif",second?"decode":"survey"))cost=cost*80/100;
         if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return "FE yetersiz. Laboratuvarda kömür kullan.";
         if (!Navigation0610DiscoveryRuntime.upgradeAnalysis(db,ship,key,next,System.currentTimeMillis(),"FIELD")) {
             LongFEEnergySystem.add(p.serverLevel(),ship,cost,false);
@@ -220,6 +222,7 @@ public final class ChapterOne {
                 ShipRoomRegistry.feEmergencyReserve(ship),simulate)==cost;
     }
     private static String print(ServerPlayer p,String ship,String node,String output,int amount,int cost) {
+        cost=cost*CrewSkills.efficiency(p,"press","yield")/100;
         var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("kubejs:"+output));
         if (item.isEmpty() || entry(p,node)==null) return "Paket verisi eksik.";
         if (p.getInventory().getFreeSlot()<0) return "Bir envanter yuvası boşalt.";

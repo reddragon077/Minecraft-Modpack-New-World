@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.79.0-alpha-bridge",
+  "version": "0.5.80.0-alpha-crew",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Six Turkish crew skill pages, FE, engine and warp induction, open ARS workshop layouts",
     "Furnished recovery rooms, bridge induction before shore leave, bound Quantum armor and modular expedition tools",
     "Localize the player ship screen and alerts, expose server-validated expeditions in the HUD, add a skill key, filter only recipe toasts and record two field walks",
     "Owner ship awakening, timed exploration, skill point milestones and sample-gated universe routes",

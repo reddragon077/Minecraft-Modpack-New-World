@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Sekiz • İtki"
+    },
+    "description": {
+      "text": "Y 110'da asansöre dön ve batıdaki motor kapısına yaklaş. X -5 Z -20. İtki ve menzil motor matrisine bağlıdır. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı."
+    },
+    "icon": {
+      "id": "newworldcore:engine_room_controller"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/fe_tour"
+}

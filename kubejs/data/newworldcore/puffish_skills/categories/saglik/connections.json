@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "heart",
+        "stamina"
+      ],
+      [
+        "stamina",
+        "vitality"
+      ],
+      [
+        "heart",
+        "brace"
+      ],
+      [
+        "brace",
+        "blast"
+      ],
+      [
+        "heart",
+        "heat"
+      ],
+      [
+        "heat",
+        "impact"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "edge": {
+    "definition": "edge",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "cut": {
+    "definition": "cut",
+    "x": -62,
+    "y": -32,
+    "root": false
+  },
+  "deep": {
+    "definition": "deep",
+    "x": -124,
+    "y": -64,
+    "root": false
+  },
+  "leverage": {
+    "definition": "leverage",
+    "x": 62,
+    "y": -32,
+    "root": false
+  },
+  "vein": {
+    "definition": "vein",
+    "x": 124,
+    "y": -64,
+    "root": false
+  },
+  "reach": {
+    "definition": "reach",
+    "x": 0,
+    "y": 48,
+    "root": false
+  },
+  "seabed": {
+    "definition": "seabed",
+    "x": 0,
+    "y": 96,
+    "root": false
+  }
+}

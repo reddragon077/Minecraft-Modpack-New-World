@@ -1,0 +1,44 @@
+{
+  "trail": {
+    "definition": "trail",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "swim": {
+    "definition": "swim",
+    "x": -62,
+    "y": -32,
+    "root": false
+  },
+  "breath": {
+    "definition": "breath",
+    "x": -124,
+    "y": -64,
+    "root": false
+  },
+  "survey": {
+    "definition": "survey",
+    "x": 62,
+    "y": -32,
+    "root": false
+  },
+  "decode": {
+    "definition": "decode",
+    "x": 124,
+    "y": -64,
+    "root": false
+  },
+  "mud": {
+    "definition": "mud",
+    "x": 0,
+    "y": 48,
+    "root": false
+  },
+  "luck": {
+    "definition": "luck",
+    "x": 0,
+    "y": 96,
+    "root": false
+  }
+}

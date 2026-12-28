@@ -2381,15 +2381,6 @@
       "sha1": "71bd6de2b01441d92be1e109879b76b7750bd787"
     },
     {
-      "name": "Adventurer Skills [Pufferfish's Skills]",
-      "category": "mods",
-      "fileName": "adventurerskills-EN-1.3-1.21.1-neoforge.jar",
-      "projectID": 1397003,
-      "fileID": 8010921,
-      "enabled": true,
-      "sha1": "cab679ae516f2b79d736690c12e8d67d09e2aadb"
-    },
-    {
       "name": "MekaJadeUpgrades (Mekanism addon)",
       "category": "mods",
       "fileName": "mekajadeupgrade-1.5-21.1.jar",
@@ -2887,9 +2878,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.79.0-alpha-bridge.jar",
-      "sha256": "7f65cb926953e3d32612118dabb9be5326154396a3fd511952d33c00189a80de",
-      "size": 3787395
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.80.0-alpha-crew.jar",
+      "sha256": "c43b62857c248bc0b4d030ba65a157f3767bee5197555c04b44949e032c510b4",
+      "size": 3794803
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar",

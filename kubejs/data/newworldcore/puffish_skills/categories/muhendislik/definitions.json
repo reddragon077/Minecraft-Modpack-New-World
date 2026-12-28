@@ -1,0 +1,128 @@
+{
+  "fuel": {
+    "title": "Isı geri kazanımı",
+    "description": "Laboratuvarda kömürden 13.200 FE üret.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:coal"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": []
+  },
+  "press": {
+    "title": "Hassas baskı",
+    "description": "Araştırma kartları ve kalıplar %10 az FE harcar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "yield": {
+    "title": "Seri baskı",
+    "description": "Kart ve kalıp baskı maliyetindeki indirim %20 olur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:comparator"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "charge": {
+    "title": "Akım denetimi",
+    "description": "Aynı FE ile Quantum parçalarına %25 daha fazla AE yükle.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone_torch"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "regulator": {
+    "title": "Akım düzenleyici",
+    "description": "Şarj kazancı %50 olur. Rezerv korunur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:repeater"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "kiln": {
+    "title": "Fırın yalıtımı",
+    "description": "Döküm işlemi %10 az FE harcar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blast_furnace"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "casting": {
+    "title": "Kapalı döküm",
+    "description": "Döküm maliyetindeki indirim %20 olur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  }
+}

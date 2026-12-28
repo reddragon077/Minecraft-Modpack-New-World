@@ -1,0 +1,16 @@
+{
+  "title": "Madencilik",
+  "unlocked_by_default": true,
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_pickaxe"
+    }
+  },
+  "background": {
+    "texture": "minecraft:textures/block/deepslate_bricks.png",
+    "width": 16,
+    "height": 16,
+    "position": "tile"
+  }
+}

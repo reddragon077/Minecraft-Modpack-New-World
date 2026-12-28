@@ -1,0 +1,191 @@
+{
+  "stride": {
+    "title": "İlk adım",
+    "description": "Yürüme ve koşma hızın %3 artar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "pace": {
+    "title": "Tempolu yürüyüş",
+    "description": "Hareket hızına %4 daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sprint": {
+    "title": "Uzun koşu",
+    "description": "Hareket hızına %5 daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_boots"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "balance": {
+    "title": "Denge",
+    "description": "Eğilerek ilerleme katsayına 0,10 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.sneaking_speed",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ledge": {
+    "title": "Yüksek basamak",
+    "description": "Bir blok yüksekliğindeki basamakları yürüyerek çık.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:smooth_stone_slab"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.step_height",
+          "value": 0.41,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "landing": {
+    "title": "Yumuşak iniş",
+    "description": "Güvenli düşüş mesafene 1 blok ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.safe_fall_distance",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "spring": {
+    "title": "Yaylı taban",
+    "description": "Zıplama gücün %8 artar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:slime_ball"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.jump_strength",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  }
+}

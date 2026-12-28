@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dokuz • Katlanan mesafe"
+    },
+    "description": {
+      "text": "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. İlk Köz kalibrasyonu için 500 WE sakla."
+    },
+    "icon": {
+      "id": "newworldcore:warp_room_controller"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/engine_tour"
+}

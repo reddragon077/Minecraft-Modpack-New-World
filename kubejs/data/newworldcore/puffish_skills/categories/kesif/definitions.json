@@ -1,0 +1,173 @@
+{
+  "trail": {
+    "title": "İz sürücü",
+    "description": "Güvenli düşüş mesafene 1 blok ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:map"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.safe_fall_distance",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "swim": {
+    "title": "Akıntı",
+    "description": "Sudaki hareket verimliliğine 0,20 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cod"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.water_movement_efficiency",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "breath": {
+    "title": "Nefes",
+    "description": "Su altı oksijen bonusuna 1 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nautilus_shell"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.oxygen_bonus",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "survey": {
+    "title": "Haritacı",
+    "description": "Arşivde L2 yapı analizi %20 az FE harcar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:paper"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "decode": {
+    "title": "Şifre çözücü",
+    "description": "Arşivde L3 yapı analizi %20 az FE harcar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": []
+  },
+  "mud": {
+    "title": "Bataklık yürüyüşü",
+    "description": "Yavaşlatan zeminlerde hareket verimliliğine 0,20 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lily_pad"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_efficiency",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "luck": {
+    "title": "Şanslı buluntu",
+    "description": "Şans değerine 1 ekler. Şansı kullanan ganimet tablolarında etkilidir.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.luck",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

@@ -19,7 +19,8 @@ for name, biome in [
         "generator":{"type":"minecraft:noise","settings":"minecraft:overworld",
                      "biome_source":{"type":"minecraft:fixed","biome":"minecraft:"+biome}}})
 
-emit(SKILLS+"/config",{"version":3,"categories":["sefer"]})
+from skills import PAGES, generate
+emit(SKILLS+"/config",{"version":3,"categories":["sefer",*PAGES]})
 def icon(name):
     return {"type":"item","data":{"item":"minecraft:"+name}}
 emit(CAT+"/category",{"title":"Sefer • Kayıp Mürettebat","unlocked_by_default":True,
@@ -39,3 +40,5 @@ emit(CAT+"/definitions",{k:{"title":title,"description":desc,"icon":icon(texture
     "frame":{"type":"advancement","data":{"frame":"goal" if parent is None else "task"}},"rewards":[]}
     for k,title,desc,texture,_,_,parent in tree})
 emit(CAT+"/connections",{"normal":{"bidirectional":[[parent,k] for k,_,_,_,_,_,parent in tree if parent]}})
+
+generate(emit,icon)

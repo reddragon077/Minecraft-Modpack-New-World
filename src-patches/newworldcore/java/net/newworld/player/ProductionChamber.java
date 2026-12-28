@@ -86,7 +86,7 @@ public final class ProductionChamber {
         int count=batch*2;
         ItemStack stack=new ItemStack(product.get(),count);
         if (p.getInventory().getFreeSlot()<0) return "Envanterinde bir boş yer bırak.";
-        long cost=batch*(5000L-tier*1000L);
+        long cost=batch*(5000L-tier*1000L)*CrewSkills.efficiency(p,"kiln","casting")/100;
         long reserve=ShipRoomRegistry.feEmergencyReserve(ship);
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,true)!=cost) return "Rezerv üzerinde "+cost+" FE gerekli.";
         if (LongFEEnergySystem.consume(level,ship,cost,reserve,false)!=cost) return "CHAMBER // POWER LOST";

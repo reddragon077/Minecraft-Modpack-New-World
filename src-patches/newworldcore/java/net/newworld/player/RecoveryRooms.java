@@ -39,8 +39,12 @@ public final class RecoveryRooms {
             e.setCanceled(true);
             if(!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.mayBuild() || !Expedition.aboard(p))return;
             for(var z:Direction.Plane.HORIZONTAL){
-                var pos=e.getPos().relative(z,2).relative(z.getCounterClockWise(),4).below();
-                if(!p.level().hasChunkAt(pos) || !fits(p.serverLevel(),pos,b))continue;
+                // .80 wall console faces the bay. .78/.79 service stands used a diagonal offset.
+                var pos=e.getPos().relative(z,11).below();
+                if(!p.level().hasChunkAt(pos) || !fits(p.serverLevel(),pos,b)){
+                    pos=e.getPos().relative(z,2).relative(z.getCounterClockWise(),4).below();
+                    if(!p.level().hasChunkAt(pos) || !fits(p.serverLevel(),pos,b))continue;
+                }
                 String result=b.help();
                 if(b.key().equals("laboratory")){
                     if(ChapterOne.done(p,"horizon"))ChapterOne.award(p,"console");

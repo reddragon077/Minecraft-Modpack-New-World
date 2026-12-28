@@ -5,9 +5,9 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Bridge update from 0.5.78
+## Crew update from 0.5.79
 
-For Bridge .79, build on REDDRAGON07. On REDDRAGON, close the game before updating, back up the profile and saves, and fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests with the previous release. Preserve the FTB player data, local options and maps. Archive the verified .78 JAR outside mods. Only one core may be active. Check 320 pins, 313 active JARs and 30 chapters with 124 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
+For Crew .80, build on REDDRAGON07. On REDDRAGON, close the game before updating, back up the profile and saves, and fast-forward a clean main. Compare the shared files under kubejs and config/ftbquests/quests with the previous release. Preserve the FTB player data, local options and maps. Archive the verified .79 core and adventurerskills-EN-1.3-1.21.1-neoforge.jar outside mods. Retain Pufferfish Skills. Confirm six pages via F6. Only one core may be active. Check 319 pins, 312 active JARs and 30 chapters with 127 tasks. See the [handoff](../.codex/HANDOFF.md) for build hashes.
 
 ## Previous Logbook update from 0.5.77
 
@@ -24,7 +24,7 @@ $machine = Get-Content -LiteralPath .\machines\laptop.json -Raw | ConvertFrom-Js
 .\tools\test-newworld-instance.ps1 -InstanceRoot $machine.curseForgeInstanceRoot
 ```
 
-Use `desktop.json` on the desktop. Expected result is NeoForge 21.1.268, 320 managed entries and 313 active JARs. Check REMI is disabled, and set the JVM locale flags described in the migration guide. No saves, launcher metadata or credentials belong in Git.
+Use `desktop.json` on the desktop. Expected result is NeoForge 21.1.268, 319 managed entries and 312 active JARs. Check REMI is disabled, and set the JVM locale flags described in the migration guide. No saves, launcher metadata or credentials belong in Git.
 
 ## Repository contents
 

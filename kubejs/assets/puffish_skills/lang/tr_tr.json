@@ -10,7 +10,7 @@
   "tooltip.puffish_skills.cost": "Maliyet • %s",
   "category.puffish_skills.skills": "Beceriler",
   "key.puffish_skills.open": "Beceri ağacını aç",
-  "chat.puffish_skills.new_point": "Yeni beceri puanın var. Gemi panelindeki Sefer sekmesinden becerilerini açabilirsin. Genel beceri ağacı • %s",
+  "chat.puffish_skills.new_point": "Yeni beceri puanın var. Beceriler • %s",
   "toast.puffish_skills.invalid_config.description": "Ayarlar geçersiz. Oyun günlüğünü kontrol et.",
   "toast.puffish_skills.missing_config.description": "Beceri ağacı bulunamadı.",
   "gamerule.puffish_skills:announceNewPoints": "Yeni beceri puanlarını duyur"

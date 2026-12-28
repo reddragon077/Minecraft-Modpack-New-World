@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "fuel",
+        "press"
+      ],
+      [
+        "press",
+        "yield"
+      ],
+      [
+        "fuel",
+        "charge"
+      ],
+      [
+        "charge",
+        "regulator"
+      ],
+      [
+        "fuel",
+        "kiln"
+      ],
+      [
+        "kiln",
+        "casting"
+      ]
+    ]
+  }
+}

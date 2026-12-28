@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "trail",
+        "swim"
+      ],
+      [
+        "swim",
+        "breath"
+      ],
+      [
+        "trail",
+        "survey"
+      ],
+      [
+        "survey",
+        "decode"
+      ],
+      [
+        "trail",
+        "mud"
+      ],
+      [
+        "mud",
+        "luck"
+      ]
+    ]
+  }
+}

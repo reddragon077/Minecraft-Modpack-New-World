@@ -11,25 +11,36 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.newworld.core.RoomControllerBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import static net.newworld.player.ChapterOne.*;
 
-/** Proofs come from the owned ship, its HUD and real blocks on the upper deck. */
+/** Each step is checked on the server, in the owner's own interior. */
 @EventBusSubscriber(modid="newworldcore")
 public final class BridgeTraining {
     private BridgeTraining(){}
-    private static final String[] LESSONS={"briefing","suit","me_tour","matter_tour","radar_tour","mining_tour","clearance"};
-    private static final String[] BLOCKS={"ae2:cable_bus","replication:replication_terminal","newworldcore:structure_radar","newworldcore:mining_terminal"};
-    private static final int[][][] STOPS={{{13,-2},{13,2}},{{-12,-2},{-12,2},{-13,-1},{-13,1}},{{14,-1}},{{-14,-1}}};
-    private static final String[] NOTES={
-        "ME • Doğudaki üretim ekranı ağa bağlı hücreleri okur. Bir eşyayı bırakıp geri alabilirsin.",
-        "Replication • Doğal kaynakların örüntüleri çipte, madde tanklarda tutulur. Çoğaltıcıyı ileride kuracaksın.",
-        "Radar • Adayları burada bul. Kesin kayıt için yüzeyde N → Tarama kullan. Seyir terminali hemen yanında.",
-        "Madencilik • El frenini çekmeden kazı başlamaz. Çıktılar ortadaki toplama tamponuna gider. Şimdi girişe dön."
+    private record Stop(String lesson,String block,String note,BlockPos... positions){}
+    private static final Stop[] STOPS={
+        new Stop("me_tour","ae2:cable_bus","ME • Doğudaki üretim ekranı ağa bağlı hücreleri okur. Bir eşyayı bırakıp geri alabilirsin.",
+                new BlockPos(13,129,-2),new BlockPos(13,129,2)),
+        new Stop("matter_tour","replication:replication_terminal","Replication • Örüntüleri çipte, maddeyi tanklarda tut. Çoğaltıcıyı ileride kuracaksın.",
+                new BlockPos(-12,129,-2),new BlockPos(-12,129,2),new BlockPos(-13,129,-1),new BlockPos(-13,129,1)),
+        new Stop("radar_tour","newworldcore:structure_radar","Radar • Adayları burada bul. Kesin kayıt için yüzeyde N → Tarama kullan.",
+                new BlockPos(14,129,-1)),
+        new Stop("mining_tour","newworldcore:mining_terminal","Kazı için el frenini çek. Şimdi X 0, Z -20 asansörüne git. İki kez eğilerek Y 110'a in.",
+                new BlockPos(-14,129,-1)),
+        new Stop("fe_tour","newworldcore:fe_room_controller","FE matrisi • Makineler ve zırh bu depoyu kullanır. I/O enerji aktarır. Acil dönüş rezervi ayrı tutulur. Şimdi batıya, motora git.",
+                new BlockPos(0,112,-15)),
+        new Stop("engine_tour","newworldcore:engine_room_controller","Motor matrisi • İtki ve menzili buradan izle. Uçuştan önce motor durumunu ve el frenini kontrol et. Doğuda Warp var.",
+                new BlockPos(-5,112,-20)),
+        new Stop("warp_tour","newworldcore:warp_room_controller","Warp matrisi • Dönüştürücü FE ile WE üretir. Köz için 500 WE sakla. Asansöre dön, iki kez zıpla.",
+                new BlockPos(12,112,-20))
     };
+    private static final int FIRST=3;
+    static final int END=FIRST+STOPS.length;
     private static void note(ServerPlayer p,String text){p.sendSystemMessage(Component.literal("§b◇ TANIK §r"+text));}
     // The original bridge template contains a six-slot test payload. Match it exactly at creation,
     // before installing a cell. Never run this against a player's existing network.
@@ -54,7 +65,10 @@ public final class BridgeTraining {
             boolean prior=done(p,"return_home") || done(p,"bench") || done(p,"grid") || tag.getBoolean("away");
             tag.putBoolean("tour79",!prior);
             if(prior){
-                for(String key:LESSONS)award(p,key);
+                award(p,"briefing");
+                award(p,"suit");
+                for(var stop:STOPS)award(p,stop.lesson());
+                award(p,"clearance");
                 note(p,"Eski sefer izinlerin geçerli. N → Sefer → Gemi turunu tekrarla ile sistemleri gezebilirsin.");
             }
         }
@@ -101,20 +115,31 @@ public final class BridgeTraining {
         }
         if(!locked(p))return 0;
         if(opened && Expedition.aboard(p))award(p,"briefing");
-        for(int i=0;i<LESSONS.length;i++)if(!done(p,LESSONS[i]))return i+1;
-        return 0;
+        if(!done(p,"briefing"))return 1;
+        if(!done(p,"suit"))return 2;
+        for(int i=0;i<STOPS.length;i++)if(!done(p,STOPS[i].lesson()))return FIRST+i;
+        return END;
     }
     static void tick(ServerPlayer p){
         var m=Expedition.owner(p);
         if(m==null)return;
         var tag=Expedition.state(p);
         if(!tag.contains("tour79") || !tag.getBoolean("issued79") || !tag.getBoolean("cell79") || locked(p))start(p,m);
+        if(!tag.getBoolean("tour80")){
+            // A .79 player who has left the ship should never have the old exit permission revoked.
+            if(done(p,"clearance")){
+                for(var stop:STOPS)if(!done(p,stop.lesson()))award(p,stop.lesson());
+                note(p,"Matris turu eklendi. N → Sefer → Gemi turunu tekrarla ile tekrar gezebilirsin.");
+            }
+            tag.putBoolean("tour80",true);
+        }
         RecoveryRooms.checkLegacy(p);
         int stage=progress(p,false);
-        if(stage>=3 && stage<=6){
-            for(int[] at:STOPS[stage-3])if(visit(p,new BlockPos(at[0],129,at[1]),stage-3))return;
-        }else if(stage==7 && p.distanceToSqr(0.5,128,-19.5)<16 && ExpeditionKit.suit(p)){
-            if(tag.getInt("replay79")==7) {
+        if(stage>=FIRST && stage<END){
+            int index=stage-FIRST;
+            for(var pos:STOPS[index].positions())if(visit(p,pos,index))return;
+        }else if(stage==END && Math.abs(p.getY()-128)<1.5 && p.distanceToSqr(0.5,128,-19.5)<16 && ExpeditionKit.suit(p)){
+            if(tag.getInt("replay79")==END) {
                 tag.remove("replay79");
                 note(p,"Tekrar turu tamamlandı. Girişteki iki ARS paneli yeni odalar kurar.");
                 return;
@@ -127,18 +152,30 @@ public final class BridgeTraining {
         }
     }
     private static boolean visit(ServerPlayer p,BlockPos pos,int index){
+        var stop=STOPS[index];
+        boolean matrix=stop.block().endsWith("_room_controller");
         if(!pos.closerToCenterThan(p.position(),3.8) || !p.serverLevel().hasChunkAt(pos))return false;
+        if(matrix && (p.getY()<109 || p.getY()>111.5))return false;
         var block=p.serverLevel().getBlockState(pos).getBlock();
-        if(!BuiltInRegistries.BLOCK.getKey(block).toString().equals(BLOCKS[index]))return false;
-        if(Expedition.state(p).getInt("replay79")>0) Expedition.state(p).putInt("replay79",index+4);
-        else award(p,LESSONS[2+index]);
-        note(p,NOTES[index]);
+        if(!BuiltInRegistries.BLOCK.getKey(block).toString().equals(stop.block()))return false;
+        if(matrix && !(p.serverLevel().getBlockEntity(pos) instanceof RoomControllerBlockEntity))return false;
+        var tag=Expedition.state(p);
+        if(tag.getInt("replay79")>0)tag.putInt("replay79",index+FIRST+1);
+        else award(p,stop.lesson());
+        note(p,stop.note());
         return true;
     }
     @SubscribeEvent
     public static void protectStations(BlockEvent.BreakEvent e){
         if(!(e.getPlayer() instanceof ServerPlayer p) || p.isCreative() || !locked(p) || !Expedition.aboard(p))return;
-        for(int[][] stop:STOPS)for(int[] at:stop)if(e.getPos().equals(new BlockPos(at[0],129,at[1]))){
+        var pos=e.getPos();
+        if(Math.abs(pos.getX())<=1 && Math.abs(pos.getZ()+20)<=1
+                && (pos.getY()==109 || pos.getY()==123 || pos.getY()==127)){
+            e.setCanceled(true);
+            note(p,"Asansörde aşağı inmek için eğil, yukarı çıkmak için zıpla.");
+            return;
+        }
+        for(var stop:STOPS)for(var at:stop.positions())if(pos.equals(at)){
             e.setCanceled(true);
             note(p,"Tur bitene kadar köprü istasyonları korunuyor.");
             return;
@@ -153,6 +190,9 @@ public final class BridgeTraining {
             return;
         }
         int stage=progress(p,false);
-        if(stage>=3 && stage<=6)visit(p,e.getPos(),stage-3);
+        if(stage>=FIRST && stage<END){
+            int index=stage-FIRST;
+            for(var at:STOPS[index].positions())if(at.equals(e.getPos()))visit(p,at,index);
+        }
     }
 }

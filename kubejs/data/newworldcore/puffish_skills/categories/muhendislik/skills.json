@@ -1,0 +1,44 @@
+{
+  "fuel": {
+    "definition": "fuel",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "press": {
+    "definition": "press",
+    "x": -62,
+    "y": -32,
+    "root": false
+  },
+  "yield": {
+    "definition": "yield",
+    "x": -124,
+    "y": -64,
+    "root": false
+  },
+  "charge": {
+    "definition": "charge",
+    "x": 62,
+    "y": -32,
+    "root": false
+  },
+  "regulator": {
+    "definition": "regulator",
+    "x": 124,
+    "y": -64,
+    "root": false
+  },
+  "kiln": {
+    "definition": "kiln",
+    "x": 0,
+    "y": 48,
+    "root": false
+  },
+  "casting": {
+    "definition": "casting",
+    "x": 0,
+    "y": 96,
+    "root": false
+  }
+}

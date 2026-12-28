@@ -2,6 +2,10 @@
 
 Son kayıt 28 Aralık 2026
 
+## Oyuncu kabulü ve alt güverte • 28 Aralık
+
+Oyuncu .79 ile yeni dünyada ilk turu bitirdi. Oda yerleşimini kalabalık buldu. .80 ile Kurtarma odaları sadeleşti. Alt güvertede üç matris eğitimi ve Türkçe beceri sayfaları eklendi. Önceki kapı ve ekipman kazanımları korunuyor.
+
 ## Köprü eğitimi ve donanımlı odalar • 28 Aralık
 
 Oyuncu .78 laptop testinde üç boş ARS odası bildirdi. Öncelik gerçek makineler ve paneller, AE2 ve Replication dahil gemi turunu tamamlamadan ilk çıkışın kilitlenmesi, sabit Quantum zırhı ve değiştirilebilen yükseltilebilir araçlar. Mevcut dünyalarda eşya ve oda koruması gözetilecek. Önceki testlerde makineler elle eklenmişti.
@@ -14,7 +18,7 @@ Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğrula
 
 Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.79.0-alpha-bridge` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.80.0-alpha-crew` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -284,8 +288,14 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 - [x] ARS ile üç yeni oda kuruldu. Merkezler ve paneller şablondan geldi. Laboratuvar paneli 4.000 FE aktardı. .78 test kopyasında boş merkezler ve ilk yüksek fırın eklendi. Dört alet ayrı ayrı IV seviyesine ulaştı. Ölümden sonra adlandırılmış kask dahil dört parça geri takıldı.
 - [~] Sonuçlar tek oyunculu, otomasyon destekli. Kişisel dünyadaki değişiklikler, ağ kullanımı ve uzun süreli denge için oyuncu testi gerekiyor.
 
+## Mürettebat • 28 Aralık 2026 • Masaüstü
+
+- [x] [Masaüstü kaydı](../.codex/conversations/2026-12-28_desktop_crew.md) • 30 sayfa, 127 görev. Önceki 361 kimlik korundu. On adımlı turda matrislerden önce girişe dönmek ve Y 124'te durmak çıkış izni vermedi. .79 kopyasında asansör iki yönde çalıştı, eski çıkış izni ve Nabız kaldı.
+- [x] F6 ve günlüğün açtığı altı sayfa, toplam 42 bağlı beceri. Hareket, kazı ve can etkileri, baskı ve yakıt değerleri test edildi. Yeni üç oda sırayla kuruldu, duvar panelleri ve eski laboratuvar paneli çalıştı.
+- [~] Oyuncunun .80 oda ve rota kabulü, tüm becerilerin doğal ilerleyişteki dengesi ve çok oyunculu kontroller açık.
+
 ## Şu anki çalışma kapısı
 
-1. Laptopta yedekli .78 dünyasında görev geçmişini kontrol et. N → Sefer ile turu tekrarla. Boş eski odalara gir, merkez ve renkli paneli dene. Ayrı bir yeni dünyada çıkış kilidini ve ilk geziyi malzeme eklemeden dene.
+1. Laptopta yedekli .79 dünyasında N → Sefer → Gemi turunu tekrarla. Matris yönlendirmelerini, F6 ve Beceri günlüğünü dene. Yeni oda planını boş ARS yuvasına kur. Mevcut odaları sökme.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

@@ -1,0 +1,191 @@
+{
+  "heart": {
+    "title": "Güçlü nabız",
+    "description": "En yüksek canın 1 kalp artar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:apple"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "stamina": {
+    "title": "Dayanıklılık",
+    "description": "En yüksek canına 1 kalp daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_carrot"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "vitality": {
+    "title": "Yaşam gücü",
+    "description": "En yüksek canına 1 kalp daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "brace": {
+    "title": "Sağlam duruş",
+    "description": "Geri savrulma direncine 0,10 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.knockback_resistance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "blast": {
+    "title": "Şok emici",
+    "description": "Patlama kaynaklı savrulma direncine 0,20 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.explosion_knockback_resistance",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "heat": {
+    "title": "Isı yalıtımı",
+    "description": "Yanma süren %20 azalır.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:magma_cream"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.burning_time",
+          "value": -0.2,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "impact": {
+    "title": "Darbe dağılımı",
+    "description": "Düşme hasarın %20 azalır.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.fall_damage_multiplier",
+          "value": -0.2,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  }
+}

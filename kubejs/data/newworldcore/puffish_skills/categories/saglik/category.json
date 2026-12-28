@@ -1,0 +1,16 @@
+{
+  "title": "Sağlık",
+  "unlocked_by_default": true,
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:golden_apple"
+    }
+  },
+  "background": {
+    "texture": "minecraft:textures/block/cracked_deepslate_bricks.png",
+    "width": 16,
+    "height": 16,
+    "position": "tile"
+  }
+}

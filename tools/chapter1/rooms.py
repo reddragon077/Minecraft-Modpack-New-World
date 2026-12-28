@@ -52,94 +52,72 @@ def build(key, color):
     tile = "newworldshipdecor:ship_floor_panel_normal"
     stripe = color + "_concrete"
     pane = color + "_stained_glass"
-    # Central equipment bay, service aisle on both sides and one straight ARS continuation.
+    # Preserve ARS socket spacing. Keep the entrance-to-socket line open, with a single
+    # equipment counter on the right and one sealed glass bay against the opposite wall.
     for x in range(15):
         for y in range(6):
             for z in range(13):
-                dx, dz = abs(x - 7), abs(z - 6)
                 name = "air"
                 if y == 0:
-                    name = stripe if dx == 3 or (dz == 3 and dx < 3) else tile
-                elif y == 5:
-                    name = light if dx in (0, 4) and dz < 5 else dark
-                elif dz == 6 or dx == 7:
-                    name = dark if y in (1, 4) else pale
-                    if ((dz == 6 and dx in (2, 6)) or (dx == 7 and dz in (0, 4))):
-                        name = light if y == 3 else stripe
-                    if z == 0 and dx < 2 and y <= 3:
-                        name = "air"
-                elif dx == 6 and dz in (2, 3) and y == 1:
                     name = tile
-                elif dx == 6 and dz == 0:
-                    name = light if y < 4 else dark
-                elif dx == 5 and dz == 0 and y < 4:
-                    name = pane
-                if dx <= 2 and dz <= 2 and y <= 3:
+                elif y == 5:
+                    name = light if x in (2, 8) and 2 <= z <= 10 else dark
+                elif x in (0,14) or z in (0,12):
+                    name = dark if y in (1,4) else pale
+                    if z == 0 and abs(x-7) <= 1 and y <= 3:
+                        name = "air"
+                    if z == 12 and x == 7 and y in (1,3):
+                        name = dark
+                    if x == 0 and 4 <= z <= 8 and y == 2:
+                        name = stripe
+                    if x == 0 and 5 <= z <= 7 and y == 3:
+                        name = dark
+                # No cavity or service ledge above the sealed volume.
+                if x >= 9 and 4 <= z <= 8:
                     if y == 0:
-                        name = light if dx == dz == 0 else tile
+                        name = light if (x,z)==(11,6) else tile
                     elif y == 3:
-                        name = light if dx == dz == 0 else pale
-                    elif dx == 2 or dz == 2:
-                        name = pane if (dx + dz <= 3) else dark
+                        name = light if (x,z)==(11,6) else (stripe if x==9 or z in (4,8) else dark)
+                    elif y >= 4:
+                        name = dark
+                    elif x >= 13 or (x==9 and z in (4,8)):
+                        name = dark
+                    elif x == 9 or z in (4,8):
+                        name = pane
                 set_at(x, y, z, name)
+    set_at(7,0,0,"dwm:tardis_ars_destroyer",dict(facing="north",waterlogged="false"),tacIndex=0,tacIsInitial=b"\0")
+    set_at(7,2,12,"dwm:tardis_ars_creator",dict(facing="north",waterlogged="false"),index=0,isInitial=b"\0")
     for y, half in [(1, "lower"), (2, "upper")]:
-        set_at(7, y, 4, "iron_door", dict(facing="south", half=half, hinge="left", open="false", powered="false"))
-    # Both buttons strongly power the solid block beside the upper door.
-    set_at(6, 2, 4, stripe)
-    for z, face in [(3, "north"), (5, "south")]:
-        set_at(6, 2, z, "stone_button", dict(face="wall", facing=face, powered="false"))
-    set_at(7, 0, 0, "dwm:tardis_ars_destroyer", dict(facing="north", waterlogged="false"), tacIndex=0, tacIsInitial=b"\0")
-    set_at(7, 2, 12, "dwm:tardis_ars_creator", dict(facing="north", waterlogged="false"), index=0, isInitial=b"\0")
-    # Keep the control and tool benches outside the 5x4x5 pressure envelope.
-    set_at(7, 1, 6, "kubejs:"+ROOMS[key][2])
-    set_at(3, 2, 4, "kubejs:"+key+"_panel")
-    for x in (2,3,4,10,11,12):
-        set_at(x, 1, 4, dark)
-        set_at(x, 1, 9, pale)
-        set_at(x, 2, 9, pane if x in (2,4,10,12) else stripe)
-        set_at(x, 3, 9, light if x in (3,11) else dark)
-        set_at(x, 5, 4, light)
-    for x in (2,4,10,12):
-        set_at(x, 2, 4, stripe)
-        set_at(x, 3, 4, light)
-    set_at(11, 2, 4, light)
-    for z in (1,2,10,11):
-        for x in (5,9):
-            set_at(x,0,z,light)
-    # A recessed, solid rear bulkhead avoids opening onto the void before the next room exists.
-    for x in (6,8):
-        for y in (1,2,3):
-            set_at(x,y,12,light if y==3 else stripe)
-    set_at(7,1,12,dark)
-    set_at(7,3,12,dark)
-    if key=="laboratory":
-        set_at(11,1,4,"smithing_table")
-        set_at(11,2,4,"air")
-        set_at(2,2,4,"air")
-        set_at(2,1,4,"crafting_table")
-        set_at(3,1,9,"ae2:cell_workbench")
-        set_at(3,2,9,"air")
-    if key=="archive":
-        set_at(11,1,4,"cartography_table")
-        set_at(11,2,4,"air")
-        set_at(3,1,9,"bookshelf")
-        set_at(11,1,9,"bookshelf")
-        set_at(3,1,7,"lectern",dict(facing="east",has_book="false",powered="false"))
+        set_at(9,y,6,"iron_door",dict(facing="east",half=half,hinge="left",open="false",powered="false"))
+    set_at(9,2,5,stripe)
+    for x, face in [(8,"west"), (10,"east")]:
+        set_at(x,2,5,"stone_button",dict(face="wall",facing=face,powered="false"))
+    set_at(11,1,6,"kubejs:"+ROOMS[key][2])
+    set_at(0,2,6,"kubejs:"+key+"_panel")
+    # Only functional work surfaces project into the room. The top of each is clear.
+    for z,block in enumerate({
+        "laboratory": ("crafting_table","smithing_table","ae2:cell_workbench"),
+        "archive": ("cartography_table","crafting_table","lectern"),
+        "foundry": ("stonecutter","smithing_table","crafting_table")
+    }[key],5):
+        props = dict(facing="east") if block in ("lectern","stonecutter") else None
+        set_at(1,1,z,block,props)
     if key=="foundry":
-        set_at(7,1,7,"blast_furnace",dict(facing="west",lit="false"))
-        set_at(11,2,4,"air")
-        set_at(11,1,4,"stonecutter",dict(facing="north"))
-        set_at(3,1,9,"smithing_table")
-        set_at(3,2,9,"minecraft:air")
-        set_at(11,1,9,"cut_copper")
-        set_at(11,2,9,"copper_grate")
-    assert len(grid) == 15*6*13
-    assert palette[grid[7, 1, 6]["state"]]["Name"] == "kubejs:"+ROOMS[key][2]
-    assert palette[grid[3, 2, 4]["state"]]["Name"] == "kubejs:"+key+"_panel"
-    for z in (0,1,2,3,5,10,11):
-        assert all(palette[grid[7,y,z]["state"]]["Name"]=="minecraft:air" for y in (1,2))
+        set_at(12,1,6,"blast_furnace",dict(facing="north",lit="false"))
+    def block_at(x,y,z):
+        return palette[grid[x,y,z]["state"]]["Name"]
+    assert len(grid)==15*6*13
+    assert all(block_at(x,y,z)=="minecraft:air" for x in range(6,9)
+               for z in range(12) for y in range(1,4) if (x,y,z)!=(8,2,5))
+    assert all(block_at(x,y,z)=="minecraft:air" for x in range(2,8)
+               for y in range(1,5) for z in range(1,12))
+    assert block_at(11,1,6)=="kubejs:"+ROOMS[key][2]
+    assert block_at(0,2,6)=="kubejs:"+key+"_panel"
+    assert all(block_at(1,2,z)=="minecraft:air" for z in (5,6,7))
+    assert block_at(9,1,6)=="minecraft:iron_door"
+    assert block_at(8,2,5)==block_at(10,2,5)=="minecraft:stone_button"
     if key=="foundry":
-        assert palette[grid[7,1,7]["state"]]["Name"]=="minecraft:blast_furnace"
+        assert block_at(12,1,6)=="minecraft:blast_furnace"
     ordered = sorted(grid.values(), key=lambda b: (int("nbt" in b), b["pos"][1], b["pos"][2], b["pos"][0]))
     nbt = dict(size=[15,6,13], entities=[], palette=palette, blocks=ordered, DataVersion=3955)
     return gzip.compress(b"\x0a\0\0" + encode(nbt)[1], mtime=0)

@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 311 |
+| CurseForge mod girdisi | 310 |
 | Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 320 |
-| Etkin / devre dışı | 319 / 1 |
+| CurseForge toplamı | 319 |
+| Etkin / devre dışı | 318 / 1 |
 | Projeye özel fork JAR'ı | 2 |
 | Modrinth mod girdisi | 1 |
-| Toplam paket girdisi | 323 |
+| Toplam paket girdisi | 322 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,7 +23,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.79.0-alpha-bridge.jar` | 3,61 MiB | `7f65cb926953e3d32612118dabb9be5326154396a3fd511952d33c00189a80de` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.80.0-alpha-crew.jar` | 3,62 MiB | `c43b62857c248bc0b4d030ba65a157f3767bee5197555c04b44949e032c510b4` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
 | `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` | 4,56 MiB | `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## CurseForge dışından sabitlenen modlar
@@ -40,14 +40,13 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (311)
+## Modlar (310)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
 | (Sodium) Chloride | `chloride-NEOFORGE-mc1.21.1-v1.8.1.jar` | 931925 | 8462029 | Etkin |
 | Advanced Peripherals | `AdvancedPeripherals-1.21.1-0.7.62b.jar` | 431725 | 8228816 | Etkin |
 | AdvancedAE | `AdvancedAE-1.6.12-1.21.1.jar` | 1084104 | 8564177 | Etkin |
-| Adventurer Skills [Pufferfish's Skills] | `adventurerskills-EN-1.3-1.21.1-neoforge.jar` | 1397003 | 8010921 | Etkin |
 | AE All Pattern \| AE 全样板 | `aeallpattern-1.21.1-neoforge-0.2.8.jar` | 1680054 | 9352704 | Etkin |
 | AE2 Crafting Core | `ae2-crafting-core-1.0.4-neoforge-1.21.1.jar` | 1891504 | 10644648 | Etkin |
 | AE2 Crafting Time | `ae2-crafting-time-2.0.3-neoforge-1.21.1.jar` | 1591476 | 10644655 | Etkin |

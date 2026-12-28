@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.80.0 • Mürettebat • 28 Aralık 2026
+
+- F6 ile açılan altı Türkçe sayfada 42 beceri var. Puan koşulları için N → Sefer → Beceri günlüğü’nü aç. Eski Sefer seçimleri korunur. İngilizce Adventurer Skills kaldırıldı.
+- Gemi Tanıtımı artık on adım. Madencilikten sonra asansörle aşağı in, FE, Motor ve Warp matrislerini gez. .79'da çıkış izni alanlar turu tekrarlayabilir.
+- Yeni laboratuvar, arşiv ve dökümhane odalarında geçiş yolu açık. Tezgâhlar sağ duvarda, makineler soldaki camlı bölmede. Mevcut odaların blokları korunur.
+- 30 görev sayfasında 88 ana ve 39 yan görev var. Önceki 361 FTB kimliği korunur.
+
 ## 0.5.79.0 • Gemi Tanıtımı • 28 Aralık 2026
 
 - İlk dış görevden önce yedi adımlı [köprü turunu](docs/21_Tanik_Sefer.md) tamamla. Daha önce sahadan döndüysen çıkış hakkın korunur. N → Sefer ile turu tekrarlayabilirsin.

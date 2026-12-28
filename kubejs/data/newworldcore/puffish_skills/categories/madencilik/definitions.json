@@ -1,0 +1,191 @@
+{
+  "edge": {
+    "title": "Bilenmiş uç",
+    "description": "Blok kırma hızın %5 artar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_break_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "cut": {
+    "title": "Düz kesim",
+    "description": "Blok kırma hızına %8 daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_pickaxe"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_break_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "deep": {
+    "title": "Derin kazı",
+    "description": "Blok kırma hızına %12 daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_pickaxe"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_break_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "leverage": {
+    "title": "Kaldıraç",
+    "description": "Doğru aletle kazı verimliliğine 1 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lever"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.mining_efficiency",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "vein": {
+    "title": "Damar takibi",
+    "description": "Doğru aletle kazı verimliliğine 2 daha ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_gold"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.mining_efficiency",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "reach": {
+    "title": "Uzun sap",
+    "description": "Bloklara erişimin 0,5 blok artar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stick"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_interaction_range",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "seabed": {
+    "title": "Deniz tabanı",
+    "description": "Su altında kazı hızı katsayına 0,20 ekler.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_shard"
+      }
+    },
+    "size": 1.25,
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.submerged_mining_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

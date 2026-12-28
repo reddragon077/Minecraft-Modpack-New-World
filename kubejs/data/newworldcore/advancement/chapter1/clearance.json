@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Yedi • Basınç dengesi"
+      "text": "On • Basınç dengesi"
     },
     "description": {
-      "text": "Girişe dön. X 0, Y 128, Z -20 noktasında dur. Yanlardaki ARS panellerinden Kurtarma odaları kurulur. Dış kapı açılınca Hayatta Kalma sayfasını incele. Köprüye dönmek için Sefer sekmesini kullan."
+      "text": "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Yanlardaki ARS panelleri Kurtarma odaları kurar. Dış kapı açılınca Hayatta Kalma sayfasına geç."
     },
     "icon": {
       "id": "dwm:tardis_ars_creator"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/mining_tour"
+  "parent": "newworldcore:chapter1/warp_tour"
 }

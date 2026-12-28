@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "stride",
+        "pace"
+      ],
+      [
+        "pace",
+        "sprint"
+      ],
+      [
+        "stride",
+        "balance"
+      ],
+      [
+        "balance",
+        "ledge"
+      ],
+      [
+        "stride",
+        "landing"
+      ],
+      [
+        "landing",
+        "spring"
+      ]
+    ]
+  }
+}

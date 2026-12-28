@@ -7,7 +7,40 @@ from collections import defaultdict
 from quests import ROOT, FTB, ADV, ROWS, NS, OPTIONAL, node, uid, full
 from rooms import ROOMS, build
 
+def crew_pages(items=None):
+    from skills import PAGES
+    source=ROOT/"kubejs/data/newworldcore/puffish_skills"
+    load=lambda path:json.loads((source/(path+".json")).read_bytes())
+    order=load("config")["categories"]
+    assert order==["sefer","hareket","madencilik","kesif","saglik","muhendislik"]
+    assert list(PAGES)==order[1:]
+    for file,key in [("pack-lock.json","addons"),("manifest.json","files")]:
+        projects={a["projectID"] for a in json.loads((ROOT/file).read_bytes())[key]}
+        assert 1397003 not in projects
+    for page in order:
+        data=lambda key:load("categories/"+page+"/"+key)
+        skills=data("skills")
+        defs=data("definitions")
+        links=data("connections")["normal"]["bidirectional"]
+        category=data("category")
+        assert category["unlocked_by_default"] and category["title"]
+        assert len(skills)==7 and set(skills)==set(defs)
+        assert len(set((s["x"],s["y"]) for s in skills.values()))==7
+        seen={k for k,s in skills.items() if s["root"]}
+        assert len(seen)==1 and len(links)==6
+        for _ in range(6):
+            seen.update(k for parent,k in links if parent in seen)
+        assert seen==set(skills)
+        scripted={"kesif":{"survey","decode"},"sefer":set(skills),"muhendislik":set(skills)}
+        assert {k for k,v in defs.items() if not v["rewards"]}==scripted.get(page,set())
+        for k,v in defs.items():
+            assert skills[k]["definition"]==k and v["title"] and v["description"]
+            if items is not None:
+                assert v["icon"]["data"]["item"] in items and category["icon"]["data"]["item"] in items
+    print("6 crew pages, 42 connected skills, old English pack absent")
+
 def check():
+    crew_pages()
     from pages import PAGES,layout
     pages={p.stem:p.read_text("utf8") for p in (FTB/"chapters").glob("*.snbt")}
     assert set(pages)=={p[0] for p in PAGES}
@@ -31,7 +64,7 @@ def check():
     ):
         assert uid(name)==quest and uid("task."+name)==task and {quest,task} <= set(ids)
     deps={k:set(parents.split()) for k,parents,*_ in ROWS}
-    chain="aboard briefing suit me_tour matter_tour radar_tour mining_tour clearance return_home".split()
+    chain="aboard briefing suit me_tour matter_tour radar_tour mining_tour fe_tour engine_tour warp_tour clearance return_home".split()
     for first,second in zip(chain,chain[1:]):
         assert deps[second]=={first}
     assert 'id: "36AC010000000001"' in pages['01_kurtarma']
@@ -69,6 +102,7 @@ def check():
 
 def audit(folder):
     items=set((folder/"items.txt").read_text("utf8").splitlines())
+    crew_pages(items)
     for kind in ("sword","pickaxe","axe","shovel"):
         for tier in range(1,5):
             assert f"kubejs:expedition_{kind}_{tier}" in items

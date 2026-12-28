@@ -151,17 +151,18 @@ public final class ExpeditionKit {
         if(ship==null || !Expedition.aboard(p))return "Köprü bağlantısı yok.";
         String key=ship.getId();
         int total=0;
+        int limit=CrewSkills.has(p,"muhendislik","regulator")?750:CrewSkills.has(p,"muhendislik","charge")?625:500;
         for(var slot:SLOTS){
             var s=p.getItemBySlot(slot);
             if(!mine(p,s) || !(s.getItem() instanceof IAEItemPowerStorage cell))continue;
-            int amount=(int)Math.min(500, Math.floor(cell.getAEMaxPower(s)-cell.getAECurrentPower(s)));
+            int amount=(int)Math.min(limit, Math.floor(cell.getAEMaxPower(s)-cell.getAECurrentPower(s)));
             if(amount<1)continue;
-            int cost=2*amount;
+            int cost=(1000*amount+limit-1)/limit;
             long reserve=ShipRoomRegistry.feEmergencyReserve(key);
             if(LongFEEnergySystem.consume(p.serverLevel(),key,cost,reserve,true)!=cost)continue;
             if(LongFEEnergySystem.consume(p.serverLevel(),key,cost,reserve,false)!=cost)continue;
             double unused=cell.injectAEPower(s,amount,Actionable.MODULATE);
-            int refund=(int)Math.floor(unused*2);
+            int refund=(int)Math.floor(unused*1000/limit);
             if(refund>0) LongFEEnergySystem.add(p.serverLevel(),key,refund,false);
             total+=cost-refund;
         }

@@ -1,0 +1,44 @@
+{
+  "heart": {
+    "definition": "heart",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "stamina": {
+    "definition": "stamina",
+    "x": -62,
+    "y": -32,
+    "root": false
+  },
+  "vitality": {
+    "definition": "vitality",
+    "x": -124,
+    "y": -64,
+    "root": false
+  },
+  "brace": {
+    "definition": "brace",
+    "x": 62,
+    "y": -32,
+    "root": false
+  },
+  "blast": {
+    "definition": "blast",
+    "x": 124,
+    "y": -64,
+    "root": false
+  },
+  "heat": {
+    "definition": "heat",
+    "x": 0,
+    "y": 48,
+    "root": false
+  },
+  "impact": {
+    "definition": "impact",
+    "x": 0,
+    "y": 96,
+    "root": false
+  }
+}

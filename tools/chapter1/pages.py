@@ -1,7 +1,7 @@
 """Reading order and layout. Page moves never change a quest, task or reward ID."""
 # Space-separated columns. Commas put parallel tasks in separate rows.
 PAGES = [
-    ("00_bridge", "", "Gemi Tanıtımı", "aboard briefing suit me_tour matter_tour radar_tour mining_tour clearance"),
+    ("00_bridge", "", "Gemi Tanıtımı", "aboard briefing suit me_tour matter_tour radar_tour mining_tour fe_tour engine_tour warp_tour clearance"),
     ("01_kurtarma", "", "Hayatta Kalma", "return_home bench stone tool,light,stash field_pack"),
     ("02_overworld", "", "Overworld", "trail horizon iron,copper,glass red,gold,amethyst quartz,pearl,scope"),
     ("03_ship", "", "Geminin Hafızası", "link console lab grid archive_room map archive"),
@@ -36,6 +36,12 @@ GROUPS={"worlds":"Gezegenler","tech":"Teknoloji","magic":"Büyü"}
 
 def layout():
     for filename,_,_,grid in PAGES:
+        if filename=="00_bridge":
+            # Follow the tour downstairs after mining. The return path ends under the bridge.
+            for i,key in enumerate(grid.split()):
+                col=i if i<=6 else 12-i
+                yield key,(filename,1.5*(col-3),-1.0 if i<=6 else 1.0)
+            continue
         for col,names in enumerate(grid.split()):
             keys=names.split(",")
             for row,key in enumerate(keys):

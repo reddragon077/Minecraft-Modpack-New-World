@@ -34,8 +34,6 @@ import static net.newworld.player.ChapterOne.*;
 public final class Expedition {
     private Expedition() {}
     private static final String TAG="NewWorldEcho1";
-    private static final ResourceLocation SKILLS=ResourceLocation.parse("newworldcore:sefer");
-    private static final ResourceLocation SOURCE=ResourceLocation.parse("newworldcore:logbook");
     private record Route(String name,String id,String material,String label,String log) {
         String key(){return id.split(":")[1];}
         ResourceKey<Level> world(){return ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(id));}
@@ -209,20 +207,10 @@ public final class Expedition {
 
     }
     private static boolean learned(ServerPlayer p,String name) {
-        return SkillsAPI.getCategory(SKILLS).map(c->c.streamUnlockedSkills(p).anyMatch(s->name.equals(s.getId()))).orElse(false);
+        return CrewSkills.has(p,"sefer",name);
     }
     private static int capacity(ServerPlayer p) {
         return 480+(learned(p,"pulse")?60:0)+(learned(p,"air")?120:0)+(learned(p,"tank")?180:0);
-    }
-    private static void levels(ServerPlayer p) {
-        var c=SkillsAPI.getCategory(SKILLS).orElse(null);
-        if (c==null) return;
-        int n=0;
-        for(String key:List.of("aboard","lab","grid","network","map","synthesis","complete")) if(done(p,key)) n++;
-        if (n>c.getPoints(p,SOURCE)) {
-            c.setPoints(p,SOURCE,n);
-            say(p,"§aSefer seviyesi "+n+"§r • Gemi paneli → Sefer → Beceriler");
-        }
     }
     private static String clock(int time) {return String.format(Locale.ROOT,"%d:%02d",time/60,time%60);}
     static boolean aboard(ServerPlayer p) {
@@ -258,11 +246,11 @@ public final class Expedition {
         if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
         if (home) {
             BridgeTraining.tick(p);
-            levels(p);
             if (done(p,"grid") && !done(p,"horizon")) {
                 for (String old:List.of("tool","stash","light","field_pack","trail","horizon")) award(p,old);
             }
         }
+        if(home || p.tickCount%100==0) CrewSkills.update(p);
         if (!done(p,"tool") && done(p,"stone") && p.getMainHandItem().is(net.minecraft.tags.ItemTags.PICKAXES))
             award(p,"tool");
         if (!done(p,"field_pack") && done(p,"stone") && done(p,"tool")
@@ -312,6 +300,7 @@ public final class Expedition {
         for(int i=0;i<ROUTES.size();i++) if(open(p,ROUTES.get(i))) mask|=1<<i;
         var status=new ExpeditionStatus(Math.clamp(tag.getInt("air"),0,max),max,mask,aboard(p),
                 "crew".equals(tag.getString("mode")),radius(p)==48,induction,tag.getInt("replay79")>0);
+        PlayerFieldSurvey0504Bridge.sendResult(p,CrewSkills.journal(p));
         PlayerFieldSurvey0504Bridge.sendResult(p,status.encode());
     }
 
@@ -418,7 +407,7 @@ public final class Expedition {
         say(p,"Yaşam desteği "+clock(t.getInt("air"))+" / "+clock(capacity(p))+" • "+(home?"Köprüde dolar. Dışarıda süre bitince geri çekilirsin.":"Süre dolunca otomatik dönüş."));
         if (home && BridgeTraining.locked(p)) say(p,"Önce Gemi Tanıtımı • N → Sefer");
         else option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
-        option(p,"beceri","Sefer becerileri");
+        option(p,"beceri","Mürettebat becerileri");
         for (Route r:ROUTES) {
             if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
             if (!home) continue;
@@ -442,11 +431,14 @@ public final class Expedition {
             case "tur": return BridgeTraining.replay(p);
             case "inis": return land(p,null);
             case "don": recall(p,t);return "";
-            case "beceri":
-                var category=SkillsAPI.getCategory(SKILLS).orElse(null);
-                if (category==null) return "Sefer becerileri yüklenemedi.";
-                category.openScreen(p);return "";
             default:
+                for(String page:SkillJournal.PAGES)if(cmd.equals("beceri"+page) || (cmd.equals("beceri") && page.equals("sefer"))){
+                    CrewSkills.update(p);
+                    var category=SkillsAPI.getCategory(ResourceLocation.fromNamespaceAndPath("newworldcore",page)).orElse(null);
+                    if(category==null)return "Beceri sayfası yüklenemedi.";
+                    category.openScreen(p);
+                    return "";
+                }
                 for (Route r:ROUTES) {
                     if (cmd.equals(r.key())) return land(p,r);
                     if (cmd.equals("numune") && p.serverLevel().dimension().equals(r.world())) return sample(p,r);
@@ -458,6 +450,7 @@ public final class Expedition {
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
         List<String> options=new ArrayList<>(List.of("basla","don","inis","tur","beceri","numune","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
+        for(String page:SkillJournal.PAGES) options.add("beceri"+page);
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();

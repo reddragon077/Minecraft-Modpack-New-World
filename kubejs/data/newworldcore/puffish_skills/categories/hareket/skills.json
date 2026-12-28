@@ -1,0 +1,44 @@
+{
+  "stride": {
+    "definition": "stride",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "pace": {
+    "definition": "pace",
+    "x": -62,
+    "y": -32,
+    "root": false
+  },
+  "sprint": {
+    "definition": "sprint",
+    "x": -124,
+    "y": -64,
+    "root": false
+  },
+  "balance": {
+    "definition": "balance",
+    "x": 62,
+    "y": -32,
+    "root": false
+  },
+  "ledge": {
+    "definition": "ledge",
+    "x": 124,
+    "y": -64,
+    "root": false
+  },
+  "landing": {
+    "definition": "landing",
+    "x": 0,
+    "y": 48,
+    "root": false
+  },
+  "spring": {
+    "definition": "spring",
+    "x": 0,
+    "y": 96,
+    "root": false
+  }
+}
