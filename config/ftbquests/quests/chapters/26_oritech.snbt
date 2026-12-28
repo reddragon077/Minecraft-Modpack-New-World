@@ -1,0 +1,17 @@
+{
+	filename: "26_oritech"
+	group: "1BFE9E55342B4BB7"
+	id: "18541DEFF019D830"
+	order_index: 16
+	icon: { id: "oritech:machine_core_1", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1574B02EB1189CDE", x: -1.75d, y: 0.0d, icon: { id: "oritech:machine_core_1", count: 1 }, tasks: [ { type: "advancement", id: "13783D6D4FD26C99", advancement: "newworldcore:chapter1/core" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "15C87210B3BA9ED2", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
+		{ id: "184E5624DDEBF76F", x: 0.0d, y: 0.0d, icon: { id: "oritech:assembler_block", count: 1 }, tasks: [ { type: "advancement", id: "1A698113B754886F", advancement: "newworldcore:chapter1/oretech" } ], dependencies: [ "1574B02EB1189CDE", "186B99531D38D7BD" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1370D8351664231F", item: { id: "minecraft:copper_ingot", count: 4 } } ] }
+	]
+}

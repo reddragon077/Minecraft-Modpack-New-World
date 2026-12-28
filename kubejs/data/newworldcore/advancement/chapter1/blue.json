@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mavi ışık"
+    },
+    "description": {
+      "text": "Havuzda manayı biriktir. Bir elması havuza bırak ve çıkan mana elmasını al. Bu örneği seyir bilgisayarından uzakta sakla."
+    },
+    "icon": {
+      "id": "botania:mana_diamond"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "botania:mana_diamond"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/mana"
+}

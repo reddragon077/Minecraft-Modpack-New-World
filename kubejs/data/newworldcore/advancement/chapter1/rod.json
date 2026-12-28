@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kıvılcım"
+    },
+    "description": {
+      "text": "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle."
+    },
+    "icon": {
+      "id": "powah:energizing_rod_starter"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "powah:energizing_rod_starter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/orb"
+}

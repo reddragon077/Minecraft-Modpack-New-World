@@ -53,17 +53,10 @@ if (Test-Path -LiteralPath (Join-Path $root 'config\ftbquests\quests\chapters\11
     $issues.Add("Stale test chapter 1111 installed")
 }
 # FTB Quests writes its defaults and reformats the book when a world loads.
-# Allow only the observed normalized hashes for this exact source version.
-$knownRewrites = @{
-    'config\ftbquests\quests\data.snbt' = @(
-        'd7dd511fa89cc9066374f537d8e9259d6caff8fe7db0a0a04db3af393100e0a4',
-        '9c6061cc910b74335fc190642beef1db067ba8f3cdf9ed1f3f6b6a286b2407e8'
-    )
-    'config\ftbquests\quests\chapters\01_kurtarma.snbt' = @(
-        '2f7052de2d2316d72e5d1efe8e1706615de5ad1630aa8098dfed56b93dd85ab0',
-        'a0d9e1e253ab4fcbdc885e46225ba61c3b32ea69682baaa3dbf9c1935dd0e8e9'
-    )
-}
+# Accept only the exact repository/runtime digest pair observed after FTB saved each page.
+$knownRewrites = @{}
+$observed = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'chapter1\ftb-rewrites.json') -Raw -Encoding utf8 | ConvertFrom-Json
+foreach ($item in $observed.PSObject.Properties) { $knownRewrites[$item.Name]=$item.Value }
 function Get-NewWorldTextDigest([string]$Path) {
     $body = [IO.File]::ReadAllText($Path).Replace("`r`n", "`n")
     $sha = [Security.Cryptography.SHA256]::Create()

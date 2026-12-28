@@ -1,0 +1,17 @@
+{
+	filename: "30_ars"
+	group: "1FECE563BFE9DA5E"
+	id: "1CB5E6C0ACDA5034"
+	order_index: 22
+	icon: { id: "ars_nouveau:source_gem", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1109FBFB0CDCB6F5", x: -1.75d, y: 0.0d, icon: { id: "ars_nouveau:source_gem", count: 1 }, tasks: [ { type: "advancement", id: "16EC04BF505ADC45", advancement: "newworldcore:chapter1/source_gem" } ], dependencies: [ "123A8098D99CAF1A" ], rewards: [ { type: "item", id: "15EB68743543C29F", item: { id: "minecraft:wheat_seeds", count: 4 } } ] }
+		{ id: "14C1EE97270F65BB", x: 0.0d, y: 0.0d, icon: { id: "ars_nouveau:imbuement_chamber", count: 1 }, tasks: [ { type: "advancement", id: "1C6D5B5B7DDA7F08", advancement: "newworldcore:chapter1/imbuement" } ], dependencies: [ "1109FBFB0CDCB6F5" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

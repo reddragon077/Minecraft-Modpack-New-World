@@ -1,0 +1,17 @@
+{
+	filename: "27_air"
+	group: "1BFE9E55342B4BB7"
+	id: "1A98439E19945FE2"
+	order_index: 18
+	icon: { id: "pneumaticcraft:air_compressor", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "12FB32AE425C6939", x: -1.75d, y: 0.0d, icon: { id: "pneumaticcraft:air_compressor", count: 1 }, tasks: [ { type: "advancement", id: "1593475884F5B383", advancement: "newworldcore:chapter1/air" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1E926113EE0F2D4D", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "160B4A487627EB0F", x: 0.0d, y: 0.0d, icon: { id: "pneumaticcraft:pressure_chamber_wall", count: 1 }, tasks: [ { type: "advancement", id: "1A544C4D5AB460CE", advancement: "newworldcore:chapter1/pressure_wall" } ], dependencies: [ "12FB32AE425C6939" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

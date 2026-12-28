@@ -190,9 +190,8 @@ public final class Expedition {
         give(p,"minecraft:oak_sapling",2);
         give(p,"minecraft:dirt",2);
         give(p,"kubejs:field_compass",1);
-        say(p,"§f00 • KAÇIŞTAN 11 SANİYE SONRA\n§7Gözlemcilerin hücresi boş. Seni getiren gemiyi çaldın. Belleğin silinmiş. Benimki hâlâ burada.");
-        say(p,"Ana elde sefer pusulasıyla havaya sağ tıkla. Seçenekler için sohbeti aç. §e/sefer");
-        menu(p);
+        say(p,"§f00 • ON BİR SANİYE\n§7Adını hatırlamıyorsun. Sol avucunda bir kapı izi var. Masanın üstündeki pusula seni gösteriyor.");
+        say(p,"Envanterden Hayatta Kalma günlüğünü aç. Pusulaya sağ tıkla veya gemi panelinde Sefer sekmesini seç.");
     }
     private static void activate(CompoundTag t) {
         t.putString("mode","crew");
@@ -205,7 +204,7 @@ public final class Expedition {
         e.setCanceled(true);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
         if (p.isShiftKeyDown() && !aboard(p) && "crew".equals(state(p).getString("mode"))) recall(p,state(p));
-        else menu(p);
+
     }
     private static boolean learned(ServerPlayer p,String name) {
         return SkillsAPI.getCategory(SKILLS).map(c->c.streamUnlockedSkills(p).anyMatch(s->name.equals(s.getId()))).orElse(false);
@@ -220,7 +219,7 @@ public final class Expedition {
         for(String key:List.of("aboard","lab","grid","network","map","synthesis","complete")) if(done(p,key)) n++;
         if (n>c.getPoints(p,SOURCE)) {
             c.setPoints(p,SOURCE,n);
-            say(p,"§aSefer seviyesi "+n+"§r • Geliştirme seçmek için §e/sefer beceri");
+            say(p,"§aSefer seviyesi "+n+"§r • Gemi paneli → Sefer → Beceriler");
         }
     }
     private static String clock(int time) {return String.format(Locale.ROOT,"%d:%02d",time/60,time%60);}
@@ -233,7 +232,7 @@ public final class Expedition {
         if (p.isPassenger()) p.stopRiding();
         if (p.isVehicle()) p.ejectPassengers();
         if (board(p,owner(p))) {
-            say(p,"Bağlantı kuruldu. Yaşam desteği gemide doluyor. §e/sefer");
+            say(p,"Bağlantı kuruldu. Yaşam desteği gemide doluyor.");
             award(p,"return_home");
         } else if(p.tickCount%100==0 || t.getInt("air")>0) say(p,"Giriş güvenli değil. Kapının iki blok önünü boşalt. Süre dolduysa tekrar deneyeceğim.");
     }
@@ -254,7 +253,24 @@ public final class Expedition {
         }
         if (p.tickCount%20!=0 || !"crew".equals(t.getString("mode"))) return;
         boolean home=aboard(p);
-        if (home) levels(p);
+        if (home) {
+            levels(p);
+            if (done(p,"grid") && !done(p,"horizon")) {
+                for (String old:List.of("tool","stash","light","field_pack","trail","horizon")) award(p,old);
+            }
+        }
+        if (!done(p,"field_pack") && done(p,"stone") && done(p,"tool")
+                && done(p,"stash") && done(p,"light")) award(p,"field_pack");
+        if (!home && p.serverLevel()==p.server.overworld() && done(p,"field_pack") && !done(p,"horizon")) {
+            // Real surface evidence. A flat world, an ocean and peaceful difficulty are all valid.
+            var ship=owner(p);
+            var base=ship==null ? null:ship.getCurrentExteriorPosition();
+            if (base!=null && ship.getExteriorWorld()==p.serverLevel() && p.serverLevel().canSeeSky(p.blockPosition())) {
+                double distance=Math.hypot(p.getX()-base.getX(),p.getZ()-base.getZ());
+                if (distance>=32 && !done(p,"trail")) award(p,"trail");
+                else if (distance>=96 && done(p,"trail")) award(p,"horizon");
+            }
+        }
         if (p.isCreative() && !home) return;
         int air=t.getInt("air"), max=capacity(p);
         if (home) {
@@ -267,14 +283,27 @@ public final class Expedition {
         } else {
             t.putBoolean("away",true);
             air=Math.max(0,Math.min(air,max)-1);
-            if (air==60 || air==15) say(p,"§e"+air+" saniye§r sonra otomatik dönüş. §e/sefer don");
+            if (air==60 || air==15) say(p,"§e"+air+" saniye§r sonra otomatik dönüş. Sefer → Gemiye dön");
             if (air>0 && air<=60 && learned(p,"focus") && !p.hasEffect(MobEffects.NIGHT_VISION))
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,Math.max(240,air*20),0,false,false));
         }
         t.putInt("air",air);
         if (!home && air==0) {recall(p,t);return;}
-        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":" §7/sefer don")),true);
+        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":" §7• Sefer → Gemiye dön")),true);
     }
+    private static final Map<ServerPlayer,Integer> polls=new WeakHashMap<>();
+    static void sendStatus(ServerPlayer p) {
+        Integer last=polls.get(p);
+        if (last!=null && p.tickCount-last<5) return;
+        polls.put(p,p.tickCount);
+        var tag=state(p);
+        int mask=0, max=capacity(p);
+        for(int i=0;i<ROUTES.size();i++) if(open(p,ROUTES.get(i))) mask|=1<<i;
+        var status=new ExpeditionStatus(Math.clamp(tag.getInt("air"),0,max),max,mask,aboard(p),
+                "crew".equals(tag.getString("mode")),radius(p)==48);
+        PlayerFieldSurvey0504Bridge.sendResult(p,status.encode());
+    }
+
     private static boolean open(ServerPlayer p,Route r) {return done(p,"route_"+r.key());}
     static String chart(ServerPlayer p,String id) {
         if (!aboard(p) || !"crew".equals(state(p).getString("mode"))) return "Kendi geminde /sefer basla.";
@@ -288,13 +317,13 @@ public final class Expedition {
             int cost=i==4?2500:500;
             var level=p.serverLevel();
             if (WarpEnergySystem.getEnergy(level)<cost) return "Kalibrasyon için "+cost+" WE gerekiyor. Alt katta Warp odasını kontrol et.";
-            if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Külçe korunuyor.";
+            if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Çip korunuyor.";
             if (WarpEnergySystem.consume(level,cost)!=cost) return "Warp deposu hazır değil.";
             p.getMainHandItem().shrink(1);
             award(p,"route_"+r.key());
-            return r.name+" • kalıcı rota açıldı. §e/sefer "+r.key();
+            return r.name+" • Hesaplama kaydedildi. Gemi paneli → Sefer → "+r.name;
         }
-        return "Külçe tanınmadı.";
+        return "Sıçrama çipi tanınmadı.";
     }
     private static String land(ServerPlayer p,Route r) {
         var ship=owner(p);
@@ -321,9 +350,9 @@ public final class Expedition {
         if (!move(p,w,at,0)) return "Geçiş engellendi. Araçtan in, kapıyı kontrol et.";
         var t=state(p);
         t.putBoolean("away",true);
-        if (r==null) return "Dış bağlantı kuruldu. §e/sefer don§r veya eğilerek sefer pusulasını kullan.";
+        if (r==null) return "Dış bağlantı kuruldu. Sefer → Gemiye dön veya eğilerek sefer pusulasını kullan.";
         t.putLong("site_"+r.key(),at.asLong());
-        return r.name+" • "+r.log+"\nİnişten "+radius(p)+" blok uzaklaş. Ana elde "+r.label+" ile §e/sefer numune";
+        return r.name+" • "+r.log+"\nİnişten "+radius(p)+" blok uzaklaş. Ana elde "+r.label+" ile Sefer → Numune al";
     }
     private static int radius(ServerPlayer p) {return learned(p,"field")?48:96;}
     private static String sample(ServerPlayer p,Route r) {
@@ -347,7 +376,7 @@ public final class Expedition {
             }
         }
         award(p,"sample_"+r.key());
-        return r.name+" • Numune mühürlendi. "+(r.key().equals("yanki")?"Yolcu listesi güncellendi. Bu kez kaçarken birini de kurtardın.":"Bir sonraki külçe için gemiye dön.");
+        return r.name+" • Numune mühürlendi. "+(r.key().equals("yanki")?"Yolcu listesi güncellendi. Bu kez kaçarken birini de kurtardın.":"Bir sonraki sıçrama çipi için gemiye dön.");
     }
     @SubscribeEvent
     public static void protect(EntityTravelToDimensionEvent e) {
@@ -375,7 +404,7 @@ public final class Expedition {
         for (Route r:ROUTES) {
             if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
             if (!home) continue;
-            if (!open(p,r)) {say(p,"Sıradaki rota • "+r.name+" / Infinity "+(ROUTES.indexOf(r)+1)+" külçesini seyir arşivine yerleştir."); break;}
+            if (!open(p,r)) {say(p,"Sıradaki rota • "+r.name+" • Sıçrama çipini seyir arşivine yerleştir."); break;}
             option(p,r.key(),r.name+" • "+r.label);
         }
         if (!done(p,"bench")) say(p,"Envanterden görev kitabını aç. İlk seferde odun ve taş topla. Araştırma • §e/nw1");

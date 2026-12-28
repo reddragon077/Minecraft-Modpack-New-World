@@ -1,0 +1,19 @@
+{
+	filename: "34_projecte"
+	group: "1FECE563BFE9DA5E"
+	id: "194814A03A8DC116"
+	order_index: 27
+	icon: { id: "projecte:philosophers_stone", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1098E7724A921262", x: -1.75d, y: 0.0d, icon: { id: "projecte:philosophers_stone", count: 1 }, tasks: [ { type: "advancement", id: "10BB36EB03FE159A", advancement: "newworldcore:chapter1/philosopher" } ], dependencies: [ "1B92627B56848AF4", "186B99531D38D7BD" ], rewards: [ { type: "item", id: "107E7916731311A9", item: { id: "minecraft:coal", count: 8 } } ] }
+		{ id: "12F75C5714F8FDD8", x: 0.0d, y: 0.0d, icon: { id: "appliede:transmutation_terminal", count: 1 }, tasks: [ { type: "advancement", id: "15885172DB6E42F7", advancement: "newworldcore:chapter1/emc_me" } ], dependencies: [ "1098E7724A921262", "17683C43C7975892" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1865C2C6557C9846", x: 0.0d, y: -1.75d, icon: { id: "projectexpansion:basic_emc_link", count: 1 }, tasks: [ { type: "advancement", id: "1301FE451F10C3F1", advancement: "newworldcore:chapter1/emc_link" } ], dependencies: [ "1098E7724A921262" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1B17F35EC7E28CAF", x: 0.0d, y: 1.75d, icon: { id: "projecte:alchemical_coal", count: 1 }, tasks: [ { type: "advancement", id: "1B28D3988E12F9C8", advancement: "newworldcore:chapter1/fuel" } ], dependencies: [ "1098E7724A921262" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

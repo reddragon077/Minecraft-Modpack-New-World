@@ -274,7 +274,7 @@ public final class PlayerAlerts0720 {
             if(now-requested>=ticks*50_000_000L){requested=now;PlayerGeologicalSurveyGui0620.sendSurveyMode(MODE);}
             if(!notifications()||!fresh(now)||client.ship.isEmpty()){notices.clear();return;}
             Event event=nextNotice(now);
-            if(event!=null)call(p,"displayClientMessage",stat("net.minecraft.network.chat.Component","literal","[SHIP] "+event.kind.text+(event.severity==2?" [CRITICAL]":"")),true);
+            if(event!=null)call(p,"displayClientMessage",stat("net.minecraft.network.chat.Component","literal",HudText.translate("[SHIP] "+event.kind.text+(event.severity==2?" [CRITICAL]":""), "tr_tr".equals(call(call(mc,"getLanguageManager"),"getSelected")))),true);
         }catch(Throwable e){if(!failureLogged){failureLogged=true;System.err.println("[NewWorld Alerts] tick failed: "+e);}}
     }
     public static synchronized Event nextNotice(long now){

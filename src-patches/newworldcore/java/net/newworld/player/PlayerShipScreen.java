@@ -1,0 +1,181 @@
+package net.newworld.player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.newworld.config.NewWorldTuning;
+
+/** The original six panel indices are part of the survey and emergency handlers. */
+public final class PlayerShipScreen extends Screen implements HudText.Localizer {
+    private static final int W=540,H=300, TEAL=0xff69eed0, LIGHT=0xffdaeaf2, MUTED=0xff9ebac7, GOLD=0xffffce64;
+    private static final String[] TAB_EN={"Overview","Survey","Discoveries","Navigation","Mining","Emergency","Voyage"};
+    private static final String[] TAB_TR={"Özet","Tarama","Keşifler","Seyir","Madencilik","Acil dönüş","Sefer"};
+    private static final String[] NAMES={"Köz","Kırağı","Arşiv","Yarık","Yankı"};
+    private static final String[] KEYS={"koz","kiragi","arsiv","yarik","yanki"};
+    private static final String[] SAMPLES={"Kızıl kum","Kar topu","Kum","Kırık taş","Toprak"};
+    private static final String[] SAMPLES_EN={"Red sand","Snowball","Sand","Cobblestone","Dirt"};
+    private final List<Action> actions=new ArrayList<>();
+    private record Action(int x,int y,int w,int h,String key) {
+        boolean hit(double mx,double my) { return mx>=x && mx<x+w && my>=y && my<y+h; }
+    }
+    private int tab;
+    private String status="Ready.";
+    private long requested;
+    private boolean tr;
+    public PlayerShipScreen(){this(0);}
+    PlayerShipScreen(int initial) {
+        super(Component.translatable("key.newworldcore.player_ship_interface"));
+        tab=initial;
+    }
+    @Override public boolean isPauseScreen(){return false;}
+    @Override public String localize(String value){return HudText.translate(value,tr);}
+    private String pick(String turkish,String english){return tr?turkish:english;}
+    private float scale(){return Math.min(1f,Math.min(width/(W+4f),height/(H+4f)));}
+    private int left(){return (width-W)/2;}
+    private int top(){return (height-H)/2;}
+    private int px(double x){return (int)Math.floor((x-width/2f)/scale()+width/2f);}
+    private int py(double y){return (int)Math.floor((y-height/2f)/scale()+height/2f);}
+    private void text(GuiGraphics g,String s,int x,int y,int color){
+        g.drawString(font,s,x,y,color,false);
+    }
+    private void put(GuiGraphics g,String s,int x,int y,int color,int w){
+        text(g,font.plainSubstrByWidth(s,w),left()+x,top()+y,color);
+    }
+    private void rect(GuiGraphics g,int x,int y,int w,int h,int color){
+        g.fill(left()+x,top()+y,left()+x+w,top()+y+h,color);
+    }
+    @Override public void render(GuiGraphics g,int mx,int my,float partial){
+        tr="tr_tr".equals(minecraft.getLanguageManager().getSelected());
+        PlayerShipLink0680.beforeRender(this);
+        super.render(g,mx,my,partial);
+        g.fill(0,0,width,height,NewWorldTuning.guiPlayerBackdropArgb());
+        int x=px(mx)-left(), y=py(my)-top();
+        actions.clear();
+        g.pose().pushPose();
+        g.pose().translate(width/2f,height/2f,0);
+        g.pose().scale(scale(),scale(),1);
+        g.pose().translate(-width/2f,-height/2f,0);
+        try {
+            rect(g,0,0,W,H,0xff081219);
+            rect(g,7,6,525,34,0xff071118);
+            rect(g,7,6,3,34,TEAL);
+            put(g,pick("NEW WORLD  /  GEMİ PANELİ","NEW WORLD  /  SHIP INTERFACE"),18,12,LIGHT,268);
+            put(g,pick("TANIK   •   KÖPRÜ BAĞLANTISI","TANIK   •   BRIDGE LINK"),18,26,MUTED,268);
+            for(int i=0;i<TAB_EN.length;i++){
+                int id=PlayerDiscoveries0650.tabAtIndex(i), start=10+i*75;
+                boolean active=id==tab, hover=x>=start && x<start+70 && y>=46 && y<68;
+                rect(g,start,46,70,22,active?0xff194955:hover?0xff1b3944:0xff102530);
+                if(active) rect(g,start,66,70,2,TEAL);
+                String name=(tr?TAB_TR:TAB_EN)[id];
+                put(g,name,start+(70-font.width(name))/2,53,active?TEAL:LIGHT,70);
+            }
+            rect(g,10,76,520,212,0xff0b1921);
+            switch(tab) {
+                case 0 -> PlayerOverview0670.render(this,g,left(),top());
+                case 1 -> survey(g,x,y);
+                case 6 -> voyage(g,x,y);
+                default -> PlayerDiscoveries0650.renderContent(this,g,left(),top(),x+left(),y+top());
+            }
+            PlayerShipLink0680.afterRender(this,g);
+        } finally { g.pose().popPose(); }
+    }
+    private void survey(GuiGraphics g,int x,int y) {
+        put(g,pick("SAHA TARAMASI","FIELD SURVEY"),26,91,TEAL,484);
+        put(g,pick("Yakındaki bulgular geminin keşif defterine işlenir.","Nearby finds are recorded in the ship database."),26,112,LIGHT,484);
+        put(g,localize(NewWorldTuning.playerSurveyDetailLine()),26,132,MUTED,484);
+        for (int i=0;i<2;i++) {
+            int start=26+240*i;
+            rect(g,start,158,220,42,x>=start && x<start+220 && y>=158 && y<200?0xff205365:0xff122f3d);
+            put(g,i==0?pick("Yapı taraması","Structure scan"):pick("Jeolojik tarama","Geological scan"),start+12,167,LIGHT,195);
+            put(g,i==0?pick("Yakındaki yapıları tanı","Identify structures"):pick("Maden yataklarını tanı","Identify deposits"),start+12,183,TEAL,195);
+        }
+        rect(g,26,220,460,34,0xff102633);
+        put(g,localize(status),36,230,LIGHT,440);
+        PlayerFieldSurvey0507Progress.renderProgress(this,g,left(),top(),status);
+    }
+    private void button(GuiGraphics g,int x,int y,int w,int h,String title,String key,int mx,int my){
+        Action a=new Action(x,y,w,h,key);
+        boolean enabled=key!=null;
+        if(enabled) actions.add(a);
+        rect(g,x,y,w,h,enabled?(a.hit(mx,my)?0xff246273:0xff16404e):0xff132731);
+        rect(g,x,y,2,h,enabled?TEAL:0xff35505d);
+        put(g,title,x+9,y+(h-8)/2,enabled?LIGHT:MUTED,w-14);
+    }
+    private String time(int t){return String.format(Locale.ROOT,"%02d:%02d",t/60,t%60);}
+    private void voyage(GuiGraphics g,int x,int y){
+        long now=System.nanoTime();
+        if (now-requested>=1_000_000_000L) {
+            requested=now;
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new PlayerFieldSurveyPayload(ExpeditionStatus.REQUEST));
+        }
+        var s=ExpeditionStatus.current();
+        if(s==null){put(g,pick("Sefer verileri alınıyor…","Receiving telemetry..."),26,95,MUTED,470);return;}
+        if(!s.crew()){
+            put(g,pick("Kendi geminde süreli keşfi etkinleştir.","Enable timed expeditions aboard your ship."),26,95,LIGHT,480);
+            button(g,26,132,212,26,pick("Sefere katıl","Join crew"),"basla",x,y);
+            return;
+        }
+        String here=minecraft.level.dimension().location().toString();
+        int site=-1;
+        for(int i=0;i<KEYS.length;i++) if(here.equals((i==4?"ikincievren:":"sefer:")+KEYS[i])) site=i;
+        rect(g,24,88,224,187,0xff102732);
+        put(g,pick("YAŞAM DESTEĞİ","LIFE SUPPORT"),36,100,TEAL,195);
+        put(g,time(s.air())+" / "+time(s.capacity()),36,119,s.air()<60?GOLD:LIGHT,196);
+        rect(g,36,134,200,4,0xff35505d);
+        rect(g,36,134,s.air()*200/s.capacity(),4,s.air()<60?GOLD:TEAL);
+        put(g,s.home()?pick("Gemide  /  Saniyeler yenilenir","Aboard  /  Recharging"):pick("Sahada  /  Süre bitince dönüş","Outside  /  Auto-return"),36,146,MUTED,201);
+        boolean ready=s.air()>=60;
+        button(g,36,163,200,26,s.home()?(ready?pick("Dış kapıdan in","Land outside"):pick("1 dk dolum gerekli","Charge to 1 min")):pick("Gemiye dön","Return to ship"),
+                s.home()?(ready?"inis":null):"don",x,y);
+        button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
+        button(g,36,229,200,26,pick("Beceriler","Skills")+"   /   "+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
+        put(g,pick("SIÇRAMA ROTALARI","JUMP ROUTES"),264,94,TEAL,242);
+        for(int i=0;i<KEYS.length;i++){
+            boolean open=s.unlocked(i);
+            String caption=i==site?pick("Buradasın","Here"):!open?pick("Çip gerekli","Chip needed")
+                    :!s.home()?pick("Gemiden başlat","Board first"):!ready?pick("Dolum","Recharging"):pick("Geçişe hazır","Ready");
+            button(g,264,110+i*26,248,22,(i+1)+"   "+NAMES[i]+"   /   "+caption,
+                    open && s.home() && ready?KEYS[i]:null,x,y);
+        }
+        if(site>=0) {
+            put(g,pick("Ana el • ","Main hand • ")+(tr?SAMPLES:SAMPLES_EN)[site],264,247,GOLD,250);
+            put(g,(s.closeRange()?48:96)+pick(" blok uzaklaş, gökyüzü açık olsun."," blocks away, under open sky."),264,261,MUTED,250);
+        } else {
+            put(g,pick("Çipi seyir arşivinde konsola okut.","Use the chip at the archive console."),264,247,GOLD,250);
+            put(g,pick("Açılan rotalar kalıcıdır.","Unlocked routes stay available."),264,261,MUTED,250);
+        }
+    }
+    @Override public boolean mouseClicked(double mx,double my,int button) {
+        if(button!=0) return false;
+        int sx=px(mx),sy=py(my),x=sx-left(),y=sy-top();
+        try {
+            if(PlayerDiscoveries0650.selectHeader(this,x,y)){
+                actions.clear(); requested=0; return true;
+            }
+            if (tab==6) {
+                for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
+                    onClose();
+                    if (minecraft.getConnection()!=null) minecraft.getConnection().sendCommand("sefer "+a.key());
+                    return true;
+                }
+                return true;
+            }
+            if(PlayerShipLink0680.blockContentClick(this,sx,sy)) return true;
+            if(tab==0) return PlayerAlerts0720.mouseClicked(this,sx,sy,button);
+            if(tab==1) {
+                boolean geo=PlayerGeologicalSurveyGui0620.isGeologyButton(this,sx,sy);
+                if (!geo && !(x>=26 && x<246 && y>=158 && y<200)) return false;
+                status=geo?"SCANNING // Geological survey in progress...":"SCANNING // Survey in progress...";
+                PlayerGeologicalSurveyGui0620.sendSurveyMode(geo?1:0);
+                return true;
+            }
+            return PlayerDiscoveries0650.mouseClicked(this,sx,sy,button);
+        } catch(Exception err) {
+            System.err.println("[NewWorld] ship panel interaction failed "+err);
+            return true;
+        }
+    }
+}

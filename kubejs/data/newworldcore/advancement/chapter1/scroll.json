@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kayıp satır"
+    },
+    "description": {
+      "text": "Cilalı derin kayrak ve ağlayan obsidiyenle Scroll Forge yap. Yola çıkmadan önce bir kâğıt ve mürekkep ayır."
+    },
+    "icon": {
+      "id": "irons_spellbooks:scroll_forge"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "irons_spellbooks:scroll_forge"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/spell"
+}

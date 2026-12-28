@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Infinity 4 • Yarık"
+      "text": "Yarık • Sıçrama Çipi"
     },
     "description": {
-      "text": "Arşiv numunesi, iki Alchemical Coal, bir Engineering Processor ve bir sentez kartı. Çalışma masasında külçeyi üret. JEI'de Infinity IV ara."
+      "text": "Arşiv numunesi, iki Alchemical Coal, bir Engineering Processor ve bir sentez kartı. Çalışma masasında Yarık için sıçrama çipini programla. Çip, ışınlanma hesabını saklar."
     },
     "icon": {
       "id": "kubejs:infinity_4"

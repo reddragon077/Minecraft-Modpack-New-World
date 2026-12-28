@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sana ayrılmış yer"
+    },
+    "description": {
+      "text": "Altı tahta ve iki ahşap basamakla fıçı yap. İçine yedeklerini koy. Bir sonraki sayfa Overworld. Orada ilk izi ara."
+    },
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:barrel"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stone"
+}

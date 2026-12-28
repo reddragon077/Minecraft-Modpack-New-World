@@ -1,8 +1,8 @@
 # İlerleme sistemi
 
-[01 • Kurtarma](20_Chapter_1_Kurtarma.md) 72 ana ve 28 isteğe bağlı görev içerir. Altı karar noktası güç → metal → ME ve örüntü → otomasyon → sentez sırasını izler. ME ve örüntü paralel çalışır. İlk kazım sentez, ilk döküm otomasyon için gerekir. Arşivde L3 yapı analizi ve ana teknoloji dalları tamamlandığında bir 1k ME eşya hücresi gösterilir. Aşağıdaki uzun vadeli tasarım aşamaları görev kitabındaki bölüm numaralarından bağımsızdır.
+[01 • Kurtarma](20_Chapter_1_Kurtarma.md) 78 ana ve 38 isteğe bağlı görev içerir. Altı karar noktası güç → metal → ME ve örüntü → otomasyon → sentez sırasını izler. ME ve örüntü paralel çalışır. İlk kazım sentez, ilk döküm otomasyon için gerekir. Arşivde L3 yapı analizi ve ana teknoloji dalları tamamlandığında bir 1k ME eşya hücresi gösterilir. Aşağıdaki uzun vadeli tasarım aşamaları görev kitabındaki bölüm numaralarından bağımsızdır.
 
-[Sefer](21_Tanik_Sefer.md) dalında her külçe bir önceki saha kaydını ve yeni bir araştırmayı gerektirir. Uyanıştan ilk sinyale kadar yedi beceri puanı kazanılır. Dersler ve açılmış rotalar oyuncuya aittir.
+[Sefer](21_Tanik_Sefer.md) dalında her sıçrama çipi bir önceki saha kaydını ve yeni bir araştırmayı gerektirir. Uyanıştan ilk sinyale kadar yedi beceri puanı kazanılır. Dersler ve açılmış rotalar oyuncuya aittir.
 
 ## İlerleme eksenleri
 

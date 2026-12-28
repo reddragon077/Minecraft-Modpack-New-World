@@ -1,0 +1,17 @@
+{
+	filename: "32_botania"
+	group: "1FECE563BFE9DA5E"
+	id: "11BB49A38829EB7B"
+	order_index: 25
+	icon: { id: "botania:manasteel_ingot", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1D771484FE0EBC91", x: -1.75d, y: 0.0d, icon: { id: "botania:manasteel_ingot", count: 1 }, tasks: [ { type: "advancement", id: "16B5F75C457CFB81", advancement: "newworldcore:chapter1/mana" } ], dependencies: [ "1ED305CBCFE643D3" ], rewards: [ { type: "item", id: "17EAD6E7A0030FD6", item: { id: "minecraft:coal", count: 6 } } ] }
+		{ id: "1C23FB128ABDBDFE", x: 0.0d, y: 0.0d, icon: { id: "botania:mana_diamond", count: 1 }, tasks: [ { type: "advancement", id: "1896CB60CC77DBCA", advancement: "newworldcore:chapter1/blue" } ], dependencies: [ "1D771484FE0EBC91" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

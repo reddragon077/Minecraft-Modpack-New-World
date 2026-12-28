@@ -8,7 +8,13 @@ from quests import ROOT, FTB, ADV, ROWS, NS, OPTIONAL, node, uid, full
 from rooms import ROOMS, build
 
 def check():
-    graph=(FTB/"chapters/01_kurtarma.snbt").read_text("utf8")
+    from pages import PAGES,layout
+    pages={p.stem:p.read_text("utf8") for p in (FTB/"chapters").glob("*.snbt")}
+    assert set(pages)=={p[0] for p in PAGES}
+    assert len(list(layout()))==len(set(pos for key,pos in layout()))==len(ROWS)
+    for key,(page,x,y) in layout():
+        assert f'id: "{uid(key)}"' in pages[page]
+    graph="\n".join(pages.values())+(FTB/"chapter_groups.snbt").read_text("utf8")
     assert not (FTB/"chapters/1111.snbt").exists()
     en=(FTB/"lang/en_us.snbt").read_bytes()
     assert en==(FTB/"lang/tr_tr.snbt").read_bytes()
@@ -16,6 +22,17 @@ def check():
     rows=set()
     ids=re.findall(r'\bid: "([0-9A-F]{16})"',graph)
     assert len(ids)==len(set(ids))
+    # Stable opening progress across the .77 → .78 page split.
+    for name, quest, task in (
+        ("aboard","183040ECB7F7D8C1","18D931EFC872DB13"),
+        ("return_home","16AC4F61E36D4561","1EE688F3ECC65B73"),
+        ("bench","12066A6447D83EA2","12D9F931CABDA139"),
+        ("stone","18CA03A46B0378D8","1E29F29BE38A9535"),
+    ):
+        assert uid(name)==quest and uid("task."+name)==task and {quest,task} <= set(ids)
+    deps={k:set(parents.split()) for k,parents,*_ in ROWS}
+    assert deps["field_pack"]=={"tool","light","stash"}
+    assert deps["trail"]=={"field_pack"} and deps["horizon"]=={"trail"}
     assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
     for k, parents, x,y, icon, title, log, helptext, reward in ROWS:
         assert not set(parents.split())-keys and (x,y) not in rows
@@ -82,6 +99,15 @@ def audit(folder):
     got={"minecraft:"+s for s in ("iron_ingot copper_ingot gold_ingot redstone amethyst_shard glass sand lapis_lazuli "
           "crafting_table furnace spyglass compass blast_furnace observer comparator piston book glass_pane chest hopper "
           "diamond redstone_block dark_oak_log oak_log stone smooth_stone oak_planks iron_trapdoor raw_iron").split()}
+    # Check the actual starter recipes against the first exported tag representatives.
+    # Quark's stone_tool_materials also accepts cobblestones in this pack.
+    field={"minecraft:"+s for s in ("oak_planks","coal","andesite","cobblestone")}
+    for key in ("stick","oak_slab","stone_pickaxe","torch","barrel"):
+        item="minecraft:"+key
+        assert any(t=="crafting" and set(inputs)-{"_"} <= field
+                   for _,t,inputs in recipes[item]), (key,recipes[item][:2])
+        field.add(item)
+    got.update(field)
     got.update({"mekanism:ingot_osmium","oritech:adamant_ingot"})
     def resolve():
         old=-1

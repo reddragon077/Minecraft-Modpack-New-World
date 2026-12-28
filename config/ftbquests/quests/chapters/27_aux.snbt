@@ -1,0 +1,17 @@
+{
+	filename: "27_aux"
+	group: "1BFE9E55342B4BB7"
+	id: "1A56148C54389D5E"
+	order_index: 17
+	icon: { id: "immersiveengineering:workbench", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "10D16919C7074B97", x: -1.75d, y: 0.0d, icon: { id: "immersiveengineering:workbench", count: 1 }, tasks: [ { type: "advancement", id: "1C2142D4B8BF86BA", advancement: "newworldcore:chapter1/workshop" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "14EBBEB23EEAD607", item: { id: "minecraft:iron_ingot", count: 2 } } ] }
+		{ id: "1EA3F8146E4BC201", x: 0.0d, y: 0.0d, icon: { id: "immersiveengineering:hammer", count: 1 }, tasks: [ { type: "advancement", id: "11AEC551FE1DD3D9", advancement: "newworldcore:chapter1/hammer" } ], dependencies: [ "10D16919C7074B97" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

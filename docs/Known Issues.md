@@ -1,8 +1,12 @@
 # Bilinen sorunlar ve doğrulama listesi
 
-28 Aralık 2026 • NewWorldCore .77.0
+**0.5.78 • Sefer günlüğü** — 0.5.77 kayıtlarında görev kimlikleri korunuyor. Daha önce güç kartı basmadıysan laboratuvardan önce Hayatta Kalma ve Overworld izlerini kontrol et. Oyuncunun gerçek kaydındaki ilk dört görev, çakışan tuş atamaları ve farklı arayüz ölçekleri laptopta kontrol edilecek. Modların kendi ekranlarında ve eski fiziksel terminallerde İngilizce ifadeler kalabilir.
+
+28 Aralık 2026 • NewWorldCore .78.0
 
 ## Güncel açık sınırlar
+
+- Ayrı test dünyasında eski SCGuns bıçak etiketi ile Phasorite başvuruları çözülemedi. Bunlar ortak alet etiketlerini ve bazı tarif görüntüleyici girdilerini etkileyebilir. Açılışı, gemi panelini ve ilk malzeme tariflerini engellemedi.
 
 - [Sefer](21_Tanik_Sefer.md) tek oyunculu hayatta kalma hedefler. Farklı tohumlarda arazi ve denge, korumalı bölgeler, çok oyunculu ve ölümden sonraki davranış ayrı test ister. Kapı önünü açık bırak. Sefer geri çağırması, fiziksel motor uçuşundan ayrıdır.
 - EMI ve JEI uyumluluk katmanında bazı dış tarifler ve çeviri takma adları, bazı dış modeller ve etiketler yükleme günlüğünde hata verebilir. Kontrol listesi tüm dış modların her tarifini kapsamaz.

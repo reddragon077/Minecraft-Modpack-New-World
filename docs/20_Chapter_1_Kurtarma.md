@@ -1,13 +1,13 @@
 # 01 • Kurtarma
 
-**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.77.0 için.
+**Hedefin gemini çalıştırmak, bir yapının kaydını çözmek ve sahadan çıkardığın bir metali üretim ağına bağlamak.** Sonunda seyir arşivine geri döneceksin. Bu rehber Minecraft 1.21.1, NeoForge 21.1.268 ve NewWorldCore 0.5.78.0 için.
 
-## İlk beş dakika
+## Uyandığında
 
-1. **Yeni bir hayatta kalma dünyası aç.** Create kaldırıldığı için eski kayıtları orijinal kopyalarıyla açıp kaydetme.
-2. Gemide **`/sefer beceri`** ile Nabız seç. **`/sefer inis`** ile çık. Odun bul, dört tahtadan çalışma masası yap ve **`/sefer don`** ile geri dön. Ağaç yoksa ilk dönüş görevinden dört kütük al. Otomatik dönüş ve rotalar için [Sefer rehberi](21_Tanik_Sefer.md).
-3. Envanterde FTB Quests simgesini aç. **01 • Kurtarma** içinde 72 ana, 28 yan görev var. Elmas görevler sunucu kaydı, kareler isteğe bağlı deneyler. `/nw1` araştırmalarını gösterir.
-4. Kontrollerden **Player Ship Interface** tuşunu ata. Tarif görüntüleyicide `@newworldcore`, `@kubejs`, `@newworldnetwork` ve `@dwm` ara. Tarif ve kullanım tuşlarını kontrol et. Laboratuvarda basılan kartların işlemi eşyanın açıklamasında yer alır.
+1. [İlk sefer](21_Tanik_Sefer.md) için **N → Sefer** ekranını aç. **F6** ile becerilerini gör. Önce gemiden çıkıp geri dön. Dönüşten sonra çalışma masası ve fırın hazırla.
+2. FTB Quests → **Hayatta Kalma** içinde taş kazma, meşale ve fıçı kayıtlarını tamamla. **Overworld** sayfasında dış kapıdan 32 ve 96 blok uzaktaki açık hava kayıtlarını al. Bu adımlar laboratuvarı açar. Daha önce güç araştırmasını tamamlayanlar köprüde yeni kayıtları otomatik alır.
+3. 29 sayfada 78 ana, 38 isteğe bağlı görev var. Gezegenler, Teknoloji ve Büyü dalları ilerledikçe görünür. `/nw1` araştırma özetidir.
+4. Yeni tarif bildirimleri gizlidir. Tarif görüntüleyicide `@newworldcore`, `@kubejs`, `@newworldnetwork` ve `@dwm` ara. Laboratuvar kartlarının açıklamalarını oku.
 
 ## İlk gece ve yedek kapsül
 
@@ -75,7 +75,7 @@ ME ve örüntü dallarını dilediğin sırada ilerletebilirsin. Güç devresi h
 
 Kazım ve otomasyon tamamlanınca laboratuvarda Fluix kullan. Disintegrator, Matter Tank, Replicator Motor, Replicator ve Replication Terminal'i aynı ağa bağla. FE ve uygun Matter sağlayıp öğrendiğin ham metali iste.
 
-**Ana teknoloji görevlerini bitirip seyir arşivine 1k ME eşya hücresiyle sağ tıkla.** Hücre sende kalır. FTB Quests üzerinden ilk sinyal ödülünü al. [Infinity V ile Yankı yolculuğu](21_Tanik_Sefer.md) artık araştırma açısından mümkün. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
+**Ana teknoloji görevlerini bitirip seyir arşivine 1k ME eşya hücresiyle sağ tıkla.** Hücre sende kalır. FTB Quests üzerinden ilk sinyal ödülünü al. [Yankı Sıçrama Çipi ile evren geçişi](21_Tanik_Sefer.md) artık araştırma açısından mümkün. Basınçlı hava, kimyasal ve Matter hücreleri, kablosuz erişim ve ileri madenci gibi yan görevler finali engellemez.
 
 ## Takılırsan
 

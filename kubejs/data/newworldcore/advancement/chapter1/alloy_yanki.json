@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Infinity 5 • Yankı"
+      "text": "Yankı • Sıçrama Çipi"
     },
     "description": {
-      "text": "Yarık numunesi, iki Mana Diamond, Tabula Robur ve bir ME 1k Storage Component. Çalışma masasında külçeyi üret. JEI'de Infinity V ara."
+      "text": "Yarık numunesi, iki Mana Diamond, Tabula Robur ve bir ME 1k Storage Component. Çalışma masasında Yankı için sıçrama çipini programla. Çip, ışınlanma hesabını saklar."
     },
     "icon": {
       "id": "kubejs:infinity_5"

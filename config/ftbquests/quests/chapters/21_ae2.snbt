@@ -1,0 +1,23 @@
+{
+	filename: "21_ae2"
+	group: "1BFE9E55342B4BB7"
+	id: "1D4A1C4031A6ED3C"
+	order_index: 11
+	icon: { id: "kubejs:network_board", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1CFCDA5AF31F3D89", x: -1.75d, y: 0.0d, icon: { id: "kubejs:network_board", count: 1 }, tasks: [ { type: "advancement", id: "1A200FD93ACB514C", advancement: "newworldcore:chapter1/network" } ], dependencies: [ "1AC5EDEB920B0912", "16EA6DAA3D4552AB" ], shape: "diamond", rewards: [ { type: "item", id: "158BC39CC8D939CB", item: { id: "minecraft:quartz", count: 2 } } ] }
+		{ id: "1D76032351F6EAA6", x: 0.0d, y: -0.875d, icon: { id: "ae2:charger", count: 1 }, tasks: [ { type: "advancement", id: "109E5EEF9DCEC071", advancement: "newworldcore:chapter1/charger" } ], dependencies: [ "1CFCDA5AF31F3D89" ], rewards: [ { type: "item", id: "186DB1B79AD5AD2F", item: { id: "minecraft:amethyst_shard", count: 2 } } ] }
+		{ id: "14D831797004B1A2", x: 1.75d, y: -0.875d, icon: { id: "ae2:fluix_crystal", count: 1 }, tasks: [ { type: "advancement", id: "1DB5263F401CA9FC", advancement: "newworldcore:chapter1/fluix" } ], dependencies: [ "1D76032351F6EAA6" ], rewards: [ { type: "item", id: "1E7BA9EDC0CC7DA3", item: { id: "minecraft:redstone", count: 3 } } ] }
+		{ id: "12388CECF32BF75B", x: 0.0d, y: 0.875d, icon: { id: "ae2:inscriber", count: 1 }, tasks: [ { type: "advancement", id: "13FCACFCF2E8E79F", advancement: "newworldcore:chapter1/press" } ], dependencies: [ "1CFCDA5AF31F3D89" ], rewards: [ { type: "item", id: "13A46B745DAF9FEC", item: { id: "minecraft:iron_ingot", count: 4 } } ] }
+		{ id: "14D1D6A74F960371", x: 1.75d, y: 0.875d, icon: { id: "ae2:logic_processor", count: 1 }, tasks: [ { type: "advancement", id: "1A8E795E937171CD", advancement: "newworldcore:chapter1/logic" } ], dependencies: [ "12388CECF32BF75B" ], rewards: [ { type: "item", id: "1C1DAC18438E0ACF", item: { id: "minecraft:gold_ingot", count: 2 } } ] }
+		{ id: "1A017398912EE5B3", x: 3.5d, y: 0.0d, icon: { id: "ae2:drive", count: 1 }, tasks: [ { type: "advancement", id: "15FED8B8F8E9A3EF", advancement: "newworldcore:chapter1/drive" } ], dependencies: [ "14D1D6A74F960371", "14D831797004B1A2" ], rewards: [ { type: "item", id: "1EEDD9D42BAA94D3", item: { id: "minecraft:glass", count: 6 } } ] }
+		{ id: "17683C43C7975892", x: 5.25d, y: 0.0d, icon: { id: "ae2:terminal", count: 1 }, tasks: [ { type: "advancement", id: "1F4F475EC66B9FF3", advancement: "newworldcore:chapter1/terminal" } ], dependencies: [ "1A017398912EE5B3" ], rewards: [ { type: "item", id: "19D8F257CDC7003D", item: { id: "minecraft:redstone", count: 4 } } ] }
+		{ id: "1B995FDFCA3115FB", x: 7.0d, y: 0.0d, icon: { id: "ae2:item_storage_cell_1k", count: 1 }, tasks: [ { type: "advancement", id: "179E5084CDF06906", advancement: "newworldcore:chapter1/cell" } ], dependencies: [ "17683C43C7975892" ], rewards: [ { type: "item", id: "1B370060275817BF", item: { id: "minecraft:iron_ingot", count: 2 } } ] }
+	]
+}

@@ -43,7 +43,6 @@ public final class NewWorldClassPatcher {
     private static final String GEOLOGY_TIMED_OWNER = "net/newworld/navigation/Navigation0540GeologyTimedScan";
     private static final String GEOLOGY_SCAN_OWNER = "net/newworld/navigation/Navigation0520GeologyScanRuntime";
     private static final String GEOLOGY_CLIENT_STATE_OWNER = "net/newworld/navigation/Navigation0520GeologyClientState";
-    private static final String PLAYER_GUI_OWNER = "net/newworld/player/PlayerShipScreen";
     private static final String PLAYER_SURVEY_BRIDGE_OWNER = "net/newworld/player/PlayerFieldSurvey0504Bridge";
     private static final String DISCOVERY_DATA_OWNER = "net/newworld/navigation/NavigationDiscoverySavedData";
     private static final String DISCOVERY_VALUE_OWNER = "net/newworld/navigation/NavigationDiscoverySavedData$Discovery";
@@ -170,7 +169,6 @@ public final class NewWorldClassPatcher {
         classNames.add(REPLICATION_OWNER);
         classNames.add(GEOLOGY_UI_OWNER);
         classNames.add(TRUE_SINGLE_GEOLOGY_UI_OWNER);
-        classNames.add(PLAYER_GUI_OWNER);
         classNames.add("net/newworld/player/PlayerShipClientEvents");
         classNames.add(DISCOVERY_DATA_OWNER);
         classNames.add(DISCOVERY_VALUE_OWNER);
@@ -305,15 +303,6 @@ public final class NewWorldClassPatcher {
         if (FE_DATA_OWNER.equals(className)) {
             replacements += wrapEnergyWithdrawals(node);
             expected++;
-        }
-        if (PLAYER_GUI_OWNER.equals(className)) {
-            replacements += patchPlayerGui(node);
-            replacements += enableDiscoveriesTab(node);
-            replacements += wrapPlayerMouseClicked(node);
-            replacements += wrapPlayerContent(node);
-            replacements += wrapPlayerOverview(node);
-            replacements += wrapPlayerShipLink(node);
-            expected += 13;
         }
         if (DISCOVERY_DATA_OWNER.equals(className)) {
             replacements += wrapDiscoveryRecord(node);
@@ -663,99 +652,6 @@ public final class NewWorldClassPatcher {
         return replacements;
     }
 
-    private static int patchPlayerGui(ClassNode node) {
-        int replacements = 0;
-        for (MethodNode method : node.methods) {
-            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null; ) {
-                AbstractInsnNode next = instruction.getNext();
-                if (instruction instanceof LdcInsnNode constant) {
-                    if (constant.cst instanceof String text && "STRUCTURE RANGE: 96 blocks".equals(text)) {
-                        method.instructions.set(instruction, new MethodInsnNode(Opcodes.INVOKESTATIC,
-                                "net/newworld/config/NewWorldTuning", "playerSurveyDetailLine",
-                                "()Ljava/lang/String;", false));
-                        replacements++;
-                    } else if (constant.cst instanceof String text && "OFFLINE // next phase".equals(text)) {
-                        constant.cst = "Identify physical deposits nearby";
-                        replacements++;
-                    } else if (constant.cst instanceof String text && "Geological survey is not online yet.".equals(text)) {
-                        constant.cst = "SCANNING // Geological survey in progress...";
-                        replacements++;
-                    } else if (constant.cst instanceof Integer value && value == -1342177280) {
-                        method.instructions.set(instruction, new MethodInsnNode(Opcodes.INVOKESTATIC,
-                                "net/newworld/config/NewWorldTuning", "guiPlayerBackdropArgb", "()I", false));
-                        replacements++;
-                    } else if (constant.cst instanceof Integer value && value == -15065053) {
-                        constant.cst = -15251110;
-                        replacements++;
-                    } else if (constant.cst instanceof Integer value && value == -9735048) {
-                        constant.cst = -1;
-                        replacements++;
-                    } else if (constant.cst instanceof Integer value && value == -11511202) {
-                        constant.cst = -4264969;
-                        replacements++;
-                    }
-                }
-                instruction = next;
-            }
-        }
-        return replacements;
-    }
-
-    private static int enableDiscoveriesTab(ClassNode node) {
-        int comparisons = 0;
-        int replacements = 0;
-        for (MethodNode method : node.methods) {
-            if (!"render".equals(method.name)
-                    || !"(Lnet/minecraft/client/gui/GuiGraphics;IIF)V".equals(method.desc)) continue;
-            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null; ) {
-                AbstractInsnNode next = instruction.getNext();
-                if (instruction.getOpcode() == Opcodes.ICONST_2) {
-                    AbstractInsnNode cursor = instruction.getNext();
-                    while (cursor != null && cursor.getOpcode() < 0) cursor = cursor.getNext();
-                    if (cursor != null && cursor.getOpcode() == Opcodes.IF_ICMPGE) {
-                        comparisons++;
-                        // The first comparison selects tab width. The next two select enabled colors.
-                        if (comparisons >= 2) {
-                            method.instructions.set(instruction, new IntInsnNode(Opcodes.BIPUSH, 6));
-                            replacements++;
-                        }
-                    }
-                }
-                instruction = next;
-            }
-        }
-        return replacements;
-    }
-
-    private static int wrapPlayerMouseClicked(ClassNode node) {
-        String descriptor = "(DDI)Z";
-        MethodNode original = null;
-        for (MethodNode method : node.methods) {
-            if ("mouseClicked".equals(method.name) && descriptor.equals(method.desc)) {
-                original = method;
-                break;
-            }
-        }
-        if (original == null) return 0;
-
-        original.name = "mouseClicked0620Base";
-        String[] exceptions = original.exceptions == null ? null : original.exceptions.toArray(new String[0]);
-        MethodNode wrapper = new MethodNode(original.access, "mouseClicked", descriptor,
-                original.signature, exceptions);
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.DLOAD, 1));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.DLOAD, 3));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ILOAD, 5));
-        wrapper.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
-                "net/newworld/player/PlayerGeologicalSurveyGui0620", "mouseClicked",
-                "(Ljava/lang/Object;DDI)Z", false));
-        wrapper.instructions.add(new InsnNode(Opcodes.IRETURN));
-        wrapper.maxStack = 6;
-        wrapper.maxLocals = 6;
-        node.methods.add(wrapper);
-        return 1;
-    }
-
     private static int wrapEnergyWithdrawals(ClassNode node) {
         String descriptor = "(Ljava/lang/String;JJZ)J";
         MethodNode original = null;
@@ -777,79 +673,6 @@ public final class NewWorldClassPatcher {
                 "net/newworld/player/OverviewEnergyMeter0670", "record", "(Ljava/lang/Object;Ljava/lang/String;JZ)J", false));
         wrapper.instructions.add(new InsnNode(Opcodes.LRETURN));
         wrapper.maxStack = 9; wrapper.maxLocals = 7;
-        node.methods.add(wrapper);
-        return 1;
-    }
-
-    private static int wrapPlayerShipLink(ClassNode node) {
-        for (MethodNode method : node.methods) {
-            if (!"render".equals(method.name) || !"(Lnet/minecraft/client/gui/GuiGraphics;IIF)V".equals(method.desc)) continue;
-            InsnList before = new InsnList();
-            before.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            before.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/newworld/player/PlayerShipLink0680", "beforeRender", "(Ljava/lang/Object;)V", false));
-            method.instructions.insert(before);
-            for (AbstractInsnNode instruction : method.instructions.toArray()) {
-                if (instruction.getOpcode() != Opcodes.RETURN) continue;
-                InsnList after = new InsnList();
-                after.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                after.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                after.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/newworld/player/PlayerShipLink0680", "afterRender", "(Ljava/lang/Object;Ljava/lang/Object;)V", false));
-                method.instructions.insertBefore(instruction, after);
-            }
-            return 1;
-        }
-        return 0;
-    }
-
-    private static int wrapPlayerOverview(ClassNode node) {
-        String descriptor = "(Lnet/minecraft/client/gui/GuiGraphics;II)V";
-        for (MethodNode method : node.methods) {
-            if (!"overview".equals(method.name) || !descriptor.equals(method.desc)) continue;
-            method.instructions.clear();
-            method.tryCatchBlocks.clear();
-            if (method.localVariables != null) method.localVariables.clear();
-            method.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            method.instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
-            method.instructions.add(new VarInsnNode(Opcodes.ILOAD, 2));
-            method.instructions.add(new VarInsnNode(Opcodes.ILOAD, 3));
-            method.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
-                    "net/newworld/player/PlayerOverview0670", "render",
-                    "(Ljava/lang/Object;Ljava/lang/Object;II)V", false));
-            method.instructions.add(new InsnNode(Opcodes.RETURN));
-            method.maxStack = 4;
-            method.maxLocals = 4;
-            return 1;
-        }
-        return 0;
-    }
-
-    private static int wrapPlayerContent(ClassNode node) {
-        String descriptor = "(Lnet/minecraft/client/gui/GuiGraphics;IIII)V";
-        MethodNode original = null;
-        for (MethodNode method : node.methods) {
-            if ("survey".equals(method.name) && descriptor.equals(method.desc)) {
-                original = method;
-                break;
-            }
-        }
-        if (original == null) return 0;
-
-        original.name = "survey0650Base";
-        String[] exceptions = original.exceptions == null ? null : original.exceptions.toArray(new String[0]);
-        MethodNode wrapper = new MethodNode(original.access, "survey", descriptor,
-                original.signature, exceptions);
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ILOAD, 2));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ILOAD, 3));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ILOAD, 4));
-        wrapper.instructions.add(new VarInsnNode(Opcodes.ILOAD, 5));
-        wrapper.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
-                "net/newworld/player/PlayerDiscoveries0650", "renderContent",
-                "(Ljava/lang/Object;Ljava/lang/Object;IIII)V", false));
-        wrapper.instructions.add(new InsnNode(Opcodes.RETURN));
-        wrapper.maxStack = 6;
-        wrapper.maxLocals = 6;
         node.methods.add(wrapper);
         return 1;
     }

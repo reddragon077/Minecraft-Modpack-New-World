@@ -326,7 +326,7 @@ public final class PlayerOverview0670 {
 
     static void label(Object screen, Object graphics, String text, int x, int y, int color, int width) throws Exception {
         Object font = field(screen, "font");
-        String shown = clean(text);
+        String shown = clean(screen instanceof HudText.Localizer lang ? lang.localize(text) : text);
         if (((Number) call(font, "width", shown)).intValue() > width) {
             while (!shown.isEmpty() && ((Number) call(font, "width", shown + "...")).intValue() > width) shown = shown.substring(0, shown.length() - 1);
             shown += "...";

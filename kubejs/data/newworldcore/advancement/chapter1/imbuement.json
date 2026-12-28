@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Mor kristaller"
+    },
+    "description": {
+      "text": "Archwood kalasları ve iki altınla bir Imbuement Chamber kur. İçine ametist koy ve ilk Source Gem kristalini gözle."
+    },
+    "icon": {
+      "id": "ars_nouveau:imbuement_chamber"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ars_nouveau:imbuement_chamber"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/source_gem"
+}

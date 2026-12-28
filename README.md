@@ -11,7 +11,7 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 
 ## 01 • Kurtarma
 
-**Yeni hayatta kalma dünyasında geminin içinde uyanırsın.** Sohbeti açıp `/sefer` menüsünü kullan. İlk iniş, Pufferfish becerileri, numuneler ve evren geçişi için [Tanık • Sefer rehberi](docs/21_Tanik_Sefer.md). Envanterde FTB Quests simgesi günlük, `/nw1` araştırma özetidir. [01 • Kurtarma](docs/20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
+**Yeni hayatta kalma dünyasında geminin içinde uyanırsın.** **N → Sefer** ile gemiden çık ve dön. **F6** becerileri açar. İlk iniş, Pufferfish becerileri, numuneler ve evren geçişi için [Tanık • Sefer rehberi](docs/21_Tanik_Sefer.md). Envanterde FTB Quests simgesi günlük, `/nw1` araştırma özetidir. [01 • Kurtarma](docs/20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
 
 ## Güncel teknik temel
 
@@ -20,7 +20,7 @@ New World; keşif, araştırma, jeoloji, otomasyon ve yaşayan bir uzay gemisi e
 - 311 CurseForge modu (310 etkin), 5 kaynak paketi ve 4 shader paketi
 - CC: Tweaked ve iki proje JAR dosyasıyla toplam 313 etkin mod dosyası. REMI kapalı.
 - Projeye ait iki özel fork: NewWorldCore ve DoctorWhoMod
-- Güncel alpha `0.5.77.0-alpha-echo` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **Create kaldırıldı. Yeni dünyada başla, eski dünyaların tek kopyasını açma.**
+- Güncel alpha `0.5.78.0-alpha-logbook` • 28 Aralık 2026. [AE2 karşılaştırması ve kurulum](docs/maintenance/2026-12-28-echo.md) · [Üretim odası](docs/08_Production_Chamber.md). **0.5.77 kayıtlarına yedek aldıktan sonra devam edebilirsin.** Create içeren daha eski dünyaların tek kopyasını açma.
 - Runtime-kabul edilen `DISCOVERIES` sekmesi ortak Structure/Geology geçmişini, analiz/kaynak/rezerv/son-görülme ayrıntılarını ve canlı oyuncu mesafesini gösterir; kayıtlar favoriye alınabilir, aktif Navigation hedefi yapılabilir ve gerçek TARDIS rota/hop planına bağlanabilir.
 - Aktif DoctorWhoMod fork buildi: `1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE`
 
@@ -41,7 +41,7 @@ NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/)
 | Mining M1 | Alpha | İki aşamalı tarama/çıkarma, kalkan ve el freni koşulları, yükseltmeler ve derin depolama |
 | Jeoloji | Alpha | Fiziksel deposit worldgen, radar eşleşmesi, kalıcılık ve modlu maden genişletmesi |
 | Navigasyon | Alpha | Dinamik vanilla/modlu yapı radarı, keşif veritabanı, geçmiş/favoriler, rota hesaplama ve çok duraklı seyahat |
-| Player Ship Interface | Alpha; temel akışlar doğrulandı | Altı sekme: Overview, Survey, Discoveries, Navigation, Mining ve Emergency |
+| Player Ship Interface | Alpha; temel akışlar doğrulandı | Özet, Sefer, Tarama, Keşifler, Seyir, Madencilik ve Acil dönüş |
 | Overview / Ship Link | Temel tek oyunculu kabulü geçti | FE/WE, motor, kalkan, rota ve Matrix durumu; canlı bağlantı, mesafe ve kayıp/geri dönüş |
 | Konumlar ve favoriler | Temel kabulü geçti | Konum kaydetme, kopya önleme, yeniden girişte kalıcılık, SEND TO SHIP; hedef ve mevcut rota ayrı tutulur |
 | Player Mining | Temel kabulü geçti; genişletilmiş testler açık | Tarama/çıkarma bilgisi, çıkarılan kaynak sayıları, onaylı STOP MINING; yeniden başlatma fiziksel terminalde |
@@ -49,7 +49,7 @@ NewWorldCore çalışma ayarları [`config/newworldcore/`](config/newworldcore/)
 | Ship Alerts | Temel FE/geçmiş/HUD kabulü geçti | Overview uyarıları, Collection/drive kontrolleri, sınırlı oturum geçmişi; çözülenler RESOLVED |
 | Replikasyon | Alpha | Doğal kaynak tarama bilgisi, ham madde Matter değerleri ve üretim kısıtları |
 | TARDIS/gemi seyahati | Deneysel | DoctorWhoMod fork’u ile fiziksel seyahat ve NewWorldCore rota/engine bağlantıları |
-| Araştırma ve görev ilerlemesi | Chapter 1 | 72 ana ve 28 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
+| Araştırma ve görev ilerlemesi | Chapter 1 | 78 ana ve 38 yan görev, altı laboratuvar araştırması, yapı analizi ve arşiv finali |
 | Production Chamber | Alpha | 11 metal, saha analizi, 3 kademe, FE tüketimi ve sahip kontrolü |
 | Genetik gelişim | Tasarım | Uzun vadeli ilerleme katmanı; oynanabilir sistem henüz tamamlanmadı |
 

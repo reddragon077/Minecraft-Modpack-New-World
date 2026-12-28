@@ -11,20 +11,26 @@ CHAPTER = "36AC010000000001"
 # key, parents (first is the visual advancement parent), grid, item or !server proof icon,
 # title, log entry, field instructions, optional supplies.
 ROWS = [
-("aboard","",0,0,"!dwm:tardis_exterior_capsule","00 • On bir saniye","Gözlemcilerin araştırma gemisini çaldın. Son on bir saniyeyi hatırlamıyorsun.","Köprüde /sefer beceri ile Nabız seç. Ana elde sefer pusulasıyla havaya sağ tıkla. Sohbeti aç, yüzeye inmeyi seç. Süre bitince çantanla geri çekilirsin. Eski kayıtta kendi geminde /sefer basla kullan.","torch 8"),
-("return_home","aboard",0,1,"!compass","Seni geri çeken ne?","Gemiye dönüş komutunu vermeden önce ekranda adın belirdi.","Dışarıda odun ve taş ara. Eğilerek sefer pusulasına sağ tıkla, /sefer don kullan veya süren dolsun. Gemide süre yeniden dolar. Ölürsen normal dünya kuralları geçerli.","oak_log 4"),
-("bench","aboard",1,0,"crafting_table","Kurtarma • Yabancı bir gökyüzü","Kapının ötesindeki yıldızlar sana ait değil.","Dört tahtayla çalışma masası yap. Envanterde görev simgesi, /nw1 araştırma rehberi, /sefer ise saha bağlantın. Odun bulamazsan ilk dönüş ödülünü al.","bread 5"),
-("stone","bench return_home",1,1,"furnace","İlk gece","Köprüde güvendesin. Önce güvenli bir çalışma alanı kur.","Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak.","torch 12"),
-("iron","stone",2,0,"iron_ingot","Sinyalin kaynağı","Gövdeyi tutan eski bir perçinin bileşimi tanıdık.","Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla.","raw_iron 2"),
-("copper","stone",2,-1,"copper_ingot","İletken damar","Bakır, ana devrenin ilk katmanını oluşturacak.","Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç.","glass 4"),
+("aboard","",0,0,"!dwm:tardis_exterior_capsule","00 • On bir saniye","Saat on bir saniye geri gidiyor. Adını söylemeyi deniyorsun. Sesin çıkmıyor.","Olduğun yerde biraz dur. Gemi panelini aç (varsayılan N). Sefer sekmesinde yaşam desteğine bak. F6 ile Nabız becerisini seçebilirsin. Kontroller → New World altında iki tuşu da değiştirebilirsin.","torch 2"),
+("return_home","aboard",0,1,"!compass","01 • Eşiğin ötesi","Kapının dışında bir ağacın kokusunu tanıyorsun. Adını henüz hatırlamıyorsun.","Sefer → Dış kapıdan in. Geminin dışına bak, birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen normal ölüm kuralları geçerli.","oak_log 4"),
+("bench","return_home",1,0,"crafting_table","02 • Ellerim biliyor","Bir tahtayı çevirince ellerin gerisini kendiliğinden yapıyor.","Dört tahtadan bir çalışma masası yap. Girişin önünü boş bırak. İkinci çıkış için birkaç çubuk ve tahta kazma hazırla.","bread 2"),
+("stone","bench return_home",1,1,"furnace","03 • İlk gece","Kapının iki yanında da gece. Yalnız birinde nefesini sayman gerekiyor.","Yüzeyde kazmayla en az on bir kırık taş topla. Sekiziyle fırın kur. Gerisini sakla. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy.","torch 2"),
+("tool","stone",1,2,"stone_pickaxe","Daha derine","Sapın üzerinde başparmağının oturduğu yerde eski bir oyuk var.","Üç kırık taş ve iki çubukla taş kazma yap. Elindeki kazma yıpranırsa gemide bir yedek bırak.",""),
+("light","stone",1,3,"torch","Işığı takip et","Kapının üstündeki küçük ışık her dönüşünde bir kez yanıyor.","Kömür veya odun kömürü ve bir çubukla meşale yap. Zaten meşalen varsa envanterinde bir kez taşı. Dönüş yolunu işaretle.",""),
+("stash","stone",1,4,"barrel","Sana ayrılmış yer","Etiketin yazısı silinmiş. İlk harf senin mi?","Altı tahta ve iki ahşap basamakla fıçı yap. İçine yedeklerini koy. Bir sonraki sayfa Overworld. Orada ilk izi ara.",""),
+("field_pack","tool light stash",1,5,"!minecraft:bundle","Dışarıdan gelen ses","Kendi sesin sandın. Kayıt, senden bir saniye önce nefes aldı.","Taş kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan.",""),
+("trail","field_pack",1,6,"!minecraft:oak_sapling","Bir • Kapı gözden kaybolunca","İlk kez arkanı döndüğünde kapı görünmüyor. Pusula hâlâ aynı yeri gösteriyor.","Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle.",""),
+("horizon","trail",1,7,"!spyglass","İki • Ufuk","Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında.","Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. İlk maden örneklerine şimdi hazırsın.",""),
+("iron","horizon",2,0,"iron_ingot","Sinyalin kaynağı","Gövdeyi tutan eski bir perçinin bileşimi tanıdık.","Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla.","raw_iron 2"),
+("copper","horizon",2,-1,"copper_ingot","İletken damar","Bakır, ana devrenin ilk katmanını oluşturacak.","Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç.","glass 4"),
 ("red","iron",3,0,"redstone","Sönen işaret","Sinyal yalnızca birkaç saniye sürüyor.","Demir kazmayla kızıltaş çıkar. Tekrarlayıcı, meşale, gözlemci ve pusula için ayır.","redstone 4"),
 ("gold","iron",3,1,"gold_ingot","Sahiplik izi","Kilit bir imza bekliyor.","Altın erit. İnci sentezi ve Warp parça tarifleri için birkaç külçe ayır.","bread 2"),
 ("amethyst","iron",3,-2,"amethyst_shard","Mor yankı","Kalsit tabakasının ardında çınlayan bir boşluk var.","Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla.","minecraft:glass 4"),
-("glass","stone",2,-2,"glass","Gözlem penceresi","Yüzeydeki kum, eksik kuvarsı tamamlayabilir.","Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir.","sand 8"),
+("glass","horizon",2,-2,"glass","Gözlem penceresi","Yüzeydeki kum, eksik kuvarsı tamamlayabilir.","Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir.","sand 8"),
 ("quartz","red",4,0,"quartz","Keskin frekans","Sinyalde iki ayrı saat darbesi var.","Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır.","smooth_stone 3"),
 ("pearl","gold",4,1,"ender_pearl","Uzaklık katlanıyor","İç mekân, dış gövdenin hacmine sığmıyor.","Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir.","lapis_lazuli 2"),
 ("link","quartz copper",5,0,"newworldcore:ship_computer_link","İlk bağlantı","Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi.","Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap.","copper_ingot 2"),
-("key","red gold",5,2,"dwm:tardis_key_1","Yedek anahtar","Kilitte henüz bir gemi numarası yok.","Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. /sefer don anahtar gerektirmez.",""),
+("key","red gold",5,2,"dwm:tardis_key_1","Yedek anahtar","Kilitte henüz bir gemi numarası yok.","Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. Sefer panelinden anahtarsız dönebilirsin.",""),
 ("capsule","link pearl glass",6,0,"dwm:tardis_exterior_capsule","Yedek kapsül • isteğe bağlı","Kayıp bir gövde için eski imalat planı.","Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma.",""),
 ("scope","amethyst copper",5,-2,"spyglass","Optik hizalama","Optik yuva sağlam. Lens eksik.","İki bakır ve bir ametist parçasıyla dürbün yap. Saha laboratuvarının merceği olacak.","paper 3"),
 ("console","scope link glass",8,0,"kubejs:research_console","İlk oda","Girişin iki yanındaki ARS panelleri yeni bölmeler kurabiliyor.","Saha laboratuvarı konsolu üret. ARS menüsünde Rooms → New World → 01 • Kurtarma → Saha laboratuvarı seç. Odanın arka paneli bir sonraki odayı ekler.","coal 4"),
@@ -35,10 +41,10 @@ ROWS = [
 ("circuit","infuser",13,-2,"mekanism:basic_control_circuit","İki ayrı hat","Osmiyum devreyi, demir alaşımı veriyor.","Kızıltaşla osmiyum işle. Ayrı bir işlemde kızıltaşla demirden Infused Alloy yap. Sonra hazneyi boşaltıp kömürle demiri iki kez işle ve çelik tozunu erit.","iron_ingot 3"),
 ("bus","circuit",14,-3,"mekanism:basic_universal_cable","Kablo güzergâhı","Gemi ve dış makineler ayrı enerji depoları kullanıyor.","Çelik ve kızıltaştan temel kablo yap. Bir FE Node Module ve Ship Network Configurator ile gemi ağını kurabilirsin. İlk makineler için jeneratör yeterli.","redstone 4"),
 ("node","bus",15,-3,"newworldnetwork:fe_node_module","Servis noktası","Aynı kanaldaki düğümler bir hat oluşturur.","FE Node Module üret. Giriş, çıkış ve yüz seçimini Ship Network Configurator ile yap. Bir dış makinenin FE portuna bağlanmadan önce yönü kontrol et.","copper_ingot 2"),
-("archive_room","grid",11,2,"kubejs:archive_console","Mavi oda","Ekranda ikinci bir veri türü belirdi. Yapı izleri.","Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Keşif için kontrollere girip Player Ship Interface tuşunu ata.","paper 4"),
-("map","archive_room",12,2,"!map","Saha notları • L2","Uzak sinyal yapı tipini tek başına kanıtlamıyor.","Radar ile aday bul. Yapıya 48 blok yaklaş. STRUCTURE SURVEY yap. DISCOVERIES listesinden aynı FIELD yapısına TARGET ver. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE.","amethyst_shard 1"),
+("archive_room","grid",11,2,"kubejs:archive_console","Mavi oda","Ekranda ikinci bir veri türü belirdi. Yapı izleri.","Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Gemi panelinde Tarama ve Keşifler sekmelerini incele.","paper 4"),
+("map","archive_room",12,2,"!map","Saha notları • L2","Uzak sinyal yapı tipini tek başına kanıtlamıyor.","Radar ile aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Keşifler listesinden aynı saha kaydını seçip Hedef düğmesine bas. Arşive dönüp kâğıtla sağ tıkla. 2.000 FE.","amethyst_shard 1"),
 ("archive","map",13,2,"!amethyst_shard","Derin analiz • L3","Ametist, işaretin son yankısını ayırdı.","Aynı L2 yapısını hedefte tut. Arşivde ametist parçası kullan. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz.","gold_ingot 2"),
-("metals","grid",12,0,"!kubejs:metal_die","Araştırma II • Metal","Radar bir olasılık veriyor. Saha ölçümü bu olasılığı kayda çevirir.","Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Geological Survey yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas.","coal 6"),
+("metals","grid",12,0,"!kubejs:metal_die","Araştırma II • Metal","Radar bir olasılık veriyor. Saha ölçümü bu olasılığı kayda çevirir.","Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas.","coal 6"),
 ("kiln","metals",13,0,"kubejs:production_controller","Turuncu oda","Kayıtlı metal artık kontrollü ortamda işlenebilir.","ARS → Kurtarma → Dökümhane ekle. Bir kalıp, iki yüksek fırın ve FE I/O ile kontrolcüyü üret. Ortaya yerleştir, arkaya ayrıca bir yüksek fırın koy. Kapı önünü kapatma.","smooth_stone 3"),
 ("casting","kiln",14,0,"!kubejs:production_controller","İlk döküm","İki külçe ve ısı kaybı. İlk üretim döngüsü kararlı.","Kapı kapanınca araştırdığın ham metalle kontrolcüye sağ tıkla. İlk kademede 4.000 FE karşılığında iki külçe alırsın. Üç ve altı farklı metal ile ek fırınlar daha büyük partileri açar.","coal 4"),
 ("network","metals circuit",14,-2,"!kubejs:network_board","Araştırma III • ME","Gemi artık veri ve malzemeyi ayrı hatlarda taşıyabilir.","Laboratuvara Basic Control Circuit ver. 5.000 FE karşılığında altı ME bağlantı kartı alırsın. Kartlar tükenirse aynı işlemi tekrarla.","quartz 2"),
@@ -84,6 +90,7 @@ SIDE = [
 ("miner","synthesis",21,3,"mekanism:digital_miner","Uzak saha","Artık sabit bir endüstriyel madenci de kurabilirsin.","İlk gemi kazımından sonra Robit, atomik alaşım, lojistik sıralayıcı, ışınlanma çekirdeği ve sentez kartıyla Digital Miner yap.","gold_ingot 2")
 ]
 from journey import journal, SCIENCE, BRANCHES
+from pages import PAGES, GROUPS, layout
 for index,(key,parents,item,title,hint) in enumerate(BRANCHES):
     SIDE.append((key,parents,11+index,9,item,title,"Tanık • İsteğe bağlı deney",hint,""))
 # Interleave the branches with the discoveries that enable them.
@@ -116,16 +123,21 @@ def node(key):
 
 def generate():
     ADV.mkdir(parents=True,exist_ok=True)
-    titles={f"chapter.{CHAPTER}.title":"01 • Kurtarma"}
-    quests=[]
+    positions=dict(layout())
+    assert len(list(layout()))==len(positions) and set(positions)=={r[0] for r in ROWS}
+    group_ids={name:uid("group."+name) for name in GROUPS}
+    groups=[dict(id=group_ids[name]) for name in GROUPS]
+    titles={f"chapter_group.{group_ids[k]}.title":name for k,name in GROUPS.items()}
+    quests={filename:[] for filename,*_ in PAGES}
     seen=set()
     cells=set()
     for key, parents, x, y, icon, title, log, hint, reward in ROWS:
-        assert key not in seen and (x,y) not in cells
+        filename,x,y=positions[key]
+        assert key not in seen and (filename,x,y) not in cells
         deps=parents.split()
         assert all(dep in seen for dep in deps)
         seen.add(key)
-        cells.add((x,y))
+        cells.add((filename,x,y))
         item=full(icon.lstrip("!"))
         server=icon.startswith("!")
         criterion={"trigger":"minecraft:impossible"} if server else {
@@ -144,7 +156,7 @@ def generate():
         titles["quest."+qid+".quest_subtitle"]=("Yan görev • " if key in OPTIONAL else "")+log
         titles["quest."+qid+".quest_desc"]=[hint]
         # FTB opens at (0,0). Leave space for the chapter sidebar and show the first tasks.
-        q=dict(id=qid, x=round((x-2)*1.6,2),y=float(y*2),icon=dict(id=item,count=1),
+        q=dict(id=qid, x=x,y=y,icon=dict(id=item,count=1),
                tasks=[dict(type="advancement",id=uid("task."+key),advancement=NS+node(key))])
         if deps:
             q["dependencies"]=[uid(d) for d in deps]
@@ -161,7 +173,7 @@ def generate():
         if reward:
             material, amount=reward.split()
             q["rewards"]=[dict(type="item",id=uid("reward."+key),item=dict(id=full(material),count=int(amount)))]
-        quests.append(q)
+        quests[filename].append(q)
     paths=set()
     def visit(name):
         if name in paths:return
@@ -172,13 +184,20 @@ def generate():
     for k in OPTIONAL:
         visit(k)
     assert paths==seen
-    chapter=dict(filename="01_kurtarma",group="",id=CHAPTER,order_index=0,
-                 default_hide_dependency_lines=False,default_quest_shape="circle",quest_links=[])
-    content="{\n"+"".join("\t"+k+": "+snbt(v)+"\n" for k,v in chapter.items())
-    content+="\tquests: [\n"+"".join("\t\t"+snbt(q)+"\n" for q in quests)+"\t]\n}\n"
-    (FTB/"chapters/01_kurtarma.snbt").write_text(content,encoding="utf8",newline="\n")
+    (FTB/"chapter_groups.snbt").write_text("{\n\tchapter_groups: "+snbt(groups)+"\n}\n",encoding="utf8",newline="\n")
+    for order,(filename,group,label,_) in enumerate(PAGES):
+        chapter_id=CHAPTER if order==0 else uid("chapter."+filename)
+        titles[f"chapter.{chapter_id}.title"]=label
+        page=quests[filename]
+        chapter=dict(filename=filename,group=group_ids.get(group,""),id=chapter_id,order_index=order,
+                     icon=page[0]["icon"],hide_quest_details_until_startable=True,
+                     hide_quest_until_deps_complete=order>1,hide_quest_until_deps_visible=True,
+                     default_hide_dependency_lines=False,default_quest_shape="circle",quest_links=[])
+        content="{\n"+"".join("\t"+k+": "+snbt(v)+"\n" for k,v in chapter.items())
+        content+="\tquests: [\n"+"".join("\t\t"+snbt(q)+"\n" for q in page)+"\t]\n}\n"
+        (FTB/f"chapters/{filename}.snbt").write_text(content,encoding="utf8",newline="\n")
     for loc in ["en_us","tr_tr"]:
         (FTB/f"lang/{loc}.snbt").write_text("{\n"+"".join("\t"+k+": "+snbt(v)+"\n" for k,v in titles.items())+"}\n",encoding="utf8",newline="\n")
-    print(len(quests),"quests,",len(cells),"unique positions, all connected")
+    print(len(quests),"pages,",len(ROWS),"quests,",len(cells),"unique positions, all connected")
 if __name__=="__main__":
     generate()

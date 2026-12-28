@@ -7,7 +7,7 @@ import static net.newworld.player.PlayerOverview0670.*;
 
 /** Two-step, owner/ship/link-bound stop. The only world write is mining shield OFF. */
 public final class PlayerMiningStop0701 {
-    public static final int ARM = 10, STOPPED = 1_440_003_100, ALREADY = STOPPED + 1,
+    public static final int ARM = 11, STOPPED = 1_440_003_100, ALREADY = STOPPED + 1,
             DENIED = STOPPED + 2, EXPIRED = STOPPED + 3, WAIT = STOPPED + 4, FAILED = STOPPED + 5;
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Gate SERVER = new Gate();

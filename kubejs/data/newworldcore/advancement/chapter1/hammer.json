@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Bir ses daha"
+    },
+    "description": {
+      "text": "Mühendis çekicini hazırla. Sakladığın demirden bir levha döv. Olukları, gemideki ilk onarım izlerine benziyor."
+    },
+    "icon": {
+      "id": "immersiveengineering:hammer"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersiveengineering:hammer"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/workshop"
+}

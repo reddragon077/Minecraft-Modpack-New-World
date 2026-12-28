@@ -33,8 +33,8 @@ public final class ChapterOne {
             new BlockPos(12,112,-20),new BlockPos(-5,112,-20));
     private static final Set<String> ERRORS=new HashSet<>();
     private static final String NEED_ROOM="5×4×5 kapalı oda • Ortadaki ışığın üstüne konsol koy, demir kapıyı kapat.";
-    private static final String NEED_METAL="Metal yatağına yaklaş, GEOLOGICAL SURVEY yap. Aynı ham metali getir.";
-    private static final String NEED_SITE="Yapının yanında STRUCTURE SURVEY yap, DISCOVERIES → TARGET ile o yapıyı seç.";
+    private static final String NEED_METAL="Metal yatağına yaklaş, Tarama → Jeolojik tarama yap. Aynı ham metali getir.";
+    private static final String NEED_SITE="Yapının yanında Tarama → Yapı taraması yap, Keşifler → Hedef ile o yapıyı seç.";
     private static void report(Exception ex) {
         if (ERRORS.add(ex.getClass().getName())) System.err.println("[NewWorld] Chapter 1: "+ex);
     }
@@ -86,7 +86,9 @@ public final class ChapterOne {
             var p=ctx.getSource().getPlayerOrException();
             p.sendSystemMessage(Component.literal("§bNEW WORLD 01 §f• FTB Quests  /  Başarımlar → Kurtarma"));
             for (String line:List.of("aboard Yeni dünyada köprüde uyanırsın. Eski kayıtta kendi gemine gir.",
-                    "bench /sefer inis ile dışarı çık, odun topla. /sefer don ile erken dön.",
+                    "bench Sefer → Dış kapıdan in. Odun topla, geri dön ve çalışma masası kur.",
+                    "field_pack Hayatta Kalma • Fırın, taş kazma, meşale ve fıçı hazırla.",
+                    "horizon Overworld • Dış kapıdan açık havada önce 32, sonra 96 blok uzaklaş.",
                     "lab ARS → Kurtarma → Saha laboratuvarı. Merkezde konsola boş elle dokun.",
                     "grid Laboratuvar • Bakır külçesi → devre kartları. Kömür → FE.",
                     "metals Laboratuvar • Metal Survey + aynı ham metal → döküm kalıpları.",
@@ -134,6 +136,8 @@ public final class ChapterOne {
             if (in.equals("minecraft:compass") || in.equals("kubejs:field_compass")) { Expedition.menu(p); return "Rota listesinden bir hedef seç."; }
             return archive(p,ship,in);
         }
+        if (!done(p,"grid") && !done(p,"horizon"))
+            return "Önce Hayatta Kalma ve Overworld günlüklerini izle. Açık havada kapıdan önce 32, sonra 96 blok uzaklaş.";
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE odasında SCAN ve INTEGRATE yap. Depo ve I/O gerekli.";
         if (p.getMainHandItem().isEmpty()) return "Laboratuvar hazır. Bakır → devre, kömür → 12.000 FE. Ayrıntılar /nw1";

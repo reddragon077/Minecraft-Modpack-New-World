@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "İlk gece"
+      "text": "03 • İlk gece"
     },
     "description": {
-      "text": "Sekiz kırık taştan fırın yap. Kömür bulamazsan kütük pişir. Bir yatak ve dışarıda açık bir iniş alanı bırak."
+      "text": "Yüzeyde kazmayla en az on bir kırık taş topla. Sekiziyle fırın kur. Gerisini sakla. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy."
     },
     "icon": {
       "id": "minecraft:furnace"

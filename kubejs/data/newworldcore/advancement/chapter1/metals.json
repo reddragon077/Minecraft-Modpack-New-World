@@ -4,7 +4,7 @@
       "text": "Araştırma II • Metal"
     },
     "description": {
-      "text": "Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Geological Survey yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas."
+      "text": "Köprüde Structure Radar → Geology ile demir veya bakır gibi bir metal bul. Dışarıda yatağa 48 blok yaklaş, Tarama → Jeolojik tarama yap ve dört saniye bekle. Laboratuvara kayıtla aynı ham metali getir. 3.000 FE ile üç kalıp bas."
     },
     "icon": {
       "id": "kubejs:metal_die"

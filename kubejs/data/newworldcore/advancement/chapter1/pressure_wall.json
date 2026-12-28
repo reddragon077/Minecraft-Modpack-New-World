@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Sızdırmaz"
+    },
+    "description": {
+      "text": "Sekiz güçlendirilmiş tuğlayı halka şeklinde diz. Bu duvarlar bir basınç odasının başlangıcı. Kompresörü bağlamadan önce valf ve cam için yer ayır."
+    },
+    "icon": {
+      "id": "pneumaticcraft:pressure_chamber_wall"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pneumaticcraft:pressure_chamber_wall"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/air"
+}

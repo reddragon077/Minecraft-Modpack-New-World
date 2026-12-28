@@ -1,35 +1,35 @@
 # New World — Oyuncu rehberi
 
-28 Aralık 2026 • NewWorldCore `0.5.77.0-alpha-echo` • Minecraft 1.21.1 / NeoForge 21.1.268
+28 Aralık 2026 • NewWorldCore `0.5.78.0-alpha-logbook` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 ## İlk dünyanı kur
 
-Create ve üç eklentisi kaldırıldı. **Yeni bir dünyada başla.** Mevcut dünyanı açmadan önce ayrı bir kopyasını sakla. Masaüstü yedekleri laptopa taşınmaz.
+0.5.77 kaydını yedekleyip devam edebilirsin. Create içeren eski bir dünyanın tek kopyasını açma.
 
-1. Kendi geminde uyan. [Tanık](21_Tanik_Sefer.md) rotalarını görmek için `/sefer` yaz. `/sefer beceri` ile Nabız seç. `/sefer inis` ile yüzeye in, `/sefer don` ile erken dön.
-2. Yüzeyden odun ve taş al. Envanterde FTB Quests ile [01 • Kurtarma](20_Chapter_1_Kurtarma.md) kitabını aç. Kapsül ve anahtar yedek tariflerdir. `/nw1` araştırma özetidir.
+1. Kendi geminde **N → Sefer** ile [Tanık](21_Tanik_Sefer.md) rotalarını incele. **F6** ile becerileri aç. İlk yüzey gezinde birkaç kütük bul ve **Gemiye dön** ile geri dön.
+2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, taş kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
 3. ARS → Rooms → New World → 01 • Kurtarma ile laboratuvar, seyir arşivi ve dökümhane ekle. Kontrolcüleri merkezdeki ışığa yerleştir. Demir kapı kapandıktan sonra laboratuvara bakır külçesi ver.
 4. Metal ve yapıları Survey ile doğrula. [Dökümhane](08_Production_Chamber.md), AE2, Mining ve Replication görevlerini takip et. [AE2 eklentileri](maintenance/2026-12-28-echo.md) ayrı listelenir.
 
 ## Oyuncu panelini açma
 
-Minecraft Kontroller ekranından Player Ship Interface tuş atamasını bul. Panel, gemi terminallerinin taşınabilir özetidir; ayrıntılı motor, routing ve upgrade yönetimi fiziksel terminallerde kalır.
+Kontroller → New World bölümünde gemi paneli ve beceri tuşlarını değiştirebilirsin. Panel, gemi terminallerinin taşınabilir özetidir; ayrıntılı motor, routing ve upgrade yönetimi fiziksel terminallerde kalır.
 
 Üstteki Ship Link satırı bağlantıyı gösterir: `ON BOARD`, `CONNECTED`, `DIMENSIONAL` veya `LOST`. Varsayılan aynı-boyut menzili 5000 bloktur; boyutlar arası bağlantı config politikasına bağlıdır. Bağlantı kaybında güncel gemi verileri kullanılamayabilir ve uzaktan eylemler engellenir. Acil dönüşün ayrı güvenlik kuralları vardır.
 
-## Overview ve uyarılar
+## Özet ve uyarılar
 
-`OVERVIEW` enerji, motor, el freni, Mining Shield, rota, matrix ve dış konumu özetler. `OUT` enerji çıkışını, `NET` net değişimi gösterir.
+**Özet** enerji, motor, el freni, Mining Shield, rota, matrix ve dış konumu özetler. `OUT` enerji çıkışını, `NET` net değişimi gösterir.
 
 `ALERT HISTORY` ortak Overview uyarılarını ve Collection/drive kontrollerini izler. Varsayılan FE/WE eşikleri %20 uyarı, %5 kritiktir. Collection yüzdesi eşya sayısını değil kullanılan tür yuvalarını ölçer. Eksik veri, sağlıklı durum veya çözülmüş arıza sayılmaz.
 
 Geçmiş varsayılan son 16 durum değişimini saklar ve sayfa başına 5 satır gösterir. GUI'yi kapatıp açınca korunur; dünyadan/sunucudan çıkınca sıfırlanır. `RESOLVED`, ilgili uyarının sona erdiğini gösterir. Küçük HUD bildirimleri aynı durumu sürekli tekrarlamaz; diğer modlarla action-bar alanını paylaşır. Bağlı geminin yeni yapı ve yatak keşifleri tür bazında gruplanır. Aynı kaydı yeniden taramak yeni uyarı üretmez.
 
-## Survey ve Discoveries
+## Tarama ve Keşifler
 
-Radar uzak adayları bulur; `SURVEY` bulunduğun çevrede yerinde doğrulama yapar. Structure Survey varsayılan 48 blok / 20 tick (normal hızda 1 saniye); Geological Survey 48 yatay, 128 dikey blok / 80 tick (4 saniye) kullanır. Sunucu yavaşsa gerçek süre uzayabilir.
+Radar uzak adayları bulur; **Tarama** bulunduğun çevrede yerinde doğrulama yapar. Structure Survey varsayılan 48 blok / 20 tick (normal hızda 1 saniye); Geological Survey 48 yatay, 128 dikey blok / 80 tick (4 saniye) kullanır. Sunucu yavaşsa gerçek süre uzayabilir.
 
 `DISCOVERIES` içinden `ALL`, `STRUCTURES`, `GEOLOGY` filtrelerini kullan. Ayrıntılarda analiz seviyesi, koordinat, kaynak ve son görülme bulunur. `UNKNOWN STRUCTURE` henüz kesin aile tanımı olmayan aday olabilir; hata olduğunu tek başına göstermez.
 
@@ -39,7 +39,7 @@ Radar uzak adayları bulur; `SURVEY` bulunduğun çevrede yerinde doğrulama yap
 
 `EST RESERVE` başlangıç tahminidir. Yeni arazide tüm parçaları üretilen yatakta `REMAINING` kalan gerçek blok sayısını, `DEPLETED` tükenmeyi gösterir. Mining panelinde aynı bölgede seçili yatak için kalan yüzde gösterilir. Eski veya eksik kayıtlarda `RESERVE UNMEASURED` görülebilir. Yüzde için yüklenmemiş alanlar zorla açılmaz.
 
-## Konum kaydetme ve Navigation
+## Konum kaydetme ve Seyir
 
 1. Geminin dışında istediğin noktada `NAVIGATION → SAVE CURRENT LOCATION` kullan.
 2. `FAVORITES` listesini aç. Aynı bloktaki tekrar kayıt kopya oluşturmaz; farklı konum ayrı kayıt olur. Konumlar dünyadan çıkıp girdikten sonra da kalır.
@@ -48,7 +48,7 @@ Radar uzak adayları bulur; `SURVEY` bulunduğun çevrede yerinde doğrulama yap
 
 Sol kart **seçili hedef**, sağ kart **mevcut rota** olduğu için farklı yerleri göstermeleri normal olabilir. Yeni hedef seçmek eski rotayı otomatik silmez. `NEXT HOP` WE tahmini yalnız yüklenmiş sonraki durak içindir, toplam rota maliyeti değildir. Manuel konumun Y değeri son rota noktasında korunur.
 
-## Mining
+## Madencilik
 
 `MINING` durum, tarama alanı, Scan/Extraction ilerlemesi, Collection/AE Transfer/Replication Feed buffer'ları ve aktarım sayaçlarını gösterir. `WAITING FOR HANDBRAKE` el freni koşulunu beklediğini belirtir; ayrıntılı kontrol fiziksel terminaldedir.
 
@@ -56,7 +56,7 @@ Sol kart **seçili hedef**, sağ kart **mevcut rota** olduğu için farklı yerl
 
 `STOP MINING` iki tıklamayla onaylanır ve Mining Shield'ı kapatır. Yeniden başlatma, routing, öncelik, Keep ve upgrade ayarları fiziksel terminaldedir.
 
-## Emergency: gemiye acil dönüş
+## Acil dönüş
 
 `EMERGENCY RETURN TO SHIP` ve ardından onay, seni **kendi geminin içinde, normal portalın getirdiği ana kapı önüne** döndürür. Ayrı Teleporter Room'a göndermez. Eski DISTRESS BEACON işlevi kaldırıldı; geçmiş kayıtlar silinmedi.
 

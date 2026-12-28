@@ -87,11 +87,14 @@ public final class PlayerMining0700SmokeTest {
             screen.lines.clear(); PlayerMining0700.draw(screen, graphics, 0, 0, source, false); check(!screen.lines.contains("SMART AUTO"), "Stale render leak");
             PlayerShipLink0680.resetClient(); eq(PlayerMining0700.clientSnapshot(), null);
             ClickScreen click = new ClickScreen();
-            check(PlayerDiscoveries0650.mouseClicked(click, 370, 50, 0) && click.tab == 4, "Mining header disabled");
+            check(PlayerDiscoveries0650.selectHeader(click, 415, 50) && click.tab == 4, "Mining header disabled");
             check(PlayerDiscoveries0650.mouseClicked(click, 300, 170, 0), "Mining content reached legacy actions");
             check(!PlayerDiscoveries0650.mouseClicked(click, 30, 50, 0), "Mining swallowed Overview header");
-            check(!PlayerDiscoveries0650.mouseClicked(click, 100, 50, 0), "Mining swallowed Survey header");
-            check(PlayerDiscoveries0650.mouseClicked(click, 280, 50, 0) && click.tab == 3, "Mining to Navigation failed");
+            check(!PlayerDiscoveries0650.mouseClicked(click, 170, 50, 0), "Mining swallowed Survey header");
+            check(PlayerDiscoveries0650.selectHeader(click, 100, 50) && click.tab==6, "Voyage tab");
+            check(!PlayerDiscoveries0650.selectHeader(click, 156, 50) && click.tab==6, "Gap must be inert");
+            check(PlayerDiscoveries0650.selectHeader(click, 170, 50) && click.tab==1, "Survey tab");
+            check(PlayerDiscoveries0650.selectHeader(click, 326, 50) && click.tab == 3, "Mining to Navigation failed");
             auditBytecode();
             System.out.println("Player Mining real-state adapter, progress, config, bounded wire, link/stale, read-only and layout smoke test passed.");
         } finally { Files.deleteIfExists(config); Files.deleteIfExists(root); }

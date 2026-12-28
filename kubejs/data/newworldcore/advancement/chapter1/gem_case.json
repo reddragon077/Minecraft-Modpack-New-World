@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Yıldız tozu"
+    },
+    "description": {
+      "text": "Bir Ender Gem Case yap. Enkazdan topladığın taşları çantanda ayrı ayrı taşımak zorunda kalmayacaksın."
+    },
+    "icon": {
+      "id": "apotheosis:ender_gem_case"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "apotheosis:ender_gem_case"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/salvage"
+}

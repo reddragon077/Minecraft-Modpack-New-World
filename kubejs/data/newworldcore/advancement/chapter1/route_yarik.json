@@ -4,7 +4,7 @@
       "text": "Yarık • Frekansı sabitle"
     },
     "description": {
-      "text": "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Külçeyle kapalı Seyir Arşivi odasındaki konsola sağ tıkla. /sefer yarik ile in. Tekrar iniş ücretsiz."
+      "text": "Alt güvertedeki Warp matrisine kapasite ve FE sağla. 500 WE depola. Çiple kapalı seyir arşivindeki konsola sağ tıkla. Gemi paneli → Sefer → Yarık ile in. Tekrar iniş ücretsiz."
     },
     "icon": {
       "id": "kubejs:archive_console"

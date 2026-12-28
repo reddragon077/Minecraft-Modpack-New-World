@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Infinity 3 • Arşiv"
+      "text": "Arşiv • Sıçrama Çipi"
     },
     "description": {
-      "text": "Kırağı numunesi, iki Tabula Rasa, bir Logic Processor ve bir Prudentium Essence. Çalışma masasında külçeyi üret. JEI'de Infinity III ara."
+      "text": "Kırağı numunesi, iki Tabula Rasa, bir Logic Processor ve bir Prudentium Essence. Çalışma masasında Arşiv için sıçrama çipini programla. Çip, ışınlanma hesabını saklar."
     },
     "icon": {
       "id": "kubejs:infinity_3"

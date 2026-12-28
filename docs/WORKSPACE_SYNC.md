@@ -5,7 +5,11 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## December 28 migration
+## Logbook update from 0.5.77
+
+Desktop builds and verifies releases. Laptop runs the player tests. Close the game, fast-forward a clean clone, back up the local profile and verify the copy. Apply the new core and shared changes in `kubejs` and `config/ftbquests/quests` together. Preserve the Doctor fork, options, map, player data and worlds. All third-party pins are unchanged. A .77 world can continue. Verify the profile again after the launcher indexes the new build. The exact FTB save rewrites are recorded in `tools/chapter1/ftb-rewrites.json`.
+
+## December 28 migration from older versions
 
 Back up local saves and close CurseForge fully before replacing instance metadata. Use the [Create-free pack and AE2 file list](maintenance/2026-12-28-echo.md). Import the new archive into a clean profile or reconcile the exact pins. Applying only the shared files leaves stale Create JARs behind. Do not launch a legacy save in place.
 

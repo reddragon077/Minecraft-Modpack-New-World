@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dışarıdan gelen ses"
+    },
+    "description": {
+      "text": "Taş kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan."
+    },
+    "icon": {
+      "id": "minecraft:bundle"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/tool"
+}

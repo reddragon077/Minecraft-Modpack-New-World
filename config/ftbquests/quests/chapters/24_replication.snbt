@@ -1,0 +1,23 @@
+{
+	filename: "24_replication"
+	group: "1BFE9E55342B4BB7"
+	id: "11C10FB81C126356"
+	order_index: 14
+	icon: { id: "kubejs:pattern_board", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "108396A033DB7890", x: -1.75d, y: 0.0d, icon: { id: "kubejs:pattern_board", count: 1 }, tasks: [ { type: "advancement", id: "19CB5349574FBC14", advancement: "newworldcore:chapter1/patterns" } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "diamond", rewards: [ { type: "item", id: "1EAB5844EB9434C0", item: { id: "minecraft:coal", count: 3 } } ] }
+		{ id: "1C7D5D776C1CF898", x: 0.0d, y: 0.0d, icon: { id: "replication:replica_ingot", count: 1 }, tasks: [ { type: "advancement", id: "1E09E6D68E2C593C", advancement: "newworldcore:chapter1/replica" } ], dependencies: [ "108396A033DB7890" ], rewards: [ { type: "item", id: "1A5279C8609CC7F4", item: { id: "minecraft:copper_ingot", count: 4 } } ] }
+		{ id: "1A32435BD56DF7AD", x: 1.75d, y: 0.0d, icon: { id: "replication:memory_chip", count: 1 }, tasks: [ { type: "advancement", id: "15E8F3781D4E3F25", advancement: "newworldcore:chapter1/chip" } ], dependencies: [ "1C7D5D776C1CF898" ], rewards: [ { type: "item", id: "1317EB8D6E567593", item: { id: "minecraft:redstone", count: 4 } } ] }
+		{ id: "1E4E4B18BACF6A84", x: 3.5d, y: 0.0d, icon: { id: "replication:chip_storage", count: 1 }, tasks: [ { type: "advancement", id: "1D3EEAB65FCE0EC1", advancement: "newworldcore:chapter1/store" } ], dependencies: [ "1A32435BD56DF7AD" ], rewards: [ { type: "item", id: "1DB22F575CBCD984", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "109E18ADEBAC4284", x: 5.25d, y: 0.0d, icon: { id: "replication:identification_chamber", count: 1 }, tasks: [ { type: "advancement", id: "15DCB8116B083AD9", advancement: "newworldcore:chapter1/identify" } ], dependencies: [ "1E4E4B18BACF6A84" ], rewards: [ { type: "item", id: "150BEE5A39F72D73", item: { id: "minecraft:raw_iron", count: 3 } } ] }
+		{ id: "12B626599270764C", x: 7.0d, y: 0.0d, icon: { id: "newworldcore:mining_module", count: 1 }, tasks: [ { type: "advancement", id: "1260925B4BCF5DBA", advancement: "newworldcore:chapter1/mined" } ], dependencies: [ "109E18ADEBAC4284" ], shape: "diamond", rewards: [ { type: "item", id: "1DE51BF933938706", item: { id: "minecraft:coal", count: 8 } } ] }
+		{ id: "1B2C67AB604040D2", x: 8.75d, y: 0.0d, icon: { id: "replication:disintegrator", count: 1 }, tasks: [ { type: "advancement", id: "1D385BBAC5FBC42B", advancement: "newworldcore:chapter1/recycle" } ], dependencies: [ "1FE4236CEE2EE45B" ], rewards: [ { type: "item", id: "191623F4BCCC905C", item: { id: "minecraft:glass", count: 4 } } ] }
+		{ id: "1D831FD9F65F902B", x: 10.5d, y: 0.0d, icon: { id: "replication:replicator", count: 1 }, tasks: [ { type: "advancement", id: "1090CE115DA12B5E", advancement: "newworldcore:chapter1/replicator" } ], dependencies: [ "1B2C67AB604040D2" ], rewards: [ { type: "item", id: "198A65C60C85EE92", item: { id: "minecraft:redstone", count: 4 } } ] }
+	]
+}

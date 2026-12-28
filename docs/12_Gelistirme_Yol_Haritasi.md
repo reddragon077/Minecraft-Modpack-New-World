@@ -2,11 +2,15 @@
 
 Son kayıt 28 Aralık 2026
 
+## Oyuncu testi sonrası • 28 Aralık
+
+Oyuncu laptopta gemide uyandığını ve ilk dört görevi bitirdiğini doğruladı. Öncelik Türkçe gemi paneli, sefer işlemleri, beceri tuşu, tarif bildirimi, sıçrama çipleri ve kayıtları koruyan kademeli görev günlüğü. Eski kabul sınırları korunuyor.
+
 ## Öncelik değişikliği • 28 Aralık
 
-Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide `/sefer basla` ile katılır.
+Oyuncu talebiyle mevcut 14 aşamanın kabul kayıtlarını koruyarak açılış ve gezegen ilerleyişi öne alındı. Yeni dünyada gemide uyanış, sınırlı saha süresi, beceriler, büyü ve ME araştırması, yerel numuneyle sıradaki gezegen ve evren geçişi eklendi. Önceden oynamış karakterler gemide Sefer → Sefere katıl ile katılır.
 
-Masaüstünde NewWorldCore `0.5.77.0-alpha-echo` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
+Masaüstünde NewWorldCore `0.5.78.0-alpha-logbook` ve Doctor `5.8.20-ProjectE` kurulu. Navigation, Mining ve Emergency temel tek oyunculu kabulleri korunuyor.
 
 [Tanık](21_Tanik_Sefer.md) açılış ve seferleri, [01 • Kurtarma](20_Chapter_1_Kurtarma.md) gemi, araştırma, AE2, döküm, otomasyon ve madencilik zincirini kapsar. [Panel rehberi](19_Oyuncu_Rehberi.md) · [Kurulum](maintenance/2026-12-28-echo.md).
 
@@ -52,7 +56,7 @@ Kapanış testi: mevcut dünya şema `2`den `3`e taşındı. Save dosyasında 44
 
 ## Aşama 3 — Player Ship Interface
 
-Durum: **kısmi.** Altı sekme işlevsel; temel tek oyunculu akışlar kabul edildi. İleri işler ve genişletilmiş kabul ilgili aşamalarda açık.
+Durum: **kısmi.** Sefer ile yedi sekme var. Temel tek oyunculu akışlar kabul edildi. İleri işler ve genişletilmiş kabul ilgili aşamalarda açık.
 
 - [x] Oyuncunun tuşla açabildiği `PlayerShipScreen` mevcut.
 - [x] `OVERVIEW`, `SURVEY`, `DISCOVERIES`, `NAVIGATION`, `MINING`, `EMERGENCY` sekmeleri oluşturuldu.
@@ -263,8 +267,15 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 - [x] 100 görev ve 281 benzersiz kitap kimliği, yedi becerilik Sefer dalı, 320 paket girdisi ve 313 etkin JAR dosya düzeyinde denetlendi.
 - [~] Tek tohum ve hazır malzemeyle yapılan deneme, 100 görevin doğal oynanışta bitirilebildiğini veya tüm büyü makinelerinin çalıştığını kanıtlamıyor. Başlatıcıda yeniden tarama, denge, ölüm, farklı tohum ve çok oyunculu testleri açık.
 
+## Seyir defteri • 28 Aralık 2026 • Masaüstü
+
+- [x] Türkçe Özet ve Sefer, panelden Overworld'e iniş ve aynı gemiye dönüş, F6 ile beceriler, yalnızca tarif bildirimini gizleme. Ayrı oyuncu testi için [günlük](21_Tanik_Sefer.md).
+- [x] FTB Quests 4 grup, 29 sayfa, 116 görev yükledi. Eski 281 kimlik korunuyor. Hazırlıksız 110 blokta iz açılmadı. Hazırlıktan sonra 31/32 ve 95/96 sınırları doğrulandı.
+- [x] Test malzemeleriyle ilk laboratuvar kilidi, beş çip, rota izinleri ve yerel numuneler tek oyunculu testte geçti. Eski eşya kayıtları uyum için aynı kaldı.
+- [~] Denemeler hazırlanmış dünyalar ve sunucu senaryolarıyla yapıldı. Uzun oyun dengesi, gerçek kullanıcı kaydında görev görünümü ve aktif kazı durdurma hâlâ kontrol edilecek.
+
 ## Şu anki çalışma kapısı
 
-1. CurseForge yeniden taraması sonrası profil denetimini çalıştır. Temiz kayıtta gemiden başlayarak dışarıda ilk odunu topla, geri dön ve ilk Infinity I ile Köz'e ulaşana kadar darboğazları ölç.
+1. Laptopta mevcut 0.5.77 dünyasında ilk dört kaydı, Sefer ve F6'yı kontrol et. Taş kazma, meşale, fıçı ve iki yüzey izinden sonra laboratuvarı dene. Köz çipine kadar geçen süreyi ve darboğazları kaydet.
 2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
 3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.

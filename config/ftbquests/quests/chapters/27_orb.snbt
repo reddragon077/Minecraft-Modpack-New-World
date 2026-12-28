@@ -1,0 +1,17 @@
+{
+	filename: "27_orb"
+	group: "1BFE9E55342B4BB7"
+	id: "17FB26A09DC82B2C"
+	order_index: 20
+	icon: { id: "powah:energizing_orb", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1E0A2B754CAE2031", x: -1.75d, y: 0.0d, icon: { id: "powah:energizing_orb", count: 1 }, tasks: [ { type: "advancement", id: "12EBBE854FDDCCE4", advancement: "newworldcore:chapter1/orb" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1C7B4A394BDDC2C3", item: { id: "minecraft:coal", count: 3 } } ] }
+		{ id: "1DB8C1C55324B4C9", x: 0.0d, y: 0.0d, icon: { id: "powah:energizing_rod_starter", count: 1 }, tasks: [ { type: "advancement", id: "146D943A71F4BC88", advancement: "newworldcore:chapter1/rod" } ], dependencies: [ "1E0A2B754CAE2031" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

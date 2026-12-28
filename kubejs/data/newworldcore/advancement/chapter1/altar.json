@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Tohum odası"
+    },
+    "description": {
+      "text": "İki altın, kırmızı yün ve taşla Infusion Altar yap. Etrafında sekiz kaideye yer bırak. İlk tohum için malzemeleri tarif ekranından kontrol et."
+    },
+    "icon": {
+      "id": "mysticalagriculture:infusion_altar"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mysticalagriculture:infusion_altar"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/inferium"
+}

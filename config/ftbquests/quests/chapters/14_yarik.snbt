@@ -1,0 +1,18 @@
+{
+	filename: "14_yarik"
+	group: "19281333FF027F7E"
+	id: "1FA959317689C4AC"
+	order_index: 8
+	icon: { id: "kubejs:infinity_4", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "15736C58466721D6", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_4", count: 1 }, tasks: [ { type: "advancement", id: "19FA0ACAFFD3FD96", advancement: "newworldcore:chapter1/alloy_yarik" } ], dependencies: [ "1B92627B56848AF4", "1098E7724A921262" ] }
+		{ id: "1E92CE04F2B98589", x: 0.0d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "16C75615382F860C", advancement: "newworldcore:chapter1/route_yarik" } ], dependencies: [ "15736C58466721D6", "1FE4236CEE2EE45B" ], shape: "diamond", rewards: [ { type: "item", id: "18D0D765784E5146", item: { id: "minecraft:bread", count: 3 } } ] }
+		{ id: "184D373D993223EF", x: 1.75d, y: 0.0d, icon: { id: "kubejs:sample_yarik", count: 1 }, tasks: [ { type: "advancement", id: "1717795FDE1D817E", advancement: "newworldcore:chapter1/sample_yarik" } ], dependencies: [ "1E92CE04F2B98589" ], shape: "diamond", rewards: [ { type: "item", id: "143F2AF9A9C66C8B", item: { id: "minecraft:torch", count: 8 } } ] }
+	]
+}

@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Infinity 2 • Kırağı"
+      "text": "Kırağı • Sıçrama Çipi"
     },
     "description": {
-      "text": "Köz numunesi, iki Manasteel, bir Fluix Crystal ve bir ME bağlantı kartı. Çalışma masasında külçeyi üret. JEI'de Infinity II ara."
+      "text": "Köz numunesi, iki Manasteel, bir Fluix Crystal ve bir ME bağlantı kartı. Çalışma masasında Kırağı için sıçrama çipini programla. Çip, ışınlanma hesabını saklar."
     },
     "icon": {
       "id": "kubejs:infinity_2"

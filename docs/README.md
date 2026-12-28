@@ -2,7 +2,7 @@
 
 Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konuşma kararları bağlam sağlar; çalışan özellikler yalnızca mevcut dosya ve testlerle doğrulanır.
 
-28 Aralık 2026 • 0.5.77.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
+28 Aralık 2026 • 0.5.78.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
 | Belge | Konu | Güncel durum |
 |---|---|---|

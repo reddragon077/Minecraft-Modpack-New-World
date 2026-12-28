@@ -9,9 +9,9 @@ python -B -X utf8 tools/chapter1/rooms.py
 python -B -X utf8 tools/chapter1/check.py
 ```
 
-- Edit the graph in `quests.py`. Keep keys and chapter ID stable. Each key names an advancement and generates stable FTB quest, task and reward IDs. The first parent determines the advancement display. FTB dependencies enforce **all** parents. Optional branches must stay outside the ancestors of `sample_yanki`. A leading `!` on an icon requires an event in `ChapterOne`, `Expedition` or `ProductionChamber`. The two locale files intentionally carry the same Turkish story for Turkish and fallback clients.
+- Edit the graph in `quests.py` and `journey.py`. Place each key once in `pages.py`. Run the generator twice to check stability. Compare previous FTB IDs before publishing. Keep keys and chapter ID stable. Each key names an advancement and generates stable FTB quest, task and reward IDs. The first parent determines the advancement display. FTB dependencies enforce **all** parents. Optional branches must stay outside the ancestors of `sample_yanki`. A leading `!` on an icon requires an event in `ChapterOne`, `Expedition` or `ProductionChamber`. The two locale files intentionally carry the same Turkish story for Turkish and fallback clients.
 - Edit the ARS rooms in `rooms.py`. The two buttons share a solid backing beside the iron door. Each template must have an ARS entry, onward panel and empty controller position. No saved-world data belongs here.
-- Generate new sprites only when changing artwork with `tools/chapter1/sprites.ps1` on Windows. Keep the generated PNGs. Avoid changing binary files when editing text.
+- Generate new sprites only when changing artwork with `tools/chapter1/sprites.ps1` on Windows. For route chips use `tools/chapter1/echo-sprites.ps1`. Keep the generated PNGs. Avoid changing binary files when editing text.
 - KubeJS startup registration, assets, data, recipes, quests and the custom JAR form one release. Close the game before updating the instance. A data reload alone cannot replace the startup items or the server classes.
 
 ## Audit a live registry

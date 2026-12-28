@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İki • Ufuk"
+    },
+    "description": {
+      "text": "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. İlk maden örneklerine şimdi hazırsın."
+    },
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/trail"
+}

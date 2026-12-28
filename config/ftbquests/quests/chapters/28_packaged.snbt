@@ -1,0 +1,18 @@
+{
+	filename: "28_packaged"
+	group: "1BFE9E55342B4BB7"
+	id: "17D7F9CA47FEA3AA"
+	order_index: 21
+	icon: { id: "packagedexcrafting:basic_crafter", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1D5EA6AE7700FE82", x: -1.75d, y: 0.0d, icon: { id: "packagedexcrafting:basic_crafter", count: 1 }, tasks: [ { type: "advancement", id: "18B51371455B2177", advancement: "newworldcore:chapter1/extended" } ], dependencies: [ "186B99531D38D7BD", "1B995FDFCA3115FB" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "174151EB7F6A851B", x: 0.0d, y: 0.0d, icon: { id: "packageddraconic:fusion_crafter", count: 1 }, tasks: [ { type: "advancement", id: "16693AE11BD891F6", advancement: "newworldcore:chapter1/fusion" } ], dependencies: [ "1D5EA6AE7700FE82", "184D373D993223EF" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1E06833EBF9622F9", x: 1.75d, y: 0.0d, icon: { id: "packagedavaritia:extreme_crafter", count: 1 }, tasks: [ { type: "advancement", id: "1096D6F3430F6ACD", advancement: "newworldcore:chapter1/extreme" } ], dependencies: [ "1D5EA6AE7700FE82", "1D0800634924A084" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

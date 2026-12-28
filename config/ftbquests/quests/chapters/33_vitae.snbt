@@ -1,0 +1,17 @@
+{
+	filename: "33_vitae"
+	group: "1FECE563BFE9DA5E"
+	id: "159AF43C53BE5F07"
+	order_index: 26
+	icon: { id: "neovitae:tabula_rasa", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "10B6E41500B2024F", x: -1.75d, y: 0.0d, icon: { id: "neovitae:tabula_rasa", count: 1 }, tasks: [ { type: "advancement", id: "15ACAB2357076DCE", advancement: "newworldcore:chapter1/vitae" } ], dependencies: [ "18F793BDB400F064" ] }
+		{ id: "1BB37F0C1352BDB5", x: 0.0d, y: 0.0d, icon: { id: "neovitae:tabula_robur", count: 1 }, tasks: [ { type: "advancement", id: "10987F4820FBD68C", advancement: "newworldcore:chapter1/robur" } ], dependencies: [ "10B6E41500B2024F" ] }
+	]
+}

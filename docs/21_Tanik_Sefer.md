@@ -8,13 +8,15 @@
 
 ## İlk sefer
 
-**Yeni bir hayatta kalma dünyası aç.** Kendi geminin köprüsünde, kapının iki blok önünde uyanırsın. Ana envanterde altı ekmek, iki meşe fidanı, iki toprak ve bir **sefer pusulası** var. Odayı terk etmeden etrafı inceleyebilirsin. Yaşam desteği içeride dolar.
+**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak ve bir sefer pusulasıyla uyanırsın. 0.5.77 sürümündeki yolculuğuna yedek aldıktan sonra aynı dünyada devam edebilirsin.
 
-1. Envanterden **FTB Quests → 01 • Kurtarma** günlüğünü aç. İlk ödülü al. Sohbette `/sefer beceri` yaz. Pusula sekmesinde ortadaki saat **Nabız**. İlk puanınla seçersen saha süren dokuz dakikaya çıkar.
-2. Sefer pusulasını ana elinde tutup havaya sağ tıkla. **T** ile sohbeti aç, **Dış kapı** seçeneğine tıkla. Aynı komut `/sefer inis`. Gerçek kapıyı da kullanabilirsin.
-3. Önce kütük, kırık taş ve kömür topla. İlk keşifte her şeyi bitirmeye çalışma. Odun bulamazsan dönüş ödülünde dört kütük var. Köprü kapısının önündeki iki bloğu boş bırak.
-4. Eğilerek pusulayı havada kullan veya `/sefer don` yaz. Süre dolduğunda sistem seni envanterinle köprüye çeker. **Ölürsen normal ölüm kuralları işler.** Kaya, lav veya düşman tehlikesini süre bitmeden değerlendir.
-5. Laboratuvar, seyir arşivi ve dökümhane için [Kurtarma rehberini](20_Chapter_1_Kurtarma.md) izle. `/nw1` araştırmayı, `/sefer` süreyi ve açık rotaları gösterir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir.
+1. Envanterden **FTB Quests → Hayatta Kalma** sayfasını aç. Adını hatırlamaya çalışma. Önce saatin neden geri gittiğine bak. **F6** ile becerileri aç. Nabız ilk puanınla saha süreni dokuz dakikaya çıkarır.
+2. **N → Sefer** ekranında kalan süreyi kontrol et. **Dış kapıdan in** ile yüzeye çık. Pusulaya sağ tıklamak da Sefer ekranını açar. Kontroller → New World bölümünden tuşları değiştirebilirsin.
+3. Birkaç kütük al. **Gemiye dön** ile köprüye dön. Eğilerek pusulayı kullanmak da seni geri getirir. Süre biterse envanterinle gemiye çekilirsin. Ölürsen normal ölüm kuralları işler. Girişin önünü açık bırak.
+4. Dönüş ödülündeki dört kütükle çalışma masası ve tahta kazma yapabilirsin. Dışarıda en az 11 kırık taş topla. Fırın, taş kazma, meşale ve fıçı hazırla. Hazır meşaleyi de kullanabilirsin.
+5. **Overworld** sayfasında ilk iki iz için dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş. İki noktada da açık gökyüzünün altında birkaç saniye bekle. Sonra [Kurtarma rehberine](20_Chapter_1_Kurtarma.md) geç.
+
+**Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.
 
 **Yüzeyde 8 dakika** ile başlarsın. Gemi dışında geçen her 20 sunucu tikinde bir saniye düşer. Son 60 ve 15 saniyede uyarı gelir. Çevrimdışıyken sayaç durur. Gemide her saniye 8 saniye geri kazanırsın. Menüden iniş için en az 60 saniyelik yük gerekir. Kapı önü engelliyse otomatik dönüş tekrar denenir. Ayrı Emergency panelinin 30 dakikalık kurtarma beklemesi kullanılmaz.
 
@@ -29,20 +31,20 @@ Mevcut Adventurer Skills ağacına ek bir Pufferfish dalıdır. Köprüye ulaşm
 | Sağ | Hızlı dolum ile saniyede 16 saniye doldur | Jeofizik ile gerekli uzaklığı 48 bloğa indir |
 | Alt | Odak ile son dakikada gece görüşü kazan | Yankı okuması ile bir işlemde iki numune al |
 
-## İlk külçe
+## İlk sıçrama hesabı
 
-**Infinity I** için çalışma masasında artı şekli kur. Üstte Source Gem, ortada Inferium Essence, sol ve sağda birer bakır külçesi, altta laboratuvardan bastığın güç devresi olsun. **Kazadan kalan 500 WE ilk kalibrasyona yeter.** Bu enerjiyi uçuşta harcarsan Warp matrisinden geri üret. İlk rota için Avaritia'nın son seviye külçesine ihtiyacın yok.
+**Köz Sıçrama Çipi** için çalışma masasında artı şekli kur. Üstte Source Gem, ortada Inferium Essence, sol ve sağda birer bakır külçesi, altta laboratuvardan bastığın güç devresi olsun. **Kazadan kalan 500 WE ilk kalibrasyona yeter.** Bu enerjiyi uçuşta harcarsan Warp matrisinden geri üret. Her çip, tek bir hedefe ait seyir hesabını taşır.
 
 - Source Gem için Ars Nouveau Imbuement Chamber kullan. Alternatif olarak iki ametist, iki lapis ve bir kızıltaş kullanabilirsin.
 - Inferium yetiştir, cevherini çıkar veya iki buğday tohumu, iki kemik tozu ve bir Source Gem ile iki öz yap.
-- Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini mavi odadaki konsol, birini külçe için ayır.
+- Saha laboratuvarında 1.000 FE ile bakırdan dört devre bas. Birini mavi odadaki konsol, birini çip için ayır.
 - Alt güvertede Warp ve FE kontrolcülerini kontrol et. Bağlı değillerse **SCAN → INTEGRATE** kullan. Kapasite yetersizse Warp Capacitor ekle. Converter FE'yi WE'ye çevirir. FE ve WE göstergelerini karıştırma. Gerekirse önce jeneratörünü bağla.
 
-Külçeyi ana eline al. **Kendi gemindeki kapalı seyir arşivinde** merkez konsola eğilmeden sağ tıkla. Araştırma ve enerji şartları sağlandığında bir külçe ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir külçe gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.
+Çipi ana eline al. **Kendi gemindeki kapalı seyir arşivinde** merkez konsola eğilmeden sağ tıkla. Araştırma ve enerji şartları sağlandığında bir çip ve bir defalık WE harcanır. Rota sana kalır. Sonraki inişlerde ikinci bir çip gerekmez. Seferler seni taşır. Geminin gerçek dış konumu ve Navigation rotası korunur.
 
 ## Saha zinciri
 
-| Hedef | Külçe için gerekenler | Arşiv şartı | Sahada ana ele al |
+| Hedef | Çip için gerekenler | Arşiv şartı | Sahada ana ele al |
 |---|---|---|---|
 | I • Köz | Source Gem, Inferium, 2 bakır, güç devresi | Güç, 500 WE | Kızıl kum |
 | II • Kırağı | Köz numunesi, 2 Manasteel, Fluix, ME kartı | ME, 500 WE | Kar topu |
@@ -50,7 +52,7 @@ Külçeyi ana eline al. **Kendi gemindeki kapalı seyir arşivinde** merkez kons
 | IV • Yarık | Arşiv numunesi, 2 Alchemical Coal, Engineering Processor, sentez kartı | Sentez, 500 WE | Kırık taş |
 | V • Yankı | Yarık numunesi, 2 Mana Diamond, Tabula Robur, 1k ME bileşeni | İlk sinyal, 2.500 WE | Toprak |
 
-**Numune nasıl alınır?** Pusula menüsünden hedefe git. İnişten yatay olarak 96 blok uzaklaş. Gökyüzü açıkken yere bas, istenen malzemeyi ana eline al ve `/sefer numune` kullan. Bir malzeme bir mühürlü numuneye dönüşür. Saha doğrulaması boyut, uzaklık, gökyüzü ve elindeki türü denetler. Malzemeyi hangi bloktan kazdığın kaydedilmez. İlk seferde kızıl kum yoksa Köz'deki düz terakotayı kumla birleştir. **Arşiv'den iki numune getir.** Biri Felsefe Taşı, diğeri Infinity IV içindir. Aynı yere tekrar gidip örnek alabilirsin.
+**Numune nasıl alınır?** **N → Sefer** üzerinden hedefe git. İnişten yatay olarak 96 blok uzaklaş. Gökyüzü açıkken yere bas, istenen malzemeyi ana eline al ve **Numune al** düğmesine bas. Bir malzeme bir mühürlü numuneye dönüşür. Saha doğrulaması boyut, uzaklık, gökyüzü ve elindeki türü denetler. Malzemeyi hangi bloktan kazdığın kaydedilmez. İlk seferde kızıl kum yoksa Köz'deki düz terakotayı kumla birleştir. **Arşiv'den iki numune getir.** Biri Felsefe Taşı, diğeri Yarık çipi içindir. Aynı yere tekrar gidip örnek alabilirsin.
 
 ## Büyüyü ölçmek
 
@@ -64,4 +66,4 @@ Son varışta da numune al. Kayıt defterindeki yolcu sayısını tekrar oku.
 
 ## Kayıt ve sürüm
 
-Tek oyunculu hayatta kalma hedeflenmiştir. Önceden oynamış karakterlerde süre kendiliğinden açılmaz. Yedekli ve uyumlu bir kayıt kopyasında kendi gemindeyken `/sefer basla` ile katılabilirsin. Create içeren eski dünyaların tek kopyasını bu sürümde kaydetme. [Teknik sürüm ve test kapsamı](maintenance/2026-12-28-echo.md).
+Tek oyunculu hayatta kalma hedeflenmiştir. Önceden oynamış karakterlerde süre kendiliğinden açılmaz. Yedekli ve uyumlu bir kayıt kopyasında kendi gemindeyken **Sefer → Sefere katıl** ile katılabilirsin. Create içeren eski dünyaların tek kopyasını bu sürümde kaydetme. [Teknik sürüm ve test kapsamı](maintenance/2026-12-28-echo.md).

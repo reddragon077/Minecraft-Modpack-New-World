@@ -1,0 +1,17 @@
+{
+	filename: "25_celestech"
+	group: "1BFE9E55342B4BB7"
+	id: "1B28F49D02F78529"
+	order_index: 15
+	icon: { id: "celestech:holotablet", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "14F5E4AE950E030F", x: -1.75d, y: 0.0d, icon: { id: "celestech:holotablet", count: 1 }, tasks: [ { type: "advancement", id: "1DA7DF307FE2C7E0", advancement: "newworldcore:chapter1/tablet" } ], dependencies: [ "186B99531D38D7BD" ], rewards: [ { type: "item", id: "1D2548488D149E28", item: { id: "minecraft:paper", count: 4 } } ] }
+		{ id: "1186C62C9FCACB28", x: 0.0d, y: 0.0d, icon: { id: "celestech:stellar_fabricator", count: 1 }, tasks: [ { type: "advancement", id: "1B94D6CC3839DF0E", advancement: "newworldcore:chapter1/stellar" } ], dependencies: [ "14F5E4AE950E030F" ], rewards: [ { type: "item", id: "17277F159084A3E6", item: { id: "minecraft:gold_ingot", count: 1 } } ] }
+	]
+}

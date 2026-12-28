@@ -1,6 +1,6 @@
 # Temel mekanikler
 
-Güncel sürüm NewWorldCore `0.5.77.0-alpha-echo` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
+Güncel sürüm NewWorldCore `0.5.78.0-alpha-logbook` • 28 Aralık 2026 • [01 • Kurtarma](20_Chapter_1_Kurtarma.md)
 
 | Mekanik | Durum | Uygulama |
 |---|---|---|
@@ -16,7 +16,7 @@ Güncel sürüm NewWorldCore `0.5.77.0-alpha-echo` • 28 Aralık 2026 • [01 �
 | Ship Alerts | Temel FE/geçmiş/HUD kabulü geçti | Ortak Overview uyarıları ve sınırlı oturum geçmişi; veri bilinmiyorken arıza sahte biçimde çözülmez |
 | Replikasyon | Alpha | Doğal kaynak bilgisi, Matter değerleri ve tarama kısıtları |
 | Warp/engine | Deneysel | Oda bileşenleri, Engine Matrix ve DoctorWhoMod seyahat bağlantıları |
-| Araştırma | Chapter 1 | Altı laboratuvar işlemi, FIELD yapıları için L2 ve L3, FTB Quests ile 100 başarım |
+| Araştırma | Chapter 1 | Altı laboratuvar işlemi, FIELD yapıları için L2 ve L3, FTB Quests ile 116 başarım |
 | [Sefer](21_Tanik_Sefer.md) | Alpha | Kendi köpründe uyanış, 8–14 dakika saha süresi, 7 beceri, 5 kalıcı rota |
 | Production Chamber | Chapter 1 | ARS dökümhanesi veya elle inşa edilen oda, 11 metal, üç kademe |
 | Genetik | Tasarım | Oynanabilir uygulama henüz tamamlanmadı |

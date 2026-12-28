@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Daha derine"
+    },
+    "description": {
+      "text": "Üç kırık taş ve iki çubukla taş kazma yap. Elindeki kazma yıpranırsa gemide bir yedek bırak."
+    },
+    "icon": {
+      "id": "minecraft:stone_pickaxe"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stone_pickaxe"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stone"
+}

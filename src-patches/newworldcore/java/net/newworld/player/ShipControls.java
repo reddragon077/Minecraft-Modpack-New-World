@@ -1,0 +1,45 @@
+package net.newworld.player;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.RecipeToast;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.ToastAddEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import org.lwjgl.glfw.GLFW;
+
+@EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
+public final class ShipControls {
+    public static final KeyMapping SKILLS = new KeyMapping("key.newworldcore.expedition_skills",
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F6, "key.categories.newworldcore");
+
+    @EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
+    public static final class Keys {
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) { event.register(SKILLS); }
+    }
+
+    @SubscribeEvent public static void toast(ToastAddEvent event) {
+        if (event.getToast() instanceof RecipeToast) event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void compass(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        if (!e.getLevel().isClientSide() || e.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND
+                || e.getEntity().isShiftKeyDown() || e.getEntity().isSpectator()) return;
+        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).toString().equals("kubejs:field_compass"))
+            Minecraft.getInstance().setScreen(new PlayerShipScreen(6));
+    }
+
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+        var mc=Minecraft.getInstance();
+        while(SKILLS.consumeClick()) {
+            if (mc.player!=null && mc.screen==null && mc.getConnection()!=null)
+                mc.getConnection().sendCommand("sefer beceri");
+        }
+    }
+}

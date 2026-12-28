@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.78.0 • Seyir defteri • 28 Aralık 2026
+
+- Gemi paneli Türkçe oyun dilini izliyor. **N → Sefer** altında yaşam desteğini kontrol et, yüzeye in, gemiye dön, numune al veya açık rotanı seç. Beceri ağacını **F6** ile aç. Her iki tuşu da değiştirebilirsin.
+- Yeni tarif bildirimleri gizlendi. Tarifler öğrenilmeye devam eder. Görev bildirimleri ve başarımlar görünür.
+- **Hayatta Kalma** ve **Overworld** ile yavaş başlayan defterde 29 sayfa, 78 ana görev ve 38 isteğe bağlı deney var. Laboratuvarın ilk kullanımı için üç hazırlık kaydını ve iki yüzey izini al. Daha önce güç kartı basan oyuncular bu hazırlıkları tekrarlamaz.
+- Köz, Kırağı, Arşiv, Yarık ve Yankı sıçrama çipleri hedefin hesap verisini taşır. Mevcut eşya, rota ve görev kimlikleri korunur. [İlk sefer rehberi](docs/21_Tanik_Sefer.md) güncellendi.
+- Kazıyı durdurma isteğinin uyarı geçmişiyle aynı işlem numarasını kullanması düzeltildi.
+
 ## 28 Aralık 2026 — 0.5.77.0 • Tanık
 
 - Yeni oyuna gemide başla. Pusuladan dış kapıyı seç. İlk saha süren sekiz dakika. Gemide dolum yapabilir, yedi beceriyle seferini geliştirebilirsin.

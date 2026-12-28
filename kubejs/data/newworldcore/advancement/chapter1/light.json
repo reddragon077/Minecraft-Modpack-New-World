@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Işığı takip et"
+    },
+    "description": {
+      "text": "Kömür veya odun kömürü ve bir çubukla meşale yap. Zaten meşalen varsa envanterinde bir kez taşı. Dönüş yolunu işaretle."
+    },
+    "icon": {
+      "id": "minecraft:torch"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:torch"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/stone"
+}

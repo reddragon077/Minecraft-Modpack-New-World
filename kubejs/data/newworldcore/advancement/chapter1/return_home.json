@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Seni geri çeken ne?"
+      "text": "01 • Eşiğin ötesi"
     },
     "description": {
-      "text": "Dışarıda odun ve taş ara. Eğilerek sefer pusulasına sağ tıkla, /sefer don kullan veya süren dolsun. Gemide süre yeniden dolar. Ölürsen normal dünya kuralları geçerli."
+      "text": "Sefer → Dış kapıdan in. Geminin dışına bak, birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen normal ölüm kuralları geçerli."
     },
     "icon": {
       "id": "minecraft:compass"

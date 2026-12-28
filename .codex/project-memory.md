@@ -2,7 +2,13 @@
 
 Last synchronized: 2026-12-28
 
-## Current desktop state • Tanık • 28 December 2026
+## Current desktop state • Logbook • 28 December 2026
+
+- [Release .78 and verification](conversations/2026-12-28_desktop_logbook.md). Keep Doctor 5.8.20, Java 21, English JVM and NeoForge 21.1.268. Desktop handles builds. Laptop is the gameplay endpoint. Preserve local worlds and existing key bindings.
+- The laptop player completed the first four .77 quests. Continue that world after updating. Turkish ship panel, Sefer actions, F6, five destination chips, recipe-only toast suppression. First 32/96-block fieldwork precedes lab research. Quest book has 78 main and 38 optional tasks on 29 pages.
+- Desktop isolated test worlds, including a .77 copy with four seeded entries, passed. Check actual user progress and unassisted play on the laptop. Keep launcher catalogue validation distinct from file verification.
+
+## Historical desktop state • Tanık • 28 December 2026
 
 - [Release record and hashes](conversations/2026-12-28_desktop_echo.md). Desktop .77.0 and Doctor 5.8.20, 320 pins, 313 active JARs. Files installed and verified. Launcher catalogue rescan pending. Profile and five worlds backed up. Keep the 21.1.268 loader, en-US JVM and six-portal cap.
 - User reopened magic and AE2 integrations and moved the opening and first voyages forward. [Guide](../docs/21_Tanik_Sefer.md). Start aboard, personal timer and skill points, Infinity I through V, planet samples, 100 quests. Never reintroduce a surface workbench as the first objective. Former players opt in aboard their own ship. No Create. [Dependencies and exceptions](../docs/maintenance/2026-12-28-echo.md).

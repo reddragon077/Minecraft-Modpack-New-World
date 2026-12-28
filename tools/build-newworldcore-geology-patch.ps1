@@ -83,6 +83,12 @@ try {
         $signatureEntries = @($baselineZip.Entries | Where-Object { $_.FullName -match '^META-INF/.*\.(SF|RSA|DSA)$' })
         if ($signatureEntries.Count -gt 0) { throw 'The baseline JAR is signed; refusing to invalidate its signature.' }
         Copy-Item -Path (Join-Path $resourcesRoot '*') -Destination $payloadRoot -Recurse -Force
+        foreach ($lang in @('tr_tr','en_us')) {
+            $entry = "assets/newworldcore/lang/$lang.json"
+            $messages = Read-ZipText $baselineZip $entry | ConvertFrom-Json -AsHashtable
+            $messages['key.newworldcore.expedition_skills'] = if ($lang -eq 'tr_tr') { 'Sefer becerileri' } else { 'Expedition skills' }
+            Write-Utf8 (Join-Path $payloadRoot $entry) ($messages | ConvertTo-Json -Depth 10)
+        }
         $depositIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/deposits/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
         $materializerIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/materializer/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 

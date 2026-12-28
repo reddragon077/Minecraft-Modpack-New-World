@@ -1,0 +1,18 @@
+{
+	filename: "11_koz"
+	group: "19281333FF027F7E"
+	id: "1B4BA8D9CC248FE9"
+	order_index: 5
+	icon: { id: "kubejs:infinity_1", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "15340869A5472360", x: -1.75d, y: 0.0d, icon: { id: "kubejs:infinity_1", count: 1 }, tasks: [ { type: "advancement", id: "14F44E0D2CA68825", advancement: "newworldcore:chapter1/alloy_koz" } ], dependencies: [ "13D157F6B18A09CA", "1109FBFB0CDCB6F5", "15340E0E71AD40EC" ] }
+		{ id: "1F2705A45E4C845B", x: 0.0d, y: 0.0d, icon: { id: "kubejs:archive_console", count: 1 }, tasks: [ { type: "advancement", id: "14603F461EAB2E38", advancement: "newworldcore:chapter1/route_koz" } ], dependencies: [ "15340869A5472360", "123A8098D99CAF1A" ], shape: "diamond", rewards: [ { type: "item", id: "17BD6A2B4A4BF28F", item: { id: "minecraft:bread", count: 3 } } ] }
+		{ id: "1ED305CBCFE643D3", x: 1.75d, y: 0.0d, icon: { id: "kubejs:sample_koz", count: 1 }, tasks: [ { type: "advancement", id: "19C6469B33D5CB5E", advancement: "newworldcore:chapter1/sample_koz" } ], dependencies: [ "1F2705A45E4C845B" ], shape: "diamond", rewards: [ { type: "item", id: "1C94D961F44FE763", item: { id: "minecraft:torch", count: 8 } } ] }
+	]
+}

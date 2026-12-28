@@ -4,7 +4,7 @@
       "text": "Mavi oda"
     },
     "description": {
-      "text": "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Keşif için kontrollere girip Player Ship Interface tuşunu ata."
+      "text": "Seyir arşivi üret. ARS → Kurtarma → Seyir arşivi ekle. Konsolu ışığın üzerine koy. Gemi panelinde Tarama ve Keşifler sekmelerini incele."
     },
     "icon": {
       "id": "kubejs:archive_console"

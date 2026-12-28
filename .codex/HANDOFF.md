@@ -3,18 +3,22 @@
 Updated: 2026-12-28
 Machine: desktop
 Branch: main
-State: **Tanık installed on desktop. Begin a fresh Survival world aboard your ship. Inspect the bridge, open /sefer beceri and take a timed surface trip.**
+State: **Logbook .78 installed and verified on desktop. Continue the backed-up .77 character on laptop. Use N → Sefer and F6.**
 
 ## Current build
 
-- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.77.0-alpha-echo.jar` (3748086 bytes)
-  SHA-256 `ce2248549fbb53bf5b8fe5b8624f617031527dc0c88902d6928465e1077d01ff`
+- NewWorldCore `NewWorldCore-1.21.1-NeoForge-0.5.78.0-alpha-logbook.jar` (3765476 bytes)
+  SHA-256 `d1934c2a7c50027bbacbc491143ab21e4c59b34be88d02116ee03bf1ae099180`
 - Doctor `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.20-ProjectE.jar` (4782686 bytes)
   SHA-256 `b9354c7407fd9831e14b2c0f81925871b205e8221c9919e1af2122d32790a1b6`
 
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Preserve the English JVM locale. GitHub main is canonical. The two local paths are in `machines/`.
-- [Session and test boundaries](conversations/2026-12-28_desktop_echo.md) · [Player guide](../docs/21_Tanik_Sefer.md) · [Install and mod compatibility](../docs/maintenance/2026-12-28-echo.md). The 100 quests include seven Sefer skills, four planetary expeditions and the first destination of a second universe. The 14-stage roadmap retains open items.
-- Backed up five saves and profile before changes. Desktop files verified against 320 locked entries and 313 active JARs. The launcher index still reflected the previous release during installation. Do not regenerate pins from a stale catalogue. The isolated single-player test used a separate world. Next, verify after a launcher rescan and play through Infinity I from raw materials.
+- [Session and test boundaries](conversations/2026-12-28_desktop_logbook.md) · [Player guide](../docs/21_Tanik_Sefer.md). 116 quests on 29 pages. Survival precedes Overworld fieldwork. 281 existing FTB IDs and the five route item IDs survive the split.
+- Desktop .77 archived, changed files backed up. The launcher catalogue can lag. File checks verified 320 pins, 313 active JARs, quests and KubeJS. No personal save opened. Read the .77 [migration notes](../docs/maintenance/2026-12-28-echo.md) if still on a Create-era profile.
+
+## Previous build • 28 December
+
+- [Tanık](conversations/2026-12-28_desktop_echo.md) introduced the bridge start and seven expedition skills. The laptop player confirmed ship spawn and the first four quests on .77.
 
 ## Previous build • 27 December
 
@@ -84,8 +88,8 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On laptop, clean main + fast-forward first. Back up worlds and profile. Use the full import from the new manifest or restore every pinned dependency. Applying only overrides to .76 leaves missing mods. Restart CurseForge, check the locale and run the normal profile test. Avoid Update All. Use a fresh world.
+On laptop, verify a clean fast-forward and a backed-up .77 profile update. Keep the current world and the player's key bindings. Confirm the first four entries in Hayatta Kalma. Check N → Sefer, F6, a stone pickaxe, torch and barrel, then stand under open sky at 32 and 96 horizontal blocks from the exterior. Record the time to reach Köz without test supplies.
 
 For portal tuning preserve the accepted cap of 6 unless a measured alternative is better. Do not disable the exterior entrance without a decision.
 
-Latest record: [Tanık](conversations/2026-12-28_desktop_echo.md).
+Latest record: [Logbook](conversations/2026-12-28_desktop_logbook.md).

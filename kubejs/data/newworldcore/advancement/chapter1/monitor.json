@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci ekran"
+    },
+    "description": {
+      "text": "Bir normal monitör kur ve bilgisayarın sağ yanına yerleştir. Bilgisayarda monitor right hello yaz. Ekranın ilk selamını sakla."
+    },
+    "icon": {
+      "id": "computercraft:monitor_normal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "computercraft:monitor_normal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/cc"
+}

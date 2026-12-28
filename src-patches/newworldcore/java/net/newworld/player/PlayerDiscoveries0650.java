@@ -70,9 +70,10 @@ public final class PlayerDiscoveries0650 {
             Object raw = call(payload, "mode");
             int code = raw instanceof Number number ? number.intValue() : 0;
             if (!"CLIENTBOUND".equals(String.valueOf(call(context, "flow")))) {
-                if (code >= 0 && code <= 10 || isActionMode(code) || PlayerMiningStop0701.isRequest(code) || PlayerEmergency0710.isRequest(code)) PlayerFieldSurvey0620Dispatcher.handle(call(context, "player"), code);
+                if (code >= 0 && code <= 10 || code == ExpeditionStatus.REQUEST || isActionMode(code) || PlayerMiningStop0701.isRequest(code) || PlayerEmergency0710.isRequest(code)) PlayerFieldSurvey0620Dispatcher.handle(call(context, "player"), code);
                 return;
             }
+            if (!clientReceiving() && ExpeditionStatus.accept(code)) return;
             if (!clientReceiving() && PlayerShipLink0680.isWireCode(code)) { PlayerShipLink0680.accept(code); return; }
             if (!clientReceiving() && PlayerAlerts0720.isWireCode(code)) { PlayerAlerts0720.accept(code); return; }
             if (!clientReceiving() && PlayerNavigation0690.isWireCode(code)) { PlayerNavigation0690.accept(code); return; }
@@ -505,7 +506,7 @@ public final class PlayerDiscoveries0650 {
         }
     }
 
-    /** Wrapper target for PlayerShipScreen.survey; non-Discoveries tabs retain the base method. */
+    /** Draw the existing research, navigation, mining and emergency controls. */
     public static void renderContent(Object screen, Object graphics, int left, int top, int mouseX, int mouseY) {
         try {
             if (intField(screen, "tab") == 4) { PlayerMining0700.render(screen, graphics, left, top); return; }
@@ -517,10 +518,7 @@ public final class PlayerDiscoveries0650 {
                 else PlayerNavigation0690.render(screen, graphics, left, top);
                 return;
             }
-            if (intField(screen, "tab") != 2) {
-                call(screen, "survey0650Base", graphics, left, top, mouseX, mouseY);
-                return;
-            }
+            if (intField(screen, "tab") != 2) return;
             renderDiscoveries(screen, graphics, left, top);
         } catch (Throwable failure) {
             if (!renderFailureReported) {
@@ -606,33 +604,29 @@ public final class PlayerDiscoveries0650 {
         text(screen, graphics, sync, left + 236, top + 266, 0xff80ffc2);
     }
 
-    /** Called before the legacy click handler. */
+    private static final int[] TABS={0,6,1,2,3,4,5};
+    static int tabAtIndex(int slot) { return TABS[slot]; }
+    public static boolean selectHeader(Object screen,int x,int y) throws Exception {
+        if (x<10 || x>=530 || y<46 || y>=68 || (x-10)%75>=70) return false;
+        int next=tabAtIndex((x-10)/75);
+        int old = intField(screen, "tab");
+        if (next == 5 || old == 5) PlayerEmergency0710.resetClient();
+        if (next == 4 || old == 4) PlayerMining0700.resetClient();
+        if (next == 3 || old == 3) PlayerNavigation0690.resetClient();
+        setField(screen, "tab", next);
+        VIEWS.remove(screen);
+        if (next == 2) {
+            VIEWS.put(screen, new ViewState());
+            clearClientSnapshot();
+            PlayerGeologicalSurveyGui0620.sendSurveyMode(3);
+        }
+        return true;
+    }
+
     public static boolean mouseClicked(Object screen, double mouseX, double mouseY, int button) {
         try {
             int left = (intField(screen, "width") - 540) / 2;
             int top = (intField(screen, "height") - 300) / 2;
-            int discoveriesX = left + 182;
-            if (button == 0 && inside(mouseX, mouseY, left + 458, top + 46, 88, 22)) {
-                setField(screen, "tab", 5); VIEWS.remove(screen); PlayerEmergency0710.resetClient(); return true;
-            }
-            if (intField(screen, "tab") == 5 && inside(mouseX, mouseY, left + 10, top + 46, 444, 22)) PlayerEmergency0710.resetClient();
-            if (button == 0 && inside(mouseX, mouseY, left + 366, top + 46, 88, 22)) {
-                setField(screen, "tab", 4); VIEWS.remove(screen); PlayerMining0700.resetClient(); return true;
-            }
-            if (button == 0 && inside(mouseX, mouseY, left + 274, top + 46, 88, 22)) {
-                setField(screen, "tab", 3);
-                VIEWS.remove(screen);
-                PlayerNavigation0690.resetClient();
-                return true;
-            }
-            if (inside(mouseX, mouseY, discoveriesX, top + 46, 88, 22)) {
-                setField(screen, "tab", 2);
-                setField(screen, "status", "SYNCING // Discoveries...");
-                VIEWS.put(screen, new ViewState());
-                clearClientSnapshot();
-                PlayerGeologicalSurveyGui0620.sendSurveyMode(3);
-                return true;
-            }
             int tab = intField(screen, "tab");
             if (tab == 4) return PlayerMining0700.mouseClicked(mouseX, mouseY, button, left, top);
             if (tab == 5) return PlayerEmergency0710.mouseClicked(mouseX, mouseY, button, left, top);
@@ -743,7 +737,7 @@ public final class PlayerDiscoveries0650 {
     }
 
     private static void text(Object screen, Object graphics, String value, int x, int y, int color) throws Exception {
-        call(screen, "text", graphics, value, x, y, color);
+        call(screen, "text", graphics, screen instanceof HudText.Localizer lang ? lang.localize(value) : value, x, y, color);
     }
 
     private static void fill(Object graphics, int x1, int y1, int x2, int y2, int color) throws Exception {

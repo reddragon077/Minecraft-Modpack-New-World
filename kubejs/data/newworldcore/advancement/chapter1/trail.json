@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Bir • Kapı gözden kaybolunca"
+    },
+    "description": {
+      "text": "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle."
+    },
+    "icon": {
+      "id": "minecraft:oak_sapling"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/field_pack"
+}
