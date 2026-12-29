@@ -31,6 +31,7 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 | [01 • Kurtarma](20_Chapter_1_Kurtarma.md) | Yeni dünya, görev ağacı, oda yerleşimi, maliyetler ve final | Chapter 1 |
 | [Known Issues.md](Known%20Issues.md) | Bilinen riskler ve doğrulama ihtiyaçları | Aktif |
 | [21 • Tanık](21_Tanik_Sefer.md) | Gemide uyanış, süreli saha, beceriler, beş rota ve evren geçişi | Alpha |
+| [Yaşam güvertesi](Yasam_Guvertesi_Test.md) | Dört odanın tek tek veya birlikte yerleştirilmesi | Ayrı yaratıcı dünya denemesi |
 | [WORKSPACE_SYNC.md](WORKSPACE_SYNC.md) | GitHub ve iki bilgisayar iş akışı | Aktif |
 
 Teknik fork incelemeleri ve geniş regresyon listeleri `mods/` klasöründe tutulur; tarihsel test listesi, aynı testleri her gün yeniden yapma talimatı değildir:

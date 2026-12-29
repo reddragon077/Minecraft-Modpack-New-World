@@ -1,6 +1,10 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 29 Aralık 2026
+Son kayıt 30 Aralık 2026
+
+## Yaşam güvertesi taslağı • 30 Aralık • .87
+
+- [~] [Mutfak, arındırma, hidroponik ve revir](Yasam_Guvertesi_Test.md) birlikte ve ayrı odalar olarak yaratıcı dünyada yerleştirildi. Uyku ve yatakhane tasarımdan çıktı. Oda işlevleri ve gemiye entegrasyon henüz yok. Numaralı aşamaların kabul durumu değişmedi.
 
 ## Doğrudan döküm ve tanıtım • 29 Aralık • .87
 

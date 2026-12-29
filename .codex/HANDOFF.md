@@ -1,6 +1,10 @@
 # New World current handoff
 
-Updated 2026-12-29 • REDDRAGON07 • main • Casting .87
+Updated 2026-12-30 • REDDRAGON07 • main • Casting .87
+
+## Optional room preview
+
+The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]`. Check layout there before any ship edits. No sleep system or crew bunks. For a second computer use the [five templates](../docs/Yasam_Guvertesi_Test.md) in a disposable world. Do not sync saves. [Placement and reload checks](conversations/2026-12-30_desktop_habitat.md)
 
 ## Player guides
 

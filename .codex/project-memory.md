@@ -1,6 +1,11 @@
 # New World project memory
 
-Last synchronized 2026-12-29
+Last synchronized 2026-12-30
+
+## Layout preview • 30 December 2026
+
+- [Life deck](../docs/Yasam_Guvertesi_Test.md) is an optional creative preview under `structures/nw_yasam`. Keep it out of the live ARS, KubeJS and distribution. No sleep requirement, fatigue loop or crew bunks for the partly bionic player. The infirmary is for examination. Keep ship farming small so planetary stations remain useful.
+- Await player layout review. No custom recovery, cleaning, crop automation or power hookup was added. Casting .87 remains the current build.
 
 ## Current desktop state • Casting • 29 December 2026
 
