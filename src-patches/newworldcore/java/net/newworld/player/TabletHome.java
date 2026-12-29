@@ -82,7 +82,7 @@ public final class TabletHome extends Screen {
             }
             String[] help={"Laboratuvar • Aleti girişe, yükseltme kartını yanına yerleştir.",
                     "Seyir arşivi • Kâğıtla L2, ametistle L3. Çipi yerleştirip rotayı kaydet.",
-                    "Dökümhane • Araştırdığın ham metali yerleştir ve dökümü başlat."};
+                    "Dökümhane • PMW haznesine metal koy. Musluğu aç ve külçeyi masadan al."};
             title(g,font,info<0?"Bakım fıçısı • Ara kat   /   X −4  Y 124  Z −21     •     Konsolları boş güverteye kur.":help[info],16,281,509,info<0?SUB:INK);
         }finally{g.pose().popPose();}
     }

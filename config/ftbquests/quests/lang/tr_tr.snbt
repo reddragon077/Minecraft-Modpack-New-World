@@ -34,7 +34,7 @@
 	quest.145C6E7B2BAFF9F1.quest_desc: [ "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Köz uçuşuna 1.000 WE ayır." ]
 	quest.1EB5D602AE9B9633.title: "On • Basınç dengesi"
 	quest.1EB5D602AE9B9633.quest_subtitle: "Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor."
-	quest.1EB5D602AE9B9633.quest_desc: [ "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında üç konsol var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç." ]
+	quest.1EB5D602AE9B9633.quest_desc: [ "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında araştırma ve seyir konsolları var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç." ]
 	quest.16AC4F61E36D4561.title: "01 • Eşiğin ötesi"
 	quest.16AC4F61E36D4561.quest_subtitle: "Kapının dışında bir ağacın kokusunu tanıyorsun. Adını henüz hatırlamıyorsun."
 	quest.16AC4F61E36D4561.quest_desc: [ "N → Sefer → Dış kapıdan in. Birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen Quantum zırhı korunur, diğer eşyalar normal ölüm kurallarına tabidir." ]
@@ -61,7 +61,7 @@
 	quest.157C719682AD3E4E.quest_desc: [ "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle." ]
 	quest.14936037F6234838.title: "Acil durum deposu"
 	quest.14936037F6234838.quest_subtitle: "Tanık • Acil durum deposu"
-	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Konsolları mevcut güverteye kendin yerleştir." ]
+	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Araştırma ve seyir konsollarını ara kata yerleştir." ]
 	quest.1B837BA1E6F24B8F.title: "İki • Ufuk"
 	quest.1B837BA1E6F24B8F.quest_subtitle: "Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında."
 	quest.1B837BA1E6F24B8F.quest_desc: [ "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. İlk maden örneklerine şimdi hazırsın." ]
@@ -136,13 +136,13 @@
 	quest.1ACFEF60EB016BB5.quest_desc: [ "Bir döküm masası üret. Küvet blok döker. İlk külçe için masaya ve bakım deposundaki kalıba ihtiyacın var." ]
 	quest.1A27EE44567AC66C.title: "Yedi parça"
 	quest.1A27EE44567AC66C.quest_subtitle: "Tanık • Yedi parça"
-	quest.1A27EE44567AC66C.quest_desc: [ "Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını aç. Yedi parça çantandayken ön izlemeyi zemine oturt ve sağ tıkla. Seçim yokken eğilerek zemine sağ tıklamak da çalışır. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Döndürülmemiş planda musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1A27EE44567AC66C.quest_desc: [ "Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Yedi parçayı çantana al. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını seç. Ön izlemeyi zemine oturt ve sağ tıkla. Elle kurduysan siyah kontrolcüyü aç. Tanka lav doldur. Elektronik araştırmasından sonra ve Köz’de birer kat ekleyebilirsin. Her kat için dört Black Fire Bricks taşı ve aletle kontrolcüye eğilerek sağ tıkla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1C9439AC73E9B8DA.title: "Kaza öncesinden"
 	quest.1C9439AC73E9B8DA.quest_subtitle: "Tanık • Kaza öncesinden"
 	quest.1C9439AC73E9B8DA.quest_desc: [ "Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin." ]
 	quest.14172ECFF6E3EA34.title: "İlk külçe"
 	quest.14172ECFF6E3EA34.quest_subtitle: "Tanık • İlk külçe"
-	quest.14172ECFF6E3EA34.quest_desc: [ "Döküm konsolundan analiz edilmiş ham metali gönder. Musluğu aç. Soğuduktan sonra konsolda Girdi boşken Külçeyi al düğmesine bas.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.14172ECFF6E3EA34.quest_desc: [ "Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.169436D4A52D740D.title: "Demir dökümü"
 	quest.169436D4A52D740D.quest_subtitle: "Tanık • Demir dökümü"
 	quest.169436D4A52D740D.quest_desc: [ "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez." ]

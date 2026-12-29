@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.86.0-alpha-essence",
+  "version": "0.5.87.0-alpha-casting",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Use native Metalworks construction and collection for the original quest IDs, retire the extra console and apply its skill savings to timed research",
     "Foundry gallery construction, historical item credit and phased Void Miner recipes",
     "Physical expeditions, catalyst reserves, timed research, shipboard foundry, phased production and unbound guide key guard",
     "Use native JEI with EMI installed, ship construction costs, Powah starter and Productive Metalworks commissioning",

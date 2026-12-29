@@ -4,9 +4,9 @@ Reaktör odasında malzemelerini hazırladığın yedi parçayı Multi Builder T
 
 ## Kurulum ve yükseltme
 
-1. Bakım fıçısından aleti, iki bakım parçasını, kalıbı ve döküm konsolunu al. Aşağıdaki yedi bloğu üret. Tümü ana envanterde ya da hızlı erişim çubuğunda olmalı.
+1. Bakım fıçısından aleti, iki bakım parçasını ve külçe kalıbını al. Aşağıdaki yedi bloğu üret. Tümü ana envanterde ya da hızlı erişim çubuğunda olmalı.
 2. Alet ana eldeyken havaya eğilerek sağ tıkla. **Yapı seç → Productive Metalworks → Gemi Dökümhanesi** yolunu izle. Aramada `productive` de yazabilirsin. Aleti kullanırken ön izlemeye bak. Isıtıcıyı X 3 Y 109 Z −30 zemin bloğunun üstüne getir ve sağ tıkla. Yedi parça oyuncunun çantasından alınır. Eksik parça, engel ya da araştırma kilidi varsa ödeme yapılmaz. Seçim yoksa aynı zemine eğilerek sağ tıklamak eski hızlı kurulumu çalıştırır. Hızlı kurulumda musluk kuzeye bakar.
-3. Paneli en fazla 10 blok uzağa, kontrolcünün en fazla iki blok altına veya üstüne yerleştir. En yakın bağlı hazne kullanılır. Kontrolcünün yapıyı tanıması birkaç saniye sürebilir.
+3. **Yedi parça** görevi kurulumla ilerler. Elle kurduysan veya eski bir kayıt kullanıyorsan Metalürji araştırmasını tamamladıktan sonra çalışan **Black Foundry Controller** bloğuna sağ tıkla.
 4. Elektronik araştırmasından sonra ikinci, Köz’e indikten sonra üçüncü kat açılır. İşin bitmesini bekle. Dört Black Fire Bricks alıp aletle eğilerek haznenin kontrolcüsüne sağ tıkla. Var olan alt kat yerinde kalır.
 
 ## En küçük sıvı yakıtlı hazne
@@ -32,9 +32,12 @@ Aşağıdaki çizimde her harf bir blok, nokta boşluktur. İki katın ortası a
 | A | Black Fire Bricks | Arka duvar |
 
 1. JEI’de `@productivemetalworks` ara. Kil ve kumdan Fire Clay yapıp pişir. Siyah kontrolcünün ortasına bir bakım parçası koy. İkinci parçayı bobine ayır.
-2. Bobinin üstündeki tek hücreyi boş bırak. Kontrolcü bağlanınca turuncu panelde **Hazne hacmi 1** görünür. Tanınması birkaç saniye sürebilir. Önce lavı tanka koy.
-3. **Kalıp** için fıçıdaki Ingot Cast’i masaya koy. Yedeğini sekiz tuğla ile ortadaki bir kil topundan üret.
-4. Analizli ham demiri istasyon girdisine koyup **PMW’ye gönder** düğmesine bas. Bir tıklama bir ham metal aktarır. Ücret 500 FE, Besleme hattı ile 450 FE, Kapalı döküm ile 400 FE. Gönderdikten sonra paneli kapatabilirsin.
-5. Bir ham demir 180 mB sıvı verir. Musluğu aç. Külçe soğuyunca panelin girdisini boşalt ve **Külçeyi al** düğmesine bas. Ürünü çantana taşı. İkinci 90 mB için tekrarla. İlk döküm görevini panelden teslim alarak bitir.
+2. Bobinin üstündeki hücreyi boş bırak. Hazne tanınınca tanka lav doldur. Fıçıdaki **Ingot Cast** kalıbını musluğun altındaki masaya yerleştir. Kaybedersen sekiz tuğla ve bir kil topuyla yenileyebilirsin.
+3. **Black Foundry Controller** bloğuna sağ tıklayıp hazneye ham demir koy. Metalin erimesini bekle. Bu işlemde lav kullanılır. Gemiden ayrıca FE çekilmez.
+4. Musluğu aç. Külçe tamamen soğuduğunda **masaya boş elle sağ tıkla**. İlk külçe görevini bu işlem tamamlar. Kalıp masada kalır. Kalan sıvı için musluğu tekrar aç.
 
-**Sorun giderme.** Tank dolu, hazne bağlı ve masa kalıplı olmalı. Musluk ile masa aynı düşey çizgide ve musluk doğru tahliyede olmalı. Metal türü ile ziyaret edilmiş saha analizi eşleşmeli. Diğer metallerin verimi ve gereken sıcaklık PMW tarifine bağlıdır. Eski yüksek fırınlar içeride kalabilir.
+[![Reaktör odasındaki küçük dökümhane](gorseller/essence/dokumhane.png)](Galeri.md)
+
+**Görev ilerlemiyorsa** kendi geminde olduğunu, Metalürji araştırmasını, haznenin duvarlarını ve musluğun tahliyeye bağlı olduğunu kontrol et. Masa doğrudan musluğun altında olmalı. Yalnızca kalıbı almak veya çantanda külçe taşımak sayılmaz. Farklı metallerin sıcaklıklarını ve verimlerini JEI’den kontrol edebilirsin.
+
+**Eski kayıtlar** için ayrı döküm konsolu ve duvar paneli pasif olarak korunur. Bunları kullanman gerekmez. Döküm için harcadığın beceri puanları artık [araştırma maliyetini azaltır](20_Chapter_1_Kurtarma.md#araştırma-konsolu).

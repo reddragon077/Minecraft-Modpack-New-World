@@ -35,10 +35,15 @@ StartupEvents.registry('item', event => {
 })
 
 StartupEvents.registry('block', event => {
-  const stations = {laboratory: 'Donanım paneli', archive: 'Seyir paneli', foundry: 'Döküm paneli'}
+  const stations = {laboratory: 'Donanım paneli', archive: 'Seyir paneli', foundry: 'Eski döküm paneli (devre dışı)'}
   for (const key in stations) {
     event.create(key + '_panel').displayName(stations[key]).hardness(3).resistance(5)
       .requiresTool().tagBlock('minecraft:mineable/pickaxe')
       .texture('kubejs:block/' + key + '_panel')
   }
+})
+
+StartupEvents.modifyCreativeTab('kubejs:tab', event => {
+  event.remove('kubejs:production_controller')
+  event.remove('kubejs:foundry_panel')
 })

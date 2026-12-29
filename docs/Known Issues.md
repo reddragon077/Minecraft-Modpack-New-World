@@ -1,5 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.87 • İlk külçe
+
+- Eski dünyada kalmış döküm konsolu ve duvar paneli artık bir ekran açmaz. **Black Foundry Controller** haznenin gerekli parçası. Metalürji tamamlanınca hazneyi aç. İlk külçeyi otomasyona vermeden önce kendi gemindeki masadan elle al.
+- Eski kayıt ve çok oyunculu görev ilerleyişi henüz oyuncu testinden geçmedi. Önceki sürümdeki AE2 Useful Utilities yer imi ve bazı üçüncü taraf kaynak uyarıları sürüyor.
+
 ## 0.5.86 • Dökümhane ve madde özleri
 
 - JEI bağlantısı görev ayrıntılarındaki eşya simgesindedir. Bir tarifin araştırma kilidi açılana kadar JEI’de görünmemesi beklenir. Gemi turu gibi eylem görevleri, yalnız eşya taşımakla tamamlanmaz.

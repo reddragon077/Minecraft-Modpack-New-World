@@ -61,7 +61,8 @@ final class Research {
         var ship=owner(p);
         if(ship==null || ship.getWorld()==null){ t.putBoolean("paused",true);return; }
         int i=t.getInt("work");
-        long amount=(i+1L)*s.fe/s.seconds-(long)i*s.fe/s.seconds;
+        long budget=(long)s.fe*CrewSkills.efficiency(p,"kiln","casting")/100;
+        long amount=(i+1L)*budget/s.seconds-(long)i*budget/s.seconds;
         long reserve=ShipRoomRegistry.feEmergencyReserve(ship.getId());
         var level=ship.getWorld();
         if(ShipRoomRegistry.feIoModules(ship.getId())<1 ||
@@ -126,11 +127,11 @@ final class Research {
             if(!(w.getBlockEntity(pos) instanceof BarrelBlockEntity b))return;
             String[] ids={"replication:memory_chip","productivemetalworks:ingot_cast","mbtool:mbtool","kubejs:salvage",
                 "kubejs:salvage","kubejs:damaged_nav","minecraft:bucket","minecraft:water_bucket",
-                "kubejs:research_console","kubejs:archive_console","kubejs:production_controller",
+                "kubejs:research_console","kubejs:archive_console",
                 "powah:uraninite","minecraft:coal","minecraft:redstone"};
             for(int i=0;i<ids.length;i++){
-                if(i>=11 && t.getBoolean("starterFuel84"))break;
-                b.setItem(i,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ids[i])),i==11?8:i>11?4:1));
+                if(i>=10 && t.getBoolean("starterFuel84"))break;
+                b.setItem(i,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ids[i])),i==10?8:i>10?4:1));
             }
             b.setChanged();
             t.putBoolean("starterFuel84",true);

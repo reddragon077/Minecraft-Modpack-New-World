@@ -23,7 +23,7 @@ public final class ResearchStages {
         {"arrived_yarik","mekanism","mekanismgenerators","mekanismtools"},
         {"arrived_yanki","molecularmanipulator"}};
     private static final String[][] CUSTOM={
-        {"metals","echo/starter_controller","echo/starter_coil","echo/die_recovery","production_controller"},
+        {"metals","echo/starter_controller","echo/starter_coil","echo/die_recovery"},
         {"patterns","chapter1/replication/raw_replica","chapter1/replication/disintegrator",
             "chapter1/replication/identification_chamber","chapter1/replication/replication_terminal","mining_module"},
         {"network","chapter1/ae2/certus_quartz_crystal","chapter1/ae2/silicon_press","chapter1/ae2/engineering_processor_press",

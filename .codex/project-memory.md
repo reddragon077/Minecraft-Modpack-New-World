@@ -2,7 +2,13 @@
 
 Last synchronized 2026-12-29
 
-## Current desktop state • Essence • 29 December 2026
+## Current desktop state • Casting • 29 December 2026
+
+- [Casting .87](conversations/2026-12-29_desktop_casting.md) replaces .86 on the desktop. Doctor .21 and all external pins stay fixed. Keep the two working consoles. Legacy foundry IDs are inert for existing saves. Use native PMW inventory and casting table collection in the owner's ship after Metallurgy. A successful tool build grants the existing kiln advancement. Reopen a hand-built or old foundry to verify it.
+- Keep skill IDs `kiln` and `casting`. Their new benefits reduce timed study FE to 90% and 80%. Existing repeat printing retains separate discounts.
+- Player-facing repository links now start at [README](../README.md), [gallery](../docs/Galeri.md) and [installation](../docs/Kurulum.md). Gameplay screenshots are from isolated profiles with staged quest and travel states. Keep third-party JARs, worlds, logs, packages and user settings out of Git.
+
+## Prior desktop state • Essence • 29 December 2026
 
 - [Essence .86](conversations/2026-12-29_desktop_essence.md) supersedes Voyage. Keep NewWorldCore .86, Doctor .21 and the 2.0.3 CurseForge pin for Void Miners Remastered together. Preserve the .85 exclusions, FE and WE rules, JEI preference and existing compact room layout.
 - Productive Metalworks has a seven-block ship plan in the native tool. Assembly consumes carried parts and checks Metallurgy. Keep the quick shortcut for unselected tools and the controller upgrade path.

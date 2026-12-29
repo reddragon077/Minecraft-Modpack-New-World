@@ -21,6 +21,7 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import igentuman.mbtool.item.MultibuilderItem;
 import cy.jdkdigital.productivemetalworks.common.block.FoundryControllerBlock;
+import cy.jdkdigital.productivemetalworks.common.block.entity.FoundryControllerBlockEntity;
 import static net.newworld.player.ChapterOne.*;
 
 /** The installed machinery is inspected in place. Normal use still opens the mod's menu. */
@@ -52,6 +53,7 @@ public final class BridgeWorkshop {
             return;
         }
         if(!(e.getEntity() instanceof ServerPlayer p) || !Expedition.aboard(p))return;
+        if(id.equals(PMW+"black_foundry_controller"))ProductionChamber.inspect(p,pos);
         String key=switch(id){
             case "ae2:energy_acceptor" -> "ae_feed";
             case "ae2:cable_bus" -> pos.getY()>=128?"terminal":"ae_wire";
@@ -144,7 +146,11 @@ public final class BridgeWorkshop {
                 placed.add(at);
             }
             var data=FoundryControllerBlock.detectMultiblock(w,controller);
-            if(data.volume()!=volume+1 || !controller.equals(data.controllerPos()))throw new IllegalStateException();
+            if(data.volume()!=volume+1 || !controller.equals(data.controllerPos())
+                    || !(w.getBlockEntity(controller) instanceof FoundryControllerBlockEntity foundry))
+                throw new IllegalStateException();
+            // Initialize the native tank, coil and slot timers before the first possible input.
+            foundry.setMultiBlockData(data);
         }catch(Exception ex){
             Collections.reverse(placed);
             for(var at:placed)if(w.getBlockState(at).is(plan.get(at).getBlock()))w.setBlock(at,Blocks.AIR.defaultBlockState(),35);
@@ -152,6 +158,7 @@ public final class BridgeWorkshop {
         }
         payment.forEach(ItemStack::shrink);
         p.getInventory().setChanged();
+        award(p,"kiln");
         return new Result(true,"Kademe "+(volume+1)+" kuruldu. Tanka lav, masaya kalıp koy.");
     }
 }

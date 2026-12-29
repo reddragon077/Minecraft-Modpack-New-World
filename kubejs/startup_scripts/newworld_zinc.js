@@ -4,7 +4,8 @@ StartupEvents.registry('item', event => {
   event.create('zinc_ingot').displayName('Zinc Ingot').tag('c:ingots').tag('c:ingots/zinc')
 })
 StartupEvents.registry('block', event => {
-  event.create('production_controller').displayName('Döküm kontrolcüsü')
+  // Keep placed blocks and saved stacks resolvable when upgrading an old world.
+  event.create('production_controller').displayName('Eski döküm konsolu (devre dışı)')
     .hardness(4).resistance(6).requiresTool().tagBlock('minecraft:mineable/pickaxe')
     .texture('kubejs:block/production_controller')
   for (const deep of [false, true]) {

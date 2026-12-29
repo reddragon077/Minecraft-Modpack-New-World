@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.87.0 • 29 Aralık 2026 • İlk külçe
+
+- Döküm konsolu ve duvar paneli emekliye ayrıldı. Yeni bakım fıçısından iki konsol çıkıyor. Eski kayıtların blokları yerinde kalıyor.
+- [Gemi Dökümhanesi](docs/08_Production_Chamber.md) kurulduğunda **Yedi parça** ilerler. Elle veya önceden kurduysan Metalürji sonrasında siyah kontrolcüyü aç. İlk külçeyi doğrudan masadan boş elle al. Ek aktarım ücreti kaldırıldı.
+- Mühendislik ağacındaki iki eski döküm becerisi kazandığın puanları koruyarak süreli araştırmalarda %10 ve toplam %20 FE tasarrufu sağlıyor.
+- [Görev kitabı ve oyun içi galeri](docs/Galeri.md) ile [kurulum](docs/Kurulum.md) eklendi.
+
 ## 0.5.86.0 • 29 Aralık 2026 • Gemi Dökümhanesi ve madde özleri
 
 - Multi Builder Tool içinde **Productive Metalworks → Gemi Dökümhanesi** planını seçebilirsin. Metalürji araştırmasından sonra çantandaki yedi parçayla kurulur. [Parçalar ve yerleşim](docs/08_Production_Chamber.md)

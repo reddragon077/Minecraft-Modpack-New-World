@@ -7,11 +7,15 @@ ItemEvents.modifyTooltips(event => {
     network_board: 'Laboratuvar • Metal araştırması → Basic Control Circuit + 5.000 FE → 6',
     automation_board: 'Laboratuvar • Döküm ve ME → Logic Processor + 8.000 FE → 6',
     synthesis_board: 'Laboratuvar • Otomasyon ve ilk kazım → Fluix Crystal + 10.000 FE → 4',
-    production_controller: 'Dökümhane • 10 blok içinde PMW çoklu bloğu kur. Musluk ve kalıplı masa kullan. /nw1',
-    research_console: 'ARS → Kurtarma • Merkeze kur. Bakır → devre. Kızıltaş bloğu + FE → WE. /nw1',
-    archive_console: 'ARS → Kurtarma • Kayıtlar’dan hedef seç. Kâğıt, ardından ametist. /nw1'
+    research_console: 'Ara katta kur. Odun kömürüyle başla. Kızıltaş bloğu + FE → WE. /nw1',
+    archive_console: 'Ara katta kur. Kayıtlar’dan hedef seç. Kâğıt, ardından ametist. /nw1'
   }
   for (const key in info) event.add('kubejs:' + key, Text.aqua(info[key]))
   event.add('dwm:tardis_exterior_capsule', Text.aqua('Açık alana koy. Anahtarla sağ tıkla. Görevler için /nw1'))
   event.add('replication:chip_storage', Text.aqua('Mining Module yakınında, köprüde kur. Ham metalin örüntüsünü sakla.'))
+})
+
+RecipeViewerEvents.removeEntries('item', event => {
+  event.remove('kubejs:production_controller')
+  event.remove('kubejs:foundry_panel')
 })

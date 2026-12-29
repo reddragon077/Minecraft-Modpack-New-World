@@ -90,12 +90,12 @@
     "rewards": []
   },
   "kiln": {
-    "title": "Besleme hattı",
-    "description": "Dökümhaneye cevher aktarımı %10 az FE harcar.",
+    "title": "Verimli araştırma",
+    "description": "Süreli araştırmalar %10 az FE harcar.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:hopper"
+        "item": "minecraft:book"
       }
     },
     "size": 1.25,
@@ -108,12 +108,12 @@
     "rewards": []
   },
   "casting": {
-    "title": "Kapalı döküm",
-    "description": "Cevher aktarımındaki indirim %20 olur.",
+    "title": "Düşük tüketim",
+    "description": "Süreli araştırmalardaki FE indirimi toplam %20 olur.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:iron_ingot"
+        "item": "minecraft:comparator"
       }
     },
     "size": 1.25,

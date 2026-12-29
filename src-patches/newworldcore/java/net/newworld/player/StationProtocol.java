@@ -19,7 +19,11 @@ public final class StationProtocol {
     static MenuType<StationMenu> menu;
     @SubscribeEvent public static void register(RegisterEvent event){
         event.register(Registries.MENU,ResourceLocation.parse("newworldcore:tanik_station"),
-            () -> menu=IMenuTypeExtension.create((id,inv,buf)->new StationMenu(id,inv,buf.readUnsignedByte(),null,null)));
+            () -> menu=IMenuTypeExtension.create((id,inv,buf)->{
+                int kind=buf.readUnsignedByte();
+                if(kind>=StationMenu.TITLES.length)throw new IllegalArgumentException("Unknown station type "+kind);
+                return new StationMenu(id,inv,kind,null,null);
+            }));
     }
     // Vanilla container slots and buttons carry all input. This packet only mirrors display data.
     record Snapshot(int window,CompoundTag view) implements CustomPacketPayload {

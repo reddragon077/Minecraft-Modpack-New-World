@@ -44,8 +44,8 @@ PAGES = {
         ("yield","Seri baskı","Kart ve kalıp baskı maliyetindeki indirim %20 olur.","comparator",None,0),
         ("charge","Akım denetimi","Aynı FE ile Quantum parçalarına %25 daha fazla AE yükle.","redstone_torch",None,0),
         ("regulator","Akım düzenleyici","Şarj kazancı %50 olur. Rezerv korunur.","repeater",None,0),
-        ("kiln","Besleme hattı","Dökümhaneye cevher aktarımı %10 az FE harcar.","hopper",None,0),
-        ("casting","Kapalı döküm","Cevher aktarımındaki indirim %20 olur.","iron_ingot",None,0)
+        ("kiln","Verimli araştırma","Süreli araştırmalar %10 az FE harcar.","book",None,0),
+        ("casting","Düşük tüketim","Süreli araştırmalardaki FE indirimi toplam %20 olur.","comparator",None,0)
     ])
 }
 

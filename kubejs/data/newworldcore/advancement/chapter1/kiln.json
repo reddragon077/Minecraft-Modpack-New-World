@@ -4,10 +4,10 @@
       "text": "Yedi parça"
     },
     "description": {
-      "text": "Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını aç. Yedi parça çantandayken ön izlemeyi zemine oturt ve sağ tıkla. Seçim yokken eğilerek zemine sağ tıklamak da çalışır. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Döndürülmemiş planda musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla."
+      "text": "Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Yedi parçayı çantana al. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını seç. Ön izlemeyi zemine oturt ve sağ tıkla. Elle kurduysan siyah kontrolcüyü aç. Tanka lav doldur. Elektronik araştırmasından sonra ve Köz’de birer kat ekleyebilirsin. Her kat için dört Black Fire Bricks taşı ve aletle kontrolcüye eğilerek sağ tıkla."
     },
     "icon": {
-      "id": "kubejs:production_controller"
+      "id": "productivemetalworks:black_foundry_controller"
     },
     "frame": "goal",
     "announce_to_chat": false,

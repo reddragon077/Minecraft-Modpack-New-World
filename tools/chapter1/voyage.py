@@ -12,7 +12,7 @@ def revise(rows,optional):
             by[key]=[key,deps,100+len(by),101,item,title,"Tanık • "+title,hint,""]
     def gate(key,deps):
         by[key][1]=deps
-    step("locker","field_pack","mbtool:mbtool","Acil durum deposu","Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Konsolları mevcut güverteye kendin yerleştir.")
+    step("locker","field_pack","mbtool:mbtool","Acil durum deposu","Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Araştırma ve seyir konsollarını ara kata yerleştir.")
     step("power","locker","!powah:reactor_starter","Karanlıktan çıkış","Alt katta X 7 Y 110 Z −27 konumundaki mevcut Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et.")
     step("console","power horizon glass","!kubejs:research_console","Köprünün yanı","Bakım fıçısından aldığın araştırma konsolunu köprüye komşu ara kat odasına yerleştir. Dürbün gerekmiyor. Sağ tıkla.")
     step("lab","console","!kubejs:research_console","İlk kayıt","Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur.")
@@ -24,9 +24,9 @@ def revise(rows,optional):
     step("pmw_out","pmw_tank","productivemetalworks:black_foundry_drain","Tahliye","Siyah tahliyeyi hazırla. Bobin, kontrolcü ve diğer parçalar kurulum için çantanda kalsın.")
     step("pmw_tap","pmw_out","productivemetalworks:foundry_tap","Akış denetimi","Bir musluk üret. Kurulum aleti bunu tahliyenin kuzey yüzüne takacak.")
     step("pmw_table","pmw_tap","productivemetalworks:casting_table","Döküm masası","Bir döküm masası üret. Küvet blok döker. İlk külçe için masaya ve bakım deposundaki kalıba ihtiyacın var.")
-    step("kiln","metals pmw_control pmw_table pmw_base","!kubejs:production_controller","Yedi parça","Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını aç. Yedi parça çantandayken ön izlemeyi zemine oturt ve sağ tıkla. Seçim yokken eğilerek zemine sağ tıklamak da çalışır. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Döndürülmemiş planda musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla.")
+    step("kiln","metals pmw_control pmw_table pmw_base","!productivemetalworks:black_foundry_controller","Yedi parça","Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Yedi parçayı çantana al. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını seç. Ön izlemeyi zemine oturt ve sağ tıkla. Elle kurduysan siyah kontrolcüyü aç. Tanka lav doldur. Elektronik araştırmasından sonra ve Köz’de birer kat ekleyebilirsin. Her kat için dört Black Fire Bricks taşı ve aletle kontrolcüye eğilerek sağ tıkla.")
     step("pmw_cast","kiln","productivemetalworks:ingot_cast","Kaza öncesinden","Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin.")
-    step("casting","kiln pmw_cast","!kubejs:production_controller","İlk külçe","Döküm konsolundan analiz edilmiş ham metali gönder. Musluğu aç. Soğuduktan sonra konsolda Girdi boşken Külçeyi al düğmesine bas.")
+    step("casting","kiln pmw_cast","!productivemetalworks:casting_table","İlk külçe","Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır.")
     for key,label in [("iron","Demir"),("copper","Bakır"),("gold","Altın")]:
         step(key,"casting","minecraft:"+key+"_ingot",label+" dökümü","PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez.")
     step("red","iron","redstone","Kızıltaş","Kazmanı güç devresiyle geliştir. Kızıltaşı örüntü ve elektronik için sakla.")

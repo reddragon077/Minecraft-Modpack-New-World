@@ -1,8 +1,20 @@
 # New World current handoff
 
-Updated 2026-12-29 • REDDRAGON07 • main • Essence .86
+Updated 2026-12-29 • REDDRAGON07 • main • Casting .87
 
 ## Current build
+
+- `NewWorldCore-1.21.1-NeoForge-0.5.87.0-alpha-casting.jar` (3919453 bytes) SHA-256 `62acbd3ecf4c12d5a2a29abe1eea6012ebaeaf4045d0f67305ad05d9a59989ef`
+- `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
+- Void Miners Remastered 2.0.3 and other external pins unchanged. Only the two project JARs belong in Git.
+
+[Verification and next test](conversations/2026-12-29_desktop_casting.md) · [Direct casting](../docs/08_Production_Chamber.md) · [Gallery](../docs/Galeri.md)
+
+- Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Seven worlds and replaced files backed up under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-casting-20261229-152736`. Launcher catalogue refresh remains separate.
+- Keep build work on REDDRAGON07. Sync the laptop test profile from GitHub only after checking it is closed, making a verified backup and preserving user files. Check its actual commit before assuming sync.
+- Use the native PMW black controller, tap and table. The old extra console and wall panel are inert for compatibility. Verify a previous world on a copy. Keep the separate laboratory and archive. The old casting skill IDs now reduce timed research FE.
+
+## Superseded build • Essence .86 • 29 December
 
 - `NewWorldCore-1.21.1-NeoForge-0.5.86.0-alpha-essence.jar` (3923094 bytes) SHA-256 `e1f299d90f25e01a151e31da454fb62fa58b1e8e1860f278eebccdda085e2272`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`

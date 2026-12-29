@@ -93,7 +93,7 @@ public final class ChapterOne {
                     "lab Bakım fıçısındaki araştırma konsolunu ara kata yerleştir ve aç.",
                     "grid Laboratuvar • Odun kömürü → devre kartları. Çalışan Powah → FE. Warp matrisi → WE.",
                     "metals Laboratuvar • Jeolojik tarama + aynı ham metal → döküm kalıpları.",
-                    "casting Dökümhane • PMW çoklu blok, musluk ve kalıplı masa. Soğuyunca panelden al.",
+                    "casting Dökümhane • PMW çoklu blok, musluk ve kalıplı masa. Soğuyunca masadan al.",
                     "patterns Laboratuvar • Kızıltaş → örüntü kartları. Hazır Replication ağını kullan.",
                     "network Laboratuvar • Powah enerjili çelik → ME kartları.",
                     "map Seyir arşivi • Kayıtlar’dan yapı seç. Kâğıt → L2.",

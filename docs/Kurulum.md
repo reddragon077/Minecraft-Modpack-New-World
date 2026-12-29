@@ -1,0 +1,43 @@
+# New World kurulumu
+
+[New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
+
+**Alpha 0.5.87.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+
+Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
+
+## Elinde hazır mod paketi varsa
+
+1. ZIP dosyasını açmadan CurseForge'da **Minecraft → Import** seçeneğini kullan. Dil ve arayüz sürümüne göre **İçe aktar** olarak görünebilir.
+2. Paketin ZIP dosyasını seç. Modların indirilmesini bekle. İsteğe bağlı **Reliable EMI (REMI)** sorulursa kapalı bırak. Tarifi gösteren mod JEI'dir. EMI ve eklentileri de profilde kalır.
+3. Yeni profilin Minecraft **1.21.1** ve NeoForge **21.1.268** kullandığını kontrol et. Oyunu aç ve dili **Türkçe** seç.
+4. **Tek Oyunculu → Yeni Dünya Oluştur → Hayatta Kalma** ile başla. Envanterdeki görev kitabından **Gemi Tanıtımı** sayfasını, sonra **N → Sefer** ekranını aç.
+
+Doğru arşivin en üstünde `manifest.json` ve `overrides/` bulunur. En üstte `Minecraft-Modpack-New-World-main/` görüyorsan aşağıdaki adımları izle.
+
+## GitHub'dan indiriyorsan
+
+GitHub'ın **Code → Download ZIP** seçeneği proje dosyalarını indirir. Mevcut paketleme aracı bu dosyalardan CurseForge'un okuyacağı arşivi oluşturur.
+
+1. [Kaynak ZIP'ini indir](https://github.com/reddragon077/Minecraft-Modpack-New-World/archive/refs/heads/main.zip) ve boş bir klasöre çıkar. Bu bağlantı güncel `main` dalını izler.
+2. Minecraft'ı ve çalışan diğer Java uygulamalarını kapat. Paketleme aracı Java çalışırken harici modu indirmeyi durdurur.
+3. Windows'ta `manifest.json` ile `tools` klasörünün yan yana olduğu dizinde **PowerShell 7** aç. İnternet bağlantısıyla şu komutu çalıştır.
+
+```powershell
+pwsh -NoProfile -File .\tools\build-curseforge-package.ps1
+```
+
+4. Oluşan **`dist\New-World-development.zip`** dosyasını yukarıdaki adımlarla CurseForge'a aktar. Bu arşivi tekrar açma.
+
+Araç CC: Tweaked'i Modrinth'ten indirip sürümünü, boyutunu ve SHA-512 değerini denetler. NewWorldCore ve DoctorWhoMod dosyalarını projeden alır. CurseForge kalan modları içe aktarma sırasında indirir. [Sürüm listesi](../pack-lock.json) ve [paketleme betiği](../tools/build-curseforge-package.ps1) herkese açık.
+
+## İlk açılışta takılırsan
+
+| Belirti | İlk kontrol |
+|---|---|
+| CurseForge arşivi kabul etmiyor | İçe aktardığın dosyanın kökünde `manifest.json` ve `overrides/` var mı? |
+| Birden çok mod NeoForge sürüm hatası veriyor | Profilin yükleyici sürümünü **21.1.268** ile karşılaştır. |
+| Dış kapı açılmıyor | **N → Sefer** ekranındaki sıradaki durağa git. Alt kattaki üç matrisi gezip girişe dön. |
+| Eşyanın tarifini göremiyorum | Görev ayrıntısında **Görevler** altındaki eşya simgesine tıkla. İlgili araştırmanın veya gezegenin açıldığını kontrol et. |
+
+[Hata bildirirken](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new) sürümü, görev adını, ne yaptığını ve ekranda ne gördüğünü yaz. Ekran görüntülerindeki kişisel bilgileri gizle.

@@ -12,10 +12,6 @@ ServerEvents.recipes(event => {
     G: gold, I: iron, R: red
   }).id(nw + 'blank_key')
 
-  event.shaped('kubejs:production_controller', ['IDI', 'BCB', 'RFR'], {
-    D: 'kubejs:metal_die', I: iron, B: 'minecraft:blast_furnace', C: nw + 'ship_computer_link', R: red, F: nw + 'fe_io_module'
-  }).id(nw + 'production_controller')
-
   // Each machine has a unique center plus a pair of functional components.
   function build(id, frame, circuit, component, core) {
     const gates = {

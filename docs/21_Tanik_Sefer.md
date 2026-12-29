@@ -12,7 +12,7 @@
 
 **Tanık tabletini** eline alıp havaya sağ tıkla. Sekiz simge gemi panelini, seferleri, taramayı, keşifleri, seyri, madenciliği, beceri günlüğünü ve acil dönüş kontrollerini açar. Sağ kenardaki kareye basarak ana ekrana dön. Ana ekrandaki aynı tuş tableti kapatır. N ve F6 çalışmaya devam eder.
 
-Alttaki üç oda kartına dokununca kullanım ipucu görünür. İşlem yapmak için kendi geminde ilgili duvar paneline veya merkez konsola yaklaş. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Kapatınca istasyondaki eşyalar sana döner. Çantanda yer yoksa yere düşebilecek eşyaları kontrol et.
+Alttaki üç karta dokununca kullanım ipucu görünür. Araştırma ve seyir için gemindeki ilgili konsolu aç. Döküm için [Productive Metalworks haznesini ve masayı](08_Production_Chamber.md) kullan. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Kapatınca istasyondaki eşyalar sana döner. Çantanda yer yoksa yere düşebilecek eşyaları kontrol et.
 
 Eski mürettebat gemiye döndüğünde boş bir çanta yuvasına bir kez tablet alır. Yedeğini yapmak için çalışma masasında üst sıraya bakır külçesi, ince cam, bakır külçesi diz. Ortaya pusula, iki yanına kızıltaş, alt ortasına bir bakır külçesi daha koy.
 
@@ -54,7 +54,7 @@ Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. 
 | Madencilik | Toplam 16, 64, 192, 512, 1.024, 2.048 ve 4.096 taş kaz | Kırma hızı, erişim, su altında kazı |
 | Keşif | İlk iki saha izi, L2 ve L3, Köz, Kırağı ve Arşiv numuneleri | Yüzme, şans, analiz enerjisi |
 | Sağlık | İlk dönüş, saha hazırlığı, demir, altın, inci, Köz ve Yarık numuneleri | Üç ek kalp, darbe ve yanma direnci |
-| Mühendislik | FE, Motor ve Warp dersleri, güç, metal, ME ve sentez | Kömürden 13.200 FE, verimli baskı, şarj ve döküm |
+| Mühendislik | FE, Motor ve Warp dersleri, güç, metal, ME ve sentez | Kömürden 13.200 FE, verimli baskı, şarj ve süreli araştırmalarda %10 veya %20 FE tasarrufu |
 
 Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End taşı Madencilik için sayılır. Önceki hareket ve kazı istatistiklerin ile görevlerin hesaba katılır. Sefer seçimlerin korunur. Kaldırılan İngilizce Adventurer Skills ağacının puanları yeni sayfalara aktarılmaz.
 

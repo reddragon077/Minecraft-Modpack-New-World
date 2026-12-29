@@ -219,7 +219,7 @@ def audit(folder):
         "pattern_board":"replication:disintegrator replication:identification_chamber replication:replication_terminal newworldcore:mining_module",
         "automation_board":"industrialforegoing:machine_frame_pity oritech:assembler_block ae2:controller celestech:stellar_fabricator replication:replicator_motor oritech:machine_core_4 oritech:machine_core_5 ae2:crafting_unit ae2:molecular_assembler ae2:wireless_access_point",
         "synthesis_board":"replication:replicator oritech:machine_core_6 oritech:machine_core_7 mekanism:digital_miner industrialforegoing:ore_laser_base",
-        "metal_die":"kubejs:production_controller"
+        "metal_die":"newworldcore:mining_fortune_upgrade"
     }
     for card, outputs in cards.items():
         assert "kubejs:"+card in items and not recipes.get("kubejs:"+card)
@@ -239,7 +239,9 @@ def audit(folder):
          "glass_pane bucket lava_bucket stone smooth_stone furnace chest crafting_table piston book string "
          "observer comparator redstone_block blast_furnace hopper iron_trapdoor wheat_seeds bone_meal").split()}
     got.update({"mbtool:mbtool","kubejs:salvage","kubejs:damaged_nav","replication:memory_chip",
-                "productivemetalworks:ingot_cast","kubejs:research_console","kubejs:archive_console","kubejs:production_controller"})
+                "productivemetalworks:ingot_cast","kubejs:research_console","kubejs:archive_console"})
+    for retired in ("kubejs:production_controller","kubejs:foundry_panel"):
+        assert not recipes.get(retired) and retired not in str(ROWS)
     def resolve():
         old=-1
         while old!=len(got):
@@ -317,10 +319,14 @@ def check_tablet(core):
             assert marker in station,marker
         assert b"addGuiContainerHandler" in cls("player/TabletJei")
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
+        assert b"collected" in cls("mixin/CastingTableMixin")
+        assert b"production_controller" not in cls("player/Research")
         assert b"foundry_tap" in cls("player/ProductionChamber")
         assert b"getMultiblockData" in cls("player/ProductionChamber")
+        assert b"setMultiBlockData" in cls("player/BridgeWorkshop")
         assert b"powah:reactor_starter" in cls("player/StarterPower")
-        assert b"getMultiblockData" in cls("player/StationMenu")
+        assert b"getMultiblockData" not in cls("player/StationMenu")
+        assert b"studyRate" in cls("player/StationMenu") and b"studyRate" in station
         plugin=cls("player/TabletRecipes")
         for marker in (b"EmiEntrypoint", b"addScreenBoundsProvider", b"recipeBounds"):
             assert marker in plugin,marker
@@ -342,7 +348,7 @@ def check_tablet(core):
         assert jar.read(evidence).decode("utf8").splitlines()==(resources/evidence).read_text("utf8").splitlines()
         plan="data/newworldcore/mbtool_structures/productive_metalworks/new_world_foundry.nbt"
         assert gzip.decompress(jar.read(plan))==gzip.decompress((resources/plan).read_bytes())
-        assert {"VillageTemplateMixin", "MatrixMenuMixin","FoundryPlanMixin"} <= set(json.loads(jar.read(config))["mixins"])
+        assert {"VillageTemplateMixin", "MatrixMenuMixin","FoundryPlanMixin","CastingTableMixin"} <= set(json.loads(jar.read(config))["mixins"])
         assert b"net/newworld/core/MatrixOrigin" in cls("core/MatrixDisplayScan")
         assert b"addDataSlots" in cls("mixin/MatrixMenuMixin")
         assert b"loadFromResource" in cls("mixin/VillageTemplateMixin")

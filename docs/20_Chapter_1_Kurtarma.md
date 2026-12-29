@@ -6,13 +6,15 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 
 1. **N → Sefer** ile [tanıtımı](21_Tanik_Sefer.md) tamamla. Üç matrisin de yerini öğren. İlk çipten önce de Overworld içinde gemiyle uçabilirsin. Menzil, enerji, fren ve stabilizasyon kuralları geçerli.
 2. Hayatta Kalma sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçıyı tamamla. Açık havada dış kapıdan önce 32, sonra 96 blok uzaklaş. Kumdan cam yap ve geri dön. Süre biterse otomatik dönüş devreye girer.
-3. **Ara kat, X −4 Y 124 Z −21.** Bakım fıçısını bul. Zeminde engel varsa birkaç blok yanına bak. Üç konsol, hafıza çipi, külçe kalıbı, iki bakım parçası, hasarlı seyir kartı, Multi Builder Tool, kovalar ve ilk yakıt burada. Depo oyuncu başına bir kez hazırlanır.
+3. **Ara kat, X −4 Y 124 Z −21.** Bakım fıçısını bul. Zeminde engel varsa birkaç blok yanına bak. Araştırma ve seyir konsolları, hafıza çipi, külçe kalıbı, iki bakım parçası, hasarlı seyir kartı, Multi Builder Tool, kovalar ve ilk yakıt burada. Depo oyuncu başına bir kez hazırlanır.
 4. **X 7 Y 110 Z −27.** Kurulu Powah Starter’a su, uraninit, kömür ve kızıltaş ver. Çalışırken kontrol et. Köprü yanındaki boş odaya araştırma konsolunu ve seyir arşivini yerleştir. Reaktör odasına [döküm haznesini](08_Production_Chamber.md) kuracaksın.
 5. **Hazır cihazları kullan.** X 13 Y 125 civarında ME beslemesini, kabloyu ve sürücüyü denetle. Köprüde ME terminaline eşya bırakıp geri al. X −13 Y 125 tarafında Chip Storage’a ilk çipi tak. Tanımlama odasında ham metali okut. Replication terminalini, boruyu, tankı ve ayrıştırıcıyı kontrol et. Görevler cihazlara sağ tıklamanı izler. Numune tanımlama ve kazımın gerçekten çalıştığını ayrıca kontrol et.
 
 ## Araştırma konsolu
 
 Bir araştırma çalışırken araziye çıkabilirsin. Enerji saniyelik çekilir. Bağlantı ya da güç yetmezse sayaç durur. Süre aktif oyun süresidir. Araştırma sırasında paneli kapatabilirsin. İlk ürün çantana gelir. Sonraki baskılar için girdi ve FE gerekir.
+
+Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli araştırma** tüketimi %10, **Düşük tüketim** toplam %20 azaltır. Örneğin Metalürji 50.000 yerine sırasıyla 45.000 veya 40.000 FE harcar. Çalışma süresi ve tekrar baskı maliyeti değişmez.
 
 | Konu | Girdi | Süre | Toplam FE |
 |---|---|---:|---:|

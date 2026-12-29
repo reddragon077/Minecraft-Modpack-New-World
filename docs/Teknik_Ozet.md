@@ -1,0 +1,37 @@
+# New World teknik özeti
+
+[Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
+
+## Döküm 0.5.87.0
+
+Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 308 modun 307'si etkin. Beş kaynak paketi ve dört shader paketiyle toplam 317 CurseForge kaydı var. CC: Tweaked, NewWorldCore ve DoctorWhoMod ile 310 etkin JAR kullanılıyor.
+
+| Bileşen | Paketteki rolü |
+|---|---|
+| NewWorldCore `0.5.87.0-alpha-casting` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
+| FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
+| KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |
+| JEI ve EMI | Ana tarif görüntüleyici JEI. EMI eklentileri kurulu, Reliable EMI kapalı. |
+
+## Sistemlerin durumu
+
+- **Keşif ve seyir.** Yapılar ve cevher yatakları ortak keşif geçmişinde tutulur. Favoriler ve kayıtlı konumlar hedefe dönüştürülebilir. Hedef gönderme, rotayı hesaplama ve uçuş ayrı adımlardır. [Seyir testleri](15_Player_Navigation_Runtime_Kabul.md)
+- **Madencilik.** El freni, kalkan, iki aşamalı tarama, çıkarma ve depolama gemi panelinden takip edilir. Ölçümü eksik kalan eski yataklarda tahmini rezerv gösterilir. [Madencilik testleri](16_Player_Mining_Runtime_Kabul.md)
+- **Gemi ağı.** Enerji, eşya, sıvı ve gaz modülleri odaları bağlar. Panelde enerji, kalkış durumu ve uyarı geçmişi görünür. [Gemi bağlantısı](14_Ship_Link_Runtime_Kabul.md) · [Uyarılar](18_Ship_Alerts_Runtime_Kabul.md)
+- **Geri dönüş.** Sefer menüsünün normal dönüşü ile [acil kurtarma](17_Player_Emergency_Runtime_Kabul.md) ayrı çalışır. Başarılı acil kurtarmanın 30 dakikalık bekleme süresi vardır.
+- **Üretim.** [Productive Metalworks](08_Production_Chamber.md) için gemide büyütülebilir bir dökümhane kurulur. Replikasyon ham kaynaklarla sınırlıdır. Köz sonrası [Void Miner](20_Chapter_1_Kurtarma.md#void-miner) bu sisteme sekiz çeşit öz sağlar.
+
+Tek oyunculu testlerin kapsamı [bilinen sorunlar](Known%20Issues.md) ve [değişiklik günlüğünde](../CHANGELOG.md) açıklanıyor. Genetik gelişim tasarım aşamasında. Oynanabilir sürümdeki beceriler için [mürettebat rehberine](21_Tanik_Sefer.md#mürettebat-becerileri) bak.
+
+## Kaynaklar
+
+| Dizin | İçerik |
+|---|---|
+| [config](../config) ve [defaultconfigs](../defaultconfigs) | Ortak ayarlar ve yeni dünya varsayılanları |
+| [kubejs](../kubejs) | Betikler, tarifler, ilerlemeler ve beceri sayfaları |
+| [mods](../mods) | İki özel mod, mod listesi ve teknik incelemeler |
+| [src-patches](../src-patches) | Özel mod yamaları |
+| [tools](../tools) | Paketleme, görev üretimi ve doğrulama araçları |
+
+[AE2 karşılaştırması](maintenance/2026-12-28-echo.md) · [Önceki bakım kaydı](maintenance/2026-11-30-mod-updates.md) · [Güncel manifest](../manifest.json)

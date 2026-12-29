@@ -17,10 +17,10 @@ import static net.newworld.player.ChapterOne.*;
 
 /** Server-owned, short-lived station. No world storage and no client-specified recipes. */
 public final class StationMenu extends AbstractContainerMenu {
-    static final int LAB=0, ARCHIVE=1, FOUNDRY=2;
+    static final int LAB=0, ARCHIVE=1;
     static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4;
     static final String[] NODES={"grid","metals","patterns","network","automation","synthesis"};
-    static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi","Dökümhane"};
+    static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi"};
     final int kind;
     final StationSlots tray=new StationSlots();
     CompoundTag view=new CompoundTag();
@@ -129,7 +129,6 @@ public final class StationMenu extends AbstractContainerMenu {
                 finish(ExpeditionKit.charge(operator));
             }else if(id==APPLY){
                 if(!tray.output().isEmpty())finish("Önce ürünü al.");
-                else if(kind==FOUNDRY)finish(ProductionChamber.run(operator,center,tray));
                 else if(tray.input().isEmpty())finish("Malzeme yuvasına bir eşya koy.");
                 else if(kind==ARCHIVE && Set.of("minecraft:paper","minecraft:amethyst_shard").contains(key(tray.input()))
                         && (target==null || target.isEmpty() || ArchiveRecords.select(NavigationDiscoverySavedData.get(level),ship,target)==null))
@@ -210,18 +209,10 @@ public final class StationMenu extends AbstractContainerMenu {
         for(String node:NODES)data.putBoolean(node,done(operator,node));
         if(kind==ARCHIVE)archive(data);
         if(kind==LAB){
+            data.putInt("studyRate",CrewSkills.efficiency(operator,"kiln","casting"));
             data.putInt("press",CrewSkills.efficiency(operator,"press","yield"));
             data.putInt("convert",10*WarpEnergySystem.costForShip(ship));
             for(String gate:List.of("casting","mined","horizon"))data.putBoolean(gate,done(operator,gate));
-        }
-        if(kind==FOUNDRY){
-            var set=ProductionChamber.surveyed(level,ship);
-            var foundry=count==0?null:ProductionChamber.controller(level,center);
-            if(foundry!=null && done(operator,"metals"))award(operator,"kiln");
-            data.putInt("volume",foundry==null?0:foundry.getMultiblockData().volume());
-            data.putInt("studies",set.size());
-            data.putBoolean("accepted",set.contains(key(tray.input())));
-            data.putLong("unit",ProductionChamber.price(operator));
         }
         if(!data.equals(view)){
             view=data;

@@ -1,6 +1,7 @@
 package net.newworld.player;
 
 import java.util.List;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.drgmes.dwm.blocks.tardis.misc.tardisarsdestroyer.TardisArsDestroyerBlockEntity;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,12 +22,12 @@ public final class RecoveryRooms {
     private record Bay(String key,String controller,String desk){}
     private static final List<Bay> BAYS=List.of(
         new Bay("laboratory","research_console","smithing_table"),
-        new Bay("archive","archive_console","cartography_table"),
-        new Bay("foundry","production_controller","stonecutter"));
+        new Bay("archive","archive_console","cartography_table"));
     private static String id(ServerLevel w,BlockPos pos){
         return BuiltInRegistries.BLOCK.getKey(w.getBlockState(pos).getBlock()).toString();
     }
     static boolean matches(ServerLevel w,BlockPos access,BlockPos center,int kind){
+        if(kind<0 || kind>=BAYS.size())return false;
         Bay b=BAYS.get(kind);
         return w.hasChunkAt(access) && w.hasChunkAt(center)
                 && (access.equals(center) || id(w,access).equals("kubejs:"+b.key()+"_panel"))
@@ -86,7 +87,7 @@ public final class RecoveryRooms {
                     || !id(w,center.below()).equals("newworldmatrix:ship_light_panel")
                     || !w.getBlockState(start.relative(z,4).above()).is(Blocks.IRON_DOOR))continue;
             if(id(w,panel).equals("kubejs:"+b.key()+"_panel")) {tag.putBoolean(key,true);return;}
-            if(ProductionChamber.checkRoom(w,center,false)==0)continue;
+            if(checkRoom(w,center)==0)continue;
             if(!free(w,center) || !free(w,panel) || !free(w,desk) || !free(w,panel.below()))continue;
             // The uncommissioned .78 bay had open air at its desk and no controller.
             place(w,center,"kubejs:"+b.controller());
@@ -112,5 +113,28 @@ public final class RecoveryRooms {
     private static void place(ServerLevel w,BlockPos at,String key){
         var block=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(key));
         if(w.isEmptyBlock(at) && block!=Blocks.AIR)w.setBlockAndUpdate(at,block.defaultBlockState());
+    }
+
+    private static int checkRoom(ServerLevel level,BlockPos pos) {
+        int doors=0;
+        BlockPos entrance=null;
+        for(int y=-1;y<=2;y++) for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
+            BlockPos at=pos.offset(x,y,z);
+            if (!level.hasChunkAt(at)) return 0;
+            var state=level.getBlockState(at);
+            boolean wall=Math.abs(x)==2 || Math.abs(z)==2;
+            if (y==-1 || y==2 || wall) {
+                if (wall && (y==0 || y==1) && state.is(Blocks.IRON_DOOR) && (x==0 || z==0)) {
+                    if (state.getValue(DoorBlock.HALF)!=(y==0 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER)
+                            || state.getValue(DoorBlock.OPEN)) return 0;
+                    if (y==0) entrance=at;
+                    else if (!at.below().equals(entrance)) return 0;
+                    doors++;
+                } else if (!state.isCollisionShapeFullBlock(level,at)) return 0;
+            } else if (x!=0 || y!=0 || z!=0) {
+                if (!state.isAir() && !state.is(Blocks.STONE_BUTTON)) return 0;
+            }
+        }
+        return doors==2 ? 1 : 0;
     }
 }

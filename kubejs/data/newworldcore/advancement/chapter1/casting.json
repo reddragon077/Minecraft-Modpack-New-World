@@ -4,10 +4,10 @@
       "text": "İlk külçe"
     },
     "description": {
-      "text": "Döküm konsolundan analiz edilmiş ham metali gönder. Musluğu aç. Soğuduktan sonra konsolda Girdi boşken Külçeyi al düğmesine bas."
+      "text": "Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır."
     },
     "icon": {
-      "id": "kubejs:production_controller"
+      "id": "productivemetalworks:casting_table"
     },
     "frame": "goal",
     "announce_to_chat": false,

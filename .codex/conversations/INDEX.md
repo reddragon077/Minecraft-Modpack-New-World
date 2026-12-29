@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-29 — desktop — Direct casting and gallery](2026-12-29_desktop_casting.md) — .87.0, native PMW handoff, stable skill and quest IDs, Turkish introduction, setup and in-game screenshots.
+
 - [2026-12-29 — desktop — Ship foundry, JEI and matter](2026-12-29_desktop_essence.md) — .86.0, native Multi Builder plan, inventory objectives and post-Köz Void Miners. Full survival acceptance remains open.
 
 - [2026-12-29 — desktop — İlk uçuş](2026-12-29_desktop_voyage.md) — .85.0, native planetary flights, timed studies, catalyst limits, JEI, compact PMW and 222 quests. New survival playtest pending.
