@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci frekans"
+    },
+    "description": {
+      "text": "Toprak ve Metal özlerini redstone ile birleştirerek turuncu kristal yap. Üst kademeler alt kademelerin özlerini de çıkarır. Sırayla Organik, Canlı, Değerli, Nether, Ender ve Kuantum özleri açılır."
+    },
+    "icon": {
+      "id": "voidminersremastered:aurantium_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:aurantium_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_frame"
+}

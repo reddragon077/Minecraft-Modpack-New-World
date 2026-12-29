@@ -4,6 +4,7 @@
   "package": "net.newworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FoundryPlanMixin",
     "VoyageBalanceMixin",
     "VoyageGateMixin",
     "WarpFeedMixin",

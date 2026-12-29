@@ -5,9 +5,9 @@ Reaktör odasında malzemelerini hazırladığın yedi parçayı Multi Builder T
 ## Kurulum ve yükseltme
 
 1. Bakım fıçısından aleti, iki bakım parçasını, kalıbı ve döküm konsolunu al. Aşağıdaki yedi bloğu üret. Tümü ana envanterde ya da hızlı erişim çubuğunda olmalı.
-2. X 3 Y 109 Z −30 zeminine bak. Alet ana eldeyken eğilerek zeminin üst yüzüne sağ tıkla. Kuzeye iki blok, güneye bir blok ve iki yana birer blok boş yer gerek. Kurulum eksik parçada durur.
+2. Alet ana eldeyken havaya eğilerek sağ tıkla. **Yapı seç → Productive Metalworks → Gemi Dökümhanesi** yolunu izle. Aramada `productive` de yazabilirsin. Aleti kullanırken ön izlemeye bak. Isıtıcıyı X 3 Y 109 Z −30 zemin bloğunun üstüne getir ve sağ tıkla. Yedi parça oyuncunun çantasından alınır. Eksik parça, engel ya da araştırma kilidi varsa ödeme yapılmaz. Seçim yoksa aynı zemine eğilerek sağ tıklamak eski hızlı kurulumu çalıştırır. Hızlı kurulumda musluk kuzeye bakar.
 3. Paneli en fazla 10 blok uzağa, kontrolcünün en fazla iki blok altına veya üstüne yerleştir. En yakın bağlı hazne kullanılır. Kontrolcünün yapıyı tanıması birkaç saniye sürebilir.
-4. Elektronik araştırmasından sonra ikinci, Köz’e indikten sonra üçüncü kat açılır. İşin bitmesini bekle. Dört Black Fire Bricks alıp aletle eğilerek doğu kontrolcüsüne sağ tıkla. Var olan alt kat yerinde kalır.
+4. Elektronik araştırmasından sonra ikinci, Köz’e indikten sonra üçüncü kat açılır. İşin bitmesini bekle. Dört Black Fire Bricks alıp aletle eğilerek haznenin kontrolcüsüne sağ tıkla. Var olan alt kat yerinde kalır.
 
 ## En küçük sıvı yakıtlı hazne
 

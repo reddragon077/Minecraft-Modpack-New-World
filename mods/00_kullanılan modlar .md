@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 307 |
+| CurseForge mod girdisi | 308 |
 | Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 316 |
-| Etkin / devre dışı | 315 / 1 |
+| CurseForge toplamı | 317 |
+| Etkin / devre dışı | 316 / 1 |
 | Projeye özel fork JAR'ı | 2 |
 | Modrinth mod girdisi | 1 |
-| Toplam paket girdisi | 319 |
+| Toplam paket girdisi | 320 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,7 +23,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar` | 3,73 MiB | `4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.86.0-alpha-essence.jar` | 3,74 MiB | `e1f299d90f25e01a151e31da454fb62fa58b1e8e1860f278eebccdda085e2272` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
 | `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` | 4,56 MiB | `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## CurseForge dışından sabitlenen modlar
@@ -40,7 +40,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (307)
+## Modlar (308)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
@@ -336,6 +336,7 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 | TxniLib | `txnilib-neoforge-1.0.24-1.21.1.jar` | 1104882 | 6533725 | Etkin |
 | Universal Bulk Storage Cell | `universalbulkcell-1.1.0-1.21.1.jar` | 1657375 | 8942690 | Etkin |
 | Visual Workbench | `VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar` | 500273 | 8793655 | Etkin |
+| Void Miners Remastered | `VoidMinersRemastered-1.21.1-2.0.3-NeoForge.jar` | 1418153 | 9335344 | Etkin |
 | WorldEdit | `worldedit-mod-7.3.8.jar` | 225608 | 5830452 | Etkin |
 | YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY] | `YungsApi-1.21.1-NeoForge-5.1.9.jar` | 1015100 | 8894736 | Etkin |
 | YUNG's Better Caves (Forge/NeoForge) | `YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar` | 340583 | 8806071 | Etkin |

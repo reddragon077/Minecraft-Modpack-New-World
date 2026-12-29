@@ -2,6 +2,15 @@
 
 Son kayıt 29 Aralık 2026
 
+## Gemi Dökümhanesi ve madde özleri • 29 Aralık • .86
+
+Chapter 1 oyuncu geri bildirimi. Numaralı aşamaların kabul durumu aynı kaldı.
+
+- [x] Aletin kendi plan listesine [Gemi Dökümhanesi](08_Production_Chamber.md) eklendi. Metalürji kilidi ve dört yön masaüstündeki ayrı test dünyasında denendi.
+- [x] 33 sayfada 231 görev var. 169 eşya görevi, 62 eylem görevi ve 23 ek malzeme bağlantısı doğrulandı. Çalışma masasının görev simgesi JEI tarifini açtı.
+- [x] [Madde Özleri](20_Chapter_1_Kurtarma.md) isteğe bağlı teknoloji dalı. İlk madencinin çıkışı, 64 üretim kaydı, sekiz madde değeri ve dokuz kademenin tarif zinciri denetlendi.
+- [ ] Laptopta kaydın kopyasıyla eski görev ilerlemesini kontrol et. Metalürji açıldığında elindeki yedi parçayla reaktör odasında kur ve külçe dök. Köz sonrası tam bir üretim çevrimini gerçek enerji bütçesiyle gözle. [Test kaydı](../.codex/conversations/2026-12-29_desktop_essence.md)
+
 ## İlk uçuş • 29 Aralık • .85
 
 - [x] [Süreli araştırma ve rota güncellemesi](../.codex/conversations/2026-12-29_desktop_voyage.md). 32 görev sayfası, 222 görev ve 558 benzersiz kimlik. Güç araştırması 120 saniye sonra Powah küresini açtı. İlk çip ile Mekanism kilitli kaldı.

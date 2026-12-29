@@ -1,0 +1,19 @@
+{
+  "mbtool.structure.new_world_foundry": "Gemi Dökümhanesi • Productive Metalworks",
+  "gui.mbtool.choose": "Yapı seç",
+  "gui.mbtool.select_structure": "Yapı seçimi",
+  "gui.mbtool.inventory": "Envanter",
+  "gui.mbtool.folders": "Klasörler",
+  "gui.mbtool.all_structures": "Tümü (%s)",
+  "gui.mbtool.search_structures": "Yapı ara…",
+  "gui.mbtool.structure_count": "%s / %s yapı",
+  "gui.mbtool.ungrouped": "Diğer",
+  "gui.mbtool.block_replacements": "Blok değişimi",
+  "gui.mbtool.ignore_collisions": "Engelleri atla",
+  "gui.mbtool.dark_mode": "Koyu görünüm",
+  "gui.mbtool.me_access": "ME erişimi",
+  "gui.mbtool.me_autocraft": "Otomatik üretim",
+  "gui.mbtool.multibuilder": "Multi Builder Tool",
+  "gui.mbtool.no_structure": "Plan yok",
+  "gui.mbtool.style": "Görünüm"
+}

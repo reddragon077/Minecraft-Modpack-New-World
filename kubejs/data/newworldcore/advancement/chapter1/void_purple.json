@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Arşivin yankısı"
+    },
+    "description": {
+      "text": "Arşivde mana çeliğini özlerle birleştir. Mor denetleyiciye giden kristal zincirinde Ender özünü kullan."
+    },
+    "icon": {
+      "id": "voidminersremastered:amethystine_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:amethystine_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_blue"
+}

@@ -1,4 +1,5 @@
 """Validate generated progression against a real server's item and recipe exports."""
+import gzip
 import argparse
 import zipfile
 import json
@@ -90,7 +91,16 @@ def check():
         assert adv["display"]["icon"]["id"]==full(icon.lstrip("!"))
         assert (adv["criteria"]["verified"]["trigger"]=="minecraft:impossible")==icon.startswith("!")
         assert title.encode() in en and log.encode() in en and helptext.encode() in en
-        line=next(line for line in graph.splitlines() if f'advancement: "{NS+node(k)}"' in line)
+        line=next(line for line in graph.splitlines() if uid("task."+k) in line)
+        if icon.startswith("!"):
+            assert f'advancement: "{NS+node(k)}"' in line
+            from workshop import GUIDES
+            for ingredient in GUIDES.get(k,[]):
+                assert uid("guide."+k+"."+ingredient) in line and f'item: {{ id: "{ingredient}"' in line
+            assert line.count("optional_task: true")==len(GUIDES.get(k,[]))
+        else:
+            assert 'type: "item"' in line and f'item: {{ id: "{full(icon)}"' in line
+            assert f'count: {QUANTITIES.get(k,1)}, consume_items: false' in line and "optional_task" not in line
         assert uid(k) in line and all(uid(d) in line for d in parents.split())
         assert ("optional: true" in line)==(k in OPTIONAL)
         if k not in OPTIONAL:
@@ -106,11 +116,16 @@ def check():
     assert not list((ROOT/"kubejs/data/dwm/tardis/ars/rooms/new_world/recovery").glob("*.json"))
     for name,(_,color,controller) in ROOMS.items():
         path=ROOT/"kubejs/data/dwm/structure/tardis/ars/rooms/new_world/recovery"/(name+".nbt")
-        import gzip
         nbt=gzip.decompress(path.read_bytes())
         assert nbt==gzip.decompress(build(name,color))
         assert ("kubejs:"+controller).encode() in nbt and ("kubejs:"+name+"_panel").encode() in nbt
         assert b"minecraft:blast_furnace" not in nbt
+    from workshop import foundry
+    art=ROOT/"src-patches/newworldcore/resources"
+    assert gzip.decompress((art/"data/newworldcore/mbtool_structures/productive_metalworks/new_world_foundry.nbt").read_bytes())==gzip.decompress(foundry())
+    evidence=(art/"newworld-item-evidence.txt").read_text("utf8").splitlines()
+    assert evidence==[f"{uid('task.'+k)} {node(k)} {full(icon)} {QUANTITIES.get(k,1)}"
+                     for k,_,_,_,icon,*_ in ROWS if not icon.startswith("!")]
     print(f"{len(keys)} quests and advancements, {len(ids)} unique IDs, {len(ROOMS)} legacy structures checked (no ARS entries)")
 
 def audit(folder):
@@ -134,6 +149,8 @@ def audit(folder):
         assert it in items,it
         if it=="mekanism:pellet_polonium":
             assert "mekanism:processing/lategame/polonium_pellet/from_reaction\tmekanism:reaction" in (folder/"recipe-types.tsv").read_text("utf8")
+        elif it=="kubejs:void_earth":
+            assert "voidminersremastered:essence/overworld/earth" in (folder/"recipe-types.tsv").read_text("utf8")
         elif not icon.startswith("!"):
             assert recipes.get(it), f"Missing acquisition recipe for {it}"
         if reward:
@@ -164,6 +181,36 @@ def audit(folder):
         assert f"newworldcore:echo/alloy_{i}" in gates[gate]
     assert "newworldcore:engine_dimensional_drive" in gates["propulsion"]
     assert "newworldcore:engine_universal_drive" in gates["sample_yarik"]
+    # Check actual server outputs, including the entire pool and the first usable crystal path.
+    mod="voidminersremastered:"
+    kinds="earth metallic organic living precious nether ender quantum".split()
+    dimensions="overworld the_nether the_end koz kiragi arsiv yarik yanki".split()
+    by_type=dict(line.split("\t") for line in (folder/"recipe-types.tsv").read_text("utf8").splitlines())
+    pool={name for name,t in by_type.items() if t==mod+"miner"}
+    expected={f"{mod}essence/{d}/{k}":"kubejs:void_"+k for d in dimensions for k in kinds}
+    assert pool==expected.keys(),pool^expected.keys()
+    actual={name:out for out,entries in recipes.items() for name,_,_ in entries if name in pool}
+    assert actual==expected,actual.items()^expected.items()
+    for k in kinds:
+        assert by_type["newworld:void_matter/"+k]=="replication:matter_value"
+    chain={o:[set(parts) for _,t,parts in rows if t=="crafting"] for o,rows in recipes.items() if o.startswith(mod)}
+    available=set()
+    for level,name in enumerate("rubetine aurantium citrinetine verdium azurine caerium amethystine rosarium ultimate".split(),1):
+        while True:
+            before=set(available)
+            for output,options in chain.items():
+                if any(all(not item.startswith((mod,"kubejs:void_")) or item in available for item in option) for option in options):
+                    available.add(output)
+            if before==available:break
+        for kind in ("_miner","_frame"):
+            assert mod+name+kind in available,(level,name+kind)
+        if level==1:available.add("kubejs:void_earth")
+        if level<=7:available.add("kubejs:void_"+kinds[level])
+    assert not set(chain)-available,set(chain)-available
+    assert not any(k.startswith(mod+"solar_") for k in chain)
+    for k,stage in zip(["start","azure","amethyst","rose","ultimate"],["koz","kiragi","arsiv","yarik","yanki"]):
+        assert "newworldcore:void/"+k in gates["arrived_"+stage]
+    print(f"{len(pool)} essence-only drops, 8 matter types, {len(chain)} Void Miner craft outputs, 9 tiers connected")
     assert "molecularmanipulator:event_horizon_singularity_hub" in items
     print(f"{sum(map(len,gates.values()))} custom crafting locks resolved against the registered recipes")
     cards={
@@ -290,7 +337,12 @@ def check_tablet(core):
             assert b"net/newworld/core/MethodIndex" in cls(name), name
         config = "newworldcore.mixins.json"
         assert config.encode() in jar.read("META-INF/neoforge.mods.toml")
-        assert {"VillageTemplateMixin", "MatrixMenuMixin"} <= set(json.loads(jar.read(config))["mixins"])
+        resources=ROOT/"src-patches/newworldcore/resources"
+        evidence="newworld-item-evidence.txt"
+        assert jar.read(evidence).decode("utf8").splitlines()==(resources/evidence).read_text("utf8").splitlines()
+        plan="data/newworldcore/mbtool_structures/productive_metalworks/new_world_foundry.nbt"
+        assert gzip.decompress(jar.read(plan))==gzip.decompress((resources/plan).read_bytes())
+        assert {"VillageTemplateMixin", "MatrixMenuMixin","FoundryPlanMixin"} <= set(json.loads(jar.read(config))["mixins"])
         assert b"net/newworld/core/MatrixOrigin" in cls("core/MatrixDisplayScan")
         assert b"addDataSlots" in cls("mixin/MatrixMenuMixin")
         assert b"loadFromResource" in cls("mixin/VillageTemplateMixin")

@@ -1,5 +1,6 @@
 """Generate a stable FTB graph and survival evidence. The save remembers items even after use."""
 from pathlib import Path
+from workshop import GUIDES, foundry
 import hashlib
 import json
 
@@ -137,6 +138,7 @@ def generate():
     groups=[dict(id=group_ids[name]) for name in GROUPS]
     titles={f"chapter_group.{group_ids[k]}.title":name for k,name in GROUPS.items()}
     quests={filename:[] for filename,*_ in PAGES}
+    evidence=[]
     seen=set()
     cells=set()
     for key, parents, x, y, icon, title, log, hint, reward in ROWS:
@@ -166,8 +168,19 @@ def generate():
         titles["quest."+qid+".quest_subtitle"]=("Yan görev • " if key in OPTIONAL else "")+log
         titles["quest."+qid+".quest_desc"]=[hint]
         # FTB opens at (0,0). Leave space for the chapter sidebar and show the first tasks.
-        q=dict(id=qid, x=x,y=y,icon=dict(id=item,count=1),
-               tasks=[dict(type="advancement",id=uid("task."+key),advancement=NS+node(key))])
+        task_id=uid("task."+key)
+        if server:
+            tasks=[dict(type="advancement",id=task_id,advancement=NS+node(key))]
+            for link in GUIDES.get(key,[]):
+                tasks.append(dict(type="item",id=uid("guide."+key+"."+link),
+                             item=dict(id=link,count=1),consume_items=False,optional_task=True))
+            if key in GUIDES:
+                titles["quest."+qid+".quest_desc"].append("Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez.")
+        else:
+            tasks=[dict(type="item",id=task_id,item=dict(id=item,count=1),
+                        count=QUANTITIES.get(key,1),consume_items=False)]
+            evidence.append(f"{task_id} {node(key)} {item} {QUANTITIES.get(key,1)}")
+        q=dict(id=qid, x=x,y=y,icon=dict(id=item,count=1),tasks=tasks)
         if deps:
             q["dependencies"]=[uid(d) for d in deps]
         if server:
@@ -184,6 +197,11 @@ def generate():
             material, amount=reward.split()
             q["rewards"]=[dict(type="item",id=uid("reward."+key),item=dict(id=full(material),count=int(amount)))]
         quests[filename].append(q)
+    assets=ROOT/"src-patches/newworldcore/resources"
+    plan=assets/"data/newworldcore/mbtool_structures/productive_metalworks/new_world_foundry.nbt"
+    plan.parent.mkdir(parents=True,exist_ok=True)
+    plan.write_bytes(foundry())
+    (assets/"newworld-item-evidence.txt").write_text("\n".join(evidence)+"\n",encoding="utf8",newline="\n")
     paths=set()
     def visit(name):
         if name in paths:return

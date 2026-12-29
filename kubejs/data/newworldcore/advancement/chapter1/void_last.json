@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Son kademe"
+    },
+    "description": {
+      "text": "Yankı’da polonyumla son denetleyiciyi yap. Son depo yükseltmesi için Kuantum ve Ender özleriyle yıldız çekirdeği bas. Bu seviyede de çıkış yalnızca özdür. Tankları, enerji tüketimini ve ayrıştırma hızını dengele."
+    },
+    "icon": {
+      "id": "voidminersremastered:ultimate_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:ultimate_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_rose"
+}

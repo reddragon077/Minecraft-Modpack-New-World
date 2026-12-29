@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Soğuk hat"
+    },
+    "description": {
+      "text": "Her yeni kristali bir önceki kademede elde ettiğin özlerle yap. Kırağı’da Oritech ve Ender IO ile mavi denetleyiciye geç. Önceki çerçeveleri de yükselt."
+    },
+    "icon": {
+      "id": "voidminersremastered:azurine_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:azurine_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_orange"
+}

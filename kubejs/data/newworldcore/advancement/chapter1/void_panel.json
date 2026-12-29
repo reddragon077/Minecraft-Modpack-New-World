@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Işığın yolu"
+    },
+    "description": {
+      "text": "Yapı panellerine cam ekle. Dokuz Glass Panel, alt halkadaki çerçevelerin içine yerleşir. Merkezdeki ışının aşağıya ulaşmasına izin ver."
+    },
+    "icon": {
+      "id": "voidminersremastered:glass_panel"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:glass_panel"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_ruby"
+}

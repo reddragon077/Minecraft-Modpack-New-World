@@ -36,6 +36,29 @@ Köz’e kadar gerekli araştırmalar toplam **98 dakika** sürer. Bu sırada ke
 - Motor anahtarı, enerjili çelik, işlemci, Fluix ve stabilizatörle gezegensel sürücüyü üret. Motor matrisine takıp tara ve bütünleştir.
 - Köz hesabını tamamla. [Çipi](21_Tanik_Sefer.md) kaydet. [Warp üretiminde](11_Warp.md) Yakıt Toplama açık olmalı. Başlangıçtaki 300 WE harcanmadıysa ilk dolum için yedi inci gerekir. Dönüş için de yedi inci ve reaktör yakıtı taşı. İncinin alternatif tarifi iki lapis, iki ametist ve bir altındır.
 
+## Void Miner
+
+**Köz’e indikten sonra** Immersive Engineering çelik levhası ve PneumaticCraft baskılı devresi üret. Örüntü kartını ayır. Teknoloji grubundaki **Void Miner • Madde Özleri** sayfası isteğe bağlıdır. İlk gezegen değişimi için madenci gerekmez.
+
+1. Rubetine Miner, 20 Rubetine Frame ve 9 Glass Panel hazırla. Görevdeki parçaya tıklayarak JEI tarifini aç.
+2. Yüzeyde denetleyicinin altına ana kayaya veya boşluğa kadar açık bir kuyu hazırla. Boş elle eğilerek denetleyiciye sağ tıkla ve ön izlemeye göre parçaları yerleştir. İlk kademe 300 FE/t tüketir. Yükseltmesiz bir çevrim 1.000 tick, normal hızda 50 saniyedir.
+3. Özleri topla. Gemideki Disintegrator’a ver, ağ bağlantısını ve boş tank kapasitesini kontrol et. Özler çipe taranamaz. Kristal yükseltmeleri için bir kısmını sakla.
+4. Bir sonraki kristal, mevcut kademede çıkabilen özlerle üretilir. Eski denetleyiciyi yükseltme tarifine koy. Yeni boyuta göre çerçeveleri de yükselt.
+
+| İlk kademe | Eklenen öz | Ayrıştırıcıda bir özün değeri | Gereken ilk iniş |
+|---|---|---|---|
+| 1 • Rubetine | Toprak / Metal | 4 Earth / 2 Metallic | Köz |
+| 2 • Aurantium | Organik | 3 Organic | Köz |
+| 3 • Citrinetine | Canlı | 2 Living | Köz |
+| 4 • Verdium | Değerli | 1 Precious | Köz |
+| 5 • Azurine | Nether | 1 Nether | Kırağı |
+| 6 • Caerium | Ender | 1 Ender | Kırağı |
+| 7 • Amethystine | Kuantum | 1 Quantum | Arşiv |
+| 8 • Rosarium | Önceki sekiz tür | Aynı değerler | Yarık |
+| 9 • Ultimate | Önceki sekiz tür | Aynı değerler | Yankı |
+
+Üst kademeler alt kademelerin özlerini de çıkarabilir. Madenci Overworld, Nether, End ve beş sefer dünyasında çalışır. Gemi iç boyutu bu listeye dahil değildir.
+
 ## Genişletme
 
 Hayatta kalmada Elektronik araştırması ve ilgili gezegene **geminin inişi** gerekir. Bedel ana envanterden ve geminin kullanılabilir enerjisinden ödenir. Yeni hazır kurtarma odaları listelenmez. Eski kayıtların yerleşmiş blokları otomatik sökülmez.

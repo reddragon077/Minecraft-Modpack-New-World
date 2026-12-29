@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kuantum akısı"
+    },
+    "description": {
+      "text": "Yarık’taki atomik alaşım ve Kuantum Özü ile pembe kristalleri üret. Bir üst denetleyici için yıldız ve polonyum ayır."
+    },
+    "icon": {
+      "id": "voidminersremastered:rosarium_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:rosarium_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_purple"
+}

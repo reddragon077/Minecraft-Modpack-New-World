@@ -2,7 +2,15 @@
 
 Last synchronized 2026-12-29
 
-## Current desktop state • İlk uçuş • 29 December 2026
+## Current desktop state • Essence • 29 December 2026
+
+- [Essence .86](conversations/2026-12-29_desktop_essence.md) supersedes Voyage. Keep NewWorldCore .86, Doctor .21 and the 2.0.3 CurseForge pin for Void Miners Remastered together. Preserve the .85 exclusions, FE and WE rules, JEI preference and existing compact room layout.
+- Productive Metalworks has a seven-block ship plan in the native tool. Assembly consumes carried parts and checks Metallurgy. Keep the quick shortcut for unselected tools and the controller upgrade path.
+- Keep stable FTB IDs, item quantities and inventory evidence. Use real non-consuming item tasks for materials. Machine interactions, visits and research still need the underlying event. Extra recipe links must stay optional.
+- The first extractor is optional after landing on Köz. No ore or direct crystal drops. Only the eight solids feed the Disintegrator, and they cannot be scanned. Higher mining tiers use processed materials and flight gates through Yankı.
+- Develop and build on REDDRAGON07. Sync the test laptop after GitHub publication, only while Minecraft is closed, with verified backups. Keep worlds separate.
+
+## Prior desktop state • İlk uçuş • 29 December 2026
 
 - [Voyage .85](conversations/2026-12-29_desktop_voyage.md) supersedes Workshops. Use only the two custom JARs identified by the current pack lock. No ProjectE family. JEI is the primary viewer including AStages. Keep EMI and its native plugins installed. Disable the KubeJS development web server for play profiles, keeping personal settings local.
 - Build on REDDRAGON07. The laptop is a separate test endpoint. Back up before syncing. Preserve existing placed interiors. Use the existing bridge-side room for research and the Powah room for PMW. Player-designed expansions are deferred until after the first landing.

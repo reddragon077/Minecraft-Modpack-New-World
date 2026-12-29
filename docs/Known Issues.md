@@ -1,5 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.86 • Dökümhane ve madde özleri
+
+- JEI bağlantısı görev ayrıntılarındaki eşya simgesindedir. Bir tarifin araştırma kilidi açılana kadar JEI’de görünmemesi beklenir. Gemi turu gibi eylem görevleri, yalnız eşya taşımakla tamamlanmaz.
+- İlk Void Miner için Köz’e in. Yüzeyde ana kayaya veya boşluğa kadar açtığın kuyuda dene. Gemi içinde üretim tablosu yok. İleri kademelerdeki hız ve enerji dengesi, devam eden eski kayıt ve çok oyunculu kullanım henüz oyuncu testinden geçmedi.
+- Gerçek kayıtla denemeden önce yedek al. İki bilgisayar kendi dünyalarını kullanır. CurseForge'un yerel eklenti listesini yenilemesi gerekebilir.
+
 ## 0.5.85 • İlk uçuş
 
 - ProjectE ailesi kaldırıldı. İçeriğini kullanan eski dünya önceki sürümle birlikte yedeklenmeli. Eski görevler otomatik olarak silinmez. Kaldırılan görev sayfasının geçmişi yeni bir hedef sayılmaz.

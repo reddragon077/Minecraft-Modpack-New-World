@@ -1,10 +1,14 @@
 # New World — Oyuncu rehberi
 
-29 Aralık 2026 • NewWorldCore `0.5.85.0-alpha-voyage` • Minecraft 1.21.1 / NeoForge 21.1.268
+29 Aralık 2026 • NewWorldCore `0.5.86.0-alpha-essence` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
 **Eski dünyanı koru.** ProjectE ve ona bağlı üç eklenti çıkarıldı. Bu modların eşya ve blokları kaybolabilir. Yedek aldıktan sonra ayrı bir kopyada dene. Yeni ilerleyişi baştan deneyimlemek için yeni bir hayatta kalma dünyası önerilir.
+
+**Görevden tarif açmak için** görev penceresinin solundaki Görevler bölümünde eşyanın kendisine tıkla. Gerekli miktarı aynı anda çantanda toplaman yeterli. FTB bu parçaları almaz. Önceden edinmiş olduğun bir parçayı kullandıysan kitap, kişisel kazanım kaydını da kontrol eder. Gemi turu ve araştırmalarda açıklanan işlemi tamamla. Bu görevlerin yanındaki ek eşya simgeleri ilgili tarifleri gösterir. Henüz araştırmadığın tarifler kilitli kalır.
+
+[Void Miner ve Replication özleri](20_Chapter_1_Kurtarma.md#void-miner)
 
 **JEI** envanterde sağdaki listede açılır. R ile tarife, U ile kullanım alanlarına bak. Ctrl + O listeyi gizler. EMI ve eklentileri pakette kalır. Sadece EMI için yazılmış görünümler JEI’de eksik olabilir.
 

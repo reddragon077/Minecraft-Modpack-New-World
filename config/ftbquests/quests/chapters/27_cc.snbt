@@ -2,7 +2,7 @@
 	filename: "27_cc"
 	group: "1BFE9E55342B4BB7"
 	id: "10ED11A16B439836"
-	order_index: 22
+	order_index: 23
 	icon: { id: "computercraft:computer_normal", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,10 +11,10 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1ED74ADFDB0BA002", x: -1.75d, y: 0.0d, icon: { id: "computercraft:computer_normal", count: 1 }, tasks: [ { type: "advancement", id: "125E9F45F11EF97D", advancement: "newworldcore:chapter1/cc" } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "143F822C970086C5", item: { id: "minecraft:redstone", count: 2 } } ] }
-		{ id: "1D07E15D5063B861", x: 0.0d, y: -0.875d, icon: { id: "computercraft:monitor_normal", count: 1 }, tasks: [ { type: "advancement", id: "182FD41B468B9B15", advancement: "newworldcore:chapter1/monitor" } ], dependencies: [ "1ED74ADFDB0BA002" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "19265429DF96EFB6", x: 0.0d, y: 0.875d, icon: { id: "computercraft:wired_modem", count: 1 }, tasks: [ { type: "advancement", id: "1315F89BD141466E", advancement: "newworldcore:chapter1/modem" } ], dependencies: [ "1ED74ADFDB0BA002" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1B595593AF81B891", x: 1.75d, y: 0.0d, icon: { id: "computercraft:cable", count: 1 }, tasks: [ { type: "advancement", id: "16A28F4F38F7FFD0", advancement: "newworldcore:chapter1/data_wire" } ], dependencies: [ "19265429DF96EFB6" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1AEB0B39745138A1", x: 3.5d, y: 0.0d, icon: { id: "computercraft:speaker", count: 1 }, tasks: [ { type: "advancement", id: "1A9206B855B1899D", advancement: "newworldcore:chapter1/speaker" } ], dependencies: [ "1D07E15D5063B861", "1B595593AF81B891" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1ED74ADFDB0BA002", x: -1.75d, y: 0.0d, icon: { id: "computercraft:computer_normal", count: 1 }, tasks: [ { type: "item", id: "125E9F45F11EF97D", item: { id: "computercraft:computer_normal", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "123A8098D99CAF1A" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "143F822C970086C5", item: { id: "minecraft:redstone", count: 2 } } ] }
+		{ id: "1D07E15D5063B861", x: 0.0d, y: -0.875d, icon: { id: "computercraft:monitor_normal", count: 1 }, tasks: [ { type: "item", id: "182FD41B468B9B15", item: { id: "computercraft:monitor_normal", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1ED74ADFDB0BA002" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "19265429DF96EFB6", x: 0.0d, y: 0.875d, icon: { id: "computercraft:wired_modem", count: 1 }, tasks: [ { type: "item", id: "1315F89BD141466E", item: { id: "computercraft:wired_modem", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1ED74ADFDB0BA002" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1B595593AF81B891", x: 1.75d, y: 0.0d, icon: { id: "computercraft:cable", count: 1 }, tasks: [ { type: "item", id: "16A28F4F38F7FFD0", item: { id: "computercraft:cable", count: 1 }, count: 2, consume_items: false } ], dependencies: [ "19265429DF96EFB6" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1AEB0B39745138A1", x: 3.5d, y: 0.0d, icon: { id: "computercraft:speaker", count: 1 }, tasks: [ { type: "item", id: "1A9206B855B1899D", item: { id: "computercraft:speaker", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1D07E15D5063B861", "1B595593AF81B891" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

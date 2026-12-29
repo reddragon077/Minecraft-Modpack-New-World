@@ -24,7 +24,7 @@ def revise(rows,optional):
     step("pmw_out","pmw_tank","productivemetalworks:black_foundry_drain","Tahliye","Siyah tahliyeyi hazırla. Bobin, kontrolcü ve diğer parçalar kurulum için çantanda kalsın.")
     step("pmw_tap","pmw_out","productivemetalworks:foundry_tap","Akış denetimi","Bir musluk üret. Kurulum aleti bunu tahliyenin kuzey yüzüne takacak.")
     step("pmw_table","pmw_tap","productivemetalworks:casting_table","Döküm masası","Bir döküm masası üret. Küvet blok döker. İlk külçe için masaya ve bakım deposundaki kalıba ihtiyacın var.")
-    step("kiln","metals pmw_control pmw_table pmw_base","!kubejs:production_controller","Yedi parça","Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ana eldeyken eğilerek zemine sağ tıkla. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla.")
+    step("kiln","metals pmw_control pmw_table pmw_base","!kubejs:production_controller","Yedi parça","Bir Black Fire Bricks bloğu daha hazırla. Reaktör odasında düz 3×4 yer ayır. Önerilen zemin X 3 Y 109 Z −30. Multi Builder Tool ile havaya eğilerek sağ tıkla. Yapı seç → Productive Metalworks → Gemi Dökümhanesi planını aç. Yedi parça çantandayken ön izlemeyi zemine oturt ve sağ tıkla. Seçim yokken eğilerek zemine sağ tıklamak da çalışır. Döküm konsolunu 10 blok içine koy ve aç. Tanka lav ekle. Döndürülmemiş planda musluk kuzeye, kontrolcü doğuya bakar. Elektronik sonrası ve Köz’de yükseltmek için dört Black Fire Bricks ile kontrolcüye aynı aletle eğilerek sağ tıkla.")
     step("pmw_cast","kiln","productivemetalworks:ingot_cast","Kaza öncesinden","Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin.")
     step("casting","kiln pmw_cast","!kubejs:production_controller","İlk külçe","Döküm konsolundan analiz edilmiş ham metali gönder. Musluğu aç. Soğuduktan sonra konsolda Girdi boşken Külçeyi al düğmesine bas.")
     for key,label in [("iron","Demir"),("copper","Bakır"),("gold","Altın")]:
@@ -85,6 +85,8 @@ def revise(rows,optional):
     gate("advanced","enrich buffer")
     gate("buffer","circuit")
     # All non-optional steps must be reachable from the same final objective.
+    from workshop import miner_steps
+    miner_steps(step)
     required=set()
     def visit(k):
         if k in required:return

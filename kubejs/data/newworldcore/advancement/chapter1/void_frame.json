@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Kırmızı iskelet"
+    },
+    "description": {
+      "text": "Denetleyiciye boş elle eğilerek sağ tıkla. Ön izlemeyi 20 Rubetine Frame ve 9 Glass Panel ile tamamla. 300 FE/t bağla. Bir çevrim 50 saniye sürer. İlk kademe Toprak Özü ve Metal Özü çıkarır. Çıkışı bir sandığa yönlendir."
+    },
+    "icon": {
+      "id": "voidminersremastered:rubetine_frame"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:rubetine_frame"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_ruby"
+}

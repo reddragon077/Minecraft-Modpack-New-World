@@ -1,0 +1,24 @@
+{
+	filename: "24_void"
+	group: "1BFE9E55342B4BB7"
+	id: "112E6FE30D9621E2"
+	order_index: 18
+	icon: { id: "voidminersremastered:rubetine_miner", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "15896D40D24E2817", x: -1.75d, y: 0.0d, icon: { id: "voidminersremastered:rubetine_miner", count: 1 }, tasks: [ { type: "item", id: "16931C4AC4F15FFE", item: { id: "voidminersremastered:rubetine_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1DEF693FC219988A", "1452183EDD16374F", "1B2C67AB604040D2", "17AEAF4BC27EC400" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "165D8A393E425ED7", x: 0.0d, y: -0.875d, icon: { id: "voidminersremastered:rubetine_frame", count: 1 }, tasks: [ { type: "item", id: "1736A6800E0C653B", item: { id: "voidminersremastered:rubetine_frame", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "15896D40D24E2817" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1814F5230E6C4722", x: 0.0d, y: 0.875d, icon: { id: "voidminersremastered:glass_panel", count: 1 }, tasks: [ { type: "item", id: "120CC348CAB9C3E2", item: { id: "voidminersremastered:glass_panel", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "15896D40D24E2817" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1716E0A7E9A89F3B", x: 1.75d, y: -0.875d, icon: { id: "kubejs:void_earth", count: 1 }, tasks: [ { type: "item", id: "151D27A644F6D3E8", item: { id: "kubejs:void_earth", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "165D8A393E425ED7", "1814F5230E6C4722" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1FEDFF41068911FE", x: 1.75d, y: 0.875d, icon: { id: "voidminersremastered:aurantium_miner", count: 1 }, tasks: [ { type: "item", id: "19E584827DD2130C", item: { id: "voidminersremastered:aurantium_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "165D8A393E425ED7", "1814F5230E6C4722" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1BD4A522BC89C073", x: 3.5d, y: 0.0d, icon: { id: "voidminersremastered:azurine_miner", count: 1 }, tasks: [ { type: "item", id: "16B3F635340197E4", item: { id: "voidminersremastered:azurine_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1FEDFF41068911FE", "192DC7D9E8D08264" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1BB355828EE95BE4", x: 5.25d, y: 0.0d, icon: { id: "voidminersremastered:amethystine_miner", count: 1 }, tasks: [ { type: "item", id: "137F31B2324EDEC6", item: { id: "voidminersremastered:amethystine_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1BD4A522BC89C073", "1C14C57AC37B185C" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1DB23626F2527967", x: 7.0d, y: 0.0d, icon: { id: "voidminersremastered:rosarium_miner", count: 1 }, tasks: [ { type: "item", id: "12896551221B92CE", item: { id: "voidminersremastered:rosarium_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1BB355828EE95BE4", "1C63F9268EBB813B" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "189EEE948985C388", x: 8.75d, y: 0.0d, icon: { id: "voidminersremastered:ultimate_miner", count: 1 }, tasks: [ { type: "item", id: "1E6D62A6C954B62E", item: { id: "voidminersremastered:ultimate_miner", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1DB23626F2527967", "18587CE2021D14B7" ], optional: true, shape: "square", hide_dependency_lines: true }
+	]
+}

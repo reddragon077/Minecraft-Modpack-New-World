@@ -1,8 +1,20 @@
 # New World current handoff
 
-Updated 2026-12-29 • REDDRAGON07 • main • Voyage .85. Laptop unchanged.
+Updated 2026-12-29 • REDDRAGON07 • main • Essence .86
 
 ## Current build
+
+- `NewWorldCore-1.21.1-NeoForge-0.5.86.0-alpha-essence.jar` (3923094 bytes) SHA-256 `e1f299d90f25e01a151e31da454fb62fa58b1e8e1860f278eebccdda085e2272`
+- `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
+- [Void Miners Remastered 2.0.3](https://www.curseforge.com/minecraft/mc-mods/void-miners-remastered/files/9335344) · project 1418153 · `VoidMinersRemastered-1.21.1-2.0.3-NeoForge.jar` · SHA-1 `8be21e4cc732c14d6300e2a20c3dcb7765c6e5a2`. Keep third-party binaries out of Git.
+
+[Verification and next test](conversations/2026-12-29_desktop_essence.md) · [Foundry parts](../docs/08_Production_Chamber.md) · [Extractor and research](../docs/20_Chapter_1_Kurtarma.md)
+
+- The installed desktop profile passes the file verifier with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. The launcher catalogue may lag. Verified seven worlds and old files under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-vein-20261229-143411`.
+- Check the laptop's actual Git HEAD and profile before assuming sync. User authorized this test update after desktop checks while the game is closed. Preserve saves, local settings, the .85 rollback and earlier exclusions. Keep builds on the desktop.
+- In a separate survival copy select the crafting table in the task column, then search `productive` in the tool's chooser. The seven-part build needs Metallurgy and carried parts. After landing on Köz, use the optional tech page for a surface miner. Full survival progression, multiplayer and old saves remain open.
+
+## Superseded build • Voyage .85 • 29 December
 
 - `NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar` (3910718 bytes) SHA-256 `4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
@@ -108,6 +120,4 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-On REDDRAGON07, test JEI R/U, the first grid board, the installed Powah starter, one paid ARS room and a PMW pour at the player’s scale. Check Tanık, N, F6, the home key, three matrix lists and the usual ship door. Observe the after-GC baseline over a long trip before further memory tuning. Preserve the accepted portal cap of 6. Keep the exterior entrance enabled.
-
-For any later authorized laptop update follow the [sync instructions](../docs/WORKSPACE_SYNC.md), including the earlier tablet and compatibility overlays. [Latest record](conversations/2026-12-28_desktop_industry.md).
+Follow the [Essence test](conversations/2026-12-29_desktop_essence.md) in a disposable copy. Check actual quest progress, JEI, the foundry preview, placement, first pour and first full-power extractor cycle. Preserve the portal cap of 6 and exterior entrance. Use the [sync instructions](../docs/WORKSPACE_SYNC.md) and current [laptop checklist](LAPTOP_RESUME_PROMPT.md).

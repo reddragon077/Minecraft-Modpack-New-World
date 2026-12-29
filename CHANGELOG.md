@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.86.0 • 29 Aralık 2026 • Gemi Dökümhanesi ve madde özleri
+
+- Multi Builder Tool içinde **Productive Metalworks → Gemi Dökümhanesi** planını seçebilirsin. Metalürji araştırmasından sonra çantandaki yedi parçayla kurulur. [Parçalar ve yerleşim](docs/08_Production_Chamber.md)
+- Günlükteki **Görevler** bölümünde istenen eşyanın simgesine tıkla. JEI o eşyanın açık tariflerini gösterir. Daha önce kullandığın parçalar için kayıtlı ilerlemen geçerli. Araştırma ve gemi turu hâlâ yaptığın işlemleri kontrol eder.
+- **Teknoloji → Void Miner • Madde Özleri** sayfasında dokuz yeni yan görev var. Köz’e indikten sonra çelik levha, baskılı devre ve örüntü kartıyla başlayabilirsin. İlk madenci Toprak ve Metal özleri çıkarır. Gemideki Disintegrator bunları Replication maddesine dönüştürür. [Kurulum ve kademeler](docs/20_Chapter_1_Kurtarma.md)
+
 ## 0.5.85.0 • 29 Aralık 2026 • İlk uçuş
 
 - Köprüde tek seferlik bakım fıçısı, iki araştırma sekmesi, çalışan reaktör ve gemideki hazır ME ile Replication cihazlarını tanıtan görevler. Toplam 32 sayfa ve 222 görev.

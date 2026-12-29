@@ -2847,13 +2847,22 @@
       "fileID": 10555953,
       "enabled": true,
       "sha1": "3d0bdcb9689a662e4c39f97546b557373b7e781a"
+    },
+    {
+      "name": "Void Miners Remastered",
+      "category": "mods",
+      "fileName": "VoidMinersRemastered-1.21.1-2.0.3-NeoForge.jar",
+      "projectID": 1418153,
+      "fileID": 9335344,
+      "enabled": true,
+      "sha1": "8be21e4cc732c14d6300e2a20c3dcb7765c6e5a2"
     }
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.85.0-alpha-voyage.jar",
-      "sha256": "4ed8e1208cc78b2ccae8545432cb067ca5e501d30f88545c62219b279c6a6f9b",
-      "size": 3910718
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.86.0-alpha-essence.jar",
+      "sha256": "e1f299d90f25e01a151e31da454fb62fa58b1e8e1860f278eebccdda085e2272",
+      "size": 3923094
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar",

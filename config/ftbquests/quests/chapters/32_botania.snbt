@@ -2,7 +2,7 @@
 	filename: "32_botania"
 	group: "1FECE563BFE9DA5E"
 	id: "11BB49A38829EB7B"
-	order_index: 29
+	order_index: 30
 	icon: { id: "botania:apothecary_default", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,12 +11,12 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1AF0132E1FBA3E03", x: -1.75d, y: 0.0d, icon: { id: "botania:apothecary_default", count: 1 }, tasks: [ { type: "advancement", id: "1C903CACEC0B0DD3", advancement: "newworldcore:chapter1/basin" } ], dependencies: [ "1ED305CBCFE643D3" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "16DD06B7BB43455A", x: 0.0d, y: 0.0d, icon: { id: "botania:livingwood", count: 1 }, tasks: [ { type: "advancement", id: "1965ED2CE1FE58E9", advancement: "newworldcore:chapter1/living" } ], dependencies: [ "1AF0132E1FBA3E03" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1457460F793273FE", x: 1.75d, y: 0.0d, icon: { id: "botania:mana_pool", count: 1 }, tasks: [ { type: "advancement", id: "1125D02CE50C4CC3", advancement: "newworldcore:chapter1/pool" } ], dependencies: [ "16DD06B7BB43455A" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1CE57DC722FDC044", x: 3.5d, y: 0.0d, icon: { id: "botania:mana_spreader", count: 1 }, tasks: [ { type: "advancement", id: "1BB93C800DD870DD", advancement: "newworldcore:chapter1/spreader" } ], dependencies: [ "1457460F793273FE" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1D771484FE0EBC91", x: 5.25d, y: 0.0d, icon: { id: "botania:manasteel_ingot", count: 1 }, tasks: [ { type: "advancement", id: "16B5F75C457CFB81", advancement: "newworldcore:chapter1/mana" } ], dependencies: [ "1B92627B56848AF4" ], rewards: [ { type: "item", id: "17EAD6E7A0030FD6", item: { id: "minecraft:coal", count: 6 } } ] }
-		{ id: "1C23FB128ABDBDFE", x: 7.0d, y: -0.875d, icon: { id: "botania:mana_diamond", count: 1 }, tasks: [ { type: "advancement", id: "1896CB60CC77DBCA", advancement: "newworldcore:chapter1/blue" } ], dependencies: [ "1D771484FE0EBC91", "1CE57DC722FDC044" ], optional: true, shape: "square", hide_dependency_lines: true }
-		{ id: "1EE436020EDB47DD", x: 7.0d, y: 0.875d, icon: { id: "botania:runic_altar", count: 1 }, tasks: [ { type: "advancement", id: "11131BC9E19467A3", advancement: "newworldcore:chapter1/rune" } ], dependencies: [ "1D771484FE0EBC91", "1CE57DC722FDC044" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1AF0132E1FBA3E03", x: -1.75d, y: 0.0d, icon: { id: "botania:apothecary_default", count: 1 }, tasks: [ { type: "item", id: "1C903CACEC0B0DD3", item: { id: "botania:apothecary_default", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1ED305CBCFE643D3" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "16DD06B7BB43455A", x: 0.0d, y: 0.0d, icon: { id: "botania:livingwood", count: 1 }, tasks: [ { type: "item", id: "1965ED2CE1FE58E9", item: { id: "botania:livingwood", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1AF0132E1FBA3E03" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1457460F793273FE", x: 1.75d, y: 0.0d, icon: { id: "botania:mana_pool", count: 1 }, tasks: [ { type: "item", id: "1125D02CE50C4CC3", item: { id: "botania:mana_pool", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "16DD06B7BB43455A" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1CE57DC722FDC044", x: 3.5d, y: 0.0d, icon: { id: "botania:mana_spreader", count: 1 }, tasks: [ { type: "item", id: "1BB93C800DD870DD", item: { id: "botania:mana_spreader", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1457460F793273FE" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1D771484FE0EBC91", x: 5.25d, y: 0.0d, icon: { id: "botania:manasteel_ingot", count: 1 }, tasks: [ { type: "item", id: "16B5F75C457CFB81", item: { id: "botania:manasteel_ingot", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1B92627B56848AF4" ], rewards: [ { type: "item", id: "17EAD6E7A0030FD6", item: { id: "minecraft:coal", count: 6 } } ] }
+		{ id: "1C23FB128ABDBDFE", x: 7.0d, y: -0.875d, icon: { id: "botania:mana_diamond", count: 1 }, tasks: [ { type: "item", id: "1896CB60CC77DBCA", item: { id: "botania:mana_diamond", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1D771484FE0EBC91", "1CE57DC722FDC044" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1EE436020EDB47DD", x: 7.0d, y: 0.875d, icon: { id: "botania:runic_altar", count: 1 }, tasks: [ { type: "item", id: "11131BC9E19467A3", item: { id: "botania:runic_altar", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1D771484FE0EBC91", "1CE57DC722FDC044" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

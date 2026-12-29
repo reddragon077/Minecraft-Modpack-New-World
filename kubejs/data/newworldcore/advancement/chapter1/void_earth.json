@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Toprağın özü"
+    },
+    "description": {
+      "text": "Bir Toprak Özü al. Gemideki Disintegrator girişine koy. Her biri depoda dört birim Earth sağlar. Özü çipe kaydedemezsin. Çipteki ham maddeler için doğru tankları bağla."
+    },
+    "icon": {
+      "id": "kubejs:void_earth"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "kubejs:void_earth"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/void_frame"
+}

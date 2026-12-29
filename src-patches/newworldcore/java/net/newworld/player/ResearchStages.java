@@ -18,7 +18,7 @@ public final class ResearchStages {
     private ResearchStages(){}
     private static final String[][] MODS={
         {"metals","productivemetalworks"},{"grid","powah"},{"network","ae2"},{"patterns","replication"},
-        {"arrived_koz","immersiveengineering","pneumaticcraft"},{"arrived_kiragi","oritech","enderio"},
+        {"arrived_koz","immersiveengineering","pneumaticcraft","voidminersremastered"},{"arrived_kiragi","oritech","enderio"},
         {"arrived_arsiv","botania","ars_nouveau","neovitae","mysticalagriculture"},
         {"arrived_yarik","mekanism","mekanismgenerators","mekanismtools"},
         {"arrived_yanki","molecularmanipulator"}};
@@ -31,15 +31,16 @@ public final class ResearchStages {
         {"grid","chapter1/powah/energizing_orb","chapter1/kubejs/archive_console","chapter1/computercraft/computer_normal","chapter1/computercraft/computer_advanced"},{"propulsion","engine_dimensional_drive"},
         {"jump_calc","echo/alloy_1"},{"sample_koz","echo/alloy_2"},{"sample_kiragi","echo/alloy_3"},
         {"sample_arsiv","echo/alloy_4"},{"sample_yarik","echo/alloy_5","engine_universal_drive"},
-        {"arrived_koz","chapter1/immersiveengineering/workbench","chapter1/pneumaticcraft/air_compressor"},
-        {"arrived_kiragi","chapter1/oritech/machine_core_1","chapter1/oritech/machine_core_2","chapter1/oritech/machine_core_2_alt",
+        {"arrived_koz","void/start","chapter1/immersiveengineering/workbench","chapter1/pneumaticcraft/air_compressor"},
+        {"arrived_kiragi","void/azure","chapter1/oritech/machine_core_1","chapter1/oritech/machine_core_2","chapter1/oritech/machine_core_2_alt",
             "chapter1/oritech/machine_core_3","chapter1/oritech/machine_core_3_alt","chapter1/oritech/machine_core_4",
             "chapter1/oritech/machine_core_5","chapter1/oritech/machine_core_6","chapter1/oritech/machine_core_7",
             "chapter1/oritech/assembler_block"},
-        {"arrived_arsiv","echo/source","echo/inferium"},{"arrived_yarik","chapter1/mekanism/metallurgic_infuser","chapter1/mekanism/steel_casing","chapter1/mekanism/digital_miner"},
+        {"arrived_arsiv","void/amethyst","echo/source","echo/inferium"},{"arrived_yarik","void/rose","chapter1/mekanism/metallurgic_infuser","chapter1/mekanism/steel_casing","chapter1/mekanism/digital_miner"},
         {"automation","echo/phase","echo/nav_backup","chapter1/replication/replicator_motor",
             "chapter1/industrialforegoing/machine_frame_pity","chapter1/celestech/stellar_fabricator",
             "chapter1/ae2/wireless_access_point","chapter1/ae2/controller","chapter1/ae2/crafting_unit","chapter1/ae2/molecular_assembler"},
+        {"arrived_yanki","void/ultimate","void/stellar_core"},
         {"synthesis","chapter1/industrialforegoing/ore_laser_base","chapter1/replication/replicator"}};
     private static final Set<String> STAGES=new LinkedHashSet<>();
     static {for(var row:MODS)STAGES.add(row[0]);for(var row:CUSTOM)STAGES.add(row[0]);}

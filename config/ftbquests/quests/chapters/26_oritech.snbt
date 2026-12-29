@@ -2,7 +2,7 @@
 	filename: "26_oritech"
 	group: "1BFE9E55342B4BB7"
 	id: "18541DEFF019D830"
-	order_index: 19
+	order_index: 20
 	icon: { id: "oritech:machine_core_1", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true
@@ -11,11 +11,11 @@
 	default_quest_shape: "circle"
 	quest_links: [  ]
 	quests: [
-		{ id: "1574B02EB1189CDE", x: -1.75d, y: 0.0d, icon: { id: "oritech:machine_core_1", count: 1 }, tasks: [ { type: "advancement", id: "13783D6D4FD26C99", advancement: "newworldcore:chapter1/core" } ], dependencies: [ "18F793BDB400F064" ], rewards: [ { type: "item", id: "15C87210B3BA9ED2", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
-		{ id: "17F1040B8FDFAE86", x: 7.0d, y: 0.0d, icon: { id: "enderio:conductive_alloy_ingot", count: 1 }, tasks: [ { type: "advancement", id: "1A1D748467A6FAC4", advancement: "newworldcore:chapter1/alloy_e" } ], dependencies: [ "18F793BDB400F064" ] }
-		{ id: "12496A65F5C7F2A8", x: 0.0d, y: 0.0d, icon: { id: "oritech:motor", count: 1 }, tasks: [ { type: "advancement", id: "1D0A45A72E02C530", advancement: "newworldcore:chapter1/motor_o" } ], dependencies: [ "1574B02EB1189CDE" ] }
-		{ id: "1F68B1664FFF696C", x: 1.75d, y: 0.0d, icon: { id: "oritech:machine_core_2", count: 1 }, tasks: [ { type: "advancement", id: "1A62D3378104840E", advancement: "newworldcore:chapter1/core_o" } ], dependencies: [ "12496A65F5C7F2A8" ] }
-		{ id: "184E5624DDEBF76F", x: 3.5d, y: 0.0d, icon: { id: "oritech:assembler_block", count: 1 }, tasks: [ { type: "advancement", id: "1A698113B754886F", advancement: "newworldcore:chapter1/oretech" } ], dependencies: [ "1574B02EB1189CDE", "186B99531D38D7BD", "1F68B1664FFF696C" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1370D8351664231F", item: { id: "minecraft:copper_ingot", count: 4 } } ] }
-		{ id: "1AF3131AE51F8A72", x: 5.25d, y: 0.0d, icon: { id: "oritech:electrum_ingot", count: 1 }, tasks: [ { type: "advancement", id: "1EADD90C8AC4EC96", advancement: "newworldcore:chapter1/electrum_o" } ], dependencies: [ "184E5624DDEBF76F" ], optional: true, shape: "square", hide_dependency_lines: true }
+		{ id: "1574B02EB1189CDE", x: -1.75d, y: 0.0d, icon: { id: "oritech:machine_core_1", count: 1 }, tasks: [ { type: "item", id: "13783D6D4FD26C99", item: { id: "oritech:machine_core_1", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "18F793BDB400F064" ], rewards: [ { type: "item", id: "15C87210B3BA9ED2", item: { id: "minecraft:copper_ingot", count: 2 } } ] }
+		{ id: "17F1040B8FDFAE86", x: 7.0d, y: 0.0d, icon: { id: "enderio:conductive_alloy_ingot", count: 1 }, tasks: [ { type: "item", id: "1A1D748467A6FAC4", item: { id: "enderio:conductive_alloy_ingot", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "18F793BDB400F064" ] }
+		{ id: "12496A65F5C7F2A8", x: 0.0d, y: 0.0d, icon: { id: "oritech:motor", count: 1 }, tasks: [ { type: "item", id: "1D0A45A72E02C530", item: { id: "oritech:motor", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1574B02EB1189CDE" ] }
+		{ id: "1F68B1664FFF696C", x: 1.75d, y: 0.0d, icon: { id: "oritech:machine_core_2", count: 1 }, tasks: [ { type: "item", id: "1A62D3378104840E", item: { id: "oritech:machine_core_2", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "12496A65F5C7F2A8" ] }
+		{ id: "184E5624DDEBF76F", x: 3.5d, y: 0.0d, icon: { id: "oritech:assembler_block", count: 1 }, tasks: [ { type: "item", id: "1A698113B754886F", item: { id: "oritech:assembler_block", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "1574B02EB1189CDE", "186B99531D38D7BD", "1F68B1664FFF696C" ], optional: true, shape: "square", hide_dependency_lines: true, rewards: [ { type: "item", id: "1370D8351664231F", item: { id: "minecraft:copper_ingot", count: 4 } } ] }
+		{ id: "1AF3131AE51F8A72", x: 5.25d, y: 0.0d, icon: { id: "oritech:electrum_ingot", count: 1 }, tasks: [ { type: "item", id: "1EADD90C8AC4EC96", item: { id: "oritech:electrum_ingot", count: 1 }, count: 1, consume_items: false } ], dependencies: [ "184E5624DDEBF76F" ], optional: true, shape: "square", hide_dependency_lines: true }
 	]
 }

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "text": "Boşluğu dinle"
+    },
+    "description": {
+      "text": "Köz’e indikten sonra iki çelik levha, baskılı devre ve örüntü kartıyla ilk denetleyiciyi yap. Yüzeyde ana kayaya veya boşluğa kadar açık bir kuyu seç. Geminin içinde çalışmaz."
+    },
+    "icon": {
+      "id": "voidminersremastered:rubetine_miner"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:rubetine_miner"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "newworldcore:chapter1/pcb"
+}
