@@ -2,6 +2,12 @@
 
 Updated 2026-12-29 • REDDRAGON07 • main • Casting .87
 
+## Player guides
+
+[English](../README_EN.md) · [Türkçe](../README.md) · [Documentation check](conversations/2026-12-29_desktop_english.md)
+
+The English guide explains the Turkish interface. This documentation update leaves the Casting .87 builds and test scope unchanged.
+
 ## Current build
 
 - `NewWorldCore-1.21.1-NeoForge-0.5.87.0-alpha-casting.jar` (3919453 bytes) SHA-256 `62acbd3ecf4c12d5a2a29abe1eea6012ebaeaf4045d0f67305ad05d9a59989ef`

@@ -1,0 +1,127 @@
+<div align="center">
+
+# New World
+
+[**Türkçe**](README.md) · **English**
+
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.87.0
+
+[Ship tour](#your-first-ten-minutes) · [First jump](#the-first-jump) · [Installation](#installation) · [Feedback](#feedback)
+
+</div>
+
+![The bridge of your ship, with a central console and workstations along both sides](docs/gorseller/essence/kopru.png)
+
+> A voice tries to call you by name. The screen draws a blank.
+
+**You wake up on a ship with no memory, a suit of Quantum armor you can’t take off, and eight minutes of life support outside.**
+
+New World is a sci-fi survival and automation modpack where your base travels with you. On your first trip out, a few logs are worth bringing home. Later, you can fly the ship to a deposit you surveyed, mine it from the bridge, and cast the metal on the deck below. When you finally leave the Overworld, the workshop you built comes with you.
+
+There’s one catch. **You can’t add rooms until you land on Köz.** Your first foundry has to share the reactor room with your early machines. How much of that space would you give up for automation?
+
+*The quest book and custom ship screens are in Turkish. This guide pairs the labels you’ll see with English instructions. The screenshots come from test worlds with some quests and destinations unlocked for the tour.*
+
+## Your first ten minutes
+
+Open **FTB Quests** from your inventory and select **Gemi Tanıtımı** (Ship Tour). Press **N → Sefer** (Expedition) to see your next stop.
+
+[![Ship Tour quest chain with two completed stops and the Quantum helmet up next](docs/gorseller/essence/gemi-turu.png)](docs/gorseller/essence/gemi-turu.png)
+
+Try storing an item in the **AE2** terminal and taking it back out. Across the bridge, inspect the **Replication** terminal. The storage network and these terminals are already aboard. The replicator itself comes later, and replication is limited to raw resources.
+
+Visit the radar and mining terminals, then take the lift down to the power, engine, and warp matrices. Return to the entrance to unlock the outer door. The book continues with **Hayatta Kalma** (Survival) and **Overworld**. There are **231 quests across 33 chapters**, including 90 optional quests.
+
+### Reading a quest
+
+In **Ellerim biliyor** (“My hands remember”), the task is to make a crafting table. Click its icon under **Görevler** (Tasks) to open the recipe in JEI. Some recipes appear only after the relevant research or landing.
+
+| 1 · Select the item under Tasks | 2 · Check the recipe in JEI |
+|:---:|:---:|
+| [![Crafting table task on the left and bread reward on the right](docs/gorseller/essence/ellerim-biliyor.png)](docs/gorseller/essence/ellerim-biliyor.png) | [![JEI shows four planks arranged in a square](docs/gorseller/essence/tarif.png)](docs/gorseller/essence/tarif.png) |
+
+## Eight minutes outside
+
+Right-click the air with the **Tanık** tablet to open the ship’s tools. Use **Tarama** (Survey) near a structure or ore deposit to save a field record. You can already move the ship between locations on the same planet before you craft a jump chip.
+
+| Tanık · Ship tools | Sefer · Life support and travel |
+|:---:|:---:|
+| [![Tablet home screen with eight tools and three station shortcuts](docs/gorseller/essence/tanik.png)](docs/gorseller/essence/tanik.png) | [![Expedition screen showing the time available outside](docs/gorseller/essence/sefer.png)](docs/gorseller/essence/sefer.png) |
+
+When the timer runs out, the ship recalls you. At the starting recharge rate, **one minute aboard restores all eight minutes**. You can use that minute to unload, check the radar, or start a research project.
+
+<details>
+<summary><strong>F6 · How to stay outside longer</strong></summary>
+
+There are 42 skills across six trees. In the Expedition tree, spend your first point on **Nabız** (Pulse) for an extra minute. You can eventually reach 14 minutes outside. The other trees cover movement, mining, exploration, health, and engineering.
+
+| Crew log · How to earn points | Skills · Where to spend them |
+|:---:|:---:|
+| [![The crew log lists progress toward skill points](docs/gorseller/essence/beceri-gunlugu.png)](docs/gorseller/essence/beceri-gunlugu.png) | [![The Expedition skill tree branches out from Pulse](docs/gorseller/essence/beceriler.png)](docs/gorseller/essence/beceriler.png) |
+
+</details>
+
+## Your first ingot
+
+Take the research and navigation consoles, Multi Builder Tool, and ingot mold from the maintenance barrel near **X −4, Y 124, Z −21**. Fuel the existing Powah starter reactor and begin **Güç** (Power) research with charcoal.
+
+Bring back raw metal matching a deposit you surveyed. **Metalürji** (Metallurgy) takes three minutes and costs 50,000 FE before skill discounts. You can head back outside while it runs. If power fails, research pauses and keeps your progress.
+
+[![The research console shows the selected study, input slots, and the ship’s energy reserve](docs/gorseller/essence/laboratuvar.png)](docs/gorseller/essence/laboratuvar.png)
+
+Ordinary furnaces and blast furnaces won’t turn ore into ingots. Craft the seven parts shown in **Yedi parça** (Seven Parts), then select **Productive Metalworks → Gemi Dökümhanesi** (Ship Foundry) in the Multi Builder Tool. The plan uses the parts in your inventory.
+
+| The seven parts and their recipe links | The assembled foundry in the reactor room |
+|:---:|:---:|
+| [![The Seven Parts quest shows the components needed for the build](docs/gorseller/essence/yedi-parca.png)](docs/gorseller/essence/yedi-parca.png) | [![The compact foundry with its tap directly above the casting table](docs/gorseller/essence/dokumhane.png)](docs/gorseller/essence/dokumhane.png) |
+
+**The starter foundry runs on lava.** Fill the tank, place the mold on the casting table, and load raw iron through the Black Foundry Controller. Open the tap. Once the ingot cools, right-click the table with an empty hand to complete **İlk külçe** (First Ingot). The mold stays in place.
+
+## The first jump
+
+Your damaged navigation card holds a clue to **Köz** (“Ember”). To turn it into a route, you’ll need energized steel from Powah, logic processors from AE2, and research from your lab. Install the planetary drive in the engine matrix, finish the coordinate calculation, then craft the jump chip.
+
+Insert the chip into **Seyir arşivi** (Navigation Archive) and press **Kaydet** (Save). The route stays unlocked. Each flight still costs energy.
+
+- The ship can produce the first 300 units of warp energy (WE) using FE alone. Each Ender Pearl lets it generate another 100 WE up to 1,000 WE.
+- With **1,000 WE** ready, release the handbrake and choose **N → Sefer → Köz**. Bring reactor fuel and Ender Pearls for the return trip.
+
+| The first route is ready | Your ship’s door on Köz |
+|:---:|:---:|
+| [![Köz is available while later destinations still need chips](docs/gorseller/essence/rotalar.png)](docs/gorseller/essence/rotalar.png) | [![The ship’s exterior stands among the red cliffs of Köz](docs/gorseller/essence/koz.png)](docs/gorseller/essence/koz.png) |
+
+On Köz, stand under open sky at least 96 blocks from the ship, hold red sand, and select **Numune al** (Take Sample). For the next chip, combine the sample with two **Immersive Engineering** steel plates, compressed iron, and a **PneumaticCraft** printed circuit board. You can now expand your ship or build an optional surface Void Miner. Its essences feed the Replication network through the Disintegrator.
+
+<details>
+<summary><strong>Later destinations</strong> · Progression spoilers</summary>
+
+| Destination | What changes |
+|---|---|
+| Kırağı | Combine Oritech machine cores with Ender IO alloys. |
+| Arşiv | Magic opens up. The next chip needs Manasteel and Prudentium. |
+| Yarık | Use Mekanism to make atomic alloys and a polonium pellet. |
+| Yankı | Install a universal drive and charge 2,500 WE to reach another universe. |
+
+</details>
+
+## Installation
+
+Start with a separate CurseForge profile and a fresh **single-player Survival** world. Back up older worlds before trying this alpha, particularly if they used Create or ProjectE. Multiplayer progression and long sessions still need testing.
+
+**If you have a CurseForge pack ZIP**, import it directly through **Minecraft → Import**. A pack ZIP has `manifest.json` and `overrides/` at its root. Leave the optional Reliable EMI integration disabled. JEI is the main recipe viewer.
+
+**If you’re starting from GitHub**, [download the source ZIP](https://github.com/reddragon077/Minecraft-Modpack-New-World/archive/refs/heads/main.zip) and extract it. On Windows, close Minecraft and other Java applications. Open PowerShell 7 in the folder containing `manifest.json` and `tools`, then run the [packaging script](tools/build-curseforge-package.ps1).
+
+```powershell
+pwsh -NoProfile -File .\tools\build-curseforge-package.ps1
+```
+
+The script downloads and verifies CC: Tweaked. Import the resulting **`dist\New-World-development.zip`** into CurseForge without extracting it. Check the profile for Minecraft **1.21.1** and NeoForge **21.1.268**. Set the game language to **Türkçe** to match the screenshots.
+
+## Feedback
+
+Where did you first have to stop and ask what to do next? If you design modpacks, we’d especially like to hear **what you’d ask players to automate before their first jump**.
+
+[Share feedback on GitHub](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new) · [Mod list](mods/00_kullan%C4%B1lan%20modlar%20.md) · [Version pins](pack-lock.json)
+
+More in Turkish · [Gallery](docs/Galeri.md) · [Research](docs/20_Chapter_1_Kurtarma.md) · [Foundry layout](docs/08_Production_Chamber.md) · [Known issues](docs/Known%20Issues.md) · [Changelog](CHANGELOG.md)

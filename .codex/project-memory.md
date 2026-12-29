@@ -6,7 +6,7 @@ Last synchronized 2026-12-29
 
 - [Casting .87](conversations/2026-12-29_desktop_casting.md) replaces .86 on the desktop. Doctor .21 and all external pins stay fixed. Keep the two working consoles. Legacy foundry IDs are inert for existing saves. Use native PMW inventory and casting table collection in the owner's ship after Metallurgy. A successful tool build grants the existing kiln advancement. Reopen a hand-built or old foundry to verify it.
 - Keep skill IDs `kiln` and `casting`. Their new benefits reduce timed study FE to 90% and 80%. Existing repeat printing retains separate discounts.
-- Player-facing repository links now start at [README](../README.md), [gallery](../docs/Galeri.md) and [installation](../docs/Kurulum.md). Gameplay screenshots are from isolated profiles with staged quest and travel states. Keep third-party JARs, worlds, logs, packages and user settings out of Git.
+- The [English guide](../README_EN.md) follows the Turkish in-game labels. Keep its progression, installation steps and screenshots in sync with the [Turkish README](../README.md), [gallery](../docs/Galeri.md) and [installation](../docs/Kurulum.md). Gameplay screenshots are from isolated profiles with staged quest and travel states. Keep third-party JARs, worlds, logs, packages and user settings out of Git.
 
 ## Prior desktop state • Essence • 29 December 2026
 

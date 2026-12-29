@@ -4,6 +4,7 @@ Son kayıt 29 Aralık 2026
 
 ## Doğrudan döküm ve tanıtım • 29 Aralık • .87
 
+- [x] [İngilizce tanıtım ve kurulum](../README_EN.md) Türkçe ekranlardaki görev, araştırma ve uçuş adımlarını açıklıyor.
 - [x] Chapter 1 için görev kitabı, laboratuvar, döküm ve ilk uçuş [galeride](Galeri.md). [Kurulum rehberi](Kurulum.md) hazır.
 - [x] Yeni bakım fıçısında araştırma ve seyir için iki konsol var. Yedi parçalı PMW planı ve ilk külçe görevi aynı görev kimliklerini kullanıyor.
 - [ ] Eski kaydın bir kopyasında kurulu hazneyi aç, ilk külçeyi masadan al ve Elektronik için ME terminali koşulunu doğrula. Numaralı aşamaların kabul durumu aynı. [Test kaydı](../.codex/conversations/2026-12-29_desktop_casting.md)

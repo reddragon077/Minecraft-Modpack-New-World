@@ -2,6 +2,8 @@
 
 # New World
 
+**Türkçe** · [**English**](README_EN.md)
+
 **Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.87.0
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
