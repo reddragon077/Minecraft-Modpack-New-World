@@ -2,7 +2,12 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • Bridge telemetry .91.1 • 30 December 2026
+## Current desktop state • WorldEdit .92 • 30 December 2026
+
+- [Desktop record and build hashes](conversations/2026-12-30_desktop_worldedit.md) · [15 player-ready layouts](../structures/nw_kit/README.md). The player confirmed the .91.1 fix and owns the final geometry. Preserve the lower-deck machines and the CC display, modem and wiring. Never duplicate controller NBT.
+- The seven .92 placements have a two-block service offset. Pasted matrices are stations sharing the original ship controllers. Keep the originals loaded. The eight standalone templates retain their front-row offsets. Keep local bridge drafts out of distribution archives.
+
+## Previous desktop state • Bridge telemetry .91.1 • 30 December 2026
 
 - [Telemetry repair](conversations/2026-12-30_desktop_telemetry.md) preserves the original ENGINE_DISPLAY at (−10,113,−14) next to the north-facing CC cable. Keep this endpoint when changing the engine shell. A connected controller alone does not verify the actual monitor. Check for live FE, WE and motor data.
 - Existing .91.0 ships with a missing stock endpoint are repaired on board. Keep player blocks, custom wiring, installed modules and old rooms. Follow the .91 layout decisions below.

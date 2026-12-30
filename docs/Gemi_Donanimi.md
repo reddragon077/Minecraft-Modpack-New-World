@@ -1,6 +1,14 @@
 # Gemi donanımı · Donanım Güvertesi
 
-[WorldEdit şemaları ve kurulum](../structures/nw_deck/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+[15 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+
+## Elle yerleşim · .92
+
+[Ölçüler, komutlar ve dört oyun içi görüntü](../structures/nw_kit/README.md) ile yeni köprüyü bir test kopyasında kurabilirsin. Üçlü dizilimi tek seferde yerleştirmek için güneye bakıp önce `//schem load nw_mx_set`, sonra `//paste -a` kullan.
+
+![Önden görülen Warp, motor ve FE matris istasyonları](gorseller/donanim/kit-matris.png)
+
+Bu istasyonlar aşağıdaki makinelere erişir. Denetleyicileri, kasaları ve kabloları koru. Mutfak ile fidanlık için `nw_food`, revir ile arındırma için `nw_care`, iki tezgâh ve arşiv için `nw_lab` kullan. Arındırma dört ızgarayı zeminle aynı hizaya yerleştirir.
 
 ## Köprünün alt katı · .91
 

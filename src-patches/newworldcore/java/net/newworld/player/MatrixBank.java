@@ -230,7 +230,10 @@ public enum MatrixBank {
     }
 
     int tier(Level w,int i,int j){
-        var s=w.getBlockState(slots[i][j]);
+        var at=slots[i][j];
+        if(w.isClientSide&&(!w.hasChunkAt(at)||!w.hasChunkAt(port)||!(w.getBlockState(port.below()).getBlock() instanceof Part)))
+            return j<bays[i].start?1:0;
+        var s=w.getBlockState(at);
         return s.getBlock() instanceof Part?s.getValue(MK):0;
     }
     int count(Level w,int i){
@@ -280,7 +283,8 @@ public enum MatrixBank {
         }
         return true;
     }
-    private boolean connected(ServerPlayer p,RoomControllerBlockEntity be){
+    boolean connected(ServerPlayer p,RoomControllerBlockEntity be){
+        if(be==null)return false;
         var w=p.serverLevel();
         var ship=TardisStateManager.get(w).orElse(null);
         return ship!=null&&ship.getId().equals(be.tardisId())&&be.isIntegrated()&&w.hasChunksAt(min,max)

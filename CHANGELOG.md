@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.92.0 · Gemi içi WorldEdit şemaları · 30 Aralık 2026
+
+- [15 yerleşim](structures/nw_kit/README.md). Tekli FE, motor, Warp, üçlü matris, mutfak ve fidanlık, revir ve arındırma, birleşik laboratuvar. Önceki sekiz şema da korunuyor.
+- Matris istasyonları geminin mevcut yükseltme panellerini kullanır. Eski kasaları, modem kablosunu ve ana denetleyicileri yerinde tut.
+- Hücre yuvaları, servis rayları, ocak, evye, tarım lambaları, revir ve arındırma ayrıntıları yenilendi. Köprü ekranında değerler için ayrılan alan artık metin uzunluğuna göre değişiyor.
+
 ## 0.5.91.1 · Köprü monitörü · 30 Aralık 2026
 
 - Yeni matrislere geçişte kopan motor bağlantısı düzeltildi. .91.0 gemisinde orijinal kablo ve modem yerindeyse ve bağlantı noktası boşsa gemiye girdiğinde monitör kendiliğinden bağlanır. Mevcut dünyanı kullanabilirsin.

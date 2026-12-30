@@ -8,7 +8,7 @@
 
 ## WorldEdit ile deneme
 
-1. WorldEdit kurulu New World .88 veya .89 profilinde bir **test kopyası** aç. Profil güncellemesiyle gelmediyse [tarayıcıyı](nw_sample_scanner.schem) ve [tezgâhı](nw_refit_arm.schem) `config/worldedit/schematics` içine koy.
+1. WorldEdit kurulu New World .92 profilinde bir **test kopyası** aç. Profil güncellemesiyle gelmediyse [tarayıcıyı](nw_sample_scanner.schem) ve [tezgâhı](nw_refit_arm.schem) `config/worldedit/schematics` içine koy.
 2. Boş alanda **alt ön konsolun** gelmesini istediğin blokta dur. Makine kuzeye bakar, arkası güneye uzanır. İlk denemede güneye bakarak kur. Ön tarafta geri çıkabileceğin boşluk bırak.
 3. Aşağıdaki iki komuttan **birini** çalıştır. İstersen yapıştırmadan önce `//rotate 90` ile döndür. `//paste -a` dolu blokları da değiştirebilir. Gerekirse hemen `//undo` kullan.
 4. Ön sıradan geri çık. Üstteki üç parçadan birine veya alt ortadaki konsola boş elle sağ tıkla. Diğer makine için başka bir boş konuma geç.

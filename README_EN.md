@@ -4,9 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.91.1
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.92.0
 
-[8 equipment layouts and room travel (Turkish)](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
+[15 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
 
 On new ships, take the bridge lift down two floors to find the power, engine and warp matrices. Right-click a machine to install or upgrade modules. Existing ships keep their original rooms.
 

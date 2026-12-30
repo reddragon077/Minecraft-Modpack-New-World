@@ -91,6 +91,8 @@ try {
         }
         $miningTag = 'data/minecraft/tags/block/mineable/pickaxe.json'
         Write-Utf8 (Join-Path $payloadRoot $miningTag) (Read-ZipText $baselineZip $miningTag)
+        $dashboard = 'data/computercraft/lua/rom/programs/newworld.lua'
+        Write-Utf8 (Join-Path $payloadRoot $dashboard) (Read-ZipText $baselineZip $dashboard)
         & python -B -X utf8 (Join-Path $PSScriptRoot 'chapter1/hardware.py') $payloadRoot
         if ($LASTEXITCODE -ne 0) { throw 'Hardware model generation failed.' }
         $depositIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/deposits/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })

@@ -1,10 +1,10 @@
-# Donanım Güvertesi · .91
+# Donanım Güvertesi · .92
 
 [Konseptler ve görüntüler](../../docs/Gemi_Donanimi.md) · [Tarayıcı ve tezgâh](../nw_lab/README.md)
 
 ## Sekiz yerleşim
 
-Yeni geminin [FE, motor ve Warp makineleri](../../docs/Gemi_Donanimi.md) alt güverteye otomatik kurulur. Bağlantıları gemiye sabit olduğu için bu sekiz WorldEdit şemasından ayrı tutulur. Eski gemilerde üç orijinal oda ve .89 sergisindeki eski örnekler korunur.
+Yeni geminin [FE, motor ve Warp makineleri](../../docs/Gemi_Donanimi.md) alt güverteye otomatik kurulur. [Yedi yeni WorldEdit düzeni](../nw_kit/README.md) bu makinelere bağlı istasyonları ve birleşik oda donanımlarını ekler. Ana denetleyicileri ve kasaları yerinde tut. Eski gemilerde üç orijinal oda ve .89 sergisindeki eski örnekler korunur.
 
 ## .89 ile oluşturulan yaratıcı test dünyası
 
@@ -31,7 +31,7 @@ Sergi dünyasında TARDIS yok. Laboratuvar, seyir, el freni ve matrislerin gemiy
 
 ## Kendi düzenini kurarken
 
-1. WorldEdit kurulu .90 profilinde bir test kopyası aç. Örnek olarak `//schem load nw_galley` çalıştır. Şemalar profilin `config/worldedit/schematics` klasörüne gelir.
+1. WorldEdit kurulu .92 profilinde bir test kopyası aç. Örnek olarak `//schem load nw_galley` çalıştır. Şemalar profilin `config/worldedit/schematics` klasörüne gelir.
 2. Kuzeye bakan makine için alt ön sıradaki bağlantı noktasına geç. Yönü çevirmek için `//rotate 90` kullan. `//paste -a` ile yapıştır. Hatalı yerleşim için `//undo` kullan. Mevcut gemideki dolu blokların üstüne yapıştırma.
 3. WorldEdit olmadan boş test alanına `/place template newworldcore:deck/galley` ile yerleştirebilirsin. Diğer şemalar için adın başındaki `nw_` bölümünü kaldır. Laboratuvarın iki şablonu `newworldcore:lab/` altındadır. Bu komut alt kuzeybatı köşesinden başlar.
 

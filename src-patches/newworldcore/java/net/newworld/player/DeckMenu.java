@@ -77,6 +77,8 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final ServerLevel world;
     private final String block;
     private final net.minecraft.world.level.block.entity.BlockEntity anchor;
+    private final MatrixStation.Display station;
+    private final MatrixBank bank;
     private final List<RoomStops.Stop> stops;
     private int page;
     private RoomStops.Stop selected;
@@ -90,8 +92,11 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
+        boolean machine=world!=null&&kind.equals("bank")&&pos!=null;
+        station=machine&&MatrixStation.part(world.getBlockState(pos))?MatrixStation.find(world,pos):null;
+        bank=!machine?null:station!=null?station.bank():MatrixBank.containing(pos);
         anchor=world!=null&&kind.equals("stop")?world.getBlockEntity(pos):
-                world!=null&&kind.equals("bank")?MatrixBank.anchor(world,pos):null;
+                bank!=null?MatrixBank.anchor(world,bank.port):null;
         block=world==null||pos==null?"":key(world.getBlockState(pos));
         stops=world!=null&&kind.equals("list")?RoomStops.get(world).active(world):List.of();
     }
@@ -102,7 +107,9 @@ public final class DeckMenu extends AbstractContainerMenu {
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
         return world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
-            && (!kind.equals("bank") || MatrixBank.valid(user,pos,anchor))
+            && (!kind.equals("bank") || bank!=null&&MatrixBank.valid(user,bank.port,anchor)
+                && (station==null || !station.isRemoved()&&world.hasChunkAt(station.getBlockPos())
+                    &&world.getBlockEntity(station.getBlockPos())==station&&station.bank()==bank&&station.contains(pos)))
             && (!kind.equals("stop") || (holding(user)&&anchor!=null&&world.getBlockEntity(pos)==anchor));
     }
     private boolean allowed(Player p){
@@ -118,7 +125,8 @@ public final class DeckMenu extends AbstractContainerMenu {
         if(user==null||!allowed(p))return false;
         if(kind.equals("bank")){
             if(id<0||id>=15)return false;
-            respond(MatrixBank.containing(pos).change(user,id));
+            if(station!=null&&!station.complete(world))return false;
+            respond(bank.change(user,id));
         }else if(kind.equals("stop")){
             if(id!=1)return false;
             respond(RoomStops.get(world).change(world,pos,"",true));
@@ -149,7 +157,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         var v=new CompoundTag();
         v.putBoolean("demo",demo(user));
         if(kind.equals("bank")){
-            MatrixBank.containing(pos).snapshot(user,v);
+            if(bank!=null)bank.snapshot(user,v);
         }else if(kind.equals("stop")){
             var old=RoomStops.get(world).lookup(world,pos);
             boolean on=old!=null&&old.enabled();

@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.91.1-alpha-telemetry",
+  "version": "0.5.92.0-alpha-worldedit",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Rotatable WorldEdit matrix stations share the ship's original controllers, upgrades and bridge telemetry.",
     "Keep the CC engine display endpoint on fresh ships and repair missing stock .91 telemetry links on board.",
     "Fit the new bridge with three physical modular matrices. Reuse the room controllers, tier math and flight registry. Leave existing ships intact.",
     "Rebuild eight workstations with machined housings and optical displays. Retire three compact matrix previews without remapping old worlds.",

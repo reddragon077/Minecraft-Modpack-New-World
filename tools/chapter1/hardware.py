@@ -68,6 +68,9 @@ def build(root):
     save(art/"blockstates/matrix_bank.json",{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
     save(art/"models/block/matrix_bank.json",{"parent":"minecraft:block/cube_all",
         "textures":{"all":"newworldcore:block/industrial/carbon"}})
+    # WorldEdit fixtures use one render anchor, a solid footing and an invisible hit envelope.
+    for name in ("station_fe","station_warp","station_engine","matrix_shell","matrix_plinth"):
+        save(art/"blockstates"/(name+".json"),{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
     for name, content in industrial.textures():
         save(art/"textures/block/industrial"/name, content)
     from finishes import matrix_metals
@@ -109,6 +112,34 @@ def build(root):
         save(data/"structure/lab"/(head+".nbt"),machine(head))
 
 
+def fit_dashboard(root):
+    """Keep whole telemetry values visible on the bridge in both locales."""
+    path=root/"data/computercraft/lua/rom/programs/newworld.lua"
+    code=path.read_text("utf8")
+    start=code.index("local function pair(")
+    end=code.index("\nend",start)
+    code=code[:start]+"""local compactLabels = {
+    ["GEMI ENERJISI"]="ENERJI", ["ACIL KAPASITOR"]="REZERV", ["WARP ENERJISI"]="WARP",
+    ["SHIP ENERGY"]="POWER", ["EMERGENCY CAPACITOR"]="RESERVE", ["WARP ENERGY"]="WARP",
+    ["SEYAHAT SINIFI"]="SINIF", ["TRAVEL CLASS"]="CLASS", ["MOTOR DURUMU"]="MOTOR",
+    ["ENGINE STATUS"]="ENGINE", ["MATRIS DURUMU"]="MATRIS", ["MATRIX STATUS"]="MATRIX",
+    ["TAHMINI MALIYET"]="MALIYET", ["TAHMINI BEKLEME"]="BEKLEME"
+}
+local function pair(x1, x2, y, label, value, valueColor)
+    local left, right = x1 + 2, x2 - 2
+    local width = math.max(1, right - left + 1)
+    local name, reading = localizeText(label), localizeText(value)
+    if #name + #reading + 1 > width then
+        name = compactLabels[name] or name
+    end
+    if #name + #reading + 1 > width then
+        reading = reading:gsub(" / ", "/")
+    end
+    writeAt(left, y, name, colors.lightGray, colors.black, math.max(0, width - #reading - 1))
+    rightText(right, y, reading, valueColor or colors.white, colors.black, width)"""+code[end:]
+    path.write_text(code,encoding="utf8",newline="\n")
+
+
 if __name__=="__main__":
     if sys.argv[1:]==["--worldedit"]:
         out=Path(__file__).resolve().parents[2]/"structures"/"nw_lab"
@@ -117,3 +148,4 @@ if __name__=="__main__":
             (out/("nw_"+head+".schem")).write_bytes(schematic(head))
     else:
         build(Path(sys.argv[1]))
+        fit_dashboard(Path(sys.argv[1]))

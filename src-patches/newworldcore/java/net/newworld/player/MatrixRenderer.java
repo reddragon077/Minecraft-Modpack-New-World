@@ -30,6 +30,15 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
 
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
         e.registerBlockEntityRenderer(NewWorldCore.ROOM_CONTROLLER_BE.get(),context->new MatrixRenderer());
+        e.registerBlockEntityRenderer(MatrixStation.displayType,context->new BlockEntityRenderer<MatrixStation.Display>(){
+            @Override public AABB getRenderBoundingBox(MatrixStation.Display be){
+                return new AABB(be.getBlockPos()).inflate(be.bank().width/2,2,be.bank().width/2).inflate(.35);
+            }
+            @Override public int getViewDistance(){return 64;}
+            @Override public void render(MatrixStation.Display be,float dt,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+                draw(be.bank(),be.face(),be.getLevel(),be.getBlockPos(),dt,pose,buffers,light,overlay);
+            }
+        });
     }
     // The existing controller retains its block, item and legacy room model. In a bank the service strip replaces it.
     @SubscribeEvent public static void bake(ModelEvent.ModifyBakingResult e){
@@ -55,14 +64,18 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
     @Override public void render(RoomControllerBlockEntity be,float dt,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         var m=MatrixBank.of(be);
         if(m==null)return;
-        Level w=be.getLevel();
+        draw(m,m.face,be.getLevel(),be.getBlockPos(),dt,pose,buffers,light,overlay);
+    }
+    private static void draw(MatrixBank m,Direction front,Level w,BlockPos pos,float dt,PoseStack pose,
+                              MultiBufferSource buffers,int light,int overlay){
+        boolean station=w.getBlockState(pos).getBlock() instanceof MatrixStation;
         double dist=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(
-            be.getBlockPos().getX()+.5,112.5,be.getBlockPos().getZ()+.5);
+            pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5);
         float t=dist<24*24?((w.getGameTime()%36000)+dt)*(float)(2*Math.PI/360):0;
         pose.pushPose();
         pose.translate(.5,-2,.5);
-        pose.mulPose(Axis.YP.rotationDegrees(switch(m.face){case EAST->-90;case WEST->90;default->0;}));
-        pose.translate((m.width-5)*.5,0,2);
+        pose.mulPose(Axis.YP.rotationDegrees(switch(front){case EAST->-90;case WEST->90;case SOUTH->180;default->0;}));
+        if(!station)pose.translate((m.width-5)*.5,0,2);
         var mesh=new Mesh(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS)),light,overlay,dist<18*18);
         mesh.frame(m,w);
         switch(m){
@@ -132,6 +145,18 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 }
                 if(m==MatrixBank.ENGINE)box(VENT,sign*1.96,.51,-2.52,.92,.52,.15);
             }
+            if(near){
+                // Recessed side service rails, paired fasteners and secondary status light.
+                for(int side=-1;side<=1;side+=2){
+                    box(EDGE,side*(edge-.045),.76,0,.135,.07,3.49);
+                    box(BLACK,side*(edge-.03),.305,0,.15,.17,3.5);
+                    box(tint,side*edge,.306,0,.12,.033,2.45);
+                    for(int end=-1;end<=1;end+=2){
+                        box(STEEL,side*(edge-.37),1.07,end*1.64,.54,.105,.44);
+                        box(JOINT,side*(edge-.37),1.134,end*1.64,.22,.025,.22);
+                    }
+                }
+            }
             box(EDGE,0,.53,-2.5,2.67,.81,.16);
             box(BLACK,0,.53,-2.59,2.47,.68,.08);
             int sockets=m==MatrixBank.ENGINE?5:6;
@@ -181,7 +206,13 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 box(DARK,x,4.27,-1.67,.56,.31,.83);
                 box(mk>0?CYAN:LOCK,x,4.28,-2.1,.23,.073,.06);
                 box(m.tier(w,1,i)>0?AMBER:BLACK,x,1.24,-2.21,.31,.09,.06);
-                if(mk==0)continue;
+                if(mk==0){
+                    if(near){
+                        box(STEEL,x,2.84,-1.23,.085,2,.07);
+                        box(JOINT,x,2.84,-1.31,.31,.36,.1);
+                    }
+                    continue;
+                }
                 start(x,2.86,-1.69);
                 p.mulPose(Axis.XP.rotationDegrees(90));
                 ring(CYAN,.118,.207,2.24,10,0);

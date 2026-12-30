@@ -4,9 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.91.1
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.92.0
 
-[8 şema ve Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+[15 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 
 Yeni gemideki güç, motor ve Warp matrislerini köprü asansörüyle iki kat inerek bulabilirsin. Parçaları takmak veya yükseltmek için makineye sağ tıkla. Eski gemilerin odaları korunur.
 

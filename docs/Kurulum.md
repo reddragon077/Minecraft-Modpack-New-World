@@ -2,11 +2,11 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.90.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.92.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
 Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
 
-[Sekiz WorldEdit şeması](../structures/nw_deck/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
+[15 WorldEdit şeması](../structures/nw_kit/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
 
 ## Elinde hazır mod paketi varsa
 
