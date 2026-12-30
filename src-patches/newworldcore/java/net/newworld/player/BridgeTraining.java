@@ -151,6 +151,16 @@ public final class BridgeTraining {
             note(p,"Kapı açıldı. Yeni odalar Köz’e indikten sonra açılır. Hayatta Kalma → ilk saha gezisi.");
         }
     }
+    // A validated click on the new casing is itself a visit. The opposite edge can be
+    // several blocks from the original controller, beyond the proximity tour radius.
+    static void visitBank(ServerPlayer p,BlockPos controller){
+        int index=progress(p,false)-FIRST;
+        if(index<0||index>=STOPS.length||!STOPS[index].block().endsWith("_room_controller"))return;
+        for(var at:STOPS[index].positions())if(at.equals(controller)){
+            teach(p,index);
+            return;
+        }
+    }
     private static boolean visit(ServerPlayer p,BlockPos pos,int index){
         var stop=STOPS[index];
         boolean matrix=stop.block().endsWith("_room_controller");
@@ -159,11 +169,15 @@ public final class BridgeTraining {
         var block=p.serverLevel().getBlockState(pos).getBlock();
         if(!BuiltInRegistries.BLOCK.getKey(block).toString().equals(stop.block()))return false;
         if(matrix && !(p.serverLevel().getBlockEntity(pos) instanceof RoomControllerBlockEntity))return false;
+        teach(p,index);
+        return true;
+    }
+    private static void teach(ServerPlayer p,int index){
+        var stop=STOPS[index];
         var tag=Expedition.state(p);
         if(tag.getInt("replay79")>0)tag.putInt("replay79",index+FIRST+1);
         else award(p,stop.lesson());
         note(p,stop.note());
-        return true;
     }
     @SubscribeEvent
     public static void protectStations(BlockEvent.BreakEvent e){

@@ -2,11 +2,39 @@
 
 [WorldEdit şemaları ve kurulum](../structures/nw_deck/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
-## Oyun içinden · .90
+## Köprünün alt katı · .91
+
+Yeni gemide köprü asansörüne bin ve iki kez eğilerek Y=110'a in. Asansörün merkezi X=0, Z=−20. Güneyde turkuaz güç hücreleri, batıda bakır motor, doğuda mor Warp halkası var. Gemi turunda güç, motor ve Warp sırasını izle. İlgili makineye yaklaşabilir veya kasasına sağ tıklayabilirsin.
+
+| Makine | En × derinlik × yükseklik | Güvertedeki sınır (X / Z) | Geliştirmeler |
+|---|---|---|---|
+| Güç | 5 × 5 × 5 | −2…2 / −15…−11 | Depolama, giriş ve çıkış, dağıtıcı, acil rezerv. Her birinden altı tane. |
+| Motor | 7 × 5 × 5 | −9…−5 / −22…−16 | Beşer menzil, verim ve dengeleyici yuvası. Birer gezegensel ve evrensel sürücü. |
+| Warp | 5 × 5 × 5 | 12…16 / −22…−18 | Kondansatör, dönüştürücü, verim bobini ve katalizör. Her birinden altı tane. |
+
+Üç odanın tabanı toplam 265 bloktu. Makineler 85 blok kaplıyor. Aradaki **180 blok** geçiş yolları dahil brüt kazanç. WorldEdit ile plan yaparken Y=110…114 arasındaki kasaları, asansörü, kabloları ve reaktör bağlantılarını koru. Makine bağlantıları bu konumlara sabit. Eski dünyalarda odalar ve eski paneller çalışmaya devam eder. Yeni düzeni görmek için yeni bir gemiyle başla.
+
+### Paneli kullan
+
+Gemi inmişken kasaya sağ tıkla. İstediğin parçayı ana eline al. Elin boşsa panel envanterindeki kullanabildiğin en yüksek kademeyi seçer.
+
+- **Tak** bir sonraki boş yuvayı doldurur. **Yükselt** en düşük kademeli parçayı değiştirir ve eskisini geri verir. **Sök** son takılan parçayı çıkarır. Başlangıç için gereken parçaları yükseltebilirsin.
+- Bir depoyu söktüğünde kalan kapasite mevcut enerjiyi karşılamıyorsa önce enerji harca. Değişimde eski parçaya envanterde yer bırak.
+- Temel modüller için Güç araştırmasını tamamla. FE ve Warp modüllerinde MK3 için ME, MK5 için Köz ve MK7 için Kırağı örneği de gerekir. Gezegensel sürücü için Gezegensel itki, evrensel sürücü için Yarık örneğini tamamla.
+
+### Oyun içi görüntüler
+
+| Güç hücreleri | Motor |
+|---|---|
+| [![Güç matrisi](gorseller/donanim/matris-fe.png)](gorseller/donanim/matris-fe.png) | [![Motor ve sürücüler](gorseller/donanim/matris-motor.png)](gorseller/donanim/matris-motor.png) |
+| **Warp halkası** | **Yükseltme paneli** |
+| [![Warp matrisi](gorseller/donanim/matris-warp.png)](gorseller/donanim/matris-warp.png) | [![Parça seçimi](gorseller/donanim/matris-panel.png)](gorseller/donanim/matris-panel.png) |
+
+Bu dört kare NeoForge testlerinden. [İlk taslakta](gorseller/donanim/matris-taslak.png) farklı doluluk seviyelerini karşılaştırabilirsin. Yeni gemi temel parçalarla başlar.
+
+## Diğer istasyonlar · .90
 
 [İki laboratuvar ve altı güverte şeması](../structures/nw_deck/README.md) aynı ölçülerde. Eski dünyada bu makineleri yeniden kurman gerekmez. Tanık ile ulaşımı yine oda geri alma bloğundan açabilirsin.
-
-**FE, Warp ve motor orijinal odalarında kalıyor.** .89 test dünyasının kuzeyinde üç küçük örnek görürsen bunlar önceki denemeden kalma. Yeni paket bu odaları kurmaz. Eski enerji, yükseltme ve menzil kuralları geçerli.
 
 Aşağıdaki kareler NeoForge istemcisinde çekildi. Ekranın çizimi komşu bloğa göre seçilir. Grafikler sabit. Fidanlık fotoğrafında büyüme aşamaları yan yana gösteriliyor. Güncel değerler için etkileşim panelini aç.
 

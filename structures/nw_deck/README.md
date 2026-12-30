@@ -1,10 +1,10 @@
-# Donanım Güvertesi · .90
+# Donanım Güvertesi · .91
 
 [Konseptler ve görüntüler](../../docs/Gemi_Donanimi.md) · [Tarayıcı ve tezgâh](../nw_lab/README.md)
 
 ## Sekiz yerleşim
 
-FE, Warp ve motor için ana geminin orijinal odalarını kullan. .89 sergisindeki üç küçük oda denemesi sona erdi. Yeni kurulumda bunların şemaları veya ek göstergelerin tarifleri yok. Eski dünyada yerleştirilmiş parçalar kalır. Herhangi bir oda sökmene veya yeniden yapıştırmana gerek yok.
+Yeni geminin [FE, motor ve Warp makineleri](../../docs/Gemi_Donanimi.md) alt güverteye otomatik kurulur. Bağlantıları gemiye sabit olduğu için bu sekiz WorldEdit şemasından ayrı tutulur. Eski gemilerde üç orijinal oda ve .89 sergisindeki eski örnekler korunur.
 
 ## .89 ile oluşturulan yaratıcı test dünyası
 

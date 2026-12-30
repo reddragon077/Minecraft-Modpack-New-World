@@ -2,9 +2,15 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • Industrial .90 • 30 December 2026
+## Current desktop state • Matrices .91 • 30 December 2026
 
-- [Industrial .90](conversations/2026-12-30_desktop_industrial.md) updates the [eight pieces of equipment](../docs/Gemi_Donanimi.md). Keep all three original FE, Warp and motor rooms in place. The .89 miniature matrix previews are retired. Keep their three readout identifiers for saves. Any later matrix art should start with existing blocks. A multiblock with internal upgrade slots is deferred.
+- [Matrices .91](conversations/2026-12-30_desktop_matrices.md) supersedes the .90 layout decision for fresh ships. Keep upgraded modules inside three fixed engineering machines underneath the bridge. Keep the original controller positions, connectivity, emergency reserve and flight rules. No room replacements on load. Preserve the player's existing saves and WorldEdit work.
+- [Dimensions, panels and in-game screenshots](../docs/Gemi_Donanimi.md). Upper bridge layout and further outfitting remain with the player. No standalone matrix schematic. Do not bring back the .89 miniature room prototypes. The separate .91 test world starts on first entry. Never commit or synchronize worlds.
+- The laptop was last confirmed at .89. See [laptop instructions](LAPTOP_RESUME_PROMPT.md) only when sync is requested.
+
+## Previous desktop state • Industrial .90 • 30 December 2026
+
+- [Industrial .90](conversations/2026-12-30_desktop_industrial.md) updates the [eight pieces of equipment](../docs/Gemi_Donanimi.md). Keep all three original FE, Warp and motor rooms in place. The .89 miniature matrix previews are retired. Keep their three readout identifiers for saves. Internal upgrade slots were deferred until .91.
 - Preserve the .89 gallery and all personal saves. The updated assets apply in place. For a future laptop sync use one new core, the startup and server chapter scripts and eight equipment templates. Keep WorldEdit layouts. The user determines ship geometry. No new travel gate. Keep CelesTech optional and the .88 laboratory pair.
 
 ## Previous desktop state • Deck • 30 December 2026

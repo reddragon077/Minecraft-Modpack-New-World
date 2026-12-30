@@ -90,7 +90,8 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
-        anchor=world!=null&&kind.equals("stop")?world.getBlockEntity(pos):null;
+        anchor=world!=null&&kind.equals("stop")?world.getBlockEntity(pos):
+                world!=null&&kind.equals("bank")?MatrixBank.anchor(world,pos):null;
         block=world==null||pos==null?"":key(world.getBlockState(pos));
         stops=world!=null&&kind.equals("list")?RoomStops.get(world).active(world):List.of();
     }
@@ -101,6 +102,7 @@ public final class DeckMenu extends AbstractContainerMenu {
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
         return world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
+            && (!kind.equals("bank") || MatrixBank.valid(user,pos,anchor))
             && (!kind.equals("stop") || (holding(user)&&anchor!=null&&world.getBlockEntity(pos)==anchor));
     }
     private boolean allowed(Player p){
@@ -114,7 +116,10 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
-        if(kind.equals("stop")){
+        if(kind.equals("bank")){
+            if(id<0||id>=15)return false;
+            respond(MatrixBank.containing(pos).change(user,id));
+        }else if(kind.equals("stop")){
             if(id!=1)return false;
             respond(RoomStops.get(world).change(world,pos,"",true));
         }else if(kind.equals("list")){
@@ -143,7 +148,9 @@ public final class DeckMenu extends AbstractContainerMenu {
         refresh=world.getGameTime()+10;
         var v=new CompoundTag();
         v.putBoolean("demo",demo(user));
-        if(kind.equals("stop")){
+        if(kind.equals("bank")){
+            MatrixBank.containing(pos).snapshot(user,v);
+        }else if(kind.equals("stop")){
             var old=RoomStops.get(world).lookup(world,pos);
             boolean on=old!=null&&old.enabled();
             v.putString("name",old==null?"":old.name());

@@ -4,9 +4,11 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.90.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.91.0
 
 [8 şema ve Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+
+Yeni gemideki güç, motor ve Warp matrislerini köprü asansörüyle iki kat inerek bulabilirsin. Parçaları takmak veya yükseltmek için makineye sağ tıkla. Eski gemilerin odaları korunur.
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
 

@@ -4,7 +4,7 @@
       "text": "Gezegensel sürücü"
     },
     "description": {
-      "text": "Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. Motor matrisine tak, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz."
+      "text": "Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. Motor kasasına sağ tıkla. Gezegensel satırında Tak’a bas. Eski gemilerde sürücüyü motor odasına yerleştir, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz."
     },
     "icon": {
       "id": "newworldcore:engine_dimensional_drive"

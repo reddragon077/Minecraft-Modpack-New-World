@@ -26,9 +26,9 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → 
 4. Batıdaki **Replication terminaline** geç (X −12, Z ±2). Çip kayıtları saklar, tanklar maddeyi tutar. Çoğaltıcıyı ileride kuracaksın.
 5. **Yapı radarına** yaklaş (X 14, Z −1). Radar adayları bulur. Kalıcı saha kaydı için dışarıda **N → Tarama** kullanırsın.
 6. **Madencilik terminaline** git (X −14, Z −1). Kazı için el freni gerekir. Çıktılar toplama tamponuna gelir.
-7. Girişteki **asansörün** ortasında (X 0, Z −20) iki kez eğil. Y 124'te tuşu bırakıp yeniden bas. Y 110'da güneye yürü. **FE matrisi** kapısına yaklaş (X 0, Z −15). Makine ve zırh enerjisi buradan gelir. Acil dönüş için ayrılan payı harcayamazsın.
-8. Asansöre dönüp batıdaki **Motor matrisi** kapısına git (X −5, Z −20). İtki ve menzil burada izlenir. Kalkıştan önce motoru ve el frenini kontrol et.
-9. Aynı katta doğuya, **Warp matrisi** kapısına yürü (X 12, Z −20). Dönüştürücü FE harcayarak WE üretir. Köz için 1.000 WE ayır.
+7. Girişteki **asansörün** ortasında (X 0, Z −20) iki kez eğil. Y 124'te tuşu bırakıp yeniden bas. Y 110'da güneye yürü. **FE matrisine** yaklaş (X 0, Z −15). Yeni gemide [kasanın panelini](Gemi_Donanimi.md) sağ tıkla açabilirsin. Makine ve zırh enerjisi buradan gelir. Acil dönüş için ayrılan payı harcayamazsın.
+8. Asansöre dönüp batıdaki **motor matrisine** git (X −5, Z −20). İtki ve menzil burada izlenir. Kalkıştan önce motoru ve el frenini kontrol et.
+9. Aynı katta doğuya, **Warp matrisine** yürü (X 12, Z −20). Dönüştürücü FE harcayarak WE üretir. Köz için 1.000 WE ayır.
 10. **Asansöre dön** (X 0, Z −20). İki kez zıplayıp Y 128'e çık. Girişteki kapı açılır ve **Hayatta Kalma** görünür. [Oda genişletmesi](20_Chapter_1_Kurtarma.md) Köz’e indikten sonra açılır.
 
 **.79'da çıkış izni aldıysan** üç yeni matris görevi tamamlanmış sayılır. Kapı tekrar kilitlenmez. **N → Sefer → Gemi turunu tekrarla** ile dersleri yerinde dinleyebilir ve turu dilediğin an durdurabilirsin. Daha eski bir kayıtta takılı zırh parçalarının çantaya taşınması ve dört alet için yeterince yer aç.

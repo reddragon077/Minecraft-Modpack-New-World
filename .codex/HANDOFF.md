@@ -1,29 +1,27 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Industrial .90
+Updated 2026-12-30 • REDDRAGON07 • main • Matrices .91
 
-## Ship equipment and room travel
+## New ships and test world
 
-[Equipment tests](conversations/2026-12-30_desktop_industrial.md) · [Guide](../structures/nw_deck/README.md) · [Pictures](../docs/Gemi_Donanimi.md)
+[Matrix checks](conversations/2026-12-30_desktop_matrices.md) · [Dimensions and in-game pictures](../docs/Gemi_Donanimi.md) · [Eight equipment layouts](../structures/nw_deck/README.md)
 
-Inspect the standalone creative world New World - Donanım Güvertesi [TEST]. The player owns layout and WorldEdit work. Keep personal worlds and the real bridge unchanged. The three compact 5×5×5 room prototypes are retired. Preserve the original matrix rooms and upgrades. Leave the old test gallery examples in place. No migration is planned. Use the tablet with the existing ARS destroyer, no additional portal. Keep CelesTech optional. Keep the starter research console and both .88 lab stations.
+Open `New World - Matrisler .91 [TEST]` in the desktop New World profile. The initial creative level contains no player or ship. First entry generates the player's own ship. Use the lift at X 0 Z −20. Crouch twice, releasing at Y 124. On Y 110 look south for power, west for the motor and east for warp. Right-click a casing to open the upgrade panel. Research locks still apply. A real planetary round trip remains to test on a disposable copy.
 
-## Optional room preview
+New ships place three compact machines around the lift. Keep the upper bridge layout with the player. The new machines have fixed coordinates and internal module slots. Leave existing ships, .89 gallery booths and all player schematics intact. Do not paste the machine casings into other worlds. Room transit still uses the ARS destroyer. Keep CelesTech optional, the starter console and both .88 lab machines.
 
-The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]`. Check layout there before any ship edits. No sleep system or crew bunks. For a second computer use the [five templates](../docs/Yasam_Guvertesi_Test.md) in a disposable world. Do not sync saves. [Placement and reload checks](conversations/2026-12-30_desktop_habitat.md)
+## Other previews
 
-## Player guides
-
-[English](../README_EN.md) · [Türkçe](../README.md) · [Documentation check](conversations/2026-12-29_desktop_english.md)
+The .89 Donanım Güvertesi and Yaşam Güvertesi test saves remain separate. [Equipment tests](conversations/2026-12-30_desktop_industrial.md) · [Life support](../docs/Yasam_Guvertesi_Test.md) · [English](../README_EN.md) · [Türkçe](../README.md)
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.90.0-alpha-industrial.jar` (4178344 bytes) SHA-256 `d07b6efa2e0bf98217356767f8944c9246f1e9a544e6fb1dc6038fc0488196fe`
+- `NewWorldCore-1.21.1-NeoForge-0.5.91.0-alpha-matrices.jar` (4262755 bytes) SHA-256 `196018d213105ac09898d72a9d873de88a53188d86fc6d6301687393b5f174cb`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Installed and verified on REDDRAGON07 with -PendingCurseForgeScan. Backed up nine worlds and the previous release in `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-industrial-20261230-125935`. Launcher catalogue refresh remains separate. Laptop stays on .89.
+Desktop verified with -PendingCurseForgeScan. Original nine worlds, .90 JAR and five files backed up in `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-matrices-20261230-140616`. Launcher catalogue refresh remains separate. The .89 test copy kept its FE room and panel and logged three retired .90 recipes. No personal save opened.
 
-For an approved laptop sync, start with .89, back up the profile, check for local edits and keep WorldEdit layouts and all saves. Update both chapter_one.js scripts and NewWorldCore. Keep the eight active equipment schematics. Retire only unchanged nw_fe, nw_warp and nw_engine .89 prototypes outside the instance. The .89 creative gallery upgrades visually on opening. The old booths in that world can stay.
+Laptop last confirmed at .89. Only on an approved sync, follow the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Back up the profile, keep player saves and WorldEdit edits local and start a new creative world to view the new machines.
 
 ## Superseded build • Casting .87 • 29 December
 

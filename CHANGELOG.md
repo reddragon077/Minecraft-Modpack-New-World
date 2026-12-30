@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.91.0 · Köprünün alt güvertesi · 30 Aralık 2026
+
+- Yeni gemilerde üç ayrı oda yerine [üç yükseltilebilir matris](docs/Gemi_Donanimi.md) var. Köprü asansöründen iki kat in. Alt güvertede geçiş yolları dahil 180 blok daha fazla alan var.
+- Kasaya sağ tıklayarak parçaları tak, yükselt veya sök. Takılan modüller kasada görünür. Bir parçayı çıkarmak depodaki enerjiyi boşa harcayacaksa panel işlemi durdurur.
+- Gemi turunda sırası gelen makinenin kasasına dokunabilirsin. Eski dünyaların matris odaları ve görev ilerlemesi korunur.
+
 ## 0.5.90.0 · Gemi atölyesi · 30 Aralık 2026
 
 - [Sekiz istasyonun oyun içi görüntüleri](docs/Gemi_Donanimi.md). Eski makineler yerinde güncelleniyor. Özgün metal yüzeyler, tarama haznesi, eklemli kollar ve eğimli ekranlar eklendi. Kontrol ve işlem panelleri aynı.

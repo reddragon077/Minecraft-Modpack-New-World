@@ -64,8 +64,14 @@ def build(root):
         else:target.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     art=Path("assets/newworldcore")
     data=Path("data/newworldcore")
+    # Same base plate for every tier. The bridge renderer supplies removable equipment.
+    save(art/"blockstates/matrix_bank.json",{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
+    save(art/"models/block/matrix_bank.json",{"parent":"minecraft:block/cube_all",
+        "textures":{"all":"newworldcore:block/industrial/carbon"}})
     for name, content in industrial.textures():
         save(art/"textures/block/industrial"/name, content)
+    from finishes import matrix_metals
+    save(art/"textures/entity/matrix_metals.png",matrix_metals())
     for name in industrial.TERMINALS:
         save(art/"models/block"/(name+".json"), industrial.terminal(name))
     fittings={**NAMES,**deck.NAMES}

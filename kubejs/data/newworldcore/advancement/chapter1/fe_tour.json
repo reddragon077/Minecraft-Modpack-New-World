@@ -4,7 +4,7 @@
       "text": "Yedi • Akım"
     },
     "description": {
-      "text": "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE kapısına yaklaş. Başının üstündeki kontrolcü makinelerin enerjisini, I/O modüllerini ve rezervi gösterir. Burada ayar değiştirmen gerekmiyor."
+      "text": "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE matrisine yaklaş. Kasaya sağ tıkla. Tablet, depoyu ve acil rezervi gösterir. Yuvadaki sayı parçanın kademesidir. Şimdilik parçaları yerinde bırak."
     },
     "icon": {
       "id": "newworldcore:fe_room_controller"

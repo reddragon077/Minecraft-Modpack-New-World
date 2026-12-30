@@ -5,10 +5,11 @@ Son kayıt 30 Aralık 2026
 ## Gemi donanımı
 
 - [x] 30 Aralık • [.89 test alanı](../structures/nw_deck/README.md). .89 ile mutfak, dört tepsili fidanlık, arındırma, revir, seyir arşivi, FE, Warp, motor ve köprü iki laboratuvar makinesine eklendi. Üç 5×5×5 oda geçici gemiye bağlandı. Dokuz yeni şema WorldEdit ile dört yönde yapıştırılıp geri alındı. Asıl gemi şablonu korunuyor.
-- [x] 30 Aralık • .90 kararı. Üç küçük matris denemesini emekliye ayır. FE, Warp ve motoru eski odalarında, aynı bileşenler ve yükseltmelerle koru. Köprü planında bu odalardan yer kazanılacağını varsayma.
+- [x] .90 ile üç küçük matris odası denemesi emekliye ayrıldı. Mevcut gemilerde orijinal odalar ve yükseltmeler korunuyor.
 - [x] .90 • [Sekiz istasyonun oyun içi görüntüleri](Gemi_Donanimi.md). Metal, seramik, eklem, optik hazne ve ekrana göre değişen çizimler. .89 test alanı kopyasında tedavi, hasat, arındırma, şişe dolumu ve oda geçişi doğrulandı. Yerleşim kararı oyuncuda.
 - [ ] Kullanıcı WorldEdit ile yerleşimi belirledikten sonra kopyada erişim, tur ve kablolamayı kontrol et.
-- [ ] İleride önce mevcut matris bloklarının görünümünü ele al. İç yuvalarına yükseltme takılan, tek makine gibi çalışan çok bloklu matris ayrı bir fikir. Yeniden onaylanmadıkça yerleşim ve işleyişi değiştirme.
+- [x] 30 Aralık • .91 ile yeni geminin alt güvertesine [üç yükseltilebilir makine](Gemi_Donanimi.md) kuruldu. 265 blokluk taban 85 bloğa indi. Modül takma, değiştirme, sökme, araştırma, kapasite sınırı ve tur sonunda çıkış izni tek oyuncuda denendi.
+- [ ] Makine düzenini oyuncuyla değerlendir. Gezegensel uçuşta gemi, takılı modüller ve dönüşte enerji durumunu ayrıca test et.
 - [x] .88 tek oyunculu denemesinde [iki laboratuvar makinesi](../structures/nw_lab/README.md) dört yönde tanındı. Tarayıcı dört kart bastı. Düzen bozulunca dört kart geri geldi. Tezgâh özel adı ve Verimlilik II büyüsünü korudu. Dört aletin 12 yükseltmesi ve Quantum kask şarjı geçti. Her iki şema WorldEdit 7.3.8 ile alt ortadaki konsola hizalanıp dört yönde yapıştırıldı ve geri alındı.
 - [x] CelesTech kurulu. Beş görevi isteğe bağlı. Seyir arşivi FE düğümü olmadan hücreyi onaylamadı. Diğer koşullar tamamlanınca Stellar Fabricator olmadan İlk sinyal açıldı, 1k ME hücresi korundu.
 - [ ] Oyuncunun WorldEdit yerleşimini bir kopyada kontrol et. İlk konsolun, eski ARS laboratuvarının, yeniden yüklemenin ve ortak kullanımın [uyumluluk denemeleri](Yasam_Guvertesi_Test.md#araştırma-ve-geliştirme) açık.

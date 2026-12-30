@@ -15,6 +15,7 @@ import static net.newworld.player.TabletFrame.*;
 @EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
 public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     @SubscribeEvent public static void register(RegisterMenuScreensEvent e){e.register(DeckMenu.type,DeckScreen::new);}
+    private final Button[] bank=new Button[15];
     private EditBox edit;
     private boolean filled;
     private Button action,prev,next;
@@ -32,7 +33,13 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     @Override protected void init(){
         super.init();
         add("×",258,9,25,b->onClose());
-        if(menu.kind.equals("list")){
+        if(menu.kind.equals("bank")){
+            for(int i=0;i<bank.length;i++){
+                int id=i;
+                bank[i]=add(new String[]{"Tak","Yükselt","Sök"}[i%3],new int[]{151,190,243}[i%3],54+i/3*22,
+                    new int[]{36,50,37}[i%3],b->send(id));
+            }
+        }else if(menu.kind.equals("list")){
             for(int i=0;i<4;i++){
                 int n=i;
                 row[i]=add("",16,39+i*22,264,b->send(10+menu.view.getInt("start")+n));
@@ -66,7 +73,10 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     }
     private void update(){
         var v=menu.view;
-        if(menu.kind.equals("list")){
+        if(menu.kind.equals("bank")){
+            int rows=v.getInt("size");
+            for(int i=0;i<bank.length;i++)bank[i].visible=i/3<rows&&(rows!=5||i%3!=1);
+        }else if(menu.kind.equals("list")){
             for(int i=0;i<4;i++){
                 String name=v.getString("row"+i);
                 row[i].visible=!name.isEmpty();
@@ -89,6 +99,32 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
         box(g,x,y,imageWidth,imageHeight,BG);
         box(g,x,y,imageWidth,34,DEEP);
         TabletFrame.title(g,font,v.getString("title"),x+16,y+15,231,INK);
+        if(menu.kind.equals("bank")){
+            int rows=v.getInt("size");
+            TabletFrame.title(g,font,v.getString("status"),x+16,y+39,260,MINT);
+            String info="Parçayı eline al veya envanterinde tut.";
+            for(int i=0;i<rows;i++){
+                int top=y+54+i*22;
+                round(g,x+15,top,132,19,DEEP);
+                TabletFrame.title(g,font,v.getString("label"+i),x+19,top+6,68,INK);
+                for(int j=0;j<v.getInt("max"+i);j++){
+                    int mk=v.getInt("s"+i+j),left=x+90+j*9;
+                    box(g,left,top+3,8,13,mk>0?MINT:BG);
+                    if(mk>0)g.drawString(font,""+mk,left+1,top+6,BG,false);
+                }
+                if(my>=top&&my<top+20&&mx>=x+15&&mx<x+280){
+                    info=v.getString("info"+i);
+                    if(info.startsWith("Gerekli")||info.startsWith("Hazır")){
+                        var part=net.minecraft.resources.ResourceLocation.tryParse(v.getString("part"+i));
+                        if(part!=null)info=info.split(" ")[0]+"   "+net.minecraft.core.registries.BuiltInRegistries.ITEM
+                            .get(part).getDefaultInstance().getHoverName().getString();
+                    }
+                }
+            }
+            TabletFrame.title(g,font,v.contains("hint")?v.getString("hint"):info,x+16,y+167,264,GOLD);
+            TabletFrame.title(g,font,rows==5?"Tak → ilk boş yuva    Sök → son parça":"Yükselt → en düşük MK    Sök → son parça",x+16,y+182,264,SUB);
+            return;
+        }
         if(menu.kind.equals("list")){
             if(v.getInt("total")==0){
                 TabletFrame.title(g,font,"Açık nokta yok.",x+18,y+55,260,INK);

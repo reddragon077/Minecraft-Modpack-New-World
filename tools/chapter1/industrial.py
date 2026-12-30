@@ -311,6 +311,11 @@ def model(key,stage=0):
 def verify(jar,active):
     art="assets/newworldcore/"
     assert len(active)==16 and "net/newworld/player/InstrumentFaces.class" in jar.namelist()
+    from finishes import matrix_metals
+    assert jar.read(art+"textures/entity/matrix_metals.png")==matrix_metals()
+    assert "net/newworld/player/MatrixRenderer.class" in jar.namelist()
+    assert "MatrixBankMixin" in json.loads(jar.read("newworldcore.mixins.json"))["mixins"]
+    assert json.loads(jar.read(art+"blockstates/matrix_bank.json"))["variants"][""]["model"]=="newworldcore:block/matrix_bank"
     generated=dict(textures())
     for file,png in generated.items():
         assert jar.read(art+"textures/block/industrial/"+file)==png,file

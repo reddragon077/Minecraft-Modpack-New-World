@@ -1,8 +1,8 @@
 # New World Özel JAR'lar — Alpha Test Rehberi
 
-Bu belge, eski `0.1.0-alpha` Room Controller denemesinin yerine güncel New World özel JAR ikilisinin test rehberidir.
+Yeni gemilerin .91 [matris kılavuzuna](../docs/Gemi_Donanimi.md) ve [güncel dosya kaydına](../.codex/HANDOFF.md) bak. Aşağıdaki testler eski oda düzeniyle uyumluluğu incelemek için saklanıyor.
 
-## Kurulu build'ler
+## .72.1 testindeki sürümler
 
 29 Eylül 2026: kurulu `.72.1` ortak Ship Alerts buildidir. Son derlemede 16 otomatik grup ve gerçek Doctor portal/WE kontrolleri geçti. Navigation, Mining ve Emergency temel kabulü; düşük FE/geçmiş/çözülme ile kullanıcı bildirimli HUD/GUI yeniden açılışı kabul edildi. Aşağıdaki genel liste bir regresyon referansıdır; her maddesi yeniden test edildi anlamına gelmez ve geçmiş temel kabuller tekrar istenmez. [Güncel açık kontroller](../docs/18_Ship_Alerts_Runtime_Kabul.md).
 

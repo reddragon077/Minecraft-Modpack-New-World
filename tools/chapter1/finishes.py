@@ -355,3 +355,15 @@ def textures():
     for key in ("analysis","sky","pulse","galley","radar","strata","refit"):yield key+".png",diagnostic(key).png()
     for key in (*TERMINALS,"research_console","archive_console","service"):
         yield key+".png",baseplate(key).png()
+
+def matrix_metals():
+    """One texture bind for the entire machine, including emissive strips."""
+    tiles=[steel(n) for n in ("seal","carbon","alloy","titanium","porcelain","latch","crimson","bronze")]
+    tiles.extend(plate(n) for n in ("vent","knuckle","stripes","keys"))
+    for c in ((35,226,228),(145,77,249),(255,135,35),(255,49,29)):
+        tiles.append(Surface(64,lambda x,y:grade(c,72*exp(-((x-18)/8)**2)+25*sin(y*.06)
+                    -86*exp(-min(x,y,63-x,63-y)/5)+pattern(x,y)*5)))
+    def sample(x,y):
+        tile=tiles[(x//64)+4*(y//64)]
+        return tile.rows[y%64*tile.size//64][x%64*tile.size//64]
+    return Surface(256,sample).png()

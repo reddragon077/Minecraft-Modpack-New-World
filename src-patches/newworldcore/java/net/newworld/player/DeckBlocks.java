@@ -88,6 +88,7 @@ public final class DeckBlocks {
         return is(w,pos.above(2),"grow_lamp") && w.isEmptyBlock(pos.above());
     }
     @SubscribeEvent public static void register(RegisterEvent e){
+        MatrixBank.register(e);
         for(String name:PARTS){
             var id=ResourceLocation.fromNamespaceAndPath("newworldcore",name);
             e.register(Registries.BLOCK,id,()->{
@@ -154,6 +155,7 @@ public final class DeckBlocks {
         if(e.getHand()!=InteractionHand.MAIN_HAND || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
         var at=e.getPos();
         var s=e.getLevel().getBlockState(at);
+        if(MatrixBank.interact(e,s))return;
         boolean stop=key(s).equals("dwm:tardis_ars_destroyer") && tablet(e.getItemStack());
         if(!stop && (!(s.getBlock() instanceof Face) || e.getEntity().isShiftKeyDown()))return;
         e.setCancellationResult(InteractionResult.SUCCESS);
