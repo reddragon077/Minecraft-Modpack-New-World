@@ -2,7 +2,12 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • Matrices .91 • 30 December 2026
+## Current desktop state • Bridge telemetry .91.1 • 30 December 2026
+
+- [Telemetry repair](conversations/2026-12-30_desktop_telemetry.md) preserves the original ENGINE_DISPLAY at (−10,113,−14) next to the north-facing CC cable. Keep this endpoint when changing the engine shell. A connected controller alone does not verify the actual monitor. Check for live FE, WE and motor data.
+- Existing .91.0 ships with a missing stock endpoint are repaired on board. Keep player blocks, custom wiring, installed modules and old rooms. Follow the .91 layout decisions below.
+
+## Previous desktop state • Matrices .91 • 30 December 2026
 
 - [Matrices .91](conversations/2026-12-30_desktop_matrices.md) supersedes the .90 layout decision for fresh ships. Keep upgraded modules inside three fixed engineering machines underneath the bridge. Keep the original controller positions, connectivity, emergency reserve and flight rules. No room replacements on load. Preserve the player's existing saves and WorldEdit work.
 - [Dimensions, panels and in-game screenshots](../docs/Gemi_Donanimi.md). Upper bridge layout and further outfitting remain with the player. No standalone matrix schematic. Do not bring back the .89 miniature room prototypes. The separate .91 test world starts on first entry. Never commit or synchronize worlds.

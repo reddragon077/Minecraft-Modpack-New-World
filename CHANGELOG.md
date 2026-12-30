@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.91.1 · Köprü monitörü · 30 Aralık 2026
+
+- Yeni matrislere geçişte kopan motor bağlantısı düzeltildi. .91.0 gemisinde orijinal kablo ve modem yerindeyse ve bağlantı noktası boşsa gemiye girdiğinde monitör kendiliğinden bağlanır. Mevcut dünyanı kullanabilirsin.
+- [Köprü ekranı ve kablo konumu](docs/Gemi_Donanimi.md#köprü-monitörü)
+
 ## 0.5.91.0 · Köprünün alt güvertesi · 30 Aralık 2026
 
 - Yeni gemilerde üç ayrı oda yerine [üç yükseltilebilir matris](docs/Gemi_Donanimi.md) var. Köprü asansöründen iki kat in. Alt güvertede geçiş yolları dahil 180 blok daha fazla alan var.

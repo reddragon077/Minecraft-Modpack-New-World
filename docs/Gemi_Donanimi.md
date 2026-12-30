@@ -22,6 +22,14 @@ Gemi inmişken kasaya sağ tıkla. İstediğin parçayı ana eline al. Elin boş
 - Bir depoyu söktüğünde kalan kapasite mevcut enerjiyi karşılamıyorsa önce enerji harca. Değişimde eski parçaya envanterde yer bırak.
 - Temel modüller için Güç araştırmasını tamamla. FE ve Warp modüllerinde MK3 için ME, MK5 için Köz ve MK7 için Kırağı örneği de gerekir. Gezegensel sürücü için Gezegensel itki, evrensel sürücü için Yarık örneğini tamamla.
 
+### Köprü monitörü
+
+**ENGINE DISPLAY LINK MISSING** yazısı, köprü bilgisayarının motor verisini alamadığını gösterir. .91.1 kurulduktan sonra aynı dünyaya gir ve gemide yaklaşık 10 saniye bekle. Monitörde gemi kimliğinin yanında **ÇEVRİMİÇİ** veya **ONLINE** görünmeli. FE, Warp ve motor değerleri yenilenir. Takılı parçaların korunur.
+
+WorldEdit ile güverteyi düzenlerken motor kontrolcüsünü (−5, 112, −20), veri bağlantısını sağlayan `newworldmatrix:engine_room_display` bloğunu (−10, 113, −14) ve ona kuzeye doğru bakan kablolu modemi (−10, 113, −13) koru. .91.0 onarımı yalnızca eksik bağlantı bloğunu orijinal kablo hattında geri koyar. Yerine başka bir blok koyduysan üzerine yazmaz. Gemiyi yeniden kurmana gerek yok.
+
+[![Onarılan .91 test gemisinin köprü ekranı](gorseller/donanim/matris-telemetri.png)](gorseller/donanim/matris-telemetri.png)
+
 ### Oyun içi görüntüler
 
 | Güç hücreleri | Motor |

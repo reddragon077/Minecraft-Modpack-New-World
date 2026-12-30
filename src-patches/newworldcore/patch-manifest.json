@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.91.0-alpha-matrices",
+  "version": "0.5.91.1-alpha-telemetry",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Keep the CC engine display endpoint on fresh ships and repair missing stock .91 telemetry links on board.",
     "Fit the new bridge with three physical modular matrices. Reuse the room controllers, tier math and flight registry. Leave existing ships intact.",
     "Rebuild eight workstations with machined housings and optical displays. Retire three compact matrix previews without remapping old worlds.",
     "Add modular life support, compact control stations, matrix templates and named ARS room stops",

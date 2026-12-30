@@ -160,6 +160,49 @@ public enum MatrixBank {
         }
     }
 
+    // The template's CC wired modem faces the engine-room display on the old south wall.
+    // The peripheral lives on that display, not on the controller or the casing.
+    private static final BlockPos DISPLAY=new BlockPos(-10,113,-14);
+    private static final BlockPos MODEM=DISPLAY.south();
+    private static final String LINK_CHECKED="newworldcore:bridge_display_911";
+    private static final String SCREEN="newworldmatrix:engine_room_display";
+
+    /** Migrate the .91.0 missing endpoint once. Never rebuild a removed cable or displace player blocks. */
+    static void checkBridgeLink(ServerLevel w,String ship){
+        if(!w.hasChunkAt(ENGINE.port)||!w.hasChunkAt(MODEM))return;
+        if(!(w.getBlockEntity(ENGINE.port) instanceof RoomControllerBlockEntity be)
+                ||!be.isIntegrated()||!ship.equals(be.tardisId())||of(be)!=ENGINE
+                ||be.getPersistentData().getBoolean(LINK_CHECKED))return;
+        var old=w.getBlockState(DISPLAY);
+        if(old.isAir()){
+            var wire=w.getBlockState(MODEM);
+            var cable=w.getBlockEntity(MODEM);
+            if(cable==null||!key(wire).equals("computercraft:cable")
+                    ||!key(w.getBlockState(MODEM.south())).equals("computercraft:cable"))return;
+            var tag=cable.saveWithoutMetadata(w.registryAccess());
+            if(!"newworld_ship".equals(tag.getString("PeripheralType"))||tag.getInt("PeripheralId")!=3)return;
+            var prop=wire.getBlock().getStateDefinition().getProperty("modem");
+            if(prop==null||!restoreDisplay(w,wire,prop))return;
+            System.getLogger("NewWorld").log(System.Logger.Level.INFO,"Restored .91 bridge engine telemetry endpoint");
+        }else if(!SCREEN.equals(key(old)))return;
+        be.getPersistentData().putBoolean(LINK_CHECKED,true);
+        be.setChanged();
+    }
+
+    private static <T extends Comparable<T>> boolean restoreDisplay(ServerLevel w,BlockState wire,Property<T> modem){
+        String mode=modem.getName(wire.getValue(modem));
+        if(!Set.of("north_off","north_on","north_off_peripheral","north_on_peripheral").contains(mode))return false;
+        var shared=modem.getValue(mode.endsWith("_peripheral")?mode:mode+"_peripheral");
+        if(shared.isEmpty())return false;
+        var display=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(SCREEN));
+        if(display==Blocks.AIR||!w.setBlock(DISPLAY,display.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
+        // Preserve the existing cable BE, peripheral ID and network. Ask CC to re-query the neighbor.
+        var on=wire.setValue(modem,shared.get());
+        if(on!=wire)w.setBlock(MODEM,on,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        w.neighborChanged(MODEM,display,DISPLAY);
+        return true;
+    }
+
     // Fresh ships only. Preflight all three before touching one.
     static void commission(ServerLevel w){
         BlockState plate=BuiltInRegistries.BLOCK.get(PART).defaultBlockState();
@@ -173,7 +216,7 @@ public enum MatrixBank {
         for(var m:ALL){
             var be=(RoomControllerBlockEntity)w.getBlockEntity(m.port);
             for(var p:BlockPos.betweenClosed(m.oldMin,m.oldMax)){
-                if(p.equals(m.port))continue;
+                if(p.equals(m.port)||(m==ENGINE&&p.equals(DISPLAY)&&SCREEN.equals(key(w.getBlockState(p)))))continue;
                 BlockState next=p.getY()==109?floor:Blocks.AIR.defaultBlockState();
                 if(containing(p)==m)next=plate.setValue(PLATE,p.getY()==110);
                 // No drops, no door pair updates halfway through template placement.
@@ -182,6 +225,7 @@ public enum MatrixBank {
             for(int i=0;i<m.bays.length;i++)if(m.bays[i].start>0)
                 w.setBlock(m.slots[i][0],plate.setValue(MK,1),Block.UPDATE_CLIENTS);
             if(!be.integrate())throw new IllegalStateException("Invalid bridge assembly "+m);
+            if(m==ENGINE)checkBridgeLink(w,be.tardisId());
         }
     }
 

@@ -2860,9 +2860,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.91.0-alpha-matrices.jar",
-      "sha256": "196018d213105ac09898d72a9d873de88a53188d86fc6d6301687393b5f174cb",
-      "size": 4262755
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.91.1-alpha-telemetry.jar",
+      "sha256": "f2dd11c2fd7da80bcd8752fcdd88e96647826cdcf1027d0fbdb519cc386476bf",
+      "size": 4264207
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar",

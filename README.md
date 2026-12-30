@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.91.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.91.1
 
 [8 şema ve Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 

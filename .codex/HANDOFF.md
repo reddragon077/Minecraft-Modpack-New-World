@@ -1,12 +1,18 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Matrices .91
+Updated 2026-12-30 • REDDRAGON07 • main • Bridge telemetry .91.1
+
+## Current desktop check
+
+[Bridge telemetry .91.1](conversations/2026-12-30_desktop_telemetry.md) · [Live monitor and wiring](../docs/Gemi_Donanimi.md#köprü-monitörü)
+
+The Matrisler .91 test world is now an existing ship. Open it normally. Stay aboard for about ten seconds. The patch restores a missing stock display once, at (−10,113,−14). Check the bridge monitor for live FE, WE and motor values. Keep that block, the wired modem and the controller in any later WorldEdit changes. No world reset required.
 
 ## New ships and test world
 
 [Matrix checks](conversations/2026-12-30_desktop_matrices.md) · [Dimensions and in-game pictures](../docs/Gemi_Donanimi.md) · [Eight equipment layouts](../structures/nw_deck/README.md)
 
-Open `New World - Matrisler .91 [TEST]` in the desktop New World profile. The initial creative level contains no player or ship. First entry generates the player's own ship. Use the lift at X 0 Z −20. Crouch twice, releasing at Y 124. On Y 110 look south for power, west for the motor and east for warp. Right-click a casing to open the upgrade panel. Research locks still apply. A real planetary round trip remains to test on a disposable copy.
+Open `New World - Matrisler .91 [TEST]` in the desktop New World profile. Use the lift at X 0 Z −20. Crouch twice, releasing at Y 124. On Y 110 look south for power, west for the motor and east for warp. Right-click a casing to open the upgrade panel. Research locks still apply. A real planetary round trip remains to test on a disposable copy.
 
 New ships place three compact machines around the lift. Keep the upper bridge layout with the player. The new machines have fixed coordinates and internal module slots. Leave existing ships, .89 gallery booths and all player schematics intact. Do not paste the machine casings into other worlds. Room transit still uses the ARS destroyer. Keep CelesTech optional, the starter console and both .88 lab machines.
 
@@ -16,10 +22,10 @@ The .89 Donanım Güvertesi and Yaşam Güvertesi test saves remain separate. [E
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.91.0-alpha-matrices.jar` (4262755 bytes) SHA-256 `196018d213105ac09898d72a9d873de88a53188d86fc6d6301687393b5f174cb`
+- `NewWorldCore-1.21.1-NeoForge-0.5.91.1-alpha-telemetry.jar` (4264207 bytes) SHA-256 `f2dd11c2fd7da80bcd8752fcdd88e96647826cdcf1027d0fbdb519cc386476bf`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Desktop verified with -PendingCurseForgeScan. Original nine worlds, .90 JAR and five files backed up in `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-matrices-20261230-140616`. Launcher catalogue refresh remains separate. The .89 test copy kept its FE room and panel and logged three retired .90 recipes. No personal save opened.
+Desktop verified with -PendingCurseForgeScan. The .91.0 core and ten save folders were backed up in `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-telemetry-20261230-202111`. Only the core changed on desktop. Launcher catalogue refresh remains separate. The two isolated .91.1 tests showed live data on the CC monitor. No personal world launched by the agent.
 
 Laptop last confirmed at .89. Only on an approved sync, follow the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Back up the profile, keep player saves and WorldEdit edits local and start a new creative world to view the new machines.
 
