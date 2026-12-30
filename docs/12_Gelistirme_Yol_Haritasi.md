@@ -4,7 +4,9 @@ Son kayıt 30 Aralık 2026
 
 ## Gemi içi ulaşım
 
-- [ ] **Odalar arası ışınlanma.** Gemi büyüdükçe oyuncu uzun koridorları yürümek yerine aynı TARDIS içindeki başka bir odaya ışınlanabilsin. Her başarılı geçiş gemiden hem FE hem WE tüketsin. Miktarlar henüz belirlenmedi.
+- [ ] **Odalar arası ışınlanma.** Gemi büyüdükçe oyuncu uzun koridorları yürümek yerine aynı TARDIS içindeki başka bir odaya ışınlanabilsin.
+  - **Mesafe** — Her başarılı geçiş gemiden hem FE hem WE tüketsin. Aynı araştırma düzeyinde odalar arasındaki mesafe arttıkça iki maliyet de artsın.
+  - **Araştırma** — Oyuncu ışınlanma verimliliğini araştırdıkça aynı iki oda arasındaki geçiş için daha az FE ve daha az WE harcasın. Maliyet formülü ve indirim oranları henüz belirlenmedi.
   - Öneri — Oyuncu tablette açık odalardan birini seçsin ve onaylamadan önce iki maliyeti de görsün. Yürüyerek ulaşım ücretsiz kalsın.
   - Kontrol — Hedef güvenli değilse veya enerjilerden biri yetmiyorsa oyuncu yerinde kalsın, iki depodan da kesinti yapılmasın. Acil durum kapasitörleri bu işlemde kullanılmasın.
 

@@ -2,7 +2,7 @@
 
 Last synchronized 2026-12-30
 
-- [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge both FE and WE per successful trip. No implementation or balance values yet.
+- [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge FE and WE only on success. Both costs increase with distance and decrease with research. No implementation or balance values yet.
 
 ## Layout preview • 30 December 2026
 

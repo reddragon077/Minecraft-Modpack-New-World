@@ -4,7 +4,7 @@ Updated 2026-12-30 • REDDRAGON07 • main • Casting .87
 
 ## Planned room travel
 
-[Same-ship teleportation](../docs/12_Gelistirme_Yol_Haritasi.md#gemi-içi-ulaşım) is a backlog item. Each successful trip should cost both FE and WE. Costs and interface remain open. [Decision record](conversations/2026-12-30_room_travel.md)
+[Same-ship teleportation](../docs/12_Gelistirme_Yol_Haritasi.md#gemi-içi-ulaşım) is a backlog item. Both FE and WE costs increase with distance. Research reduces both costs for the same trip. The formula, discounts and interface remain open. [Decision record](conversations/2026-12-30_room_travel.md)
 
 ## Optional room preview
 
