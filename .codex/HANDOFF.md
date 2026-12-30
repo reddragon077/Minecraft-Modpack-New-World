@@ -1,10 +1,12 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • WorldEdit .92
+Updated 2026-12-30 • REDDRAGON07 • main • Physical sockets .93
 
 ## Current desktop check
 
-[Deployment and verification](conversations/2026-12-30_desktop_worldedit.md) · [15 schematics and screenshots](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)
+[Deployment and verification](conversations/2026-12-30_desktop_sockets.md) · [Sockets and research](../docs/Gemi_Donanimi.md#fiziksel-yuvalar) · [WorldEdit .92](conversations/2026-12-30_desktop_worldedit.md) · [15 schematics and screenshots](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)
+
+The .93 upgrade uses permanent physical sockets. Right-click an empty socket on the front with the correct module in the main hand. Empty hand inspects the read-only panel. A full FE or Warp row opens for the next tier when its study is unlocked aboard a landed ship. Eight sockets per row through MK8. Existing mixed tiers, engine counts and two one-off drives remain. Preserve all controller and shell positions.
 
 The player confirmed the .91.1 bridge fix. Use a creative test copy of a .91 ship for manual placement. Face south on an empty deck and run `//schem load nw_mx_set` followed by `//paste -a`. Seven new selections start two blocks away. The previous eight retain their offsets. The four floor grates in nw_wash and nw_care replace flooring.
 
@@ -18,10 +20,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.92.0-alpha-worldedit.jar` (4275995 bytes) SHA-256 `f621ee36f75b2bd34fd5bb756ec67b6a6fa89a060b10e33a5afa4aedadf8c730`
+- `NewWorldCore-1.21.1-NeoForge-0.5.93.0-alpha-sockets.jar` (4280426 bytes) SHA-256 `8c18b349ffbf4ff3f4b2a5d5c7e80480673b11bc37c59b328bd3d555b13fa579`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Desktop verified with -PendingCurseForgeScan. Ten worlds, schematics and .91.1 backed up at `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-worldedit-20261230-205752`. One .92 core and seven additional WorldEdit files deployed. No personal world loaded. Catalogue refresh remains separate.
+Desktop verified with -PendingCurseForgeScan. Ten worlds, 17 schematics, affected quest files and .92 backed up at `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-sockets-20261230-220033`. One .93 core, two quest language files and four advancement descriptions deployed. Existing schematics retained. No personal world loaded. Catalogue refresh remains separate.
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.93.0 · Fiziksel matris yuvaları · 30 Aralık 2026
+
+- [FE ve Warp kasalarındaki her sıraya](docs/Gemi_Donanimi.md#fiziksel-yuvalar) sekiz parça yerleşir. Dolan kademe, gerekli araştırma açıkken makineye kalıcı olarak işlenir. Üst kademenin yuvaları yeniden kullanılabilir.
+- Motorun beşer menzil, verim ve dengeleyici yuvası ile iki sürücü yuvası ön yüzde. Kasaya boş elle sağ tıklandığında durum ve araştırma bilgisi açılır. Parça takmak kalıcıdır.
+- Matris parça tarifleri ilgili araştırmalarla açılır. Gemi turu ve sürücü görevleri güncellendi. .91 ve .92 makinelerindeki parçalar ile şemaların konumları korunur.
+
 ## 0.5.92.0 · Gemi içi WorldEdit şemaları · 30 Aralık 2026
 
 - [15 yerleşim](structures/nw_kit/README.md). Tekli FE, motor, Warp, üçlü matris, mutfak ve fidanlık, revir ve arındırma, birleşik laboratuvar. Önceki sekiz şema da korunuyor.

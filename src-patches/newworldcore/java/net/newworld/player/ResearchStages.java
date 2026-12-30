@@ -57,6 +57,7 @@ public final class ResearchStages {
         for(var row:CUSTOM){
             List<ResourceLocation> recipes=new ArrayList<>();
             for(int i=1;i<row.length;i++)recipes.add(ResourceLocation.fromNamespaceAndPath("newworldcore",row[i]));
+            MatrixBank.recipes(row[0],recipes);
             ARestrictionUtils.addRestrictionForRecipe("nw_craft_"+row[0],"nw_"+row[0],RecipeType.CRAFTING,recipes);
         }
     }

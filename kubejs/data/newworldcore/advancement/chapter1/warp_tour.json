@@ -4,7 +4,7 @@
       "text": "Dokuz • Katlanan mesafe"
     },
     "description": {
-      "text": "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Köz uçuşuna 1.000 WE ayır."
+      "text": "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Kondansatör, dönüştürücü, bobin ve katalizör bağımsız gelişir. Sıra doluysa panelde beklenen araştırmayı kontrol et. Köz uçuşuna 1.000 WE ayır."
     },
     "icon": {
       "id": "newworldcore:warp_room_controller"

@@ -2,7 +2,12 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • WorldEdit .92 • 30 December 2026
+## Current desktop state • Physical sockets .93 • 30 December 2026
+
+- [Socket rules and test images](../docs/Gemi_Donanimi.md#fiziksel-yuvalar) · [Desktop record](conversations/2026-12-30_desktop_sockets.md). Matrix installation is permanent. FE and Warp each have four independent eight-port rows. Preserve legacy tier positions, research markers, real controllers and CC wiring. The motor retains five sockets each for range, efficiency and stabilization plus two individual drives.
+- Empty hand inspects. The server uses the main-hand item and front hit point. Old menu buttons cannot install, remove or swap. WorldEdit station copies act on the same ship. Undoing a paste does not refund a module.
+
+## Previous desktop state • WorldEdit .92 • 30 December 2026
 
 - [Desktop record and build hashes](conversations/2026-12-30_desktop_worldedit.md) · [15 player-ready layouts](../structures/nw_kit/README.md). The player confirmed the .91.1 fix and owns the final geometry. Preserve the lower-deck machines and the CC display, modem and wiring. Never duplicate controller NBT.
 - The seven .92 placements have a two-block service offset. Pasted matrices are stations sharing the original ship controllers. Keep the originals loaded. The eight standalone templates retain their front-row offsets. Keep local bridge drafts out of distribution archives.

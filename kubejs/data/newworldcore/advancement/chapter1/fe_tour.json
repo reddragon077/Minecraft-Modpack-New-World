@@ -4,7 +4,7 @@
       "text": "Yedi • Akım"
     },
     "description": {
-      "text": "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE matrisine yaklaş. Kasaya sağ tıkla. Tablet, depoyu ve acil rezervi gösterir. Yuvadaki sayı parçanın kademesidir. Şimdilik parçaları yerinde bırak."
+      "text": "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE matrisine yaklaş. Kasaya boş elle sağ tıkla. Depolama ve acil rezerv ayrı sıralardır. Güç araştırmasından sonra parçayı ana eline alıp ön yüzdeki boş yuvasına sağ tıkla. Parça kalıcıdır. Her sırada sekiz yuva var. Hepsi dolunca ve Metalürji bitince yuvalar MK2 için açılır. Eski katkı korunur."
     },
     "icon": {
       "id": "newworldcore:fe_room_controller"

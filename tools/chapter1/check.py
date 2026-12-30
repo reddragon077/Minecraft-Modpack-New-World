@@ -191,6 +191,16 @@ def audit(folder):
         gates[key]={"newworldcore:"+name for name in paths}
     assert {"newworldcore:chapter1/"+k.replace(":","/") for k in fittings}<=gates["grid"]
     assert all(not ingredient.startswith("celestech:") for part in fittings for _,_,slots in recipes[part] for ingredient in slots)
+    # MatrixBank appends these to the existing AStages recipe groups on reload.
+    bank=(player/"MatrixBank.java").read_text("utf8")
+    assert "MatrixBank.recipes(row[0],recipes);" in restrictions
+    studies=re.findall(r'"(\w+)"',bank.split("String[] STUDY={",1)[1].split("};",1)[0])
+    bays=re.findall(r'new Bay\("[^"]+","(\w+)",(\d+),',bank)
+    assert len(studies)==len(set(studies))==8 and len(bays)==13
+    for tier,study in enumerate(studies,1):
+        for name,n in bays:
+            if n=="8" or n=="5" and tier==1:
+                gates[study].add("newworldcore:"+name+("_mk"+str(tier) if tier>1 else ""))
     crafting={rid for entries in recipes.values() for rid,t,_ in entries if t=="crafting"}
     for key,ids in gates.items():
         assert ids and ids<=crafting,(key,ids-crafting)

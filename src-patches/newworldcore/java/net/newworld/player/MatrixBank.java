@@ -25,11 +25,11 @@ import static net.newworld.player.DeckBlocks.key;
 /** The bays themselves are authoritative. No second inventory, update packet or ticking part. */
 public enum MatrixBank {
     FE(RoomType.FE,"Güç matrisi",Direction.NORTH,0,-15,-2,-15,8,-5,119,
-        new Bay("Depolama","fe_storage_cell",6,1),new Bay("Giriş / çıkış","fe_io_module",6,1),
-        new Bay("Dağıtıcı","fe_provider",6,0),new Bay("Acil rezerv","fe_emergency_capacitor",6,1)),
+        new Bay("Depolama","fe_storage_cell",8,1),new Bay("Giriş / çıkış","fe_io_module",8,1),
+        new Bay("Dağıtıcı","fe_provider",8,0),new Bay("Acil rezerv","fe_emergency_capacitor",8,1)),
     WARP(RoomType.WARP,"Warp matrisi",Direction.WEST,12,-20,12,-23,20,-15,117,
-        new Bay("Kondansatör","warp_capacitor",6,1),new Bay("Dönüştürücü","warp_converter",6,1),
-        new Bay("Verim bobini","warp_efficiency_coil",6,0),new Bay("Katalizör","warp_catalyst_chamber",6,0)),
+        new Bay("Kondansatör","warp_capacitor",8,1),new Bay("Dönüştürücü","warp_converter",8,1),
+        new Bay("Verim bobini","warp_efficiency_coil",8,0),new Bay("Katalizör","warp_catalyst_chamber",8,0)),
     ENGINE(RoomType.ENGINE,"Motor matrisi",Direction.EAST,-5,-20,-11,-22,-5,-14,115,
         new Bay("Menzil","engine_range_coil",5,0),new Bay("Verim","engine_efficiency_module",5,0),
         new Bay("Dengeleyici","engine_stabilizer",5,0),new Bay("Gezegensel","engine_dimensional_drive",1,0),
@@ -50,6 +50,7 @@ public enum MatrixBank {
     static final BooleanProperty PLATE=BooleanProperty.create("plate");
     static final ResourceLocation PART=ResourceLocation.parse("newworldcore:matrix_bank");
     private static final MatrixBank[] ALL=values();
+    private static final MatrixBank[] TIERED={FE,WARP};
 
     MatrixBank(RoomType type,String title,Direction face,int x,int z,int x1,int z1,int x2,int z2,int roof,Bay... bays){
         this.type=type;this.title=title;this.face=face;this.bays=bays;
@@ -60,10 +61,13 @@ public enum MatrixBank {
         min=new BlockPos(Math.min(a.getX(),b.getX()),110,Math.min(a.getZ(),b.getZ()));
         max=new BlockPos(Math.max(a.getX(),b.getX()),114,Math.max(a.getZ(),b.getZ()));
         slots=new BlockPos[bays.length][];
-        int k=0;
         for(int i=0;i<bays.length;i++){
             slots[i]=new BlockPos[bays[i].n];
-            for(int j=0;j<bays[i].n;j++,k++)slots[i][j]=at(k%width,0,k/width);
+            // .91/.92 used six adjacent positions per FE/Warp family. Never shift saved parts.
+            for(int j=0;j<bays[i].n;j++){
+                int k=type==RoomType.ENGINE?Math.min(i*5+j,16):j<6?i*6+j:24+2*i+j-6;
+                slots[i][j]=at(k%width,k/(width*5),(k/width)%5);
+            }
         }
     }
     BlockPos at(int x,int y,int depth){
@@ -85,6 +89,7 @@ public enum MatrixBank {
             if(m==null)return Shapes.block();
             int d=Math.abs(m.face.getAxis()==Direction.Axis.X?p.getX()-m.port.getX():p.getZ()-m.port.getZ());
             // Recess the service face and the rear of the free-standing rotor.
+            if(d==0&&p.getY()==111)return Shapes.block();
             if(d==0||d==4){
                 Direction f=d==0?m.face:m.face.getOpposite();
                 return switch(f){
@@ -236,12 +241,24 @@ public enum MatrixBank {
         var s=w.getBlockState(at);
         return s.getBlock() instanceof Part?s.getValue(MK):0;
     }
+    // Each port keeps the highest installed tier, including after the shutters reopen.
+    // The row marker only changes which cartridges the player sees and may insert.
+    int active(Level w,int i){
+        if(this==ENGINE||!w.hasChunkAt(marker(i)))return 1;
+        var s=w.getBlockState(marker(i));
+        return s.getBlock() instanceof Part?Math.max(1,s.getValue(MK)):1;
+    }
+    private BlockPos marker(int i){return at(i,4,4);}
     int count(Level w,int i){
         int n=0;
-        while(n<bays[i].n&&tier(w,i,n)>0)n++;
+        for(int j=0;j<bays[i].n;j++)if(tier(w,i,j)>0)n++;
         return n;
     }
-    /** Validate the entire casing at integration, never from the render or server tick. */
+    private int filled(Level w,int i,int stage){
+        int n=0;
+        for(int j=0;j<bays[i].n;j++)if(tier(w,i,j)>=stage)n++;
+        return n;
+    }
     public int[] scan(ServerLevel w){
         if(!w.hasChunksAt(min,max))return null;
         for(var p:BlockPos.betweenClosed(min,max)){
@@ -254,14 +271,12 @@ public enum MatrixBank {
     private int[] stats(ServerLevel w,BlockPos replace,int mk){
         int[] a=new int[5];
         for(int i=0;i<bays.length;i++){
-            boolean gap=false;
+            int floor=active(w,i)-1;
             for(int j=0;j<bays[i].n;j++){
                 int k=slots[i][j].equals(replace)?mk:tier(w,i,j);
-                if(k==0){
-                    if(j<bays[i].start)return null;
-                    gap=true;continue;
-                }
-                if(gap||bays[i].block(k)==Blocks.AIR)return null;
+                if(k<floor||k==0&&j<bays[i].start)return null;
+                if(k==0)continue;
+                if(bays[i].block(k)==Blocks.AIR)return null;
                 if(this==ENGINE){if(k!=1)return null;a[i]++;}
                 else if(!MatrixTierSupport.count(type,bays[i].block(k).defaultBlockState(),a))return null;
             }
@@ -278,10 +293,51 @@ public enum MatrixBank {
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(e.getEntity() instanceof ServerPlayer p && p.mayBuild()&&!p.isSpectator()
                 &&p.canInteractWithBlock(pos,1)&&m.connected(p,be)){
-            BridgeTraining.visitBank(p,m.port);
-            DeckMenu.open(p,pos,"bank");
+            m.use(p,e,m.center(),m.face);
         }
         return true;
+    }
+    BlockPos center(){return at(width/2,2,2);}
+    void use(ServerPlayer p,PlayerInteractEvent.RightClickBlock e,BlockPos center,Direction front){
+        BridgeTraining.visitBank(p,port);
+        if(e.getItemStack().isEmpty()||p.isShiftKeyDown()){
+            DeckMenu.open(p,e.getPos(),"bank");
+            return;
+        }
+        var target=socket(e.getHitVec(),center,front);
+        if(target==null){
+            p.displayClientMessage(Component.literal("§eÖn yüzdeki boş yuvayı hedefle. Bilgi için boş elle sağ tıkla."),true);
+            return;
+        }
+        var msg=install(p,target);
+        p.displayClientMessage(Component.literal(msg),true);
+    }
+
+    // The hit grid and renderer share one coordinate system. Slot zero is on the viewer's left.
+    record Socket(int row,int index){}
+    static final double TOP=1.62, PITCH=.38;
+    double step(){return this==ENGINE?.79:.388;}
+    double first(){return this==ENGINE?1.58:1.055;}
+    double slotX(int i,int j){
+        if(this==ENGINE&&i>=3)return first()-(i==3?.5:3.5)*step();
+        return first()-j*step();
+    }
+    static double slotY(int i){return TOP-(Math.min(i,3)+.5)*PITCH;}
+    Socket socket(net.minecraft.world.phys.BlockHitResult hit,BlockPos center,Direction face){
+        if(hit.getDirection()!=face)return null;
+        var side=face.getClockWise();
+        var d=hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atCenterOf(center));
+        double z=face.getStepX()*d.x+face.getStepZ()*d.z;
+        double x=side.getStepX()*d.x+side.getStepZ()*d.z;
+        if(Math.abs(z-2.5)>.015)return null;
+        int i=(int)Math.floor((TOP-(d.y+2.5))/PITCH);
+        int j=(int)Math.floor((first()-x)/step()+.5);
+        if(i<0||i>=4||j<0)return null;
+        if(this==ENGINE&&i==3){
+            if(j>=5||j==2)return null;
+            return new Socket(j<2?3:4,0);
+        }
+        return j<bays[i].n?new Socket(i,j):null;
     }
     boolean connected(ServerPlayer p,RoomControllerBlockEntity be){
         if(be==null)return false;
@@ -298,85 +354,99 @@ public enum MatrixBank {
         var be=anchor(p.serverLevel(),pos);
         return be!=null&&be==anchor&&containing(pos).connected(p,be);
     }
+    // Research is checked on the server both for every insertion and for unlatching a full row.
+    static final String[] STUDY={"grid","metals","network","automation","sample_koz","sample_kiragi","sample_arsiv","sample_yarik"};
+    private static final String[] LABEL={"Güç","Metalürji","ME ağı","Elektronik","Köz örneği","Kırağı örneği","Arşiv örneği","Yarık örneği"};
+    static void recipes(String node,List<ResourceLocation> recipes){
+        for(int k=1;k<=STUDY.length;k++)if(STUDY[k-1].equals(node)){
+            for(var m:TIERED)for(var b:m.bays)recipes.add(ResourceLocation.parse(b.id(k)));
+            if(k==1)for(int i=0;i<3;i++)recipes.add(ResourceLocation.parse(ENGINE.bays[i].id(1)));
+        }
+    }
     private String lock(ServerPlayer p,int i,int mk){
-        if(this==ENGINE&&i==3)return ChapterOne.done(p,"propulsion")?"":"Önce Gezegensel itki gerekli.";
-        if(this==ENGINE&&i==4)return ChapterOne.done(p,"sample_yarik")?"":"Önce Yarık örneğini incele.";
-        if(!ChapterOne.done(p,"grid"))return "Önce Güç araştırmasını tamamla.";
-        if(mk>=3&&!ChapterOne.done(p,"network"))return "MK3 için ME araştırması gerekli.";
-        if(mk>=5&&!ChapterOne.done(p,"sample_koz"))return "MK5 için Köz örneği gerekli.";
-        if(mk>=7&&!ChapterOne.done(p,"sample_kiragi"))return "MK7 için Kırağı örneği gerekli.";
+        if(this==ENGINE&&i==3)return ChapterOne.done(p,"propulsion")?"":"Gezegensel itki";
+        if(this==ENGINE&&i==4)return ChapterOne.done(p,"sample_yarik")?"":"Yarık örneği";
+        for(int k=0;k<mk;k++)if(!ChapterOne.done(p,STUDY[k]))return LABEL[k];
         return "";
     }
-    private int level(ItemStack stack,int i){
-        if(stack.isEmpty()||!stack.getComponentsPatch().isEmpty()||!(stack.getItem() instanceof BlockItem b))return 0;
-        for(int k=1;k<=(this==ENGINE?1:8);k++)if(b.getBlock()==bays[i].block(k))return k;
-        return 0;
+    private int last(){return this==ENGINE?1:8;}
+    private boolean advance(ServerPlayer p,int i,int stage){
+        if(stage>=last()||!lock(p,i,stage+1).isEmpty())return false;
+        var w=p.serverLevel();
+        var pos=marker(i);
+        var old=w.getBlockState(pos);
+        return old.getBlock() instanceof Part&&w.setBlock(pos,old.setValue(MK,stage+1),Block.UPDATE_CLIENTS);
     }
-    private ItemStack find(ServerPlayer p,int i){
-        if(level(p.getMainHandItem(),i)>0)return p.getMainHandItem();
-        ItemStack found=ItemStack.EMPTY;
-        int best=0;
-        for(ItemStack s:p.getInventory().items){
-            int k=level(s,i);
-            if(k==0)continue;
-            boolean usable=lock(p,i,k).isEmpty();
-            if(best==0||(usable&&!lock(p,i,best).isEmpty())||(usable&&k>best)){best=k;found=s;}
+    static void unlock(ServerPlayer p,String ship){
+        var w=p.serverLevel();
+        for(var m:TIERED){
+            var be=anchor(w,m.port);
+            if(be==null||!ship.equals(be.tardisId())||!be.isIntegrated()||of(be)!=m||!w.hasChunksAt(m.min,m.max))continue;
+            for(int i=0;i<m.bays.length;i++){
+                int k=m.active(w,i);
+                if(k==8||m.filled(w,i,k)!=m.bays[i].n||!m.lock(p,i,k+1).isEmpty())continue;
+                if(!DeckLife.idle(TardisStateManager.get(w).orElseThrow())||m.scan(w)==null)break;
+                if(m.advance(p,i,k))
+                    p.displayClientMessage(Component.literal("§b"+m.title+" • "+m.bays[i].name+"   MK"+(k+1)+" açıldı."),true);
+            }
         }
-        return found;
     }
-    // '+' appends, '↑' exchanges the lowest tier, '−' returns the last installed part.
-    String change(ServerPlayer p,int action){
-        int i=action/3,mode=action%3;
-        if(action<0||i>=bays.length)return "Geçersiz yuva.";
+    boolean accepts(ItemStack stack,int i,int mk){
+        return !stack.isEmpty()&&stack.getComponentsPatch().isEmpty()&&stack.getItem() instanceof BlockItem b
+                &&b.getBlock()==bays[i].block(mk);
+    }
+    private String install(ServerPlayer p,Socket target){
+        int i=target.row(),j=target.index();
         var w=p.serverLevel();
         var be=anchor(w,port);
-        if(be==null||!connected(p,be)||scan(w)==null)return "Kasa bağlantısını kontrol et.";
-        if(!DeckLife.idle(TardisStateManager.get(w).orElseThrow()))return "Bakım için inişi bekle.";
-        int n=count(w,i);
-        boolean remove=mode==2,swap=mode==1;
-        if(remove&&n<=bays[i].start)return n==0?"Yuva boş.":"Temel parça gerekli. Yükselt ile değiştir.";
-        if(swap&&n==0)return "Önce bir parça tak.";
-        if(mode==0&&n==bays[i].n)return "Yuva dolu. Yükseltmeyi dene.";
-        ItemStack in=remove?ItemStack.EMPTY:find(p,i);
-        int mk=level(in,i);
-        if(!remove){
-            String msg=lock(p,i,mk);
-            if(!msg.isEmpty())return msg;
-            if(mk==0)return bays[i].name+" parçası envanterde yok.";
+        if(!connected(p,be)||scan(w)==null)return "§eKasa bağlantısını kontrol et.";
+        if(!DeckLife.idle(TardisStateManager.get(w).orElseThrow()))return "§eBakım için inişi bekle.";
+        int mk=active(w,i);
+        var b=bays[i];
+        int n=filled(w,i,mk);
+        if(n==b.n){
+            if(mk==last())return "§a"+b.name+" tamamlandı.";
+            String missing=lock(p,i,mk+1);
+            if(!missing.isEmpty())return "§eMK"+(mk+1)+" için gerekli • "+missing;
+            if(!advance(p,i,mk))return "§eKademe açılamadı.";
+            mk++;
         }
-        int j=remove?n-1:n;
-        if(swap){
-            j=0;
-            for(int k=1;k<n;k++)if(tier(w,i,k)<tier(w,i,j))j=k;
-            if(tier(w,i,j)>=mk)return "Daha yüksek kademeli parça gerekli.";
-        }
-        var slot=slots[i][j];
-        var prior=w.getBlockState(slot);
-        int old=prior.getValue(MK);
-        // Do not silently discard extracted items in creative inventories or spill them from the ship.
-        ItemStack out=old==0?ItemStack.EMPTY:new ItemStack(bays[i].block(old));
-        var inv=p.getInventory();
-        if(!out.isEmpty()&&inv.getFreeSlot()<0&&inv.getSlotWithRemainingSpace(out)<0
-                &&(remove||in.getCount()>1))return "Eski parça için envanterde yer aç.";
-        var next=stats(w,slot,mk);
-        if(next==null)return "Uyumsuz parça.";
+        var stack=p.getMainHandItem();
+        if(tier(w,i,j)>=mk)return "§eBu yuva dolu. Karanlık bir yuva seç.";
+        String missing=lock(p,i,mk);
+        if(!missing.isEmpty())return "§eGerekli • "+missing;
+        if(!accepts(stack,i,mk))return "§e"+b.name+" • "+new ItemStack(b.block(mk)).getHoverName().getString()
+                +(this==ENGINE?"":"  (MK"+mk+")");
+        var pos=slots[i][j];
+        var old=w.getBlockState(pos);
+        int[] next=stats(w,pos,mk);
+        if(next==null)return "§eUyumsuz parça.";
         if(this==FE && LongFEEnergySystem.getEnergy(w,be.tardisId())>LongFEEnergySystem.capacityFromModules(next))
-            return "Önce depodaki FE miktarını düşür.";
+            return "§eFE kapasitesi yetersiz.";
         if(this==WARP && WarpEnergySystem.getEnergy(w)>WarpEnergySystem.capacity(next[0]))
-            return "Önce depodaki WE miktarını düşür.";
-        if(!w.setBlock(slot,prior.setValue(MK,mk),Block.UPDATE_CLIENTS))return "Bağlantı kurulamadı.";
+            return "§eWE kapasitesi yetersiz.";
+        if(!w.setBlock(pos,old.setValue(MK,mk),Block.UPDATE_CLIENTS))return "§eBağlantı kurulamadı.";
         if(!be.integrate()){
-            w.setBlock(slot,prior,Block.UPDATE_CLIENTS);be.integrate();
-            return "İşlem geri alındı.";
+            w.setBlock(pos,old,Block.UPDATE_CLIENTS);be.integrate();
+            return "§eİşlem geri alındı.";
         }
-        if(!remove)in.shrink(1);
-        if(!out.isEmpty()&&!inv.add(out))p.drop(out,false);
+        stack.shrink(1);
         p.getInventory().setChanged();
-        return bays[i].name+(remove?" söküldü.":swap?" yükseltildi.":" takıldı.");
+        int done=filled(w,i,mk);
+        boolean full=done==b.n;
+        boolean raised=full&&advance(p,i,mk);
+        w.playSound(null,p.blockPosition(),raised?net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE:
+            net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE,net.minecraft.sounds.SoundSource.BLOCKS,.45f,raised?1.4f:1.65f);
+        String label="§b"+b.name+(this==ENGINE?"":" MK"+mk)+"  "+done+"/"+b.n;
+        if(raised)return label+"  §aKalıcı • MK"+(mk+1)+" açıldı";
+        if(full&&mk==last())return label+"  §aTamamlandı";
+        if(full)return label+"  §eMK"+(mk+1)+" bekliyor • "+lock(p,i,mk+1);
+        return label+"  §7Kalıcı";
     }
     void snapshot(ServerPlayer p,CompoundTag v){
         var w=p.serverLevel();
         var be=anchor(w,port);
+        if(be==null)return;
         String id=be.tardisId();
         v.putString("title",title);
         v.putInt("size",bays.length);
@@ -387,14 +457,18 @@ public enum MatrixBank {
         };
         v.putString("status",status);
         for(int i=0;i<bays.length;i++){
-            v.putString("label"+i,bays[i].name);
-            v.putInt("max"+i,bays[i].n);
-            for(int j=0;j<bays[i].n;j++)v.putInt("s"+i+j,tier(w,i,j));
-            int candidate=level(find(p,i),i);
-            String lock=lock(p,i,candidate);
-            v.putString("info"+i,!lock.isEmpty()?lock:candidate==0?"Gerekli   "+bays[i].name
-                :"Hazır   "+bays[i].name+(this==ENGINE?"":"   MK"+candidate));
-            v.putString("part"+i,bays[i].id(Math.max(1,candidate)));
+            int k=active(w,i),n=filled(w,i,k);
+            var b=bays[i];
+            boolean full=n==b.n;
+            int goal=full&&k<last()?k+1:k;
+            String missing=lock(p,i,goal);
+            v.putString("label"+i,b.name);
+            v.putInt("max"+i,b.n);
+            v.putInt("mk"+i,k);
+            v.putInt("count"+i,n);
+            for(int j=0;j<b.n;j++)v.putInt("s"+i+j,tier(w,i,j));
+            v.putString("info"+i,full&&k==last()?"Tamamlandı":!missing.isEmpty()?missing:full?"Açılıyor":"Hazır");
+            v.putString("part"+i,b.id(goal));
         }
     }
 }

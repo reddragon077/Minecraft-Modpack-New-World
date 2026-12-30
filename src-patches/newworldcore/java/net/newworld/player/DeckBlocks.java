@@ -153,9 +153,15 @@ public final class DeckBlocks {
     }
     @SubscribeEvent(priority=EventPriority.HIGH)
     public static void use(PlayerInteractEvent.RightClickBlock e){
-        if(e.getHand()!=InteractionHand.MAIN_HAND || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
+        if(e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
         var at=e.getPos();
         var s=e.getLevel().getBlockState(at);
+        if(e.getHand()!=InteractionHand.MAIN_HAND){
+            if(MatrixStation.part(s)||s.getBlock() instanceof MatrixBank.Part){
+                e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
         if(MatrixStation.interact(e,s)||MatrixBank.interact(e,s))return;
         boolean stop=key(s).equals("dwm:tardis_ars_destroyer") && tablet(e.getItemStack());
         if(!stop && (!(s.getBlock() instanceof Face) || e.getEntity().isShiftKeyDown()))return;

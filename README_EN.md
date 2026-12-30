@@ -4,11 +4,11 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.92.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.93.0
 
 [15 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
 
-On new ships, take the bridge lift down two floors to find the power, engine and warp matrices. Right-click a machine to install or upgrade modules. Existing ships keep their original rooms.
+On new ships, take the bridge lift down two floors to find the power, engine and warp matrices. Right-click with an empty hand to inspect a machine. Right-click an empty front socket with the matching module to install it permanently. Each power or warp row accepts eight modules per tier. Completing a row and its next research unlocks the next tier without losing capacity. Existing ships keep their original rooms.
 
 [Ship tour](#your-first-ten-minutes) · [First jump](#the-first-jump) · [Installation](#installation) · [Feedback](#feedback)
 

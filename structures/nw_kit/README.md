@@ -1,6 +1,6 @@
 # Gemi içi için 15 WorldEdit şeması
 
-New World 0.5.92.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.93.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
 
 ## İlk yerleşim
 
@@ -31,7 +31,7 @@ New World 0.5.92.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Ş
 
 ## Matrisleri kullanırken
 
-Kendi geminde kasaya sağ tıkla. .91 ile gelen ana makineler yerinde ve yüklüyken istasyonlar aynı yükseltmeleri yönetir. Bir panelden sökülen parça diğerinde de çıkar. Şemalarda gemi kimliği, enerji veya takılı parça saklanmaz. Gemi dışında yerleşim önizlemesi yapabilirsin.
+Kendi geminde kasaya boş elle sağ tıklayıp durumunu incele. Ana makineler yerinde ve yüklüyken bütün istasyonlar aynı [fiziksel yuvaları](../../docs/Gemi_Donanimi.md#fiziksel-yuvalar) kullanır. Elindeki parçayla boş yuvaya sağ tıklarsan parça ana makineye kalıcı olarak işlenir. İstasyonun yerleşimini `//undo` ile geri almak bu işlemi geri almaz. Şemalarda gemi kimliği, enerji veya takılı parça saklanmaz. Gemi dışında yerleşim önizlemesi yapabilirsin.
 
 **Alt güvertedeki üç asıl makineyi, kontrolcüleri, motor veri bloğunu ve kablolamayı koru.** Şemayı yapıştırmak bunları taşımaz. Köprü monitörü için özellikle `-10 113 -14` konumundaki veri bloğunu ve `-10 113 -13` konumundaki modemi yerinde bırak. Şemaları tam boy yapıştır, kasayı kırparak kopyalama.
 

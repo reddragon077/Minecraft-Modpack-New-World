@@ -124,9 +124,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
         if(kind.equals("bank")){
-            if(id<0||id>=15)return false;
-            if(station!=null&&!station.complete(world))return false;
-            respond(bank.change(user,id));
+            return false; // Physical sockets only. Refuse old clients' install, swap and remove packets.
         }else if(kind.equals("stop")){
             if(id!=1)return false;
             respond(RoomStops.get(world).change(world,pos,"",true));

@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-30 — desktop — Physical matrix sockets .93](2026-12-30_desktop_sockets.md) — Permanent installation, eight FE and Warp bays per row and automatic research transitions.
+
 - [2026-12-30 — desktop — WorldEdit stations and interior kits .92](2026-12-30_desktop_worldedit.md) — 15 placements, shared matrix upgrades, live monitor and desktop deployment.
 
 - [2026-12-30 — desktop — Bridge telemetry .91.1](2026-12-30_desktop_telemetry.md) — Restored the CC wired modem endpoint after the engine room conversion.

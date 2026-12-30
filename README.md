@@ -4,11 +4,11 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.92.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.93.0
 
 [15 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 
-Yeni gemideki güç, motor ve Warp matrislerini köprü asansörüyle iki kat inerek bulabilirsin. Parçaları takmak veya yükseltmek için makineye sağ tıkla. Eski gemilerin odaları korunur.
+Yeni gemideki güç, motor ve Warp matrislerini köprü asansörüyle iki kat inerek bulabilirsin. Durum için boş elle, kalıcı kurulum için elindeki parçayla [ön yüzdeki boş yuvaya](docs/Gemi_Donanimi.md#fiziksel-yuvalar) sağ tıkla. Eski gemilerin odaları korunur.
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
 

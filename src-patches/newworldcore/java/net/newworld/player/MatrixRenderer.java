@@ -83,6 +83,53 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
             case WARP -> mesh.warp(m,w,t);
             case ENGINE -> mesh.drive(m,w,t);
         }
+        rack(mesh,m,w,pose,buffers,dist<14*14);
+        pose.popPose();
+    }
+
+    // A recessed cartridge, grip and a small tier lamp for every addressable bay.
+    private static void rack(Mesh mesh,MatrixBank m,Level w,PoseStack pose,MultiBufferSource buffers,boolean labels){
+        boolean engine=m==MatrixBank.ENGINE;
+        double side=engine?3.23:2.42;
+        int tint=engine?Mesh.AMBER:m==MatrixBank.FE?Mesh.CYAN:Mesh.PURPLE;
+        mesh.box(Mesh.STEEL,0,.86,-2.429,2*side,1.64,.135);
+        mesh.box(Mesh.BLACK,0,.86,-2.5,2*side-.07,1.56,.022);
+        for(int i=0;i<m.bays.length;i++){
+            double y=MatrixBank.slotY(i);
+            int stage=m.active(w,i);
+            int light=i==3&&m==MatrixBank.FE?Mesh.ALARM:tint;
+            for(int j=0;j<m.bays[i].n();j++){
+                double x=m.slotX(i,j),width=engine&&i>=3?m.step()*2:m.step();
+                int stored=m.tier(w,i,j);
+                boolean filled=stored>=stage;
+                mesh.box(Mesh.DARK,x,y,-2.515,width-.023,.35,.014);
+                if(mesh.near){
+                    mesh.box(filled?Mesh.EDGE:Mesh.BLACK,x,y,-2.529,width-.061,.278,.014);
+                    if(filled){
+                        mesh.box(Mesh.STEEL,x,y,-2.544,width-.097,.207,.015);
+                        mesh.box(Mesh.BLACK,x,y+.013,-2.562,width*.52,.062,.023);
+                    }else{
+                        mesh.box(Mesh.JOINT,x,y+.023,-2.546,.148,.148,.019);
+                    }
+                }
+                mesh.box(filled?light:Mesh.EDGE,x,y-.096,-2.562,width*.55,.033,.016);
+            }
+            if(labels){
+                String name=m.bays[i].name();
+                double x=engine&&i==4?-2.59:engine?2.59:1.822;
+                text(pose,buffers,name,x,y,engine?1.065:1.025,.138,0xffd5edf2);
+                if(!engine)text(pose,buffers,"MK"+stage,-2.103,y,.438,.136,0xff75e4e2);
+            }
+        }
+    }
+    private static void text(PoseStack pose,MultiBufferSource buffers,String text,double x,double y,double width,double height,int color){
+        var font=Minecraft.getInstance().font;
+        float scale=(float)Math.min(height/8,width/Math.max(1,font.width(text)));
+        pose.pushPose();
+        pose.translate(x,y,-2.56);
+        pose.scale(-scale,-scale,scale);
+        font.drawInBatch(text,-font.width(text)*.5f,-4,color,false,pose.last().pose(),buffers,
+                net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
         pose.popPose();
     }
 
@@ -128,22 +175,22 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
             int tint=m==MatrixBank.FE?CYAN:m==MatrixBank.WARP?PURPLE:AMBER;
             box(DARK,0,1.04,0,m.width-.34,.09,4.44);
             for(int sign=-1;sign<=1;sign+=2){
-                box(STEEL,0,.92,sign*2.44,m.width-.08,.21,.16);
-                box(BLACK,0,.5,sign*2.49,m.width-.13,.64,.08);
-                box(DARK,0,.14,sign*2.49,m.width-.09,.17,.13);
+                box(STEEL,0,.92,sign*2.39,m.width-.08,.21,.16);
+                box(BLACK,0,.5,sign*2.45,m.width-.13,.64,.08);
+                box(DARK,0,.14,sign*2.45,m.width-.09,.17,.13);
                 box(EDGE,sign*(edge-.1),.91,0,.21,.21,4.74);
                 box(VENT,sign*(edge-.04),.53,0,.12,.48,3.37);
-                for(int z=-1;z<=1;z+=2){
+                { // Rear bumpers. The front panel occupies the other face.
                     double x=sign*(edge-.49);
-                    box(DARK,x,.51,z*2.34,.92,.93,.41);
-                    box(WHITE,x,.63,z*2.38,.78,.61,.36);
-                    box(STEEL,x,.19,z*2.42,.91,.29,.37);
-                    box(BLACK,x,.51,z*2.56,.54,.19,.07);
-                    box(tint,x,.51,z*2.6,.39,.055,.023);
-                    box(LOCK,x,.96,z*2.43,.19,.14,.23);
-                    if(near)box(JOINT,x,.79,z*2.57,.28,.17,.03);
+                    box(DARK,x,.51,2.34,.92,.93,.41);
+                    box(WHITE,x,.63,2.38,.78,.61,.36);
+                    box(STEEL,x,.19,2.42,.91,.29,.37);
+                    box(BLACK,x,.51,2.56,.54,.19,.07);
+                    box(tint,x,.51,2.6,.39,.055,.023);
+                    box(LOCK,x,.96,2.43,.19,.14,.23);
+                    if(near)box(JOINT,x,.79,2.57,.28,.17,.03);
                 }
-                if(m==MatrixBank.ENGINE)box(VENT,sign*1.96,.51,-2.52,.92,.52,.15);
+
             }
             if(near){
                 // Recessed side service rails, paired fasteners and secondary status light.
@@ -156,17 +203,6 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                         box(JOINT,side*(edge-.37),1.134,end*1.64,.22,.025,.22);
                     }
                 }
-            }
-            box(EDGE,0,.53,-2.5,2.67,.81,.16);
-            box(BLACK,0,.53,-2.59,2.47,.68,.08);
-            int sockets=m==MatrixBank.ENGINE?5:6;
-            for(int j=0;j<sockets;j++){
-                double x=((sockets-1)*.5-j)*.387;
-                int i=m==MatrixBank.FE?3:m==MatrixBank.WARP?0:2;
-                boolean active=j<m.slots[i].length && m.tier(w,i,j)>0;
-                box(STEEL,x,.53,-2.61,.34,.6,.09);
-                box(active?(m==MatrixBank.FE?ALARM:tint):BLACK,x,.53,-2.68,.255,.46,.095);
-                box(active?EDGE:DARK,x,.54,-2.74,.21,.06,.036);
             }
             for(int i=0;i<m.bays.length;i++){
                 double x=(i-(m.bays.length-1)*.5)*.66;
@@ -193,17 +229,17 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
             box(VENT,0,4.94,0,3.49,.1,2.83);
             box(DARK,0,4.38,-1.79,3.93,.21,.59);
             box(EDGE,0,1.23,-1.61,3.91,.41,1.15);
-            for(int j=0;j<5;j++){
-                double x=(2-j)*.626;
+            for(int j=0;j<7;j++){
+                double x=(3-j)*.47;
                 box(STEEL,x,2.86,-1.32,.072,2.8,.88);
                 box(EDGE,x,2.86,-1.77,.043,2.62,.036);
             }
-            for(int i=0;i<6;i++){
-                double x=(2.5-i)*.626;
+            for(int i=0;i<8;i++){
+                double x=(3.5-i)*.47;
                 int mk=m.tier(w,0,i);
-                box(VENT,x,2.88,-.98,.53,2.67,.33);
-                box(BLACK,x,2.86,-1.14,.43,2.31,.12);
-                box(DARK,x,4.27,-1.67,.56,.31,.83);
+                box(VENT,x,2.88,-.98,.405,2.67,.33);
+                box(BLACK,x,2.86,-1.14,.37,2.31,.12);
+                box(DARK,x,4.27,-1.67,.425,.31,.83);
                 box(mk>0?CYAN:LOCK,x,4.28,-2.1,.23,.073,.06);
                 box(m.tier(w,1,i)>0?AMBER:BLACK,x,1.24,-2.21,.31,.09,.06);
                 if(mk==0){
@@ -215,10 +251,10 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 }
                 start(x,2.86,-1.69);
                 p.mulPose(Axis.XP.rotationDegrees(90));
-                ring(CYAN,.118,.207,2.24,10,0);
+                ring(CYAN,.099,.174,2.24,10,0);
                 for(int s=-1;s<=1;s+=2){
-                    start(0,0,s*1.13);ring(STEEL,.15,.253,.3,10,0);end();
-                    start(0,0,s*.94);ring(EDGE,.215,.042,.06,10,0);end();
+                    start(0,0,s*1.13);ring(STEEL,.117,.189,.3,10,0);end();
+                    start(0,0,s*.94);ring(EDGE,.172,.035,.06,10,0);end();
                 }
                 end();
                 if(near){
@@ -258,7 +294,7 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
             for(int j=0;j<16;j++){
                 p.mulPose(Axis.ZP.rotationDegrees(22.5f));
                 box(j%4==3?LOCK:STEEL,0,1.632,-1.51,.38,.27,.19);
-                box(j<cells*2+4?PURPLE:BLACK,0,1.62,-1.62,.22,.085,.06);
+                box(j<cells*2?PURPLE:BLACK,0,1.62,-1.62,.22,.085,.06);
             }
             p.mulPose(Axis.ZP.rotation(t*2));
             for(int i=0;i<4;i++){
@@ -267,7 +303,7 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 box(PURPLE,0,1.215,-.18,.21,.09,.12);
             }
             if(cells>0){
-                double r=.38+.067*cells+.03*Math.sin(t*4);
+                double r=.38+.05*cells+.03*Math.sin(t*4);
                 ring(PURPLE,r*.49,r,.52,16,-t);
                 ring(PURPLE,r+.08,.055,.65,16,t);
                 ring(boost>0?CYAN:EDGE,.92,.042,.13,16,t);
@@ -282,14 +318,13 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
             }
             end();
             box(DARK,0,1.14,-1.45,2.78,.28,.72);
-            int converters=m.count(w,1);
-            for(int j=0;j<6;j++){
-                box(STEEL,(2.5-j)*.4,1.17,-1.82,.31,.22,.07);
-                box(j<converters?PURPLE:BLACK,(2.5-j)*.4,1.17,-1.87,.21,.09,.04);
+            for(int j=0;j<8;j++){
+                box(STEEL,(3.5-j)*.32,1.17,-1.82,.31,.22,.07);
+                box(m.tier(w,1,j)>0?PURPLE:BLACK,(3.5-j)*.32,1.17,-1.87,.21,.09,.04);
             }
         }
         void drive(MatrixBank m,Level w,float t){
-            int range=m.count(w,0),eff=m.count(w,1),stabilizers=m.count(w,2);
+            int stabilizers=m.count(w,2);
             for(int s=-1;s<=1;s+=2){
                 start(2.75*s,2.83,0);
                 p.mulPose(Axis.YP.rotationDegrees(90));
@@ -319,12 +354,12 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 start(0,0,(2.5-j)*.874);
                 ring(DARK,1.19,.26,.169,18,0);
                 ring(EDGE,1.35,.107,.128,18,0);
-                if(j<eff)ring(AMBER,1.13,.08,.21,18,0);
+                if(j<5&&m.tier(w,1,j)>0)ring(AMBER,1.13,.08,.21,18,0);
                 end();
             }
             for(int j=0;j<5;j++){
                 double dz=(2-j)*.874;
-                if(j<range){
+                if(m.tier(w,0,j)>0){
                     start(0,0,dz);
                     ring(COPPER,.735,.55,.689,16,t*2);
                     if(near)for(int k=-2;k<=2;k++){
@@ -334,7 +369,7 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                     }
                     end();
                 }
-                if(j<stabilizers){
+                if(m.tier(w,2,j)>0){
                     start(1.52,0,dz);
                     box(STEEL,0,-.36,0,.21,1.94,.39);
                     box(AMBER,0,.21+.26*Math.sin(t*3+j),0,.27,.21,.39);
@@ -346,7 +381,6 @@ public final class MatrixRenderer implements BlockEntityRenderer<RoomControllerB
                 box(STEEL,1.79*s,1.9,1.68,.21,1.74,.21);
                 box(VENT,1.79*s,2.78,1.68,.39,.81,.29);
                 box(m.count(w,s<0?3:4)>0?AMBER:BLACK,1.79*s,2.85,1.86,.15,.51,.08);
-                box(m.count(w,s<0?3:4)>0?AMBER:BLACK,1.97*s,.54,-2.62,.56,.1,.06);
             }
         }
     }
