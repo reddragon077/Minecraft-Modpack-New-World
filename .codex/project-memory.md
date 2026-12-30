@@ -2,6 +2,8 @@
 
 Last synchronized 2026-12-30
 
+- [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge both FE and WE per successful trip. No implementation or balance values yet.
+
 ## Layout preview • 30 December 2026
 
 - [Life deck](../docs/Yasam_Guvertesi_Test.md) is an optional creative preview under `structures/nw_yasam`. Keep it out of the live ARS, KubeJS and distribution. No sleep requirement, fatigue loop or crew bunks for the partly bionic player. The infirmary is for examination. Keep ship farming small so planetary stations remain useful.

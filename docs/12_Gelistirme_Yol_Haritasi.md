@@ -2,6 +2,12 @@
 
 Son kayıt 30 Aralık 2026
 
+## Gemi içi ulaşım
+
+- [ ] **Odalar arası ışınlanma.** Gemi büyüdükçe oyuncu uzun koridorları yürümek yerine aynı TARDIS içindeki başka bir odaya ışınlanabilsin. Her başarılı geçiş gemiden hem FE hem WE tüketsin. Miktarlar henüz belirlenmedi.
+  - Öneri — Oyuncu tablette açık odalardan birini seçsin ve onaylamadan önce iki maliyeti de görsün. Yürüyerek ulaşım ücretsiz kalsın.
+  - Kontrol — Hedef güvenli değilse veya enerjilerden biri yetmiyorsa oyuncu yerinde kalsın, iki depodan da kesinti yapılmasın. Acil durum kapasitörleri bu işlemde kullanılmasın.
+
 ## Yaşam güvertesi taslağı • 30 Aralık • .87
 
 - [~] [Mutfak, arındırma, hidroponik ve revir](Yasam_Guvertesi_Test.md) birlikte ve ayrı odalar olarak yaratıcı dünyada yerleştirildi. Uyku ve yatakhane tasarımdan çıktı. Oda işlevleri ve gemiye entegrasyon henüz yok. Numaralı aşamaların kabul durumu değişmedi.

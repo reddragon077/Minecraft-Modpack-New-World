@@ -2,6 +2,10 @@
 
 Updated 2026-12-30 • REDDRAGON07 • main • Casting .87
 
+## Planned room travel
+
+[Same-ship teleportation](../docs/12_Gelistirme_Yol_Haritasi.md#gemi-içi-ulaşım) is a backlog item. Each successful trip should cost both FE and WE. Costs and interface remain open. [Decision record](conversations/2026-12-30_room_travel.md)
+
 ## Optional room preview
 
 The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]`. Check layout there before any ship edits. No sleep system or crew bunks. For a second computer use the [five templates](../docs/Yasam_Guvertesi_Test.md) in a disposable world. Do not sync saves. [Placement and reload checks](conversations/2026-12-30_desktop_habitat.md)
