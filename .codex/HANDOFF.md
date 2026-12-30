@@ -2,6 +2,10 @@
 
 Updated 2026-12-30 • REDDRAGON07 • main • Casting .87
 
+## Ship hardware concepts
+
+Plan ship-specific blocks and panels in NewWorldCore. The proposed scanner and refit bench are still concepts. Keep the starter console usable before rooms unlock. The current CelesTech gate remains in place pending a progression decision. [Dependencies and fit checks](conversations/2026-12-30_ship_hardware.md)
+
 ## Planned room travel
 
 [Same-ship teleportation](../docs/12_Gelistirme_Yol_Haritasi.md#gemi-içi-ulaşım) is a backlog item. Both FE and WE costs increase with distance. Research reduces both costs for the same trip. The formula, discounts and interface remain open. [Decision record](conversations/2026-12-30_room_travel.md)

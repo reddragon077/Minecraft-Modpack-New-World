@@ -2,6 +2,11 @@
 
 Son kayıt 30 Aralık 2026
 
+## Gemi donanımı
+
+- [ ] Gemiye özgü sabit bloklar, paneller, modeller ve işlevler NewWorldCore'a ait olsun. CelesTech'e yeni zorunlu bağlantı ekleme. Mevcut kayıtları ve oyuncuların kurduğu makineleri koru.
+- [ ] Saha araştırması ve ekipman geliştirme için iki çok bloklu düzen dene. İlk araştırmalar köprü yanındaki başlangıç alanında yapılabilsin. [Yerleşim önerisi ve mevcut bağımlılıklar](Yasam_Guvertesi_Test.md#araştırma-ve-geliştirme)
+
 ## Gemi içi ulaşım
 
 - [ ] **Odalar arası ışınlanma.** Gemi büyüdükçe oyuncu uzun koridorları yürümek yerine aynı TARDIS içindeki başka bir odaya ışınlanabilsin.

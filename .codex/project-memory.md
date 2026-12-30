@@ -2,6 +2,8 @@
 
 Last synchronized 2026-12-30
 
+- [Ship hardware](conversations/2026-12-30_ship_hardware.md) should belong to NewWorldCore. Avoid new mandatory CelesTech links. Preserve starter progression and old consoles. Moving the current Stellar Fabricator requirement to a side path is a proposal.
+
 - [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge FE and WE only on success. Both costs increase with distance and decrease with research. No implementation or balance values yet.
 
 ## Layout preview • 30 December 2026
