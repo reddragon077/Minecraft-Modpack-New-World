@@ -100,7 +100,11 @@ public final class DeckBlocks {
     }
     @SubscribeEvent public static void creative(BuildCreativeModeTabContentsEvent e){
         if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("functional_blocks")))
-            for(String name:PARTS)e.accept(BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("newworldcore",name)).asItem());
+            for(String name:PARTS) {
+                // Read the three .89 demo instruments in existing saves only.
+                if(name.equals("power_gauge") || name.equals("warp_lens_unit") || name.equals("drive_rotor")) continue;
+                e.accept(BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("newworldcore",name)).asItem());
+            }
     }
     static boolean tablet(ItemStack s){
         return BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("kubejs:tanik_tablet");

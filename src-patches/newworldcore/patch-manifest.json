@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.89.0-alpha-deck",
+  "version": "0.5.90.0-alpha-industrial",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Rebuild eight workstations with machined housings and optical displays. Retire three compact matrix previews without remapping old worlds.",
     "Add modular life support, compact control stations, matrix templates and named ARS room stops",
     "Ship-owned modular scanner and equipment refit stations, optional CelesTech progression",
     "Use native Metalworks construction and collection for the original quest IDs, retire the extra console and apply its skill savings to timed research",

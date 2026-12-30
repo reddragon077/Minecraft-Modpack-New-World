@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-30 — desktop — Industrial .90](2026-12-30_desktop_industrial.md) — Eight equipment bays, original matrix rooms retained, .89 preview compatibility.
+
 - [2026-12-30 — desktop — Deck .89](2026-12-30_desktop_deck.md) — Life support, bridge, compact matrices, named ARS stops and a separate test world.
 
 - [2026-12-30 — desktop — Workbench .88](2026-12-30_desktop_workbench.md) — Two modular laboratory machines, optional CelesTech tasks, twelve concepts, WorldEdit templates and verified desktop installation.

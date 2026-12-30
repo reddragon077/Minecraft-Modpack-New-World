@@ -39,9 +39,6 @@ ServerEvents.recipes(event => {
   machine(n+'med_chair', copper, red, iron, 'minecraft:string', board)
   machine(n+'med_arm', iron, red, glass, piston, board)
   machine(n+'star_chart', copper, red, iron, 'minecraft:compass', board)
-  machine(n+'power_gauge', iron, red, glass, 'minecraft:comparator', board)
-  machine(n+'warp_lens_unit', copper, red, iron, 'minecraft:amethyst_shard', board)
-  machine(n+'drive_rotor', iron, red, glass, 'minecraft:observer', board)
   machine(n+'bridge_scope', copper, red, iron, 'minecraft:spyglass', board)
   machine(n+'bridge_brake', iron, red, copper, piston, board)
   // Surface alternatives are intentionally slower than finding the real resources.

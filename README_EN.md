@@ -4,9 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.89.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.90.0
 
-[11 equipment layouts and room travel (Turkish)](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
+[8 equipment layouts and room travel (Turkish)](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
 
 [Ship tour](#your-first-ten-minutes) · [First jump](#the-first-jump) · [Installation](#installation) · [Feedback](#feedback)
 

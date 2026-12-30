@@ -2,9 +2,15 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.90.0 · Gemi atölyesi · 30 Aralık 2026
+
+- [Sekiz istasyonun oyun içi görüntüleri](docs/Gemi_Donanimi.md). Eski makineler yerinde güncelleniyor. Özgün metal yüzeyler, tarama haznesi, eklemli kollar ve eğimli ekranlar eklendi. Kontrol ve işlem panelleri aynı.
+- FE, Warp ve motor eski odalarında kaldı. Üç küçük deneme şeması ve bunlara özel gösterge tarifleri emekliye ayrıldı. Daha önce yerleştirdiğin bloklar korunur. Kayıtlı tarif kitabın eski tarifleri içeriyorsa ilk açılışta günlüğe bu tarif kimlikleri yazılabilir. Test kaydını tekrar açtığımızda bu kayıtlar tekrarlanmadı.
+- Eski sergi dünyasındaki küçük odalar olduğu yerde kalır. Onları ana gemiye taşıman gerekmez.
+
 ## 0.5.89.0 · Donanım Güvertesi · 30 Aralık 2026
 
-- [11 WorldEdit şeması](structures/nw_deck/README.md) ve 14 yeni NewWorldCore parçası. Mutfak, fidanlık, arındırma ve revir envanterdeki malzemeleri kullanıyor.
+- 11 WorldEdit şeması ve 14 yeni NewWorldCore parçası. Mutfak, fidanlık, arındırma ve revir envanterdeki malzemeleri kullanıyor.
 - Tanık tabletiyle oda geri alma bloklarına ad verip ulaşımı açabilirsin. Maliyet mesafeye ve araştırmaya bağlı.
 - Üç küçük matris, seyir arşivi ve köprü bankosu isteğe bağlı. Başlangıç gemisi ve kayıtlı gemiler otomatik değişmiyor. CelesTech isteğe bağlı görevlerde kaldı.
 

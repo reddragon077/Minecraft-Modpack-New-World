@@ -2,10 +2,15 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • Deck • 30 December 2026
+## Current desktop state • Industrial .90 • 30 December 2026
+
+- [Industrial .90](conversations/2026-12-30_desktop_industrial.md) updates the [eight pieces of equipment](../docs/Gemi_Donanimi.md). Keep all three original FE, Warp and motor rooms in place. The .89 miniature matrix previews are retired. Keep their three readout identifiers for saves. Any later matrix art should start with existing blocks. A multiblock with internal upgrade slots is deferred.
+- Preserve the .89 gallery and all personal saves. The updated assets apply in place. For a future laptop sync use one new core, the startup and server chapter scripts and eight equipment templates. Keep WorldEdit layouts. The user determines ship geometry. No new travel gate. Keep CelesTech optional and the .88 laboratory pair.
+
+## Previous desktop state • Deck • 30 December 2026
 
 - [Deck .89](conversations/2026-12-30_desktop_deck.md) adds fourteen ship parts, nine templates and a standalone creative test gallery, in addition to the two .88 lab machines. The player will set the bridge geometry. Do not move existing controllers, ship-tour stops or change the starter template. Keep the standalone research console. Keep CelesTech installed with five optional quests.
-- Use the Tanık tablet on the ARS room reclamation block for a named, switched stop. No new gate block. The two resource prices depend on distance and ME/synthesis research. See the [eleven templates and usage](../structures/nw_deck/README.md). On later laptop sync protect custom layouts and personal saves. Never push the gallery save to Git.
+- Use the Tanık tablet on the ARS room reclamation block for a named, switched stop. No new gate block. The two resource prices depend on distance and ME/synthesis research. See the [current templates and usage](../structures/nw_deck/README.md). On later laptop sync protect custom layouts and personal saves. Never push the gallery save to Git.
 - The [earlier request](conversations/2026-12-30_room_travel.md) is superseded by the ARS approach. Crew access, migration and actual old-ship recovery remain separate tests.
 
 ## Layout preview • 30 December 2026

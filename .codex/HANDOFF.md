@@ -1,12 +1,12 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Deck .89
+Updated 2026-12-30 • REDDRAGON07 • main • Industrial .90
 
 ## Ship equipment and room travel
 
-[Deck tests](conversations/2026-12-30_desktop_deck.md) · [Guide](../structures/nw_deck/README.md) · [Pictures](../docs/Gemi_Donanimi.md)
+[Equipment tests](conversations/2026-12-30_desktop_industrial.md) · [Guide](../structures/nw_deck/README.md) · [Pictures](../docs/Gemi_Donanimi.md)
 
-Inspect the standalone creative world New World - Donanım Güvertesi [TEST]. The player owns layout and WorldEdit work. Keep personal worlds and the real bridge unchanged. The three compact 5×5×5 rooms need capacity, route and old-save checks before a future migration. Use the tablet with the existing ARS destroyer, no additional portal. Keep CelesTech optional. Keep the starter research console and both .88 lab stations.
+Inspect the standalone creative world New World - Donanım Güvertesi [TEST]. The player owns layout and WorldEdit work. Keep personal worlds and the real bridge unchanged. The three compact 5×5×5 room prototypes are retired. Preserve the original matrix rooms and upgrades. Leave the old test gallery examples in place. No migration is planned. Use the tablet with the existing ARS destroyer, no additional portal. Keep CelesTech optional. Keep the starter research console and both .88 lab stations.
 
 ## Optional room preview
 
@@ -18,10 +18,12 @@ The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.89.0-alpha-deck.jar` (4010387 bytes) SHA-256 `b8eb806fb1644847e5de302fc88ef97f28e7d2f0ba1199bc2971a8f49f408e4b`
+- `NewWorldCore-1.21.1-NeoForge-0.5.90.0-alpha-industrial.jar` (4178344 bytes) SHA-256 `d07b6efa2e0bf98217356767f8944c9246f1e9a544e6fb1dc6038fc0488196fe`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Backup of 8 worlds, script and .88 under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-deck-20261230-114301`. Launcher catalogue refresh remains separate. Laptop unchanged. For a later requested sync protect both personal worlds and custom designs. Distribute all eleven nw_ schematics and use only the standalone clean gallery archive if requested.
+Installed and verified on REDDRAGON07 with -PendingCurseForgeScan. Backed up nine worlds and the previous release in `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-industrial-20261230-125935`. Launcher catalogue refresh remains separate. Laptop stays on .89.
+
+For an approved laptop sync, start with .89, back up the profile, check for local edits and keep WorldEdit layouts and all saves. Update both chapter_one.js scripts and NewWorldCore. Keep the eight active equipment schematics. Retire only unchanged nw_fe, nw_warp and nw_engine .89 prototypes outside the instance. The .89 creative gallery upgrades visually on opening. The old booths in that world can stay.
 
 ## Superseded build • Casting .87 • 29 December
 

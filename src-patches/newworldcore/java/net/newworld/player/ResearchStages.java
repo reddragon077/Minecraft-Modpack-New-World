@@ -33,7 +33,6 @@ public final class ResearchStages {
             "chapter1/newworldcore/galley_hob","chapter1/newworldcore/galley_sink","chapter1/newworldcore/grow_bed",
             "chapter1/newworldcore/grow_lamp","chapter1/newworldcore/rinse_column","chapter1/newworldcore/rinse_jet",
             "chapter1/newworldcore/med_chair","chapter1/newworldcore/med_arm","chapter1/newworldcore/star_chart",
-            "chapter1/newworldcore/power_gauge","chapter1/newworldcore/warp_lens_unit","chapter1/newworldcore/drive_rotor",
             "chapter1/newworldcore/bridge_scope","chapter1/newworldcore/bridge_brake",
             "chapter1/powah/energizing_orb","chapter1/kubejs/archive_console","chapter1/computercraft/computer_normal","chapter1/computercraft/computer_advanced"},{"propulsion","engine_dimensional_drive"},
         {"jump_calc","echo/alloy_1"},{"sample_koz","echo/alloy_2"},{"sample_kiragi","echo/alloy_3"},

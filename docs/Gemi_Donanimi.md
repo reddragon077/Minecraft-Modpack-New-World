@@ -2,19 +2,23 @@
 
 [WorldEdit şemaları ve kurulum](../structures/nw_deck/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
-## .89 deneme alanı
+## Oyun içinden · .90
 
-[11 şemanın ölçüleri, kullanımı ve WorldEdit komutları](../structures/nw_deck/README.md). Deneme alanında yaşam desteği solda, konsollar sağda. Üç matris de 5×5×5. Oda geçişini Tanık ile mevcut geri alma bloğunda açabilirsin. Ayrı geçit tasarımı iptal edildi. Asıl gemi yerleşimi korunuyor.
+[İki laboratuvar ve altı güverte şeması](../structures/nw_deck/README.md) aynı ölçülerde. Eski dünyada bu makineleri yeniden kurman gerekmez. Tanık ile ulaşımı yine oda geri alma bloğundan açabilirsin.
 
-[![Girişteki oda noktası ve deneme alanı](gorseller/donanim/deneme-guverte.png)](gorseller/donanim/deneme-guverte.png)
+**FE, Warp ve motor orijinal odalarında kalıyor.** .89 test dünyasının kuzeyinde üç küçük örnek görürsen bunlar önceki denemeden kalma. Yeni paket bu odaları kurmaz. Eski enerji, yükseltme ve menzil kuralları geçerli.
 
-**Oyun içi görüntüler** · [Mutfak](gorseller/donanim/deneme-mutfak.png) · [Fidanlık](gorseller/donanim/deneme-fidanlik.png) · [Arındırma](gorseller/donanim/deneme-arindirma.png) · [Revir](gorseller/donanim/deneme-revir.png) · [Tarayıcı](gorseller/donanim/deneme-numune.png) · [Tezgâh](gorseller/donanim/deneme-donanim.png) · [Arşiv](gorseller/donanim/deneme-arsiv.png) · [Köprü](gorseller/donanim/deneme-kopru.png) · [Üç matris](gorseller/donanim/deneme-matrisler.png)
+Aşağıdaki kareler NeoForge istemcisinde çekildi. Ekranın çizimi komşu bloğa göre seçilir. Grafikler sabit. Fidanlık fotoğrafında büyüme aşamaları yan yana gösteriliyor. Güncel değerler için etkileşim panelini aç.
 
-## İlk iki makine
-
-[![Deneme alanında tezgâh ve tarayıcı](gorseller/donanim/oyun-makineler.png)](gorseller/donanim/oyun-makineler.png)
-
-**.88 test görüntüsü.** Solda mor kollu [donanım tezgâhı](gorseller/donanim/oyun-tezgah.png), sağda turkuaz hazneli [numune tarayıcı](gorseller/donanim/oyun-tarayici.png) var. Bu sürümde model sabit, işlem durumu panelden okunuyor. Çekmece, başlık, ekran ve gövde blokları NewWorldCore'a ait. Mevcut KubeJS araştırma konsolu her makinenin temelini oluşturuyor.
+| Numune tarayıcı | Donanım tezgâhı |
+|---|---|
+| [![Tarama haznesi](gorseller/donanim/deneme-numune.png)](gorseller/donanim/deneme-numune.png) | [![Kıskaçlı kol](gorseller/donanim/deneme-donanim.png)](gorseller/donanim/deneme-donanim.png) |
+| **Revir** | **Arındırma** |
+| [![Tanı kolu](gorseller/donanim/deneme-revir.png)](gorseller/donanim/deneme-revir.png) | [![Su sütunları](gorseller/donanim/deneme-arindirma.png)](gorseller/donanim/deneme-arindirma.png) |
+| **Mutfak** | **Hidroponik fidanlık** |
+| [![Ocak ve evye](gorseller/donanim/deneme-mutfak.png)](gorseller/donanim/deneme-mutfak.png) | [![Tepsiler](gorseller/donanim/deneme-fidanlik.png)](gorseller/donanim/deneme-fidanlik.png) |
+| **Seyir arşivi** | **Köprü** |
+| [![Yörünge ekranı](gorseller/donanim/deneme-arsiv.png)](gorseller/donanim/deneme-arsiv.png) | [![Köprü bankosu](gorseller/donanim/deneme-kopru.png)](gorseller/donanim/deneme-kopru.png) |
 
 ## Ortak tasarım
 
@@ -31,14 +35,11 @@ Grafit taşıyıcıların üstünde açık renk seramik kapaklar kullan. Sarı m
 | [Numune tarayıcı](gorseller/donanim/05-numune.png) | 3 × 2 × 2 | Önde çekmece, tarama başlığı ve ekran. Mevcut araştırmaları ve FE kurallarını kullanır. Oyundaki ilk model sabit. |
 | [Donanım tezgâhı](gorseller/donanim/06-donanim.png) | 3 × 2 × 2 | Aleti ve kartı tak. Güç, ME ve sentez olmak üzere üç yükseltme var. Oyundaki ilk model sabit. |
 | [Seyir arşivi](gorseller/donanim/07-arsiv.png) | 4 × 1 × 3 | Harita tablası, üstünde rota izdüşümü, yanda kayıt rafı. Seyir çipini ve araştırma numunesini farklı simgelerle göster. |
-| [FE matrisi](gorseller/donanim/08-fe.png) | 3 × 3 hücre yüzü | Acil kapasitörü kırmızı mandallarla ayır. Sarı pencere normal depoyu gösterir. Mevcut matrisin sınırlarını değiştirme. |
-| [Warp matrisi](gorseller/donanim/09-we.png) | 5 × 2 × 4 | İki depo arasında alan halkası. Alt çekmece katalizöre ayrılır. Önünü kapatma. |
-| [Sıçrama motoru](gorseller/donanim/10-motor.png) | 7 × 3 × 4 | Mor bobinleri tek mil boyunca sırala. Sürücü kartuşuna ve kontrolcüye erişim bırak. |
 | [Köprü](gorseller/donanim/12-kopru.png) | 5 × 1 × 2 | Radar, seyir ve kazı ekranlarını tek bankoda birleştir. El frenini diğer kontrollerden fiziksel olarak ayır. |
 
 ## Konsept çizimleri
 
-Aşağıdaki 11 çizim ilk görsel hedefleri gösteriyor. Modeller oyunda mevcut. Numaralar ilk taslaktaki sırayı koruyor. Görselleri büyütmek için üzerlerine tıkla. Yerel kopyada [Galeri.html](gorseller/donanim/Galeri.html) dosyasını tarayıcıda açıp sağ ve sol oklarla gezebilirsin. 05 ve 06'da **Çalışan panel** seçeneği gerçek oyuna geçer.
+Aşağıdaki sekiz çizim ilk taslakları gösteriyor. Numaralar ilk taslaktaki sırayı koruyor. Görselleri büyütmek için üzerlerine tıkla. Yerel kopyada [Galeri.html](gorseller/donanim/Galeri.html) dosyasını tarayıcıda açıp sağ ve sol oklarla gezebilirsin. 05 ve 06'da **Çalışan panel** seçeneği gerçek oyuna geçer.
 
 | 01 · Mutfak | 02 · Hidroponik fidanlık |
 |---|---|
@@ -52,16 +53,8 @@ Aşağıdaki 11 çizim ilk görsel hedefleri gösteriyor. Modeller oyunda mevcut
 |---|---|
 | [![Numune tarayıcı konsepti](gorseller/donanim/05-numune.png)](gorseller/donanim/05-numune.png) | [![Donanım tezgâhı konsepti](gorseller/donanim/06-donanim.png)](gorseller/donanim/06-donanim.png) |
 
-| 07 · Seyir arşivi | 08 · FE matrisi |
+| 07 · Seyir arşivi | 12 · Köprü |
 |---|---|
-| [![Seyir arşivi konsepti](gorseller/donanim/07-arsiv.png)](gorseller/donanim/07-arsiv.png) | [![FE matrisi konsepti](gorseller/donanim/08-fe.png)](gorseller/donanim/08-fe.png) |
-
-| 09 · Warp matrisi | 10 · Sıçrama motoru |
-|---|---|
-| [![Warp matrisi konsepti](gorseller/donanim/09-we.png)](gorseller/donanim/09-we.png) | [![Sıçrama motoru konsepti](gorseller/donanim/10-motor.png)](gorseller/donanim/10-motor.png) |
-
-### 12 · Köprü
-
-[![Köprü konsepti](gorseller/donanim/12-kopru.png)](gorseller/donanim/12-kopru.png)
+| [![Seyir arşivi konsepti](gorseller/donanim/07-arsiv.png)](gorseller/donanim/07-arsiv.png) | [![Köprü konsepti](gorseller/donanim/12-kopru.png)](gorseller/donanim/12-kopru.png) |
 
 [Görsel üretim komutları](gorseller/donanim/Gorsel-Komutlari.md) · Yerleşik ImageGen ile hazırlanan konseptler mod paketinden ayrı tutulur. Oyun görüntüleri Türkçe test istemcisinden alındı.

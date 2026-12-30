@@ -14,7 +14,7 @@ StartupEvents.registry('item', event => {
 StartupEvents.registry('block', event => {
   for (const entry of [['research_console', 'Saha laboratuvarı'], ['archive_console', 'Seyir arşivi']]) {
     event.create(entry[0]).displayName(entry[1]).hardness(3).resistance(5).requiresTool()
-      .tagBlock('minecraft:mineable/pickaxe').texture('kubejs:block/' + entry[0])
+      .tagBlock('minecraft:mineable/pickaxe').texture('newworldcore:block/industrial/' + entry[0])
   }
 })
 

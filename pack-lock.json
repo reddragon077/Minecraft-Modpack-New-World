@@ -2860,9 +2860,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.89.0-alpha-deck.jar",
-      "sha256": "b8eb806fb1644847e5de302fc88ef97f28e7d2f0ba1199bc2971a8f49f408e4b",
-      "size": 4010387
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.90.0-alpha-industrial.jar",
+      "sha256": "d07b6efa2e0bf98217356767f8944c9246f1e9a544e6fb1dc6038fc0488196fe",
+      "size": 4178344
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar",

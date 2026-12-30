@@ -149,7 +149,8 @@ def audit(folder):
     parts={it for it in items if it.startswith(("newworldcore:","newworldnetwork:","newworldmatrix:","newworldshipdecor:"))}
     fittings={"newworldcore:"+k for k in ("lab_housing","lab_drawer","lab_display","sample_scanner","refit_arm")}
     import deck
-    fittings.update("newworldcore:"+k for k in deck.NAMES)
+    legacy={"newworldcore:"+k for k in deck.LEGACY}
+    fittings.update("newworldcore:"+k for k in deck.NAMES if k not in deck.LEGACY)
     assert fittings <= parts
     for part in sorted(fittings):
         for _,kind,slots in recipes[part]:
@@ -157,7 +158,7 @@ def audit(folder):
                 same=[out for out,entries in recipes.items() if out!=part and
                       any(t==kind and s==slots for _,t,s in entries)]
                 assert not same,(part,same)
-    assert len(parts)==156+len(fittings) and not parts-recipes.keys(), sorted(parts-recipes.keys())
+    assert len(parts)==156+len(fittings)+len(legacy) and parts-recipes.keys()==legacy, sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
@@ -349,6 +350,12 @@ def check_tablet(core):
         for key in deck.NAMES:
             assert "newworldcore:"+key in tag["values"]
             assert json.loads(jar.read("assets/newworldcore/models/block/"+key+".json"))==deck.model(key)
+        import industrial
+        industrial.verify(jar, {**NAMES, **deck.NAMES}.keys()-deck.LEGACY)
+        assert len(deck.plans())==6
+        for key in ("fe","warp","engine"):
+            assert "data/newworldcore/structure/deck/"+key+".nbt" not in jar.namelist()
+            assert not (ROOT/"structures/nw_deck"/("nw_"+key+".schem")).exists()
         for key,plan in deck.plans().items():
             assert gzip.decompress(jar.read("data/newworldcore/structure/deck/"+key+".nbt"))==gzip.decompress(plan.nbt())
             assert gzip.decompress((ROOT/"structures/nw_deck"/("nw_"+key+".schem")).read_bytes())==gzip.decompress(plan.schem())

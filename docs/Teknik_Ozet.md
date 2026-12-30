@@ -2,13 +2,13 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Donanım Güvertesi 0.5.89.0
+## Donanım Güvertesi 0.5.90.0
 
 Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 308 modun 307'si etkin. Beş kaynak paketi ve dört shader paketiyle toplam 317 CurseForge kaydı var. CC: Tweaked, NewWorldCore ve DoctorWhoMod ile 310 etkin JAR kullanılıyor.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.89.0-alpha-deck` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.90.0-alpha-industrial` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |
