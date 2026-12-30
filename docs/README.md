@@ -4,9 +4,9 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 
 [Kurulum](Kurulum.md) · [Oyun içi galeri](Galeri.md) · [Teknik özet](Teknik_Ozet.md) · [English guide](../README_EN.md)
 
-30 Aralık 2026 • 0.5.88.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
+30 Aralık 2026 • 0.5.89.0 • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
-[Gemi donanımı ve 12 konsept](Gemi_Donanimi.md) · [WorldEdit şemaları ve kurulum](../structures/nw_lab/README.md)
+[Gemi donanımı](Gemi_Donanimi.md) · [11 şema ve oda ulaşımı](../structures/nw_deck/README.md)
 
 | Belge | Konu | Güncel durum |
 |---|---|---|

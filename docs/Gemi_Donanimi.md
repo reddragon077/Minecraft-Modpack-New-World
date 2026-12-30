@@ -1,8 +1,16 @@
-# Gemi donanımı · Tasarım şablonu
+# Gemi donanımı · Donanım Güvertesi
 
-[WorldEdit şemaları ve kurulum](../structures/nw_lab/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+[WorldEdit şemaları ve kurulum](../structures/nw_deck/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
-## Oyunda çalışan ilk iki makine
+## .89 deneme alanı
+
+[11 şemanın ölçüleri, kullanımı ve WorldEdit komutları](../structures/nw_deck/README.md). Deneme alanında yaşam desteği solda, konsollar sağda. Üç matris de 5×5×5. Oda geçişini Tanık ile mevcut geri alma bloğunda açabilirsin. Ayrı geçit tasarımı iptal edildi. Asıl gemi yerleşimi korunuyor.
+
+[![Girişteki oda noktası ve deneme alanı](gorseller/donanim/deneme-guverte.png)](gorseller/donanim/deneme-guverte.png)
+
+**Oyun içi görüntüler** · [Mutfak](gorseller/donanim/deneme-mutfak.png) · [Fidanlık](gorseller/donanim/deneme-fidanlik.png) · [Arındırma](gorseller/donanim/deneme-arindirma.png) · [Revir](gorseller/donanim/deneme-revir.png) · [Tarayıcı](gorseller/donanim/deneme-numune.png) · [Tezgâh](gorseller/donanim/deneme-donanim.png) · [Arşiv](gorseller/donanim/deneme-arsiv.png) · [Köprü](gorseller/donanim/deneme-kopru.png) · [Üç matris](gorseller/donanim/deneme-matrisler.png)
+
+## İlk iki makine
 
 [![Deneme alanında tezgâh ve tarayıcı](gorseller/donanim/oyun-makineler.png)](gorseller/donanim/oyun-makineler.png)
 
@@ -12,7 +20,7 @@
 
 Grafit taşıyıcıların üstünde açık renk seramik kapaklar kullan. Sarı mandallar servis noktalarını, turkuaz ışıklar çalışan sistemi işaretlesin. Cihazı gövdesinden de tanıyabilmeliyiz. Tarayıcıda bir numune haznesi, tezgâhta bir kol, arındırmada suyun aktığı iki ızgara var. Gereksiz boru ve düğmeleri azalt. Geçiş alanına makine, duvara erişilemeyen panel koyma.
 
-**Oda ve gemi yerleşimini oyuncu WorldEdit ile yapacak.** Ölçüler genişlik × derinlik × yükseklik. Laboratuvar makineleri dışındaki biçim ve ölçüler yer ayırmak için öneri. Mevcut matris ve köprü düzenlerini bu çizimlere bakarak sökme.
+**Oda ve gemi yerleşimini oyuncu WorldEdit ile yapacak.** Ölçüler genişlik × derinlik × yükseklik. Tablodaki çizimler ilk taslakları gösteriyor. Yer ayırırken yukarıdaki şema ölçülerini kullan. Mevcut matris ve köprü düzenlerini bu çizimlere bakarak sökme.
 
 | Çizim | Blok ölçüsü | Yerleşim notu |
 |---|---|---|
@@ -26,12 +34,11 @@ Grafit taşıyıcıların üstünde açık renk seramik kapaklar kullan. Sarı m
 | [FE matrisi](gorseller/donanim/08-fe.png) | 3 × 3 hücre yüzü | Acil kapasitörü kırmızı mandallarla ayır. Sarı pencere normal depoyu gösterir. Mevcut matrisin sınırlarını değiştirme. |
 | [Warp matrisi](gorseller/donanim/09-we.png) | 5 × 2 × 4 | İki depo arasında alan halkası. Alt çekmece katalizöre ayrılır. Önünü kapatma. |
 | [Sıçrama motoru](gorseller/donanim/10-motor.png) | 7 × 3 × 4 | Mor bobinleri tek mil boyunca sırala. Sürücü kartuşuna ve kontrolcüye erişim bırak. |
-| [Gemi içi geçit](gorseller/donanim/11-gecit.png) | 2 × 2 × 3 | Döşemeye gömülü plaka ve duvar paneli. Geçiş için mesafeye bağlı FE ve WE, araştırmayla indirim planlanıyor. |
 | [Köprü](gorseller/donanim/12-kopru.png) | 5 × 1 × 2 | Radar, seyir ve kazı ekranlarını tek bankoda birleştir. El frenini diğer kontrollerden fiziksel olarak ayır. |
 
 ## Konsept çizimleri
 
-Aşağıdaki 12 çizim görsel hedefi gösteriyor. Diğer on tasarımın yeni donanım modelleri henüz uygulanmadı. Görselleri büyütmek için üzerlerine tıkla. Yerel kopyada [Galeri.html](gorseller/donanim/Galeri.html) dosyasını tarayıcıda açıp sağ ve sol oklarla gezebilirsin. 05 ve 06'da **Çalışan panel** seçeneği gerçek oyuna geçer.
+Aşağıdaki 11 çizim ilk görsel hedefleri gösteriyor. Modeller oyunda mevcut. Numaralar ilk taslaktaki sırayı koruyor. Görselleri büyütmek için üzerlerine tıkla. Yerel kopyada [Galeri.html](gorseller/donanim/Galeri.html) dosyasını tarayıcıda açıp sağ ve sol oklarla gezebilirsin. 05 ve 06'da **Çalışan panel** seçeneği gerçek oyuna geçer.
 
 | 01 · Mutfak | 02 · Hidroponik fidanlık |
 |---|---|
@@ -53,8 +60,8 @@ Aşağıdaki 12 çizim görsel hedefi gösteriyor. Diğer on tasarımın yeni do
 |---|---|
 | [![Warp matrisi konsepti](gorseller/donanim/09-we.png)](gorseller/donanim/09-we.png) | [![Sıçrama motoru konsepti](gorseller/donanim/10-motor.png)](gorseller/donanim/10-motor.png) |
 
-| 11 · Gemi içi geçit | 12 · Köprü |
-|---|---|
-| [![Gemi içi geçit konsepti](gorseller/donanim/11-gecit.png)](gorseller/donanim/11-gecit.png) | [![Köprü konsepti](gorseller/donanim/12-kopru.png)](gorseller/donanim/12-kopru.png) |
+### 12 · Köprü
 
-[Görsel üretim komutları](gorseller/donanim/Gorsel-Komutlari.md) · Yerleşik ImageGen ile hazırlanan konseptler mod paketinden ayrı tutulur. Üç oyun görüntüsü Türkçe test istemcisinden alındı.
+[![Köprü konsepti](gorseller/donanim/12-kopru.png)](gorseller/donanim/12-kopru.png)
+
+[Görsel üretim komutları](gorseller/donanim/Gorsel-Komutlari.md) · Yerleşik ImageGen ile hazırlanan konseptler mod paketinden ayrı tutulur. Oyun görüntüleri Türkçe test istemcisinden alındı.

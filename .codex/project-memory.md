@@ -2,12 +2,11 @@
 
 Last synchronized 2026-12-30
 
-## Current desktop state • Workbench • 30 December 2026
+## Current desktop state • Deck • 30 December 2026
 
-- [Workbench .88](conversations/2026-12-30_desktop_workbench.md) adds two 3 × 2 × 2 stations and five NewWorldCore blocks after Power. Keep the standalone KubeJS research console for startup and compatibility. Only two machines from the [visual plan](../docs/Gemi_Donanimi.md) received new models. Placement and room design belong to the player. Include the [two schematics](../structures/nw_lab/README.md) during a future approved laptop sync.
-- CelesTech stays installed as five optional quests. Neither the FTB end task nor the archive needs Stellar Fabricator. Never assume the pack runs with the mod removed.
-
-- [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge FE and WE only on success. Both costs increase with distance and decrease with research. No implementation or balance values yet.
+- [Deck .89](conversations/2026-12-30_desktop_deck.md) adds fourteen ship parts, nine templates and a standalone creative test gallery, in addition to the two .88 lab machines. The player will set the bridge geometry. Do not move existing controllers, ship-tour stops or change the starter template. Keep the standalone research console. Keep CelesTech installed with five optional quests.
+- Use the Tanık tablet on the ARS room reclamation block for a named, switched stop. No new gate block. The two resource prices depend on distance and ME/synthesis research. See the [eleven templates and usage](../structures/nw_deck/README.md). On later laptop sync protect custom layouts and personal saves. Never push the gallery save to Git.
+- The [earlier request](conversations/2026-12-30_room_travel.md) is superseded by the ARS approach. Crew access, migration and actual old-ship recovery remain separate tests.
 
 ## Layout preview • 30 December 2026
 

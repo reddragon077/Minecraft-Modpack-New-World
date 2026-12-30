@@ -101,6 +101,11 @@ public final class LabAssembly {
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
         if(!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.mayBuild())return;
+        if(DeckBlocks.fixture(p,pos))return;
+        if(DeckBlocks.demo(p)){
+            DeckMenu.open(p,pos,"lab");
+            return;
+        }
         if(!Expedition.aboard(p) || Expedition.owner(p)==null){
             p.displayClientMessage(Component.literal("§eBu panel kendi geminde çalışır."),true);
             return;

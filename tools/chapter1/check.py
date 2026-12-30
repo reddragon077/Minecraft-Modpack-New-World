@@ -148,7 +148,15 @@ def audit(folder):
         recipes[out].append((rid,kind,ingredients))
     parts={it for it in items if it.startswith(("newworldcore:","newworldnetwork:","newworldmatrix:","newworldshipdecor:"))}
     fittings={"newworldcore:"+k for k in ("lab_housing","lab_drawer","lab_display","sample_scanner","refit_arm")}
+    import deck
+    fittings.update("newworldcore:"+k for k in deck.NAMES)
     assert fittings <= parts
+    for part in sorted(fittings):
+        for _,kind,slots in recipes[part]:
+            if kind=="crafting":
+                same=[out for out,entries in recipes.items() if out!=part and
+                      any(t==kind and s==slots for _,t,s in entries)]
+                assert not same,(part,same)
     assert len(parts)==156+len(fittings) and not parts-recipes.keys(), sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
@@ -336,6 +344,14 @@ def check_tablet(core):
         for head in ("sample_scanner","refit_arm"):
             assert gzip.decompress(jar.read("data/newworldcore/structure/lab/"+head+".nbt"))==gzip.decompress(machine(head))
             assert gzip.decompress((ROOT/"structures/nw_lab"/("nw_"+head+".schem")).read_bytes())==gzip.decompress(schematic(head))
+        import deck
+        assert cls("player/DeckBlocks") and cls("player/RoomStops")
+        for key in deck.NAMES:
+            assert "newworldcore:"+key in tag["values"]
+            assert json.loads(jar.read("assets/newworldcore/models/block/"+key+".json"))==deck.model(key)
+        for key,plan in deck.plans().items():
+            assert gzip.decompress(jar.read("data/newworldcore/structure/deck/"+key+".nbt"))==gzip.decompress(plan.nbt())
+            assert gzip.decompress((ROOT/"structures/nw_deck"/("nw_"+key+".schem")).read_bytes())==gzip.decompress(plan.schem())
         station=cls("player/StationScreen")
         for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
             assert marker in station,marker

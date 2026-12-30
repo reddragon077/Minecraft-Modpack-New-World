@@ -1,6 +1,8 @@
 # New World — Oyuncu rehberi
 
-30 Aralık 2026 • NewWorldCore `0.5.88.0-alpha-workbench` • Minecraft 1.21.1 / NeoForge 21.1.268
+30 Aralık 2026 • NewWorldCore `0.5.89.0-alpha-deck` • Minecraft 1.21.1 / NeoForge 21.1.268
+
+[Donanım ve oda ulaşımı](../structures/nw_deck/README.md) · Tanık ile oda geri alma bloğuna sağ tıkla. Adını kaydet ve ulaşımı aç. Tabletten **Oda noktaları** seçeneği ile hedefi ve bedelini onayla.
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 

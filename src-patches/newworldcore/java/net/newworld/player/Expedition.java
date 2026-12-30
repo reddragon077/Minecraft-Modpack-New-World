@@ -63,7 +63,7 @@ public final class Expedition {
         var link=PlayerShipLink0680.resolve(p);
         return link.ship()!=null && link.ship().manager() instanceof TardisStateManager m && p.getUUID().equals(m.getOwner())?m:null;
     }
-    private static boolean safe(ServerLevel level,BlockPos at) {
+    static boolean safe(ServerLevel level,BlockPos at) {
         var ground=at.below();
         if (!level.getWorldBorder().isWithinBounds(at) || level.isOutsideBuildHeight(at.above())
                 || !level.getBlockState(ground).isFaceSturdy(level,ground,Direction.UP)) return false;
@@ -122,7 +122,7 @@ public final class Expedition {
         }
         return null;
     }
-    private static boolean move(ServerPlayer p,ServerLevel w,BlockPos to,float yaw) {
+    static boolean move(ServerPlayer p,ServerLevel w,BlockPos to,float yaw) {
         if (!p.isAlive() || p.isRemoved() || p.isSleeping() || p.isPassenger() || p.isVehicle() || !safe(w,to)) return false;
         p.teleportTo(w,to.getX()+.5,to.getY(),to.getZ()+.5,yaw,0);
         if (p.serverLevel()!=w || !p.blockPosition().equals(to)) return false;
@@ -148,7 +148,7 @@ public final class Expedition {
         var t=state(p);
         if (!t.contains("mode")) {
             // Never provision an extra ship for an existing character, even after a death.
-            boolean fresh=p.serverLevel()==p.server.overworld() && !p.isSpectator()
+            boolean fresh=!DeckBlocks.demo(p) && p.serverLevel()==p.server.overworld() && !p.isSpectator()
                 && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME))==0 && !done(p,"aboard") && !done(p,"bench");
             t.putString("mode",fresh?"start":"legacy");
         }
@@ -260,6 +260,9 @@ public final class Expedition {
         boolean home=aboard(p);
         if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
         Research.tick(p,home);
+        if (!home && !p.isCreative() && p.tickCount%600==0 && ExpeditionKit.suit(p)) {
+            t.putInt("suitDust",Math.min(100,t.getInt("suitDust")+5));
+        }
         if (home) {
             Voyage.arrival(p);
             BridgeTraining.tick(p);

@@ -29,6 +29,7 @@ public final class RecoveryRooms {
     static boolean matches(ServerLevel w,BlockPos access,BlockPos center,int kind){
         if(kind==StationMenu.SCAN || kind==StationMenu.REFIT)
             return LabAssembly.identify(w,center,access)==kind;
+        if(kind==StationMenu.ARCHIVE && center.equals(DeckBlocks.archive(w,access)))return true;
         if(kind<0 || kind>=BAYS.size())return false;
         Bay b=BAYS.get(kind);
         return w.hasChunkAt(access) && w.hasChunkAt(center)

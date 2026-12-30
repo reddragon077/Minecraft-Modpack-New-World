@@ -4,18 +4,17 @@ Son kayıt 30 Aralık 2026
 
 ## Gemi donanımı
 
-- [~] [12 donanım konsepti](Gemi_Donanimi.md) ortak görsel dili tanımlıyor. Oda tasarımı ve gemideki konumlar oyuncuya ait. İlk iki makine NewWorldCore ve mevcut araştırma konsoluyla çalışıyor. Diğer on yeni model taslak aşamasında. Numaralı aşamaların kabul durumu değişmedi.
+- [x] 30 Aralık • [11 şema ve test alanı](../structures/nw_deck/README.md). .89 ile mutfak, dört tepsili fidanlık, arındırma, revir, seyir arşivi, FE, Warp, motor ve köprü iki laboratuvar makinesine eklendi. Üç 5×5×5 oda geçici gemiye bağlandı. Dokuz yeni şema WorldEdit ile dört yönde yapıştırılıp geri alındı. Asıl gemi şablonu korunuyor.
+- [ ] Oyuncu köprünün yeni yerleşimini belirledikten sonra canlı kayıtların bir kopyasında kapasite, enerji, motor, tur ve eski koordinatların taşınmasını doğrula. 190 blokluk fark brüt taban alanı.
 - [x] .88 tek oyunculu denemesinde [iki laboratuvar makinesi](../structures/nw_lab/README.md) dört yönde tanındı. Tarayıcı dört kart bastı. Düzen bozulunca dört kart geri geldi. Tezgâh özel adı ve Verimlilik II büyüsünü korudu. Dört aletin 12 yükseltmesi ve Quantum kask şarjı geçti. Her iki şema WorldEdit 7.3.8 ile alt ortadaki konsola hizalanıp dört yönde yapıştırıldı ve geri alındı.
 - [x] CelesTech kurulu. Beş görevi isteğe bağlı. Seyir arşivi FE düğümü olmadan hücreyi onaylamadı. Diğer koşullar tamamlanınca Stellar Fabricator olmadan İlk sinyal açıldı, 1k ME hücresi korundu.
 - [ ] Oyuncunun WorldEdit yerleşimini bir kopyada kontrol et. İlk konsolun, eski ARS laboratuvarının, yeniden yüklemenin ve ortak kullanımın [uyumluluk denemeleri](Yasam_Guvertesi_Test.md#araştırma-ve-geliştirme) açık.
 
 ## Gemi içi ulaşım
 
-- [ ] **Odalar arası ışınlanma.** Gemi büyüdükçe oyuncu uzun koridorları yürümek yerine aynı TARDIS içindeki başka bir odaya ışınlanabilsin.
-  - **Mesafe** — Her başarılı geçiş gemiden hem FE hem WE tüketsin. Aynı araştırma düzeyinde odalar arasındaki mesafe arttıkça iki maliyet de artsın.
-  - **Araştırma** — Oyuncu ışınlanma verimliliğini araştırdıkça aynı iki oda arasındaki geçiş için daha az FE ve daha az WE harcasın. Maliyet formülü ve indirim oranları henüz belirlenmedi.
-  - Öneri — Oyuncu tablette açık odalardan birini seçsin ve onaylamadan önce iki maliyeti de görsün. Yürüyerek ulaşım ücretsiz kalsın.
-  - Kontrol — Hedef güvenli değilse veya enerjilerden biri yetmiyorsa oyuncu yerinde kalsın, iki depodan da kesinti yapılmasın. Acil durum kapasitörleri bu işlemde kullanılmasın.
+- [x] Tanık ve mevcut `dwm:tardis_ars_destroyer` oda geri alma bloğuyla adlandırma, açma ve kapatma. Ayrı geçit bloğu iptal. Normal işlem için tablet elde olmamalı. Test kopyasında panelden Türkçe ad kaydedildi ve kapalı durum korundu.
+- [x] Tablet onayından önce mesafe ve maliyet gösterimi. Başlangıç dengesi 300 + 25 × mesafe FE ve 5 + yukarı yuvarlanan (mesafe / 8) WE. ME kartı %10, sentez %25 indirim sağlar. Acil rezerv korunur. Aynı konumda başka blok varsa eski kayıt çalışmaz.
+- [ ] Gerçek oda ekleme ve geri alma döngüsünü eski bir dünya kopyasında sına. Uzun mesafe, yüklü olmayan oda ve ortak mürettebat erişimini yeniden değerlendir.
 
 ## Yaşam güvertesi taslağı • 30 Aralık • .87
 

@@ -1,6 +1,6 @@
 # Gemi atölyesi
 
-[Oyun içi galeri](../../docs/Galeri.md) · [Araştırma süreleri ve maliyetler](../../docs/20_Chapter_1_Kurtarma.md#araştırma-konsolu) · [12 konsept](../../docs/Gemi_Donanimi.md)
+[Oyun içi galeri](../../docs/Galeri.md) · [Araştırma süreleri ve maliyetler](../../docs/20_Chapter_1_Kurtarma.md#araştırma-konsolu) · [Donanım tasarımları](../../docs/Gemi_Donanimi.md)
 
 ![Sol tarafta donanım tezgâhı, sağ tarafta numune tarayıcı](../../docs/gorseller/donanim/oyun-makineler.png)
 
@@ -8,7 +8,7 @@
 
 ## WorldEdit ile deneme
 
-1. WorldEdit kurulu New World .88 profilinde bir **test kopyası** aç. Profil güncellemesiyle gelmediyse [tarayıcıyı](nw_sample_scanner.schem) ve [tezgâhı](nw_refit_arm.schem) `config/worldedit/schematics` içine koy.
+1. WorldEdit kurulu New World .88 veya .89 profilinde bir **test kopyası** aç. Profil güncellemesiyle gelmediyse [tarayıcıyı](nw_sample_scanner.schem) ve [tezgâhı](nw_refit_arm.schem) `config/worldedit/schematics` içine koy.
 2. Boş alanda **alt ön konsolun** gelmesini istediğin blokta dur. Makine kuzeye bakar, arkası güneye uzanır. İlk denemede güneye bakarak kur. Ön tarafta geri çıkabileceğin boşluk bırak.
 3. Aşağıdaki iki komuttan **birini** çalıştır. İstersen yapıştırmadan önce `//rotate 90` ile döndür. `//paste -a` dolu blokları da değiştirebilir. Gerekirse hemen `//undo` kullan.
 4. Ön sıradan geri çık. Üstteki üç parçadan birine veya alt ortadaki konsola boş elle sağ tıkla. Diğer makine için başka bir boş konuma geç.

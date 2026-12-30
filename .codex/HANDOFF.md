@@ -1,16 +1,12 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Workbench .88
+Updated 2026-12-30 • REDDRAGON07 • main • Deck .89
 
-## Ship equipment
+## Ship equipment and room travel
 
-[Workbench tests and hashes](conversations/2026-12-30_desktop_workbench.md) · [Visual guide](../docs/Gemi_Donanimi.md) · [WorldEdit instructions](../structures/nw_lab/README.md)
+[Deck tests](conversations/2026-12-30_desktop_deck.md) · [Guide](../structures/nw_deck/README.md) · [Pictures](../docs/Gemi_Donanimi.md)
 
-Only the scanner and refit bench have new functional models in .88. The owner will place them and design the rooms. The starter console still works on its own. All five CelesTech quests are optional. Keep the mod installed. Next use a disposable copy of the owner's ship to test manual placement, save/reopen and old wall panels. WorldEdit API paste/undo passed in four directions for both schematics. All 12 tool upgrades and helmet recharge passed in the staged client. Keep builds on the desktop and preserve live worlds.
-
-## Planned room travel
-
-[Same-ship teleportation](../docs/12_Gelistirme_Yol_Haritasi.md#gemi-içi-ulaşım) is a backlog item. Both FE and WE costs increase with distance. Research reduces both costs for the same trip. The formula, discounts and interface remain open. [Decision record](conversations/2026-12-30_room_travel.md)
+Inspect the standalone creative world New World - Donanım Güvertesi [TEST]. The player owns layout and WorldEdit work. Keep personal worlds and the real bridge unchanged. The three compact 5×5×5 rooms need capacity, route and old-save checks before a future migration. Use the tablet with the existing ARS destroyer, no additional portal. Keep CelesTech optional. Keep the starter research console and both .88 lab stations.
 
 ## Optional room preview
 
@@ -22,10 +18,10 @@ The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.88.0-alpha-workbench.jar` (3937506 bytes) SHA-256 `ace773ee5a99dcc9ba51bd6853d3ba1024bb381cca3d3d805e1c8b475633abc9`
+- `NewWorldCore-1.21.1-NeoForge-0.5.89.0-alpha-deck.jar` (4010387 bytes) SHA-256 `b8eb806fb1644847e5de302fc88ef97f28e7d2f0ba1199bc2971a8f49f408e4b`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Backup of eight worlds, replaced files and previous JAR under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-workbench-20261230-103947`. Launcher catalogue refresh remains separate. Laptop not touched. When requested, check it is closed, back up and sync the verified GitHub build, the six changed files and both schematics. Preserve custom designs and saves.
+Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Backup of 8 worlds, script and .88 under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-deck-20261230-114301`. Launcher catalogue refresh remains separate. Laptop unchanged. For a later requested sync protect both personal worlds and custom designs. Distribute all eleven nw_ schematics and use only the standalone clean gallery archive if requested.
 
 ## Superseded build • Casting .87 • 29 December
 

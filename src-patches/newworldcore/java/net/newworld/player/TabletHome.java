@@ -72,7 +72,8 @@ public final class TabletHome extends Screen {
                 if(hot)box(g,a+4,b+46,115,2,TINT[i]);
             }
             title(g,font,"GEMİ İSTASYONLARI",16,217,139,SUB);
-            title(g,font,"Yerel bağlantı  /  İşlem için panelin yanında ol",267,217,258,SUB);
+            round(g,390,210,134,20,hit(x,y,390,210,134,20)?LINE:CARD);
+            title(g,font,"Oda noktaları  ›",405,217,115,MINT);
             for(int i=0;i<3;i++){
                 int a=15+i*172,c=i==0?MINT:i==1?BLUE:GOLD;
                 round(g,a,233,166,38,info==i || hit(x,y,a,233,166,38)?0xff1a3d4e:CARD);
@@ -103,6 +104,10 @@ public final class TabletHome extends Screen {
         if(button!=0)return false;
         int x=x(mx),y=y(my);
         if(home(W,H,x,y)||hit(x,y,502,4,32,26)){onClose();return true;}
+        if(hit(x,y,390,210,134,20)){
+            PacketDistributor.sendToServer(new DeckMenu.OpenStops());
+            return true;
+        }
         for(int i=0;i<8;i++)if(hit(x,y,15+(i%4)*129,102+(i/4)*54,123,48)){
             minecraft.setScreen(new PlayerShipScreen(PAGE[i],i==6));return true;
         }

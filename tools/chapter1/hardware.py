@@ -5,6 +5,7 @@ import sys
 import struct
 from pathlib import Path
 from rooms import encode
+import deck
 
 NAMES = {
     "lab_housing": ("Laboratuvar gövdesi", "Laboratory housing"),
@@ -145,27 +146,37 @@ def build(root):
         else:target.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     art=Path("assets/newworldcore")
     data=Path("data/newworldcore")
+    fittings={**NAMES,**deck.NAMES}
     for i,loc in enumerate(["tr_tr","en_us"]):
         path=art/"lang"/(loc+".json")
         actual=json.loads((root/path).read_bytes())
-        actual.update({"block.newworldcore."+k:v[i] for k,v in NAMES.items()})
+        actual.update({"block.newworldcore."+k:v[i] for k,v in fittings.items()})
         save(path,actual)
-    for key in NAMES:
+    for key in fittings:
         name="newworldcore:block/"+key
         variants={"":{"model":name}} if key=="lab_housing" else {
             "facing="+f:dict(model=name,y=i*90) for i,f in enumerate(FACING)}
+        if key=="grow_bed":
+            variants={}
+            for stage in range(4):
+                suffix="" if stage==0 else "_"+str(stage)
+                for i,f in enumerate(FACING):
+                    variants[f"facing={f},stage={stage}"]=dict(model=name+suffix,y=i*90)
+                if stage:save(art/"models/block"/(key+suffix+".json"),deck.model(key,stage))
         save(art/"blockstates"/(key+".json"),dict(variants=variants))
-        save(art/"models/block"/(key+".json"),model(key))
+        save(art/"models/block"/(key+".json"),deck.model(key) if key in deck.NAMES else model(key))
         save(art/"models/item"/(key+".json"),dict(parent=name))
         save(data/"loot_table/blocks"/(key+".json"),dict(type="minecraft:block",pools=[
             dict(rolls=1,conditions=[dict(condition="minecraft:survives_explosion")],
                  entries=[dict(type="minecraft:item",name="newworldcore:"+key)])]))
     tag=Path("data/minecraft/tags/block/mineable/pickaxe.json")
     mining=json.loads((root/tag).read_bytes())
-    for name in NAMES:
+    for name in fittings:
         if "newworldcore:"+name not in mining["values"]:
             mining["values"].append("newworldcore:"+name)
     save(tag,mining)
+    for key,plan in deck.plans().items():
+        save(data/"structure/deck"/(key+".nbt"),plan.nbt())
     for head in ("sample_scanner","refit_arm"):
         save(data/"structure/lab"/(head+".nbt"),machine(head))
 

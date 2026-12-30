@@ -21,7 +21,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
         event.register(StationProtocol.menu,StationScreen::new);
         // Reserve the tablet header only. Inventory/quest sidebar preferences are untouched.
         dev.ftb.mods.ftblibrary.api.client.FTBLibraryClientApi.get().addSidebarScreenBlacklist(
-                StationScreen.class.getName(), "net.newworld.core.RoomControllerScreen");
+                StationScreen.class.getName(), DeckScreen.class.getName(), "net.newworld.core.RoomControllerScreen");
     }
     private static final int W=400,H=250;
     private static final String[] RESEARCH={"Güç","Metal","Örüntü","ME ağı","Otomasyon","Sentez","Yoğunluk","Kararlılık","Motor","Hesap"};

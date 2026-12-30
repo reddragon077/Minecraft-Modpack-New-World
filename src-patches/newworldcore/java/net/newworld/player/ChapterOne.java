@@ -119,6 +119,10 @@ public final class ChapterOne {
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.mayBuild()) return;
+        if(DeckBlocks.demo(p)){
+            DeckMenu.open(p,e.getPos(),LAB.equals(block)?"lab":"archive");
+            return;
+        }
         int kind=LAB.equals(block)?StationMenu.LAB:StationMenu.ARCHIVE;
         if(kind==StationMenu.LAB){
             int assembly=LabAssembly.identify(p.serverLevel(),e.getPos(),e.getPos());

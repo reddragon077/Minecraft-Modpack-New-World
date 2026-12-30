@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.89.0 · Donanım Güvertesi · 30 Aralık 2026
+
+- [11 WorldEdit şeması](structures/nw_deck/README.md) ve 14 yeni NewWorldCore parçası. Mutfak, fidanlık, arındırma ve revir envanterdeki malzemeleri kullanıyor.
+- Tanık tabletiyle oda geri alma bloklarına ad verip ulaşımı açabilirsin. Maliyet mesafeye ve araştırmaya bağlı.
+- Üç küçük matris, seyir arşivi ve köprü bankosu isteğe bağlı. Başlangıç gemisi ve kayıtlı gemiler otomatik değişmiyor. CelesTech isteğe bağlı görevlerde kaldı.
+
 ## 0.5.88.0 • 30 Aralık 2026 • Gemi atölyesi
 
 - Güç araştırmasından sonra [numune tarayıcı ve donanım tezgâhı](structures/nw_lab/README.md) için beş yeni parça üretilebilir. Mevcut konsol işlevlerini korur.
