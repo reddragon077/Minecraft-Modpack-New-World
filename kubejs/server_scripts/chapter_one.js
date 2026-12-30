@@ -23,6 +23,12 @@ ServerEvents.recipes(event => {
   }
   machine(k+'research_console', copper, 'minecraft:spyglass', red, 'minecraft:crafting_table', iron)
   machine(k+'archive_console', copper, 'minecraft:book', glass, 'minecraft:compass', board)
+  // Eight housings per 3 x 2 x 2 station. The starter console works without this optional kit.
+  shape(n+'lab_housing', ['ISI','SGS','ISI'], {I:iron, S:'minecraft:stone', G:board}, 8)
+  shape(n+'lab_drawer', ['C C','IRI','CCC'], {C:copper, I:iron, R:red})
+  shape(n+'lab_display', ['CGC','GRG','CGC'], {C:copper, G:glass, R:red})
+  machine(n+'sample_scanner', copper, 'minecraft:amethyst_shard', glass, red, board)
+  machine(n+'refit_arm', iron, copper, red, piston, board)
   // Surface alternatives are intentionally slower than finding the real resources.
   shape(k+'quartz_sample', ['SGS','GAG','SGS'], {S:'minecraft:sand', G:glass, A:'minecraft:amethyst_shard'}, 2)
   event.blasting(quartz, k+'quartz_sample').id(n+'chapter1/quartz')

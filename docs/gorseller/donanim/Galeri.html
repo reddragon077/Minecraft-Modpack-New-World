@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New World · Gemi donanımı 05</title>
+<style>
+:root{color-scheme:dark;--a:#7fe8db;--line:#31424d;--p:#a7bfca}*{box-sizing:border-box}
+body{background:#091117;color:#edf4f6;font:16px/1.5 'Segoe UI',sans-serif;margin:0}
+main{max-width:1470px;margin:auto;padding:20px 3.2vw 40px}header,.status,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:14px}b,.label,small{font:600 13px/1.5 Consolas,monospace;letter-spacing:.13em;color:var(--a)}
+header span,footer,p{color:var(--p)}header span,footer{font-size:14px}
+section{display:grid;grid-template-columns:minmax(210px,22%) 1fr;gap:24px;margin-top:22px}article{min-width:0}
+nav{display:grid;align-content:start;gap:5px}button,a{color:inherit;text-decoration:none}
+button{cursor:pointer;background:#11202a;color:#d2dee5;border:1px solid transparent;font:inherit;padding:9px 13px;border-radius:5px}
+nav button{text-align:left;font-size:15px;display:flex;align-items:center;gap:13px}button small{color:var(--p)}
+button[aria-current=true],button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:#142a35}
+button:hover,a:hover{color:white;background:#203543}button:focus-visible,a:focus-visible{outline:2px solid white}
+h1{font-size:clamp(25px,3vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:6px 0 15px}
+h2{font-size:19px;margin:8px 0}p{margin:5px 0 14px;max-width:80ch}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#04090b;border-radius:7px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:14px 0}a{color:var(--a);text-decoration:underline;text-underline-offset:4px}
+.status{justify-content:space-between;margin-bottom:10px}#size{font-size:14px;color:var(--p)}
+.actions{margin-top:13px;gap:6px}.actions button{font-size:14px;padding:7px 11px}
+#desc{margin-top:12px;color:#dae5e9}details{background:#101c24;padding:14px 16px;border:1px solid var(--line);border-radius:6px}
+summary{cursor:pointer;color:var(--a)}code{background:#081117;padding:2px 6px;color:#eee;overflow-wrap:anywhere}
+@media(max-width:800px){section{display:flex;flex-direction:column;gap:14px}nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding:6px;gap:5px}small{font-size:11px}}
+@media(max-width:500px){nav{grid-template-columns:1fr 1fr}main{padding:14px}nav button{padding:4px 6px}.actions{gap:4px}}
+</style>
+<main>
+<header><b>NEW WORLD  /  DONANIM 05</b><span>WorldEdit çalışma kılavuzu　·　Java 1.21.1</span></header>
+<section><nav aria-label="Gemi donanımı"></nav>
+<article aria-live="polite"><div class="status"><span class="label" id="kind"></span><span id="size"></span></div><h1></h1>
+<a id="full" target="_blank" rel="noopener"><img id="image"></a>
+<div class="actions"></div><p id="desc"></p>
+<details id="help"><summary>İki makineyi WorldEdit ile yerleştir</summary>
+<p>NewWorldCore .88 ve paketin KubeJS dosyaları gerekir. Şemaları profilin <code>config/worldedit/schematics</code> klasörüne koy. Yalnızca boş bir test alanında kullan.</p>
+<p><a href="../../../structures/nw_lab/nw_sample_scanner.schem" download>Tarayıcı</a>　 <code>//schem load nw_sample_scanner</code></p>
+<p><a href="../../../structures/nw_lab/nw_refit_arm.schem" download>Tezgâh</a>　 <code>//schem load nw_refit_arm</code></p>
+<p>Ön alt konsol ayak konumuna gelir. Ön yüz kuzeye bakar. İstersen <code>//rotate 90</code> ile döndür. Ayak konumundan çıkış için boş alan bırak. <code>//paste -a</code> dolu blokları da değiştirebilir. Geri almak için <code>//undo</code> kullan.</p>
+<p>Önden bakınca alt sıra gövde, araştırma konsolu, gövde. Üst sıra çekmece, başlık, işlem paneli. Arka yüz altı gövdeden oluşur. Üç üst parça aynı yöne baksın. Kendi geminde paneli sağ tıkla.</p></details>
+</article></section>
+<footer><span>Genişlik × derinlik × yükseklik, blok cinsinden. Laboratuvar dışındaki ölçüler öneridir.</span><a href="Gorsel-Komutlari.md">Görsel komutları</a><span>← → ile gez · Tam boy için resme tıkla</span></footer></main>
+<script>
+const list=[["01-mutfak","Mutfak","5 × 1 × 2","Erzak, evye, hazırlık yüzeyi, ocak ve sefer kutusu. Öndeki sırayı boş bırak.","#ffc775"],["02-fidanlik","Hidroponik fidanlık","2 × 2 × 3","Dört tepsinin üstünde ortak aydınlatma. Servis deposunu duvara al. Toplu üretim gezegen istasyonlarında kalır.","#beea6a"],["03-arindirma","Arındırma","4 × 1 × 3","İki ızgarayı zeminle aynı hizada göm. Yanlara temiz su ve atık filtresi için birer blok daha ayır. Acil dönüş yolu hep açık kalır.","#73b5ff"],["04-revir","Revir","3 × 3 × 3","Kısa muayene masası, tavandan katlanan kol ve zırh üzerinde bölgesel işaret. Uyumaya gerek yok.","#84efc9"],["05-numune","Numune tarayıcı","3 × 2 × 2","Önde çekmece, tarama başlığı ve ekran. Mevcut araştırmaları ve FE kurallarını kullanır. Oyundaki ilk model sabit.","#63ecff"],["06-donanim","Donanım tezgâhı","3 × 2 × 2","Aleti ve kartı tak. Güç, ME ve sentez olmak üzere üç yükseltme var. Oyundaki ilk model sabit.","#d6a3ff"],["07-arsiv","Seyir arşivi","4 × 1 × 3","Harita tablası, üstünde rota izdüşümü, yanda kayıt rafı. Seyir çipini ve araştırma numunesini farklı simgelerle göster.","#79afff"],["08-fe","FE matrisi","3 × 3 hücre yüzü","Acil kapasitörü kırmızı mandallarla ayır. Sarı pencere normal depoyu gösterir. Mevcut matrisin sınırlarını değiştirme.","#ffcd58"],["09-we","Warp matrisi","5 × 2 × 4","İki depo arasında alan halkası. Alt çekmece katalizöre ayrılır. Önünü kapatma.","#64f2e8"],["10-motor","Sıçrama motoru","7 × 3 × 4","Mor bobinleri tek mil boyunca sırala. Sürücü kartuşuna ve kontrolcüye erişim bırak.","#d598ff"],["11-gecit","Gemi içi geçit","2 × 2 × 3","Döşemeye gömülü plaka ve duvar paneli. Geçiş için mesafeye bağlı FE ve WE, araştırmayla indirim planlanıyor.","#65f1da"],["12-kopru","Köprü","5 × 1 × 2","Radar, seyir ve kazı ekranlarını tek bankoda birleştir. El frenini diğer kontrollerden fiziksel olarak ayır.","#ffca6c"]],find=s=>document.querySelector(s);
+let current=0;
+list.forEach(([key,name],i)=>{let b=document.createElement('button');b.innerHTML='<small>'+key.slice(0,2)+'</small>'+name;b.onclick=()=>show(i);find('nav').append(b)});
+function show(i,tab=0){
+ current=(i+list.length)%list.length;
+ let [key,title,sz,note,color]=list[current],lab=current===4||current===5;
+ document.documentElement.style.setProperty('--a',color);
+ [...find('nav').children].forEach((b,n)=>b.setAttribute('aria-current',n===current));
+ find('h1').textContent=title;find('#size').textContent=sz;
+ find('#kind').textContent=tab?'OYUN İÇİ   /   .88   ·   TEST':lab?'KONSEPT   /   MODEL HEDEFİ':'KONSEPT   /   TASLAK';
+ const pics=[[key,'Konsept'],['oyun-makineler','Oyunda iki makine'],[current===4?'oyun-tarayici':'oyun-tezgah','Çalışan panel']];
+ find('#image').src=find('#full').href=pics[tab][0]+'.png';find('#image').alt=title+' · '+pics[tab][1];
+ find('#desc').textContent=tab===1?'Solda donanım tezgâhı, sağda numune tarayıcı. Bu test alanı yalnızca makineleri karşılaştırmak için kuruldu.':note;
+ find('.actions').replaceChildren();
+ if(lab)pics.forEach((p,n)=>{const b=document.createElement('button');b.textContent=p[1];b.setAttribute('aria-pressed',n===tab);b.onclick=()=>show(current,n);find('.actions').append(b)});
+ find('#help').hidden=!lab;
+ history.replaceState(null,'','#'+key);
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}});
+let page=list.findIndex(row=>row[0]==location.hash.slice(1));show(page<0?4:page);
+</script></html>

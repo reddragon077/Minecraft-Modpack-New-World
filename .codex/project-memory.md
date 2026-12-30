@@ -2,16 +2,19 @@
 
 Last synchronized 2026-12-30
 
-- [Ship hardware](conversations/2026-12-30_ship_hardware.md) should belong to NewWorldCore. Avoid new mandatory CelesTech links. Preserve starter progression and old consoles. Moving the current Stellar Fabricator requirement to a side path is a proposal.
+## Current desktop state • Workbench • 30 December 2026
+
+- [Workbench .88](conversations/2026-12-30_desktop_workbench.md) adds two 3 × 2 × 2 stations and five NewWorldCore blocks after Power. Keep the standalone KubeJS research console for startup and compatibility. Only two machines from the [visual plan](../docs/Gemi_Donanimi.md) received new models. Placement and room design belong to the player. Include the [two schematics](../structures/nw_lab/README.md) during a future approved laptop sync.
+- CelesTech stays installed as five optional quests. Neither the FTB end task nor the archive needs Stellar Fabricator. Never assume the pack runs with the mod removed.
 
 - [Room travel](conversations/2026-12-30_room_travel.md) is planned for long corridors within a single TARDIS. Charge FE and WE only on success. Both costs increase with distance and decrease with research. No implementation or balance values yet.
 
 ## Layout preview • 30 December 2026
 
 - [Life deck](../docs/Yasam_Guvertesi_Test.md) is an optional creative preview under `structures/nw_yasam`. Keep it out of the live ARS, KubeJS and distribution. No sleep requirement, fatigue loop or crew bunks for the partly bionic player. The infirmary is for examination. Keep ship farming small so planetary stations remain useful.
-- Await player layout review. No custom recovery, cleaning, crop automation or power hookup was added. Casting .87 remains the current build.
+- The player owns layout changes. The .87 preview has no custom recovery, cleaning, crop automation or power hookup.
 
-## Current desktop state • Casting • 29 December 2026
+## Prior desktop state • Casting • 29 December 2026
 
 - [Casting .87](conversations/2026-12-29_desktop_casting.md) replaces .86 on the desktop. Doctor .21 and all external pins stay fixed. Keep the two working consoles. Legacy foundry IDs are inert for existing saves. Use native PMW inventory and casting table collection in the owner's ship after Metallurgy. A successful tool build grants the existing kiln advancement. Reopen a hand-built or old foundry to verify it.
 - Keep skill IDs `kiln` and `casting`. Their new benefits reduce timed study FE to 90% and 80%. Existing repeat printing retains separate discounts.

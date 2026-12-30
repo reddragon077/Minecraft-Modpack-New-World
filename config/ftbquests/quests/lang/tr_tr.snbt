@@ -276,7 +276,7 @@
 	quest.1B995FDFCA3115FB.quest_subtitle: "Bu hücre günlüklerin taşınabilir bir kopyasını tutabilir."
 	quest.1B995FDFCA3115FB.quest_desc: [ "1k ME Item Storage Cell yap, sürücüde bir eşya depola ve geri al. Finalde aynı hücreyi arşive göstereceksin. Sıvı hücresi çalışmaz." ]
 	quest.14F5E4AE950E030F.title: "Yıldız haritası"
-	quest.14F5E4AE950E030F.quest_subtitle: "Kayıp yıldızların koordinatları hasarlı."
+	quest.14F5E4AE950E030F.quest_subtitle: "Yan görev • Kayıp yıldızların koordinatları hasarlı."
 	quest.14F5E4AE950E030F.quest_desc: [ "Başlangıç Holotablet’ini sakla. Kaybolursa kitap, bakır, cam ve kızıltaşla yenisini üret. Gök cismi verilerini incele. Bu tableti Stellar Fabricator tarifinde kullanabilirsin." ]
 	quest.1FE4236CEE2EE45B.title: "Araştırma VI • Sentez"
 	quest.1FE4236CEE2EE45B.quest_subtitle: "Artık gemi, çıkardığı maddeyi yeniden üretebilecek."
@@ -639,8 +639,8 @@
 	quest.1077C9DAC1B816E1.quest_subtitle: "Basit bir şasi, el işçiliğini azaltacak ilk adım."
 	quest.1077C9DAC1B816E1.quest_desc: [ "Bir otomasyon kartıyla Pity Machine Frame yap. Fluid Extractor ve Latex Processing Unit üretim hattını buradan genişletebilirsin." ]
 	quest.1186C62C9FCACB28.title: "Yörünge atölyesi"
-	quest.1186C62C9FCACB28.quest_subtitle: "Gelecek sefer için gerekli parçalar bu atölyede hazırlanacak."
-	quest.1186C62C9FCACB28.quest_desc: [ "Stellar Fabricator üret. Çelik, piston, Logic Processor ve otomasyon kartı kullanılır. İleri uzay görevleri sonraki bölüme ait." ]
+	quest.1186C62C9FCACB28.quest_subtitle: "Yan görev • Tanık bu atölyeyi ayrı bir deney olarak kaydetti."
+	quest.1186C62C9FCACB28.quest_desc: [ "Stellar Fabricator üret. Çelik, piston, Logic Processor ve otomasyon kartı kullanılır. İlk sinyal ve Yankı rotası için bu atölye gerekmez." ]
 	quest.16190DB3181B510C.title: "Kuru zenginleştirme"
 	quest.16190DB3181B510C.quest_subtitle: "Bir adet edin"
 	quest.16190DB3181B510C.quest_desc: [ "Bir zenginleştirme odası kur. İki ham demirin toplam çıktısını dökümhanenin iki ham demirden aldığı sıvı miktarıyla karşılaştır." ]
@@ -714,7 +714,7 @@
 	chapter.1FB7295359901A93.title: "AE2 • Hücreler"
 	chapter.11C10FB81C126356.title: "Replication"
 	chapter.112E6FE30D9621E2.title: "Void Miner • Madde Özleri"
-	chapter.1B28F49D02F78529.title: "Celestech"
+	chapter.1B28F49D02F78529.title: "CelesTech • Yan görevler"
 	chapter.18541DEFF019D830.title: "Oritech"
 	chapter.1A56148C54389D5E.title: "Immersive Engineering"
 	chapter.1A98439E19945FE2.title: "PneumaticCraft"

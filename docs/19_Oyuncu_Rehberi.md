@@ -1,6 +1,6 @@
 # New World — Oyuncu rehberi
 
-29 Aralık 2026 • NewWorldCore `0.5.87.0-alpha-casting` • Minecraft 1.21.1 / NeoForge 21.1.268
+30 Aralık 2026 • NewWorldCore `0.5.88.0-alpha-workbench` • Minecraft 1.21.1 / NeoForge 21.1.268
 
 New World bir alpha mod paketidir. Temel panel işlevleri laptopta, ilk bölüm masaüstünde ayrı test dünyalarında denendi. Güncellemeden önce dünyanı yedekle. [Proje](../README.md) · [Değişiklikler](../CHANGELOG.md) · [Bilinen sınırlar](Known%20Issues.md)
 
@@ -24,6 +24,8 @@ JEI’de `@scguns` aramasıyla antralit cevherinin kullanım alanlarına bak. Me
 2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
 3. X −4 Y 124 Z −21 çevresindeki bakım fıçısını aç. Mevcut Powah Starter’ı çalıştır. Cam ürettikten sonra köprü yanına araştırma konsolunu kur. İlk araştırma için odun kömürü kullan.
 4. [Döküm haznesini](08_Production_Chamber.md) reaktör odasına kur. Ham demiri haznede erit ve soğuyan külçeyi masadan boş elle al. Hazır AE2 ve Replication ağı, Powah ve seyir arşivi [ilk sıçramayı](20_Chapter_1_Kurtarma.md) mümkün kılar.
+
+[Gemi atölyesi](../structures/nw_lab/README.md) Güç araştırmasından sonra açılır. Tek konsolla ilerleyebilir ya da tarayıcı ve tezgâhı ayrı kurabilirsin.
 
 ## Oyuncu panelini açma
 

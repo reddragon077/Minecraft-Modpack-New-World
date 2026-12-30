@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-30 — desktop — Workbench .88](2026-12-30_desktop_workbench.md) — Two modular laboratory machines, optional CelesTech tasks, twelve concepts, WorldEdit templates and verified desktop installation.
+
 - [2026-12-30 — desktop — ship hardware](2026-12-30_ship_hardware.md) — Infirmary and laboratory concepts, proposed machine footprints and the existing CelesTech dependency.
 
 - [2026-12-30 — room travel](2026-12-30_room_travel.md) — Distance increases both FE and WE costs for room travel. Research reduces both.

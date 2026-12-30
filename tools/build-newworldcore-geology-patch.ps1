@@ -89,6 +89,10 @@ try {
             $messages['key.newworldcore.expedition_skills'] = if ($lang -eq 'tr_tr') { 'Sefer becerileri' } else { 'Expedition skills' }
             Write-Utf8 (Join-Path $payloadRoot $entry) ($messages | ConvertTo-Json -Depth 10)
         }
+        $miningTag = 'data/minecraft/tags/block/mineable/pickaxe.json'
+        Write-Utf8 (Join-Path $payloadRoot $miningTag) (Read-ZipText $baselineZip $miningTag)
+        & python -B -X utf8 (Join-Path $PSScriptRoot 'chapter1/hardware.py') $payloadRoot
+        if ($LASTEXITCODE -ne 0) { throw 'Hardware model generation failed.' }
         $depositIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/deposits/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
         $materializerIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/materializer/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 

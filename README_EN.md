@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.87.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.88.0
 
 [Ship tour](#your-first-ten-minutes) · [First jump](#the-first-jump) · [Installation](#installation) · [Feedback](#feedback)
 
@@ -76,6 +76,10 @@ Ordinary furnaces and blast furnaces won’t turn ore into ingots. Craft the sev
 | [![The Seven Parts quest shows the components needed for the build](docs/gorseller/essence/yedi-parca.png)](docs/gorseller/essence/yedi-parca.png) | [![The compact foundry with its tap directly above the casting table](docs/gorseller/essence/dokumhane.png)](docs/gorseller/essence/dokumhane.png) |
 
 **The starter foundry runs on lava.** Fill the tank, place the mold on the casting table, and load raw iron through the Black Foundry Controller. Open the tap. Once the ingot cools, right-click the table with an empty hand to complete **İlk külçe** (First Ingot). The mold stays in place.
+
+### Make room for a workshop
+
+Your research console works on its own. After **Güç** (Power), you can build a [sample scanner and a refit bench](structures/nw_lab/README.md) in your ship. Each unit takes a 3 × 2 footprint and stands two blocks high. The scanner runs research and prints boards. The bench upgrades expedition tools without losing their names or enchantments. The five CelesTech quests are optional.
 
 ## The first jump
 

@@ -24,6 +24,13 @@ try {
         }
     }
 
+    # Add only the two lab templates from structures. Room layouts stay outside the pack.
+    $schematicRoot = Join-Path $overrides 'config/worldedit/schematics'
+    New-Item -ItemType Directory -Path $schematicRoot -Force | Out-Null
+    foreach ($name in @('nw_sample_scanner.schem','nw_refit_arm.schem')) {
+        Copy-Item -LiteralPath (Join-Path $repoRoot "structures/nw_lab/$name") -Destination $schematicRoot
+    }
+
     # Do not ship per-machine KubeJS authentication, even if the file exists locally.
     [IO.File]::WriteAllText((Join-Path $overrides 'kubejs/config/web_server.json'), '{"enabled":false}')
     $overrideMods = Join-Path $overrides 'mods'

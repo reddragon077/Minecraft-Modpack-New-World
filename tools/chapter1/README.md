@@ -1,6 +1,8 @@
 # Chapter 1 development
 
-Tanık tablet graphics are original. Run `./tools/chapter1/tablet-sprite.ps1` to regenerate the 16 px item from the project root. Check the assembled core with `python -B tools/chapter1/check.py --core path/to/NewWorldCore.jar`. Keep the KubeJS item, recipe and tooltip together. For station changes verify input, card and output transfer, closure and cancellation against a copy of an existing world. Use a visited, surveyed structure without a favourite flag for the archive. Preserve the 367 FTB IDs.
+Tanık tablet graphics are original. Run `./tools/chapter1/tablet-sprite.ps1` to regenerate the 16 px item from the project root. Check the assembled core with `python -B tools/chapter1/check.py --core path/to/NewWorldCore.jar`. Keep the KubeJS item, recipe and tooltip together. For station changes verify input, card and output transfer, closure and cancellation against a copy of an existing world. Use a visited, surveyed structure without a favourite flag for the archive. Preserve the 600 FTB IDs.
+
+The .88 core build also needs Python 3.12 to stage the five lab blocks, models, names, drops, pickaxe tag and two structure templates. Run `python -B -X utf8 tools/chapter1/hardware.py --worldedit` after a layout change. Commit the two machine-only schematics in [structures/nw_lab](../../structures/nw_lab/README.md). The packaging script copies them into the WorldEdit schematic folder. Check both origins in the installed WorldEdit reader. Validate all rotations, menu invalidation after removal, the single console, tool components and archive prerequisites on a disposable client.
 
 The tablet client uses the pinned FTB Library and EMI JARs beside the skills JAR. The build verifies both against pack-lock. During screen checks keep the inventory sidebar enabled, open the FE controller and a station at GUI scales 2 and 3, and confirm the sidebar stays in the inventory and the recipe control clears the tablet key.
 
@@ -33,7 +35,7 @@ Run `MatrixOriginCheck.java` with Java 21, the built core and the NeoForge clien
 python -B -X utf8 tools/chapter1/check.py --export <path-to-audit-directory>
 ```
 
-The export records one item ID per line in `items.txt`. In `recipes.txt` each row has the result item, recipe ID and type, followed by representative slot IDs. Empty slots use `_`. The check requires 156 registered project items to have outputs and all 16 laboratory tool IDs to exist, validates quest and reward IDs and checks 33 gated outputs. Material reachability assumes natural resources and specific intermediate products from machines. Sampling the first member of a tag cannot prove every possible combination or all dynamic recipes.
+The export records one item ID per line in `items.txt`. In `recipes.txt` each row has the result item, recipe ID and type, followed by representative slot IDs. Empty slots use `_`. The check requires 161 registered project items to have outputs and all 16 laboratory tool IDs to exist, validates quest and reward IDs and checks 33 gated outputs. Material reachability assumes natural resources and specific intermediate products from machines. Sampling the first member of a tag cannot prove every possible combination or all dynamic recipes.
 
 After changing the quest graph, load a fresh test world. Confirm the first task is visible, a completed reward can be collected once, the archive and mining proofs still work and the saved chapter loads. FTB Quests adds calendar defaults and normalizes SNBT. If this changes a hash in `tools/test-newworld-instance.ps1`, review the differences between generated and rewritten files before recording the new LF-normalized pair. Never accept an arbitrary chapter from a runtime directory.
 

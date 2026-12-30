@@ -56,7 +56,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     public StationScreen(StationMenu m,Inventory inv,Component name){
         super(m,inv,name);
         imageWidth=W;imageHeight=H;
-        tint=m.kind==LAB?MINT:BLUE;
+        tint=switch(m.kind){case REFIT -> 0xffcd9bff; case SCAN -> 0xff60ecff; case LAB -> MINT; default -> BLUE;};
     }
     // Leave room above the frame for HUD shortcuts and below it for the recipe bar.
     // Budget both strips in logical GUI pixels before mapping slots and mouse coordinates.
@@ -131,7 +131,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             frame(g,0,0,W,H,tint,home(W,H,mx,my));
             box(g,0,0,W,H,BG);
             box(g,0,0,W,30,DEEP);
-            TabletHome.icon(g,11,6,menu.kind==LAB?6:3,tint);
+            TabletHome.icon(g,11,6,menu.kind==ARCHIVE?3:6,tint);
             txt(g,"TANIK    /    "+TITLES[menu.kind],37,11,180,INK);
             var v=menu.view;
             boolean online=v.getInt("machines")>0;
@@ -152,12 +152,14 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             }
             txt(g,"Girdi",231,46,43,SUB);
             if(new Hit(230,43,31,42,0).hit(mx,my) && menu.tray.input().isEmpty())
-                tip=menu.kind==LAB?"Araştırma, Warp katalizörü veya Sefer aleti":
+                tip=menu.kind==REFIT?"Sefer kazması, baltası, küreği veya kılıcı":
+                        menu.kind==SCAN?"Numune, araştırma malzemesi veya Warp katalizörü":
+                        menu.kind==LAB?"Araştırma, Warp katalizörü veya Sefer aleti":
                         "Kâğıt, ametist parçası, sıçrama çipi veya 1k ME hücresi";
-            if(menu.kind==LAB)txt(g,"Kart",285,46,36,SUB);
+            if(menu.hasCardSlot())txt(g,"Kart",285,46,36,SUB);
             if(menu.kind!=ARCHIVE){
                 txt(g,"Ürün",335,46,41,SUB);
-                if(menu.kind==LAB)txt(g,"+",267,68,14,tint);
+                if(menu.hasCardSlot())txt(g,"+",267,68,14,tint);
                 else box(g,269,71,46,1,tint);
                 txt(g,"→",318,68,14,tint);
             }
@@ -168,7 +170,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             boolean ready=online && !menu.tray.input().isEmpty() && menu.tray.output().isEmpty();
             var id=StationMenu.key(menu.tray.input());
             boolean chip=id.startsWith("kubejs:infinity_");
-            int index=menu.kind==LAB?recipe(id):-1;
+            int index=(menu.kind==LAB || menu.kind==SCAN)?recipe(id):-1;
             if(!id.equals(lastInput)){
                 if(index>=0)detail=index;
                 if(menu.kind==ARCHIVE){
@@ -179,11 +181,11 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             }
             boolean preview=index>=0 && detail!=index && menu.tray.output().isEmpty();
             String label=menu.kind==ARCHIVE?(chip?"Kaydet • "+PLANETS[Math.clamp(Character.digit(id.charAt(id.length()-1),10)-1,0,4)]:id.contains("storage_cell")?"Hücreyi doğrula":"Analiz et"):
-                    id.startsWith("kubejs:expedition_")?"Yükselt":id.equals("minecraft:redstone_block")?"WE yükle":preview?"Girdiyi gör":
+                    (menu.kind==REFIT || id.startsWith("kubejs:expedition_"))?"Yükselt":id.equals("minecraft:redstone_block")?"WE yükle":preview?"Girdiyi gör":
                     index>=0 && !v.getBoolean(Research.ALL.get(index).node())?"Araştır":
                     WarpFeed.accepts(id)?"Yükle":"Baskı yap";
-            btn(g,label,221,91,menu.kind==LAB?75:158,20,preview?40:APPLY,ready,true);
-            if(menu.kind==LAB)btn(g,"Zırhı şarj et",302,91,78,20,CHARGE,online,false);
+            btn(g,label,221,91,menu.hasCardSlot()?75:158,20,preview?40:APPLY,ready,true);
+            if(menu.hasCardSlot())btn(g,"Zırhı şarj et",302,91,78,20,CHARGE,online,false);
             long energy=v.getLong("energy");
             txt(g,"ENERJİ",220,134,49,SUB);
             txt(g,amount(energy)+" FE",270,134,115,tint);
@@ -192,7 +194,8 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             txt(g,"Rezerv   "+amount(v.getLong("reserve"))+" FE",220,156,163,SUB);
             box(g,220,170,160,1,LINE);
             switch(menu.kind){
-                case LAB -> laboratory(g,v,id);
+                case LAB, SCAN -> laboratory(g,v,id);
+                case REFIT -> refit(g,v,id);
                 case ARCHIVE -> archive(g,v);
             }
             String text=v.getString("status");
@@ -200,6 +203,25 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             if(text.isBlank())text=online?"Malzemeyi yuvaya koy. Kapatınca eşyalar çantana döner.":"İstasyon bağlantısını kontrol et.";
             txt(g,text,13,234,377,online?INK:GOLD);
         }finally{g.pose().popPose();}
+    }
+    private void refit(GuiGraphics g,CompoundTag v,String item){
+        txt(g,"SEFER ALETLERİ",20,46,170,tint);
+        int level=item.startsWith("kubejs:expedition_")?Character.digit(item.charAt(item.length()-1),10):0;
+        String[] cards={"Güç devresi","ME bağlantı kartı","Sentez kartı"};
+        String[] stages={"grid","network","synthesis"};
+        String[] tier={"I › II","II › III","III › IV"};
+        for(int i=0;i<3;i++){
+            int y=65+16*i;
+            txt(g,tier[i],20,y,43,level==i+1?tint:SUB);
+            txt(g,cards[i],64,y,99,level==i+1?INK:SUB);
+            boolean ok=v.getBoolean(stages[i]);
+            txt(g,ok?"Açık":"Kilitli",164,y,37,ok?MINT:GOLD);
+        }
+        boolean result=!menu.tray.output().isEmpty();
+        txt(g,result?"ÜRÜN HAZIR":"BAKIM",220,179,165,tint);
+        txt(g,result?menu.tray.output().getHoverName().getString():
+            level==4?"Son kademe":level>0 && level<4?cards[level-1]:"Önce bir Sefer aleti koy.",220,195,164,INK);
+        txt(g,"Ad ve büyüler korunur.",220,209,164,SUB);
     }
     private void laboratory(GuiGraphics g,CompoundTag v,String item){
         btn(g,"Temel",17,41,86,16,20,true,detail<6);

@@ -4,8 +4,10 @@ Son kayıt 30 Aralık 2026
 
 ## Gemi donanımı
 
-- [ ] Gemiye özgü sabit bloklar, paneller, modeller ve işlevler NewWorldCore'a ait olsun. CelesTech'e yeni zorunlu bağlantı ekleme. Mevcut kayıtları ve oyuncuların kurduğu makineleri koru.
-- [ ] Saha araştırması ve ekipman geliştirme için iki çok bloklu düzen dene. İlk araştırmalar köprü yanındaki başlangıç alanında yapılabilsin. [Yerleşim önerisi ve mevcut bağımlılıklar](Yasam_Guvertesi_Test.md#araştırma-ve-geliştirme)
+- [~] [12 donanım konsepti](Gemi_Donanimi.md) ortak görsel dili tanımlıyor. Oda tasarımı ve gemideki konumlar oyuncuya ait. İlk iki makine NewWorldCore ve mevcut araştırma konsoluyla çalışıyor. Diğer on yeni model taslak aşamasında. Numaralı aşamaların kabul durumu değişmedi.
+- [x] .88 tek oyunculu denemesinde [iki laboratuvar makinesi](../structures/nw_lab/README.md) dört yönde tanındı. Tarayıcı dört kart bastı. Düzen bozulunca dört kart geri geldi. Tezgâh özel adı ve Verimlilik II büyüsünü korudu. Dört aletin 12 yükseltmesi ve Quantum kask şarjı geçti. Her iki şema WorldEdit 7.3.8 ile alt ortadaki konsola hizalanıp dört yönde yapıştırıldı ve geri alındı.
+- [x] CelesTech kurulu. Beş görevi isteğe bağlı. Seyir arşivi FE düğümü olmadan hücreyi onaylamadı. Diğer koşullar tamamlanınca Stellar Fabricator olmadan İlk sinyal açıldı, 1k ME hücresi korundu.
+- [ ] Oyuncunun WorldEdit yerleşimini bir kopyada kontrol et. İlk konsolun, eski ARS laboratuvarının, yeniden yüklemenin ve ortak kullanımın [uyumluluk denemeleri](Yasam_Guvertesi_Test.md#araştırma-ve-geliştirme) açık.
 
 ## Gemi içi ulaşım
 

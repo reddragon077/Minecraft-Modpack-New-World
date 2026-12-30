@@ -119,7 +119,12 @@ public final class ChapterOne {
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.mayBuild()) return;
-        StationMenu.open(p,e.getPos(),e.getPos(),LAB.equals(block)?StationMenu.LAB:StationMenu.ARCHIVE);
+        int kind=LAB.equals(block)?StationMenu.LAB:StationMenu.ARCHIVE;
+        if(kind==StationMenu.LAB){
+            int assembly=LabAssembly.identify(p.serverLevel(),e.getPos(),e.getPos());
+            if(assembly>=0)kind=assembly;
+        }
+        StationMenu.open(p,e.getPos(),e.getPos(),kind);
     }
     static String run(ServerPlayer p,BlockPos pos,StationSlots tray) throws Exception {
         var level=p.serverLevel();
@@ -198,8 +203,8 @@ public final class ChapterOne {
             if (!done(p,"archive") || !done(p,"synthesis")) return "Önce yapı analizini ve sentezi tamamla. /nw1";
             if (!done(p,"replicator") || !done(p,"recycle")) return "Önce ayrıştırıcıyı kullan ve Replicator üret.";
             if (!done(p,"terminal") || !done(p,"drive")) return "ME Drive ve ME Terminal gerekli.";
-            if (!done(p,"factory") || !done(p,"stellar") || !done(p,"node"))
-                return "Pity Machine Frame, Stellar Fabricator ve FE Node Module görevlerini kontrol et.";
+            if (!done(p,"factory") || !done(p,"node"))
+                return "Pity Machine Frame ve FE Node Module görevlerini kontrol et.";
             award(p,"complete");
             return "Kurtarma tamamlandı. Hücre sende kaldı. Bir sonraki sinyal bu dünyadan gelmiyor.";
         }

@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.87.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.88.0
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
 
@@ -42,6 +42,8 @@ Tanık tabletini eline alıp havaya sağ tıkla. **N → Sefer** ile yaşam dest
 - **Gemide** araştırmayı başlat ve malzeme toplamaya dön. Metalürji için analiz ettiğin yataktan ham metal getir. Araştırma üç dakika sürer ve beceri indirimi olmadan 50.000 FE harcar.
 - **Atölyede** yedi parçayı üretip [Gemi Dökümhanesi’ni](docs/08_Production_Chamber.md) kur. İlk inişe kadar yeni oda açılmadığı için makineleri elindeki alana sığdır.
 - **F6** ile altı beceri ağacını aç. İlk Sefer puanını **Nabız** için harcarsan dışarıda bir dakika daha kalabilirsin. [Puan kazanma yolları](docs/21_Tanik_Sefer.md#mürettebat-becerileri)
+
+**Gemide ne kadar yerin var?** İlk araştırmayı tek konsolda yap. Güç araştırmasından sonra istersen [numune tarayıcı ve donanım tezgâhı](structures/nw_lab/README.md) kur. Her biri 3 × 2 blok tabana ve iki blok yüksekliğe sığar.
 
 ## İlk hedefin Köz
 

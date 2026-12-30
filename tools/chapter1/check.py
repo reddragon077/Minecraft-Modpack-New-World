@@ -68,6 +68,10 @@ def check():
     ):
         assert uid(name)==quest and uid("task."+name)==task and {quest,task} <= set(ids)
     deps={k:set(parents.split()) for k,parents,*_ in ROWS}
+    assert {"tablet","stellar","circuit_c","analysis_c","visor_c"} <= OPTIONAL
+    assert "end" not in OPTIONAL and deps["end"]==set("replicator cell archive factory node pearl scope link".split())
+    signal=next(line for line in pages["05_signal"].splitlines() if uid("end") in line)
+    assert uid("stellar") not in signal and uid("tablet") not in signal
     chain="aboard briefing suit me_tour matter_tour radar_tour mining_tour fe_tour engine_tour warp_tour clearance return_home".split()
     for first,second in zip(chain,chain[1:]):
         assert deps[second]=={first}
@@ -143,7 +147,9 @@ def audit(folder):
         out, rid, kind, *ingredients=line.split()
         recipes[out].append((rid,kind,ingredients))
     parts={it for it in items if it.startswith(("newworldcore:","newworldnetwork:","newworldmatrix:","newworldshipdecor:"))}
-    assert len(parts)==156 and not parts-recipes.keys(), sorted(parts-recipes.keys())
+    fittings={"newworldcore:"+k for k in ("lab_housing","lab_drawer","lab_display","sample_scanner","refit_arm")}
+    assert fittings <= parts
+    assert len(parts)==156+len(fittings) and not parts-recipes.keys(), sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
@@ -174,6 +180,8 @@ def audit(folder):
         key,*paths=re.findall(r'"([^"]+)"',record)
         assert key in known and key not in gates,key
         gates[key]={"newworldcore:"+name for name in paths}
+    assert {"newworldcore:chapter1/"+k.replace(":","/") for k in fittings}<=gates["grid"]
+    assert all(not ingredient.startswith("celestech:") for part in fittings for _,_,slots in recipes[part] for ingredient in slots)
     crafting={rid for entries in recipes.values() for rid,t,_ in entries if t=="crafting"}
     for key,ids in gates.items():
         assert ids and ids<=crafting,(key,ids-crafting)
@@ -264,6 +272,7 @@ def audit(folder):
     need(*("productivemetalworks:"+s for s in ("black_foundry_controller black_foundry_drain black_foundry_tank "
           "liquid_heating_coil foundry_tap casting_table black_fire_bricks").split()))
     got.update({"minecraft:"+s for s in ("iron_ingot","copper_ingot","gold_ingot")})
+    need(*fittings)
     need("powah:dielectric_casing","powah:energizing_orb","powah:energizing_rod_starter","powah:energy_cable_starter",
          "minecraft:ender_pearl","newworldcore:engine_stabilizer","replication:raw_replica","replication:replica_ingot")
     assert any(t=="powah:energizing" for _,t,_ in recipes["powah:steel_energized"])
@@ -314,6 +323,19 @@ def check_tablet(core):
                      "mixin/ConsoleModelMixin","mixin/SpinnerModelMixin","mixin/VoyageBalanceMixin",
                      "mixin/VoyageGateMixin","mixin/WarpFeedMixin","mixin/SequenceKeyMixin"):
             assert cls(name),name
+        assert b"stellar" not in cls("player/ChapterOne")
+        from hardware import machine, model, schematic, NAMES
+        assert cls("player/LabAssembly") and b"LabAssembly" in cls("player/RecoveryRooms")
+        tag=json.loads(jar.read("data/minecraft/tags/block/mineable/pickaxe.json"))
+        assert not tag["replace"] and "newworldcore:mining_collection_buffer" in tag["values"]
+        for key in NAMES:
+            assert "newworldcore:"+key in tag["values"]
+            assert json.loads(jar.read("assets/newworldcore/models/block/"+key+".json"))==model(key)
+            for lang in ("tr_tr","en_us"):
+                assert "block.newworldcore."+key in json.loads(jar.read("assets/newworldcore/lang/"+lang+".json"))
+        for head in ("sample_scanner","refit_arm"):
+            assert gzip.decompress(jar.read("data/newworldcore/structure/lab/"+head+".nbt"))==gzip.decompress(machine(head))
+            assert gzip.decompress((ROOT/"structures/nw_lab"/("nw_"+head+".schem")).read_bytes())==gzip.decompress(schematic(head))
         station=cls("player/StationScreen")
         for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
             assert marker in station,marker

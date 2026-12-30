@@ -20,7 +20,7 @@ PAGES = [
     ("23_ae_cells", "tech", "AE2 • Hücreler", "cell_glass chemical,compressed,cell_four matter,source_cell,cell_format bot_cell,bio_cell"),
     ("24_replication", "tech", "Replication", "patterns chip store identify r_terminal r_pipe,r_tank recycle mined replica r_motor r_shell,replicator r_print"),
     ("24_void", "tech", "Void Miner • Madde Özleri", "void_ruby void_frame,void_panel void_earth,void_orange void_blue void_purple void_rose void_last"),
-    ("25_celestech", "tech", "Celestech", "tablet stellar,circuit_c analysis_c visor_c"),
+    ("25_celestech", "tech", "CelesTech • Yan görevler", "tablet stellar,circuit_c analysis_c visor_c"),
     ("26_oritech", "tech", "Oritech", "core motor_o core_o oretech electrum_o alloy_e"),
     ("27_aux", "tech", "Immersive Engineering", "coke_brick coke workshop hammer steel_plate cut_ie coil_ie conn_ie"),
     ("27_air", "tech", "PneumaticCraft", "air pressure_wall,tube gauge valve access_air pcb"),

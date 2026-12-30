@@ -74,7 +74,7 @@ def revise(rows,optional):
     gate("r_motor","recycle replica synthesis")
     gate("factory","automation shell")
     gate("stellar","tablet shell")
-    gate("end","replicator cell archive factory stellar node pearl scope link")
+    gate("end","replicator cell archive factory node pearl scope link")
     gate("paste","power casting")
     gate("orb","grid casing_p")
     gate("hotsteel","rod wire_p")

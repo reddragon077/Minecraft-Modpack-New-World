@@ -4,6 +4,12 @@
 
 Görüntüler Türkçe Minecraft 1.21.1 istemcisinde, ayrı test dünyalarında çekildi. Bazı görevler ve uçuş koşulları çekim için önceden açıldı. Bir kareye tıklayarak ayrıntıları büyütebilirsin.
 
+## Gemi atölyesi
+
+[![Solda tezgâh ve sağda tarayıcı](gorseller/donanim/oyun-makineler.png)](gorseller/donanim/oyun-makineler.png)
+
+[İki makinenin panelleri ve yerleşim kılavuzu](../structures/nw_lab/README.md) · [12 konsept çizimi](Gemi_Donanimi.md)
+
 ## Uyandığın yer
 
 [![İki yanında enerji hatları ve istasyonlar bulunan gemi köprüsü](gorseller/essence/kopru.png)](gorseller/essence/kopru.png)

@@ -2,17 +2,19 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Döküm 0.5.87.0
+## Gemi atölyesi 0.5.88.0
 
 Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 308 modun 307'si etkin. Beş kaynak paketi ve dört shader paketiyle toplam 317 CurseForge kaydı var. CC: Tweaked, NewWorldCore ve DoctorWhoMod ile 310 etkin JAR kullanılıyor.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.87.0-alpha-casting` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.88.0-alpha-workbench` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |
 | JEI ve EMI | Ana tarif görüntüleyici JEI. EMI eklentileri kurulu, Reliable EMI kapalı. |
+
+[Gemi atölyesi](../structures/nw_lab/README.md) iki farklı paneli tek bir 3 × 2 × 2 düzende destekler. Parçalar yeni bir sürekli dünya taraması başlatmaz. Sunucu, etkileşimde ve açık menünün geçerlilik kontrolünde yerel blokları doğrular. CelesTech'in beş görevi isteğe bağlıdır. Mod hâlâ kurulu ve yan görevlerde kullanılıyor.
 
 ## Sistemlerin durumu
 

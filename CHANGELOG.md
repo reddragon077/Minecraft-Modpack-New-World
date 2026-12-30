@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 0.5.88.0 • 30 Aralık 2026 • Gemi atölyesi
+
+- Güç araştırmasından sonra [numune tarayıcı ve donanım tezgâhı](structures/nw_lab/README.md) için beş yeni parça üretilebilir. Mevcut konsol işlevlerini korur.
+- CelesTech'in beş görevi isteğe bağlı. **İlk sinyal** artık Stellar Fabricator istemiyor.
+- [12 konsept](docs/Gemi_Donanimi.md) ve iki WorldEdit şeması hazır. Gemi yerleşimi değişmedi.
+
 ## 0.5.87.0 • 29 Aralık 2026 • İlk külçe
 
 - Döküm konsolu ve duvar paneli emekliye ayrıldı. Yeni bakım fıçısından iki konsol çıkıyor. Eski kayıtların blokları yerinde kalıyor.

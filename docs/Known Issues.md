@@ -1,5 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.88 • Gemi atölyesi
+
+- Eski dünyalarda ve çok oyunculu kullanımda [iki makine](../structures/nw_lab/README.md) henüz sınanmadı. Üst ön parçaların üçü de aynı yöne bakmalı. Sonuçları panelden takip et. Görseldeki kol ve hazne hareketleri bu sürümde yok.
+- CelesTech görevleri isteğe bağlı. Eski önizlemede ve yan görevlerde CelesTech blokları bulunduğu için modu profilden kaldırma.
+- Testte önceki sürümde de görülen Curios örnek yuvası, üçüncü taraf kaynak ve GeckoLib günlük kayıtları sürdü. Yeni dünyada ilk yüklemede DWM kayıt dosyasını bulamadığını bildirdi. Dosya sonradan oluştu ve gemi içi test tamamlandı.
+
 ## 0.5.87 • İlk külçe
 
 - Eski dünyada kalmış döküm konsolu ve duvar paneli artık bir ekran açmaz. **Black Foundry Controller** haznenin gerekli parçası. Metalürji tamamlanınca hazneyi aç. İlk külçeyi otomasyona vermeden önce kendi gemindeki masadan elle al.

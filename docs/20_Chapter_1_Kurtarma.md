@@ -12,6 +12,10 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 
 ## Araştırma konsolu
 
+**Güç** sonrasında [iki ayrı makine](../structures/nw_lab/README.md) kurabilirsin. Numune tarayıcı araştırma ve baskı işlerini, donanım tezgâhı sefer aletlerini ve zırh şarjını yönetir. Tek konsol iki işi de yapmaya devam eder.
+
+**İlk sinyal** için CelesTech'in beş yan görevini atlayabilirsin. Yapı analizi, sentez, ayrıştırıcı, Replicator, ME Drive, ME Terminal, Pity Machine Frame ve FE Node Module görevlerinden sonra seyir arşivinde 1k ME hücreni doğrula. Hücre sende kalır.
+
 Bir araştırma çalışırken araziye çıkabilirsin. Enerji saniyelik çekilir. Bağlantı ya da güç yetmezse sayaç durur. Süre aktif oyun süresidir. Araştırma sırasında paneli kapatabilirsin. İlk ürün çantana gelir. Sonraki baskılar için girdi ve FE gerekir.
 
 Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli araştırma** tüketimi %10, **Düşük tüketim** toplam %20 azaltır. Örneğin Metalürji 50.000 yerine sırasıyla 45.000 veya 40.000 FE harcar. Çalışma süresi ve tekrar baskı maliyeti değişmez.

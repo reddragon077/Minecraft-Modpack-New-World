@@ -17,10 +17,10 @@ import static net.newworld.player.ChapterOne.*;
 
 /** Server-owned, short-lived station. No world storage and no client-specified recipes. */
 public final class StationMenu extends AbstractContainerMenu {
-    static final int LAB=0, ARCHIVE=1;
+    static final int LAB=0, ARCHIVE=1, SCAN=2, REFIT=3;
     static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4;
     static final String[] NODES={"grid","metals","patterns","network","automation","synthesis"};
-    static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi"};
+    static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi","Numune tarayıcı","Donanım tezgâhı"};
     final int kind;
     final StationSlots tray=new StationSlots();
     CompoundTag view=new CompoundTag();
@@ -51,8 +51,8 @@ public final class StationMenu extends AbstractContainerMenu {
             public boolean mayPlace(ItemStack s){return accepts(s);}
         });
         addSlot(new Slot(tray,1,287,64){
-            public boolean mayPlace(ItemStack s){return kind==LAB && isCard(s);}
-            public boolean isActive(){return kind==LAB;}
+            public boolean mayPlace(ItemStack s){return hasCardSlot() && isCard(s);}
+            public boolean isActive(){return hasCardSlot();}
         });
         addSlot(new Slot(tray,2,338,64){
             public boolean mayPlace(ItemStack s){return false;}
@@ -69,17 +69,20 @@ public final class StationMenu extends AbstractContainerMenu {
             default->false;
         };
     }
+    boolean hasCardSlot(){return kind==LAB || kind==REFIT;}
     boolean accepts(ItemStack s){
         String id=key(s);
         if(kind==ARCHIVE)return id.startsWith("kubejs:infinity_") || id.equals("minecraft:paper")
                 || id.equals("minecraft:amethyst_shard") || id.equals("ae2:item_storage_cell_1k");
+        boolean tool=id.startsWith("kubejs:expedition_");
+        if(kind==REFIT || tool)return hasCardSlot() && tool;
         if(ProductionChamber.PRODUCTS.containsKey(id))return true;
-        if(kind==LAB && (WarpFeed.accepts(id) || !Research.advanced(id).isEmpty()))return true;
-        return kind==LAB && (id.startsWith("kubejs:expedition_") || switch(id){
+        if(WarpFeed.accepts(id) || !Research.advanced(id).isEmpty())return true;
+        return switch(id){
             case "minecraft:copper_ingot","minecraft:redstone_block","minecraft:redstone",
                  "powah:steel_energized","minecraft:charcoal","ae2:logic_processor","ae2:fluix_crystal" -> true;
             default -> false;
-        });
+        };
     }
     public boolean stillValid(Player player){
         if(operator==null)return true;
@@ -101,7 +104,7 @@ public final class StationMenu extends AbstractContainerMenu {
         var copy=s.copy();
         boolean moved;
         if(index<3)moved=moveItemStackTo(s,3,slots.size(),true);
-        else if(kind==LAB && isCard(s))moved=moveItemStackTo(s,1,2,false);
+        else if(hasCardSlot() && isCard(s))moved=moveItemStackTo(s,1,2,false);
         else if(accepts(s))moved=moveItemStackTo(s,0,1,false);
         else moved=index<30?moveItemStackTo(s,30,39,false):moveItemStackTo(s,3,30,false);
         if(!moved)return ItemStack.EMPTY;
@@ -125,11 +128,12 @@ public final class StationMenu extends AbstractContainerMenu {
         try {
             if(machines()==0){
                 finish("Kapıyı kapat. Bölmeyi ve makineleri kontrol et.");
-            }else if(id==CHARGE && kind==LAB){
+            }else if(id==CHARGE && hasCardSlot()){
                 finish(ExpeditionKit.charge(operator));
             }else if(id==APPLY){
                 if(!tray.output().isEmpty())finish("Önce ürünü al.");
                 else if(tray.input().isEmpty())finish("Malzeme yuvasına bir eşya koy.");
+                else if(!accepts(tray.input()))finish("Bu işlem için diğer başlığı kullan.");
                 else if(kind==ARCHIVE && Set.of("minecraft:paper","minecraft:amethyst_shard").contains(key(tray.input()))
                         && (target==null || target.isEmpty() || ArchiveRecords.select(NavigationDiscoverySavedData.get(level),ship,target)==null))
                     finish("Kayıtlar’dan taradığın yapıyı seç.");
@@ -187,7 +191,7 @@ public final class StationMenu extends AbstractContainerMenu {
         CompoundTag data=new CompoundTag();
         int count=machines();
         if(count>0){
-            if(kind==LAB && ShipConstruction.surveyed(operator)){
+            if((kind==LAB || kind==SCAN) && ShipConstruction.surveyed(operator)){
                 award(operator,"console");
                 award(operator,"lab");
             }else if(kind==ARCHIVE && done(operator,"grid") && done(operator,"power"))award(operator,"archive_room");
@@ -198,17 +202,17 @@ public final class StationMenu extends AbstractContainerMenu {
         data.putLong("reserve",ShipRoomRegistry.feEmergencyReserve(ship));
         if(operator.tickCount>feedbackUntil)feedback="";
         data.putString("status",feedback);
-        if(kind==LAB){
+        if(kind!=ARCHIVE){
             data.putString("active",Expedition.state(operator).getString("study"));
             if(feedback.isBlank()){
-                String study=Research.status(operator);
+                String study=kind==REFIT?"Sefer aletini ve uygun kartı yerleştir.":Research.status(operator);
                 data.putString("status",study.isBlank()?WarpFeed.status(level):study);
             }
             for(var row:Research.ALL)data.putBoolean(row.node(),done(operator,row.node()));
         }
         for(String node:NODES)data.putBoolean(node,done(operator,node));
         if(kind==ARCHIVE)archive(data);
-        if(kind==LAB){
+        if(kind!=ARCHIVE){
             data.putInt("studyRate",CrewSkills.efficiency(operator,"kiln","casting"));
             data.putInt("press",CrewSkills.efficiency(operator,"press","yield"));
             data.putInt("convert",10*WarpEnergySystem.costForShip(ship));

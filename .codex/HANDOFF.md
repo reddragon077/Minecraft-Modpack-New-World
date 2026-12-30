@@ -1,10 +1,12 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Casting .87
+Updated 2026-12-30 • REDDRAGON07 • main • Workbench .88
 
-## Ship hardware concepts
+## Ship equipment
 
-Plan ship-specific blocks and panels in NewWorldCore. The proposed scanner and refit bench are still concepts. Keep the starter console usable before rooms unlock. The current CelesTech gate remains in place pending a progression decision. [Dependencies and fit checks](conversations/2026-12-30_ship_hardware.md)
+[Workbench tests and hashes](conversations/2026-12-30_desktop_workbench.md) · [Visual guide](../docs/Gemi_Donanimi.md) · [WorldEdit instructions](../structures/nw_lab/README.md)
+
+Only the scanner and refit bench have new functional models in .88. The owner will place them and design the rooms. The starter console still works on its own. All five CelesTech quests are optional. Keep the mod installed. Next use a disposable copy of the owner's ship to test manual placement, save/reopen and old wall panels. WorldEdit API paste/undo passed in four directions for both schematics. All 12 tool upgrades and helmet recharge passed in the staged client. Keep builds on the desktop and preserve live worlds.
 
 ## Planned room travel
 
@@ -18,19 +20,18 @@ The desktop has a separate creative world, `New World - Yaşam Güvertesi [TEST]
 
 [English](../README_EN.md) · [Türkçe](../README.md) · [Documentation check](conversations/2026-12-29_desktop_english.md)
 
-The English guide explains the Turkish interface. This documentation update leaves the Casting .87 builds and test scope unchanged.
-
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.87.0-alpha-casting.jar` (3919453 bytes) SHA-256 `62acbd3ecf4c12d5a2a29abe1eea6012ebaeaf4045d0f67305ad05d9a59989ef`
+- `NewWorldCore-1.21.1-NeoForge-0.5.88.0-alpha-workbench.jar` (3937506 bytes) SHA-256 `ace773ee5a99dcc9ba51bd6853d3ba1024bb381cca3d3d805e1c8b475633abc9`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
-- Void Miners Remastered 2.0.3 and other external pins unchanged. Only the two project JARs belong in Git.
 
-[Verification and next test](conversations/2026-12-29_desktop_casting.md) · [Direct casting](../docs/08_Production_Chamber.md) · [Gallery](../docs/Galeri.md)
+Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Backup of eight worlds, replaced files and previous JAR under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-workbench-20261230-103947`. Launcher catalogue refresh remains separate. Laptop not touched. When requested, check it is closed, back up and sync the verified GitHub build, the six changed files and both schematics. Preserve custom designs and saves.
 
-- Desktop verified with `-PendingCurseForgeScan`, 317 pinned add-ons and 310 active JARs. Seven worlds and replaced files backed up under `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-casting-20261229-152736`. Launcher catalogue refresh remains separate.
-- Keep build work on REDDRAGON07. Sync the laptop test profile from GitHub only after checking it is closed, making a verified backup and preserving user files. Check its actual commit before assuming sync.
-- Use the native PMW black controller, tap and table. The old extra console and wall panel are inert for compatibility. Verify a previous world on a copy. Keep the separate laboratory and archive. The old casting skill IDs now reduce timed research FE.
+## Superseded build • Casting .87 • 29 December
+
+[Checks and hashes](conversations/2026-12-29_desktop_casting.md) · [Direct casting](../docs/08_Production_Chamber.md) · [Gallery](../docs/Galeri.md)
+
+Use the native PMW black controller, tap and table. The old extra console and wall panel are inert for compatibility. The old casting skill IDs now reduce timed research FE.
 
 ## Superseded build • Essence .86 • 29 December
 

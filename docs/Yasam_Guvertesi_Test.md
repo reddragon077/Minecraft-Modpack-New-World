@@ -43,11 +43,11 @@ Her biri 7 × 7 blokluk tabana ve 5 blok yüksekliğe sahip. Aşağıdaki her ko
 
 ## Araştırma ve geliştirme
 
-**Tasarım önerisi.** Dört odalı önizleme ve .87 sürümündeki makineler değişmedi. Gemiye özgü cihazların blokları, modelleri, ekranları ve çalışma mantığı NewWorldCore'a taşınacak. Oyuncuların kurduğu AE2 ve diğer mod makineleri kendi işlevlerini koruyacak.
+**.88 güncellemesi.** [Numune tarayıcı ve donanım tezgâhı](../structures/nw_lab/README.md) ayrı olarak kurulabilir. Dört odalı .87 önizlemesi değişmedi. Bu şemalara otomatik blok eklenmez. [Tüm görsel hedefler](Gemi_Donanimi.md) arasında aşağıdaki ayrım geçerli.
 
-- **Revir.** Mekanik tarayıcı yalnızca muayenede çalışır. Zırh görüntüsünde ilgili parçayı işaretler. Tarama bitince görüntü söner ve kol tavana döner. Uyku gerektirmez.
-- **Numune tarayıcı.** Sol çekmeceye malzeme konur. Hazne, örneği ve taramanın ilerlemesini gösterir. Sağ panelden araştırma seçilir. Yeni görsel düzen mevcut araştırma, süre ve FE kurallarını kullanır.
-- **Donanım tezgâhı.** Araştırmaya uygun devre kartı ile sefer aleti takılır. Alet üzerindeki özel ad ve büyüler korunur. Mevcut kartlar sırasıyla güç, ME bağlantısı ve sentezdir.
+- **Revir** için kısa muayene, tavandan katlanan kol ve zırh üzerinde bölgesel işaret tasarlanıyor. Uyku gerektirmeyecek.
+- **Numune tarayıcı** araştırma, baskı ve Warp katalizörlerini mevcut kurallarla işler. Hazne modeli sabit. Süre panelde gösterilir.
+- **Donanım tezgâhı** kartla sefer aleti yükseltir ve zırhı şarj eder. Özel ad ve büyü koruması ilk kazma yükseltmesinde denendi. Kol henüz hareket etmiyor.
 
 ### Yerleşim denemesi
 
@@ -58,10 +58,8 @@ Her biri 7 × 7 blokluk tabana ve 5 blok yüksekliğe sahip. Aşağıdaki her ko
 | Tarayıcı | 11–12 | 1–2 | 5–7 | Araştırma konsolu ve 11 hava bloğu. Kapının önündeki X 10 sırası korunur. |
 | Tezgâh | 1–2 | 1–2 | 8–10 | 12 hava bloğu. Üç çalışma masası ve duvar paneli yerinde kalır. |
 
-Ana geçiş X 6–8 arasında kalır. Eski odaları tanıyan `RecoveryRooms.checkRoom` bölme içinde merkez dışında hava ve düğme bekler. İki düzeni de tanıyacak uyumluluk kontrolü, çok oyunculu kullanım ve eski dünyada envanter koruması oyun içinde henüz denenmedi. Başlangıçtaki tek konsoldan yeni düzene geçiş ilk araştırmayı veya ilk sıçramayı kilitlememeli.
+Ana geçiş X 6–8 arasında kalır. Yeni makineler ön ve arka yüzdeki on iki bloktan tanınır. `RecoveryRooms.checkRoom` eski boş bölmelerin uyarlanması içindir. .88 yüklenirken bu şemalar eski odalara yerleştirilmez. Eski dünya kopyasında tek konsoldan yeni düzene geçiş, kayıt sonrası envanter ve çok oyunculu kullanım henüz denenmedi.
 
 ### CelesTech sınırı
 
-.87'de ilk Köz hesabında doğrudan CelesTech şartı bulunmuyor. Ancak Holotablet, Stellar Fabricator tarifinin girdisi. “Yörünge atölyesi” görevi hem görev kitabında “İlk sinyal”in hem de seyir arşivindeki 1k ME hücresi doğrulamasının önkoşulu. “İlk sinyal” Yankı rotasında aranıyor.
-
-Öneri, bu zinciri isteğe bağlı yan görevlere taşımak. Bunun için görev üreticisi, FTB önkoşulları ve arşiv kontrolü birlikte ele alınmalı. Eski görev kimlikleri ve kazanılmış ilerleme korunmalı. Modu kurulu bırakmak, eksik modla başlatma desteği sağlandığı anlamına gelmez. Önizlemedeki dört tank ve pompa da CelesTech'ten geliyor.
+.87 sürümünde Yörünge atölyesi, İlk sinyal ve dolaylı olarak Yankı rotası için gerekliydi. .88'de bu bağımlılık hem FTB kitabından hem de seyir arşivi kontrolünden kaldırıldı. Mod kurulu kalıyor. Beş yan görevi isteğe bağlı. Önizlemedeki dört tank ve pompa hâlâ CelesTech'e ait.
