@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New World · Köprü ekranları</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#040b10;color:#e6f6ff}
+main{width:min(96%,1650px);margin:5vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{padding-bottom:1.4rem;border-bottom:1px solid #243d47}h1{font-size:clamp(20px,2.35vw,43px);line-height:1.2;letter-spacing:-.03em;margin:.4em 0 0}
+small,b,footer{font-family:Consolas,monospace}small{letter-spacing:.12em;font-weight:700;color:#73ead0}p{margin:0;color:#a3bbc6;max-width:56ch}
+section{display:grid;grid-template-columns:5fr 7fr 5fr;align-items:center;gap:1.6%;padding:4.5vh 0}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto}figure>a{display:block;cursor:zoom-in;transition:transform .2s}figure>a:hover{transform:scale(1.02)}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;gap:1em;font-weight:600}b{font-size:13px;color:#8eb1bd;white-space:nowrap}
+footer{padding-top:1rem;border-top:1px solid #243d47;color:#92abba;font-size:14px}a{color:#68dfcc}dialog{padding:0;border:none;background:none;max-width:98vw;max-height:99vh;overflow:visible}dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}dialog img{max-height:88vh;width:auto;max-width:95vw;object-fit:contain;cursor:zoom-out}
+button{cursor:pointer;padding:.35em .65em;border:1px solid #365059;border-radius:4px;background:#081a24;color:#d2eff4;font:inherit}button:hover,button:focus-visible{color:#65fdd3;border-color:currentColor}nav{display:flex;gap:10px;justify-content:center;align-items:center;padding:6px 0}nav span{min-width:14ch;text-align:center}
+@media(max-width:780px){main{width:92%}section{display:flex;flex-direction:column;gap:2em}figure{width:100%}figure:nth-child(2){order:-1}body{font-size:14px}}
+</style><main><header><div><small>/// NEW WORLD　·　TASLAK 01</small><h1>Köprü ekranları</h1></div>
+<p>Panelleri blok ölçülerine göre yan yana karşılaştır. Ayrıntıları görmek için bir ekran seç. Görseller arasında ok tuşlarıyla geçebilirsin.</p></header>
+<section><figure><a href="02-navigasyon.png"><img alt="Navigasyon" src="02-navigasyon.png"></a><figcaption>Navigasyon<b>5 × 4 blok</b></figcaption></figure><figure><a href="01-gemi-durumu.png"><img alt="Gemi durumu" src="01-gemi-durumu.png"></a><figcaption>Gemi durumu<b>7 × 6 blok</b></figcaption></figure><figure><a href="03-madencilik.png"><img alt="Madencilik" src="03-madencilik.png"></a><figcaption>Madencilik<b>5 × 4 blok</b></figcaption></figure></section>
+<footer><span>Örnek veriler kullanıldı. Yerleşim oyun içindeki duvar açılarını temsil etmiyor.</span><a href="Gorsel-Komutlari.md">Görsel üretim komutları</a></footer></main>
+<dialog aria-label="Ekran ayrıntısı"><img alt=""><nav><button aria-label="Önceki">←</button><span></span><button aria-label="Sonraki">→</button><button>Kapat</button></nav></dialog>
+<script>
+const d=document.querySelector('dialog'),pic=d.querySelector('img'),items=[...document.querySelectorAll('figure img')],btn=d.querySelectorAll('button');let pos=1;
+function show(i){pos=(i+items.length)%items.length;const source=items[pos];pic.src=source.src;pic.alt=source.alt;d.querySelector('span').textContent=source.alt;if(!d.open)d.showModal()}
+items.forEach((img,i)=>img.parentNode.onclick=e=>{e.preventDefault();show(i)});pic.onclick=btn[2].onclick=()=>d.close();btn[0].onclick=()=>show(pos-1);btn[1].onclick=()=>show(pos+1);document.onkeydown=e=>{if(d.open&&e.key==='ArrowLeft')show(pos-1);if(d.open&&e.key==='ArrowRight')show(pos+1)};
+</script></html>

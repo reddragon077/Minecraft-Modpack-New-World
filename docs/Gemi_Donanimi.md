@@ -2,6 +2,18 @@
 
 [21 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
+## Köprü ekranları · Taslak 01
+
+[Tam boy görseller ve yerel galeri](gorseller/kopru/) · [Üretim komutları](gorseller/kopru/Gorsel-Komutlari.md) · [Mevcut .94 monitörü](#köprü-monitörü)
+
+Bu üç çizim, NewWorldCore ekranları için örnek verilerle hazırlandı. Galeriyi bilgisayarında açmak için klasördeki görsellerle birlikte `Galeri.html` dosyasını indir. Gemide navigasyon ile madencilik karşı duvarlarda. Ortadaki panel köprünün ana duvarında.
+
+| Navigasyon · 5 × 4 | Gemi durumu · 7 × 6 | Madencilik · 5 × 4 |
+|:--:|:--:|:--:|
+| [![Kamp alanına rota](gorseller/kopru/02-navigasyon.png)](gorseller/kopru/02-navigasyon.png) | [![Motor, FE ve WE](gorseller/kopru/01-gemi-durumu.png)](gorseller/kopru/01-gemi-durumu.png) | [![Kazı ve aktarım](gorseller/kopru/03-madencilik.png)](gorseller/kopru/03-madencilik.png) |
+
+Gemi durumu ekranında FE ile WE ayrı kadranlarda. Navigasyon ekranı seçilen keşfin yönünü, mesafeyi ve hesaplanan maliyeti gösteriyor. Madencilik ekranında sayılar kazılan blokları ifade ediyor. Fren çekili olsa bile kazı anahtarı kapalı kalabilir. Geçerli veri yoksa ekran, son okunan değerin yerine bağlantı durumunu gösterecek.
+
 ## Elle yerleşim · .94
 
 [Ölçüler, komutlar ve dört oyun içi görüntü](../structures/nw_kit/README.md) ile yeni köprüyü bir test kopyasında kurabilirsin. Üçlü dizilimi tek seferde yerleştirmek için güneye bakıp önce `//schem load nw_mx_set`, sonra `//paste -a` kullan.

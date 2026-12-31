@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-31 — desktop — Bridge display concepts](2026-12-31_desktop_displays.md) — Three visual mockups, stock geometry and scope for replacing ComputerCraft. No runtime change.
+
 - [2026-12-31 — desktop — Ship systems .94](2026-12-31_desktop_auxiliary.md) — Tablet upgrades, five assemblies, shared FE generation and brake-controlled mining independent of shields.
 - [2026-12-30 — desktop — Physical matrix sockets .93](2026-12-30_desktop_sockets.md) — Permanent installation, eight FE and Warp bays per row and automatic research transitions.
 

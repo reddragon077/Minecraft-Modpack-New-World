@@ -2,6 +2,10 @@
 
 Updated 2026-12-31 • REDDRAGON07 • main • Ship systems .94
 
+## Bridge display design
+
+[Three concepts](../docs/Gemi_Donanimi.md#köprü-ekranları--taslak-01) · [Transition notes](conversations/2026-12-31_desktop_displays.md). Preview only. The active .94 build and both profiles are unchanged. Laptop sync is paused. Next, render the ship data in native panels and verify a CC-free pack in isolation before touching player layouts.
+
 ## Current desktop check
 
 [Deployment and verification](conversations/2026-12-31_desktop_auxiliary.md) · [Tablet](../docs/Gemi_Donanimi.md#tablet) · [21 schematics](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)

@@ -4,6 +4,8 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [~] 31 Aralık • [Üç köprü ekranı](Gemi_Donanimi.md#köprü-ekranları--taslak-01). 7×6 gemi durumu ve 5×4 navigasyon ile madencilik görselleri hazır. Bir sonraki adım canlı veriyi NewWorldCore panellerine bağlamak. Eski gemi kopyası ve yeni şablon üzerinde ComputerCraft ile Advanced Peripherals olmadan doğrulama bekliyor.
+
 - [x] 31 Aralık • .94 [Tablet ve beş gemi sistemi](Gemi_Donanimi.md#sistemler). Yeni gemide beş kasa ve eski köprü terminali bulundu. Kazı el freniyle ve ayrı düğmeyle çalışıyor. Freni aynı tikte bırakıp çekmek bile kazıyı yeniden başlatmadı. Mining Shield açıkken ve kapalıyken test edildi. HUD’dan durdurma, kaynak paneli ve radar doğrulandı. İlk tarama %100, araştırmasız çıkarma bekliyor. Geçici tanınmış cevher verisi ile 7 ilmenit çıkarılıp AE ağına gönderildi. Kazı kapalı ve Mining Shield açıkken sayaç 140 tik boyunca değişmedi.
 - [x] Tabletin Genel bakış ve Yükseltmeler sayfaları, kalıcı tek parça, 8/8 bekleme ve araştırma geçişi denendi. Ark tüm FE matrisini besler. Araştırma tavanı 100.000 FE/t. İkinci kasa tavanı çoğaltmadı. WorldEdit kiti 21 şemaya çıktı.
 - [~] Dış koruma ve çekim. Ateş, zehir, düşman itme ve alan sınırı tek oyuncuda denendi. Gezegene özel sıcaklık ve gaz sistemleri ayrıca bağlanacak.

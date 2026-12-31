@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## Bridge display design • 31 December 2026
+
+- [Design and transition scope](conversations/2026-12-31_desktop_displays.md). User wants to replace CC with three ship-owned displays. Keep .94 wiring and its dependencies together until the replacement can run on fresh and preserved layouts. Laptop sync remains paused.
+
 ## Current desktop state • Systems .94 • 31 December 2026
 
 - [Tablet and machines](../docs/Gemi_Donanimi.md#tablet) · [Desktop record](conversations/2026-12-31_desktop_auxiliary.md). Installation is permanent via an explicit tablet slot and confirm. Keep the hidden tier markers, eight FE and Warp sockets per family, three motor rows of five, two one-off drives and all CC wiring. WorldEdit copies share the ship state.
