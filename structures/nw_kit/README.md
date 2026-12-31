@@ -1,6 +1,6 @@
 # Gemi içi için 27 WorldEdit şeması
 
-New World 0.5.95.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.96.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
 
 ## Köprü ekranları
 

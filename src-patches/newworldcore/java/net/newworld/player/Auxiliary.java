@@ -38,7 +38,7 @@ public final class Auxiliary extends SavedData {
     private static final TicketType<BlockPos> LEASE=TicketType.create("newworld_services",BlockPos::compareTo,35);
     private final EnumMap<Device,BlockPos> points=new EnumMap<>(Device.class);
     private final EnumSet<Device> enabled=EnumSet.noneOf(Device.class);
-    private int stage,range,gravity;
+    private int stage,range,gravity,shieldCoils,gravityCoils;
     private boolean field,regulator,reactor,excavating;
     private int input;
     private static final Factory<Auxiliary> FACTORY=new Factory<>(Auxiliary::new,(t,provider)->{
@@ -48,6 +48,8 @@ public final class Auxiliary extends SavedData {
             if(t.getBoolean("on"+d))a.enabled.add(d);
         }
         a.excavating=t.getBoolean("excavating");
+        a.shieldCoils=Math.clamp(t.getInt("shieldCoils"),0,3);
+        a.gravityCoils=Math.clamp(t.getInt("gravityCoils"),0,3);
         a.stage=Math.clamp(t.getInt("stage"),0,RATE.length-1);
         a.range=Math.clamp(t.getInt("range"),0,RADIUS.length-1);
         a.gravity=Math.clamp(t.getInt("gravity"),0,GRAVITY.length-1);
@@ -57,6 +59,7 @@ public final class Auxiliary extends SavedData {
     @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider provider){
         points.forEach((d,p)->{t.putLong(d.name(),p.asLong());t.putBoolean("on"+d,enabled.contains(d));});
         t.putBoolean("excavating",excavating);
+        t.putInt("shieldCoils",shieldCoils);t.putInt("gravityCoils",gravityCoils);
         t.putInt("stage",stage);t.putInt("range",range);t.putInt("gravity",gravity);
         return t;
     }
@@ -116,6 +119,9 @@ public final class Auxiliary extends SavedData {
         var data=PlayerMining0700.sample(p);
         long stored=LongFEEnergySystem.getEnergy(w,m.getId()),cap=LongFEEnergySystem.getCapacity(w,m.getId());
         t.putString("title","Madencilik");
+        t.putBoolean("idle",DeckLife.idle(m)&&!on);
+        t.putString("device","MINING");
+        MachineParts.mining(p,m.getId(),t);
         t.putString("status",fmt(stored)+" / "+fmt(cap)+" FE");
         t.putInt("pct",cap<=0?0:(int)(100.0*stored/cap));
         t.putString("line1","El freni   "+(brake?"Çekili":"Serbest")+"     /     Kazı   "+(on?"Açık":"Kapalı"));
@@ -142,12 +148,23 @@ public final class Auxiliary extends SavedData {
             if(id!=1)return "Önce gemiye bağla.";
             a.connect(h);return "Bağlantı bu makineye taşındı.";
         }
+        if(id==3){
+            if(d!=Device.SHIELD&&d!=Device.GRAVITY)return "Ark kademeleri araştırmayla açılır.";
+            int n=d==Device.SHIELD?a.shieldCoils:a.gravityCoils;
+            if(n>=3)return "Tüm bobinler takılı.";
+            if(!MachineParts.take(p,"warp_efficiency_coil"))return "Çantada verim bobini yok.";
+            if(d==Device.SHIELD)a.shieldCoils++;else a.gravityCoils++;
+            a.setDirty();return "Bobin kalıcı olarak işlendi.";
+        }
         if(id==1){
             if(!a.enabled.remove(d))a.enabled.add(d);
         }else if(d==Device.SHIELD)a.range=(a.range+1)%RADIUS.length;
         else if(d==Device.GRAVITY)a.gravity=(a.gravity+1)%GRAVITY.length;
         else return "Araştırma bitince kademe otomatik açılır.";
         a.setDirty();return "";
+    }
+    private int draw(Device d){
+        return d==Device.SHIELD?COST[range]*(10-shieldCoils)/10:500*(10-gravityCoils)/10;
     }
     static void view(ServerPlayer p,ShipMachine.Hub h,CompoundTag t){
         var a=get(p.serverLevel());var d=h.device();
@@ -157,6 +174,17 @@ public final class Auxiliary extends SavedData {
         long store=LongFEEnergySystem.getEnergy(w,ship),cap=LongFEEnergySystem.getCapacity(w,ship);
         String charge=fmt(store)+" / "+fmt(cap)+" FE";
         t.putString("title",d.title);
+        t.putString("device",d.name());t.putBoolean("connected",connected);
+        t.putBoolean("idle",DeckLife.idle(TardisStateManager.get(w).orElseThrow()));
+        if(d==Device.ARC){
+            t.putInt("stage",a.stage);
+            for(int i=0;i<RATE.length;i++)t.putString("step"+i,STUDY[i]+"   /   "+fmt(RATE[i])+" FE/t");
+        }else{
+            t.putInt("stage",d==Device.SHIELD?a.shieldCoils:a.gravityCoils);
+            t.putInt("stock",MachineParts.stock(p,"warp_efficiency_coil"));
+            t.putInt("base",d==Device.SHIELD?COST[a.range]:500);
+            t.putInt("draw",a.draw(d));
+        }
         t.putInt("pct",cap<=0?0:(int)(100.0*store/cap));
         t.putString("status",charge);
         t.putString("button",!connected?"Gemiye bağla":on?"Kapat":"Aç");
@@ -176,13 +204,13 @@ public final class Auxiliary extends SavedData {
                 if(on&&running)t.putString("note",store>=cap?"Depo dolu   /   Üretim beklemede":"Ana matris   /   Gemi ve bağlı makineler");
             }
             case SHIELD -> {
-                t.putString("line1","Dış yarıçap   "+RADIUS[a.range]+" blok    "+fmt(COST[a.range])+" FE/t");
+                t.putString("line1","Dış yarıçap   "+RADIUS[a.range]+" blok    "+fmt(a.draw(Device.SHIELD))+" FE/t");
                 t.putString("line2","Isı perdesi   •   Zehir filtresi   •   İtme");
                 t.putString("line3","Yer çekimi   "+(a.regulator?PROFILE[a.gravity]:"Düzenleyici kapalı"));
                 t.putString("mode","Menzil   ›");
             }
             case GRAVITY -> {
-                t.putString("line1",PROFILE[a.gravity]+"     500 FE/t");
+                t.putString("line1",PROFILE[a.gravity]+"     "+a.draw(Device.GRAVITY)+" FE/t");
                 t.putString("line2","İç mekân   •   Tüm güverteler");
                 t.putString("line3",a.field?"Dış alan   •   "+RADIUS[a.range]+" blok":"Dış alan için kalkanı aç.");
                 t.putString("mode","Profil   ›");
@@ -205,8 +233,8 @@ public final class Auxiliary extends SavedData {
         String id=ship.getId();
         reactor=ready(w,Device.ARC)&&ShipRoomRegistry.feIoModules(id)>0;
 
-        if(ready(w,Device.GRAVITY))regulator=DeckLife.pay(w,5*500);
-        if(landed&&ready(w,Device.SHIELD))field=DeckLife.pay(w,5L*COST[range]);
+        if(ready(w,Device.GRAVITY))regulator=DeckLife.pay(w,5L*draw(Device.GRAVITY));
+        if(landed&&ready(w,Device.SHIELD))field=DeckLife.pay(w,5L*draw(Device.SHIELD));
         if(regulator)for(var p:w.players())gravityTargets.put(p,GRAVITY[gravity]);
         if(!field||outside.players().isEmpty())return;
         int r=RADIUS[range];

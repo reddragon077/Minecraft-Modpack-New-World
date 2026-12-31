@@ -5,7 +5,11 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Native displays in 0.5.95.0
+## Tanık instruments in 0.5.96.0
+
+Only NewWorldCore changes on a matching .95 profile. Keep DoctorWhoMod 5.8.22 and all 27 layouts. Close Minecraft, back up the existing forks and saves, and verify both hashes against `pack-lock.json`. The .95 bridge test world can be reused in a copy. On the radar choose **Yükseltmeler**. On the route computer inspect **Uçuş planı** and **Sıçrama dizisi**. Check an entire sweep close to the navigation wall.
+
+## Native displays introduced in 0.5.95.0
 
 Keep the desktop as development host. The player paused laptop sync. Follow [the current handoff](../.codex/HANDOFF.md) before using an older note. For a .94 profile, back up the saves, schematics, settings, two forks and two retired mods with the game closed. Apply both new forks and the changed files together. Preserve personal schematics. Check the 27 public schematics and run `tools/test-newworld-instance.ps1`. The launcher catalogue can lag behind the file checks until CurseForge refreshes.
 

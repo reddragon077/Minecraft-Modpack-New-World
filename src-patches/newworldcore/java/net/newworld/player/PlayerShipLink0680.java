@@ -224,13 +224,12 @@ public final class PlayerShipLink0680 {
         }
     }
     public static void drawHeader(Object screen, Object graphics, int left, int top, Snapshot s) throws Exception {
-        call(graphics, "flush");
-        call(graphics, "fill", left + 296, top + 6, left + 532, top + 40, 0xFF071118);
-        call(graphics, "flush");
-        String distance = s.distance >= 0 ? " // " + Math.round(s.distance) + " BLK" : s.reason.equals("ON BOARD") ? " // ON BOARD" : "";
+        call(graphics,"flush");
+        String distance = s.distance >= 0 ? "  /  " + Math.round(s.distance) + " BLK" : s.reason.equals("ON BOARD") ? "  /  ON BOARD" : "";
         label(screen, graphics, "LINK " + s.state + distance, left + 302, top + 11,
-                s.state.equals("LOST") ? 0xFFFFCF45 : s.state.equals("DIMENSIONAL") ? 0xFF62D5F1 : 0xFF64EAB5, 224);
-        label(screen, graphics, s.dimension.equals("UNKNOWN") ? s.reason : "SHIP " + s.dimension, left + 302, top + 25, 0xFF8DA7B4, 224);
+                s.state.equals("LOST") ? 0xFFFFCF45 : s.state.equals("DIMENSIONAL") ? 0xFF62D5F1 : 0xFF64EAB5, 190);
+        label(screen,graphics,s.dimension.equals("UNKNOWN")?s.reason:"SHIP "+s.dimension,left+302,top+23,0xFF8DA7B4,190);
+        call(graphics,"flush");
     }
     public static boolean blockContentClick(Object screen, double x, double y) throws Exception {
         int tab = ((Number) field(screen, "tab")).intValue();

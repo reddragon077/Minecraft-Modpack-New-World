@@ -23,7 +23,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.95.0-alpha-bridge.jar` | 4,08 MiB | `fac16615a0402ae5e5d4b62482b38b94778e4c4a9e1462714363a6550f3b88a7` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.96.0-alpha-instruments.jar` | 4,1 MiB | `acd98133b716e33e801f1a2c2bb308ff5e04ea77fa8611653eec28f13e3a0fd6` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
 | `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` | 4,55 MiB | `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## Durum açıklaması

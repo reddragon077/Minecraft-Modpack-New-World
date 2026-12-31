@@ -276,18 +276,26 @@ public final class PlayerOverview0670 {
                 label(screen, graphics, "Read-only view. No system controls or world changes.", left + 26, top + 142, 0xFF8DA7B4, 476);
                 return;
             }
-            int x = left + 26, right = left + 275;
-            fill(graphics, x, top + 109, left + 265, top + 209, 0xFF112A35);
-            fill(graphics, right, top + 109, left + 514, top + 209, 0xFF112A35);
-            String[] energy = {"FE " + amount(s.fe) + " / " + amount(s.feCapacity), s.rate,
-                    "WARP " + amount(s.warp) + " / " + amount(s.warpCapacity) + " WE",
-                    "FE MATRIX " + s.feMatrix, "WARP MATRIX " + s.warpMatrix, "ENGINE MATRIX " + s.engineMatrix};
-            String[] systems = {"ENGINE " + s.engine, "HANDBRAKE " + s.brake, "EXCAVATOR " + s.excavator,
-                    "MINING " + s.mining.replace('_', ' '), "NAV " + s.navigation, "SHIP " + s.ship};
-            for (int i = 0; i < energy.length; i++) {
-                label(screen, graphics, energy[i], x + 7, top + 116 + i * 15, i == 1 ? 0xFF8DA7B4 : 0xFFD5E7EF, 225);
-                label(screen, graphics, systems[i], right + 7, top + 116 + i * 15, 0xFFD5E7EF, 225);
+            int x=left+26,right=left+275;
+            for(int i=0;i<2;i++){
+                int start=i==0?x:right;
+                long amount=i==0?s.fe:s.warp,capacity=i==0?s.feCapacity:s.warpCapacity;
+                int tint=i==0?0xFF63EBD1:0xFF80BFFF;
+                fill(graphics,start,top+109,start+239,top+151,0xFF143345);
+                label(screen,graphics,(i==0?"FE ":"WE ")+amount(amount)+" / "+amount(capacity),
+                        start+8,top+114,tint,222);
+                fill(graphics,start+8,top+127,start+230,top+130,0xFF254654);
+                int w=capacity<=0?0:(int)Math.clamp(222.0*amount/capacity,0.0,222.0);
+                if(w>0)fill(graphics,start+8,top+127,start+8+w,top+130,tint);
+                label(screen,graphics,i==0?s.rate:"NAV "+s.navigation,start+8,top+136,0xFFE3F5FA,222);
             }
+            String[] matrix={"FE MATRIX "+s.feMatrix,"WARP MATRIX "+s.warpMatrix,"ENGINE MATRIX "+s.engineMatrix};
+            String[] systems={"ENGINE "+s.engine,"HANDBRAKE "+s.brake,"EXCAVATOR "+s.excavator};
+            for(int i=0;i<3;i++){
+                label(screen,graphics,matrix[i],x+7,top+159+i*14,0xFF99B6C2,225);
+                label(screen,graphics,systems[i],right+7,top+159+i*14,0xFFE3F5FA,225);
+            }
+            label(screen,graphics,"MINING "+s.mining.replace('_',' '),x+7,top+201,0xFFFFC978,475);
             label(screen, graphics, "EXT " + s.dimension, x, top + 216, 0xFF64EAB5, 239);
             label(screen, graphics, s.position, right, top + 216, 0xFF64EAB5, 239);
             label(screen, graphics, showResolvedWarnings() ? "WARNINGS // ACTIVE + RESOLVED" : "WARNINGS // ACTIVE ONLY", x, top + 233, 0xFF8DA7B4, 486);

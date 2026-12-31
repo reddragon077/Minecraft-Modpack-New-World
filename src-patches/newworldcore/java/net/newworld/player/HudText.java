@@ -15,6 +15,9 @@ final class HudText {
         String phrases="""
             SHIP OVERVIEW=GEMİ DURUMU
             NOMINAL=NORMAL
+            minecraft:overworld=Yeryüzü
+            minecraft:the_nether=Nether
+            minecraft:the_end=End
             HANDBRAKE RELEASED=EL FRENİ SERBEST
             MINING WAITING FOR HANDBRAKE=KAZI İÇİN EL FRENİNİ ÇEK
             PHASE NO SCAN=TARAMA BAŞLAMADI

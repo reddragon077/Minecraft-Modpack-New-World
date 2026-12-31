@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.95.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.96.0
+
+[Tanık instruments](docs/Gemi_Donanimi.md#tanık-panelleri) · Install navigation upgrades at the radar. Check the flight plan and individual jumps on the route computer.
 
 [Live bridge displays](docs/Gemi_Donanimi.md#köprü-ekranları) · Right-click a screen to open the ship tablet. Try the `nw_bridge_demo` layout in a creative copy. Back up your world before updating. Stock screens convert in place. Other ComputerCraft and Advanced Peripherals blocks and items can disappear.
 

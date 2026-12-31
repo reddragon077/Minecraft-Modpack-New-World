@@ -10,7 +10,7 @@ import net.newworld.config.NewWorldTuning;
 
 /** The original six panel indices are part of the survey and emergency handlers. */
 public final class PlayerShipScreen extends Screen implements HudText.Localizer {
-    private static final int W=540,H=300, TEAL=0xff69eed0, LIGHT=0xffdaeaf2, MUTED=0xff9ebac7, GOLD=0xffffce64;
+    private static final int W=TabletFrame.WIDTH,H=TabletFrame.HEIGHT, TEAL=0xff69eed0, LIGHT=0xffdaeaf2, MUTED=0xff9ebac7, GOLD=0xffffce64;
     private static final String[] TAB_EN={"Overview","Survey","Discoveries","Navigation","Mining","Emergency","Voyage"};
     private static final String[] TAB_TR={"Özet","Tarama","Keşifler","Seyir","Madencilik","Acil dönüş","Sefer"};
     private static final String[] NAMES={"Köz","Kırağı","Arşiv","Yarık","Yankı"};
@@ -47,7 +47,8 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         text(g,font.plainSubstrByWidth(s,w),left()+x,top()+y,color);
     }
     private void rect(GuiGraphics g,int x,int y,int w,int h,int color){
-        g.fill(left()+x,top()+y,left()+x+w,top()+y+h,color);
+        if(w>=16&&h>=14)TabletFrame.round(g,left()+x,top()+y,w,h,color);
+        else g.fill(left()+x,top()+y,left()+x+w,top()+y+h,color);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         tr="tr_tr".equals(minecraft.getLanguageManager().getSelected());
@@ -62,22 +63,23 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         g.pose().translate(-width/2f,-height/2f,0);
         try {
             TabletFrame.frame(g,left(),top(),W,H,TEAL,TabletFrame.home(W,H,x,y));
-            rect(g,0,0,W,H,TabletFrame.BG);
-            rect(g,7,6,525,34,0xff071118);
-            rect(g,7,6,3,34,TEAL);
-            rect(g,16,11,54,24,x>=16 && x<70 && y>=11 && y<35?0xff235568:0xff143440);
-            put(g,pick("‹ Ana","‹ Home"),23,19,TEAL,46);
-            put(g,pick("TANIK   /   GEMİ PANELİ","TANIK   /   SHIP PANEL"),80,12,LIGHT,210);
-            put(g,pick("Köprü bağlantısı","Bridge link"),80,26,MUTED,209);
+            g.fillGradient(left(),top(),left()+W,top()+H,0xff102a39,TabletFrame.BG);
+            TabletFrame.box(g,left(),top(),W,34,TabletFrame.BG);
+            TabletHome.icon(g,left()+16,top()+8,0,TEAL);
+            put(g,pick("T A N I K    /    GEMİ PANELİ","T A N I K    /    SHIP PANEL"),44,13,LIGHT,178);
+            rect(g,225,5,57,24,x>=225&&x<282&&y>=5&&y<29?0xff235568:0xff193d4c);
+            put(g,pick("‹ Ana","‹ Home"),236,13,TEAL,43);
+            rect(g,501,5,25,24,x>=501&&x<526&&y>=5&&y<29?0xff235568:0xff193d4c);
+            put(g,"×",510,13,TabletFrame.CORAL,14);
             for(int i=0;i<TAB_EN.length;i++){
                 int id=PlayerDiscoveries0650.tabAtIndex(i), start=10+i*75;
-                boolean active=id==tab, hover=x>=start && x<start+70 && y>=46 && y<68;
-                rect(g,start,46,70,22,active?0xff194955:hover?0xff1b3944:0xff102530);
-                if(active) rect(g,start,66,70,2,TEAL);
+                boolean active=id==tab, hover=x>=start && x<start+70 && y>=44 && y<68;
+                rect(g,start,44,70,24,hover?0xff26576a:0xff193d4c);
+                if(active) rect(g,start+4,66,62,2,TEAL);
                 String name=(tr?TAB_TR:TAB_EN)[id];
                 put(g,name,start+(70-font.width(name))/2,53,active?TEAL:LIGHT,70);
             }
-            rect(g,10,76,520,212,0xff0b1921);
+            rect(g,10,76,520,212,TabletFrame.DEEP);
             switch(tab) {
                 case 0 -> PlayerOverview0670.render(this,g,left(),top());
                 case 1 -> survey(g,x,y);
@@ -228,8 +230,9 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         if(button!=0) return false;
         int sx=px(mx),sy=py(my),x=sx-left(),y=sy-top();
         try {
-            if(TabletFrame.home(W,H,x,y)||(x>=16 && x<70 && y>=11 && y<35)){ TabletFrame.homeScreen(this);return true; }
-            if(PlayerDiscoveries0650.selectHeader(this,x,y)){
+            if(x>=501&&x<526&&y>=5&&y<29){onClose();return true;}
+            if(TabletFrame.home(W,H,x,y)||(x>=225&&x<282&&y>=5&&y<29)){ TabletFrame.homeScreen(this);return true; }
+            if(PlayerDiscoveries0650.selectHeader(this,x,y>=44&&y<46?46:y)){
                 actions.clear(); journal=false; requested=0; return true;
             }
             if (tab==6) {

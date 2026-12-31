@@ -132,7 +132,8 @@ public final class DeckMenu extends AbstractContainerMenu {
             if(id<80||id>=120||station!=null&&!station.complete(world))return false;
             respond(bank.insert(user,id-80,view));
         }else if(kind.equals("mine")){
-            if(id==1)respond(Auxiliary.toggle(user));
+            if(id>=10&&id<20)respond(MachineParts.changeMining(user,id));
+            else if(id==1)respond(Auxiliary.toggle(user));
             else if(id==2){
                 var at=hub==null?pos:hub.getBlockPos().relative(hub.face().getOpposite());
                 var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),
@@ -142,7 +143,7 @@ public final class DeckMenu extends AbstractContainerMenu {
                         user,net.minecraft.world.InteractionHand.MAIN_HAND,at,hit));
             }else return false;
         }else if(kind.equals("aux")){
-            if(id!=1&&id!=2)return false;
+            if(id<1||id>3)return false;
             respond(Auxiliary.action(user,hub,id));
         }else if(kind.equals("stop")){
             if(id!=1)return false;

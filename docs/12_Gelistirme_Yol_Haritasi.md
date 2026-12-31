@@ -4,6 +4,9 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [x] 31 Aralık • .96 [Tanık panel testi](../.codex/conversations/2026-12-31_desktop_instruments.md). Radar, seyir, rota, kazı, kaynaklar, ark, kalkan, yer çekimi ve üç matris açıldı. Radar ve kazı menzili artıp geri döndü. Seyir duvarındaki tarama çizgisi 39 yakın ve çapraz karede göründü. Kalkan ve yer çekimi bobinleri yeniden girişte korundu.
+- [~] [Dekor seçimi](Kopru_Dekor.md), oyuncu ölçeğinde son görünüm, hayatta kalma modunda parça maliyetleri ve uzun rota testi bekliyor. Mevcut gemi şablonu korunacak.
+
 - [x] 31 Aralık • .95 [Üç yerleşik köprü ekranı](Gemi_Donanimi.md#köprü-ekranları). Yeni gemi ve .94 test gemisi kopyasında durum, seyir ve madencilik duvarları çalıştı. Tabletin üç sekmesi, frenle durma, bağlantı kaybı, yeniden giriş ve altı ek WorldEdit şeması denendi. ComputerCraft ve Advanced Peripherals paket dışına alındı. Beş görev kimliğini koruyor.
 - [~] [Deneme duvarı](../structures/nw_kit/README.md#köprü-ekranları) hazır. Oyuncunun nihai köprü yerleşimi ile farklı ekran ölçüleri, dönüşler ve gezegenler arası uçuşta ekran takibi ayrıca denenecek. Özel eski ekranlar yalnız bir dünya kopyasında incelenecek.
 

@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.96.0
+
+- [Tanık panelleri](docs/Gemi_Donanimi.md#tanık-panelleri) ortak ölçü ve sekmeler kullanıyor. Rota bilgisayarı uçuş planını ve sıçrama dizisini ayrı gösteriyor. Beş seyir yükseltmesini radarda yönetebilirsin.
+- Madencilik, üç matris, kalkan, yer çekimi ve ark reaktöründe yükseltme sayfası var. Kalkan ve yer çekimi için sistem başına üç kalıcı bobin takılabilir. Her biri temel tüketimden %10 düşürür.
+- Navigasyon duvarında yakından bakarken kaybolan tarama çizgisi düzeltildi. Mevcut köprüler ve şemalar korunuyor.
+
 ## 31 Aralık 2026 · 0.5.95.0
 
 - [Köprüde üç canlı ekran](docs/Gemi_Donanimi.md#köprü-ekranları) var. Boş elle sağ tıklayarak ilgili tablet sayfasını aç.

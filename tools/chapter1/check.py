@@ -325,9 +325,10 @@ def audit(folder):
 def check_tablet(core):
     """Check the finished jar including the inherited screens patched after javac."""
     root="net/newworld/"
-    terminals=("core/RoomControllerScreen","network/FENetworkNodeScreen","mining/MiningTerminalScreen",
-               "mining/MiningModuleScreen","navigation/NavigationTerminalScreen",
-               "navigation/StructureRadarScreen","navigation/RouteComputerScreen")
+    terminals=("core/RoomControllerScreen","network/FENetworkNodeScreen")
+    instruments={"mining/MiningTerminalScreen":b"RESOURCES","mining/MiningModuleScreen":b"EXCAVATOR",
+                 "navigation/NavigationTerminalScreen":b"NAV","navigation/StructureRadarScreen":b"RADAR",
+                 "navigation/RouteComputerScreen":b"CPU"}
     with zipfile.ZipFile(core) as jar:
         def cls(name):
             return jar.read(root+name+".class")
@@ -337,6 +338,25 @@ def check_tablet(core):
             data=cls(name)
             for marker in (b"net/newworld/player/TabletFrame",b"begin",b"end",b"pointer"):
                 assert marker in data,(name,marker)
+        # The five instruments now own their transform. A second ASM transform
+        # would offset mouse hits and shrink them twice at high GUI scale.
+        for name,kind in instruments.items():
+            data=cls(name)
+            assert b"net/newworld/player/InstrumentScreen" in data and kind in data,(name,kind)
+            assert ("net.newworld."+name.replace("/",".")).encode() not in frame,name
+        for name in ("InstrumentScreen","MachinePanel"):
+            data=cls("player/"+name)
+            for marker in (b"net/newworld/player/Tanik",b"tabs",b"upgrades",b"click"):
+                assert marker in data,(name,marker)
+        assert b"MachinePanel" in cls("player/DeckScreen")
+        assert b"changeMining" in cls("player/DeckMenu")
+        for marker in (b"TabletFrame",b"fit",b"local",b"frame",b"homeScreen"):
+            assert marker in cls("player/Tanik"),marker
+        for suffix,action in (("$LockedChestMenu",b"dispatchCpuButton"),("$NavigationContainer",b"stats")):
+            data=cls("navigation/NavigationGuiBootstrap"+suffix)
+            assert b"net/newworld/player/RadarAccess" in data and action in data,suffix
+        assert b"entityCutoutNoCull" in cls("player/BridgeRenderer")
+        assert b"warp_efficiency_coil" in cls("player/Auxiliary")
         for name in ("StationScreen","PlayerShipScreen","TabletHome"):
             assert b"net/newworld/player/TabletFrame" in cls("player/"+name)
         for name in ("player/ResearchStages","player/Research","player/WarpFeed","player/BridgeWorkshop","player/Voyage",
@@ -421,7 +441,7 @@ def check_tablet(core):
         for block in (b"pneumaticcraft:display_table", b"pneumaticcraft:display_shelf"):
             assert block in cls("core/VillageTables"), block
         assert not any(p.startswith("probe/") for p in jar.namelist())
-    print("Tablet, ship, station and seven terminal hooks checked")
+    print("Tablet, ship, station, two legacy hooks, five instruments and machine controls checked")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

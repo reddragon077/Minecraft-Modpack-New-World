@@ -2,6 +2,40 @@
 
 [27 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
+## Tanık panelleri
+
+**.96** · Köprü terminalleri, gemi özeti ve aşağıdaki sistem kasaları Tanık ana ekranının 540 × 300 birimlik çerçevesinde açılır. Sağ kenardaki küçük kare Tanık ana sayfasına döner. Sağ üstteki çarpı ekranı kapatır.
+
+| Gemi paneli | Radar yükseltmeleri |
+| --- | --- |
+| [![FE ve WE göstergeleri](gorseller/tanik/ozet.png)](gorseller/tanik/ozet.png) | [![Beş seyir yükseltmesi](gorseller/tanik/radar.png)](gorseller/tanik/radar.png) |
+
+1. Radarda **Yapılar** veya **Jeoloji** sekmesini aç. **Filtreler** kendi sayfasındadır. Sonuçları kaydırarak veya oklarla gez. Bir satırın üzerine geldiğinde koordinatları görürsün.
+2. **Seyir terminalinde** bir yapı veya yatak seç. **Rota** sayfasında hedefi kontrol edip rotayı hesapla. Bu işlem uçuş başlatmaz.
+3. **Rota bilgisayarında** uçuş planını incele. **Sıçrama dizisi** her adımın varış noktasını ve mesafesini gösterir. Uzun rotalarda ilk altı adım ve toplam adım sayısı görünür.
+4. **Radar → Yükseltmeler** sayfasından menzil, tarama hızı, hassasiyet, rota işlemcisi ve enerji verimini değiştir. Köprüdeki radar ve alt güvertedeki radar aynı geminin parçalarını gösterir.
+
+| Uçuş planı | Sıçrama dizisi |
+| --- | --- |
+| [![849 blokluk örnek rota](gorseller/tanik/plan.png)](gorseller/tanik/plan.png) | [![İki durak ve mesafeleri](gorseller/tanik/sicrama.png)](gorseller/tanik/sicrama.png) |
+
+### Makine bakımı
+
+Gemi indikten sonra makinenin kasasına sağ tıkla. **Genel bakış** mevcut durumu, **Yükseltmeler** takılı parçaları veya araştırma kademelerini gösterir.
+
+| Sistem | Yükseltme biçimi |
+| --- | --- |
+| Güç, Warp ve motor matrisleri | Boş yuva seçip parçayı kalıcı işle. Mevcut kademe ve araştırma koşulları geçerli. |
+| Madencilik | Kazıyı durdur. Alan, hız, verim, servet ve damar kazısı parçalarını artı ve eksi ile yönet. **Kaynaklar** düğmesi öncelik, koruma ve aktarım kurallarını açar. |
+| Dış kalkan, yer çekimi | Her sistemde en fazla üç kalıcı Warp Verimlilik Bobini kullanılabilir. Her bobin temel FE/t bedelini %10 düşürür. Örneğin 1.000 FE/t tüketen kalkan üç bobinle 700 FE/t harcar. |
+| Ark reaktörü | Yedi kademeyi ve araştırma koşullarını incele. Araştırma tamamlanınca güç otomatik artar. Üst sınır 100.000 FE/t. |
+
+| Madencilik | Kalkan |
+| --- | --- |
+| [![Madencilik etkileri](gorseller/tanik/kazi.png)](gorseller/tanik/kazi.png) | [![Kalkan bobinleri](gorseller/tanik/kalkan.png)](gorseller/tanik/kalkan.png) |
+
+[Yakın çekim radar](gorseller/tanik/tarama.png) · [Yer çekimi](gorseller/tanik/cekim.png) · [Ark reaktörü](gorseller/tanik/ark.png) · [Köprü için dekor seçenekleri](Kopru_Dekor.md)
+
 ## Köprü ekranları
 
 ![WorldEdit ile tek parça kurulmuş ışıklı deneme duvarı](gorseller/kopru/oyun-walls.png)
@@ -57,7 +91,7 @@ Kasaya sağ tıklayınca **Genel bakış** açılır. Depo, doluluk ve aktarım�
 
 | Genel bakış | Yükseltmeler |
 |---|---|
-| [![Güç ve rezerv](gorseller/donanim/tablet-94.png)](gorseller/donanim/tablet-94.png) | [![Yuva seçimi](gorseller/donanim/yukseltme-94.png)](gorseller/donanim/yukseltme-94.png) |
+| [![Güç ve rezerv](gorseller/tanik/guc.png)](gorseller/tanik/guc.png) | [![Yuva seçimi](gorseller/tanik/yuvalar.png)](gorseller/tanik/yuvalar.png) |
 
 **Sekizli sıralar nasıl çalışır?** FE ve Warp'ta her parça türü kendi hızında ilerler. Örneğin acil rezervde bir MK1 hazır gelir. Yedi tane daha yerleştirince 8/8 olur. Metalürji araştırıldıysa tabletteki sıra MK2 için boşalır. Araştırman eksikse 8/8 kalır ve araştırmayı bitirip gemideyken kendiliğinden açılır. İniş ve gemi bağlantısı gerekir. MK8 dolunca sıra tamamlanır.
 
@@ -104,9 +138,9 @@ Yeni gemilerde Y 110 katında her kasa 3 × 3 × 3 blok kaplar. Aşağıda merke
 | Arşiv örneği | 65.000 |
 | Yarık örneği | 100.000 |
 
-**Dış kalkan** inmiş geminin dış konumunu merkez alır. 12, 20, 32 ve 48 blok yarıçap için sırasıyla 1.000, 3.500, 14.200 ve 46.000 FE/t harcar. Alandaki oyuncularda ateş, lav ve sıcak zemin hasarını önler, zehir etkisini temizler ve düşmanları dışarı iter. Gaz koruması şu an Minecraft zehir etkisiyle sınırlı. Bağımsız gezegen gazları ve sıcaklık ölçerleri henüz bağlı değil.
+**Dış kalkan** inmiş geminin dış konumunu merkez alır. Bobinsiz 12, 20, 32 ve 48 blok yarıçap için sırasıyla 1.000, 3.500, 14.200 ve 46.000 FE/t harcar. Alandaki oyuncularda ateş, lav ve sıcak zemin hasarını önler, zehir etkisini temizler ve düşmanları dışarı iter. Gaz koruması şu an Minecraft zehir etkisiyle sınırlı. Bağımsız gezegen gazları ve sıcaklık ölçerleri henüz bağlı değil.
 
-**Yer çekimi düzenleyici** 500 FE/t harcar. 0,5 g, 1 g veya 1,5 g seç. Ayar güvertelerde ve etkin dış kalkanın içinde geçerlidir. Alan dışına çıktığında kendi çekim değerin geri gelir.
+**Yer çekimi düzenleyici** bobinsiz 500 FE/t harcar. 0,5 g, 1 g veya 1,5 g seç. Ayar güvertelerde ve etkin dış kalkanın içinde geçerlidir. Alan dışına çıktığında kendi çekim değerin geri gelir.
 
 **Kazı** için köprü terminalini veya alt güvertedeki kasayı aç. El frenini çek ve **Kazıyı başlat** düğmesine bas. **Kazıyı durdur** veya freni bırak. Yeniden park etmek tek başına kazıyı başlatmaz. **Kaynaklar** ayrıntılı terminali açar. Tarama %100’de kalıyor ve çıkarma başlamıyorsa Replication tanımlama odasında cevheri öğret ve belleği kazı modülünün yakınında sakla. Enerji ve toplama tamponunu da kontrol et. Mining Shield oyuncuya dışarıda kazma hızı sağlar ve otomatik kazıdan bağımsızdır.
 

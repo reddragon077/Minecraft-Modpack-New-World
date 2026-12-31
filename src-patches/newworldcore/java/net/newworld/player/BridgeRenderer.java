@@ -103,7 +103,9 @@ public final class BridgeRenderer implements BlockEntityRenderer<BridgeWall.Disp
         float scale=min(size.width()/(float)img.getWidth(),size.height()/(float)img.getHeight());
         ps.scale(scale,-scale,scale);
         ps.translate(-img.getWidth()/2.,-img.getHeight()/2.,0);
-        var buf=out.getBuffer(RenderType.entityTranslucentEmissive(surface.id,false));
+        // The face and the hands are opaque. Translucent sorting by quad centre
+        // used to paint the face over the farther half of the sweep at close range.
+        var buf=out.getBuffer(RenderType.entityCutoutNoCull(surface.id));
         var painter=new Plane(ps,buf,overlay);
         float width=img.getWidth(),height=img.getHeight();
         painter.vertex(0,0,0,0,-1,0);painter.vertex(0,height,0,1,-1,0);
@@ -121,18 +123,20 @@ public final class BridgeRenderer implements BlockEntityRenderer<BridgeWall.Disp
     private record Plane(PoseStack ps,VertexConsumer out,int overlay){
         void vertex(double x,double y,float u,float v,int c,float z){
             out.addVertex(ps.last(),(float)x,(float)y,z).setColor(c).setUv(u,v).setOverlay(overlay)
-                .setLight(LightTexture.FULL_BRIGHT).setNormal(ps.last(),0,0,1);
+                .setLight(LightTexture.FULL_BRIGHT).setNormal(0,1,0);
         }
-        void dot(double x,double y,int c){vertex(x,y,.001f,.001f,c,1.1f);}
+        void dot(double x,double y,int c){vertex(x,y,.001f,.001f,c,1.6f);}
         void bar(double x,double y,double X,double Y,double thick,int c){
             double dx=X-x,dy=Y-y,k=thick*.5/max(1,hypot(dx,dy)),a=-dy*k,b=dx*k;
             dot(x+a,y+b,c);dot(X+a,Y+b,c);dot(X-a,Y-b,c);dot(x-a,y-b,c);
         }
         void sweep(double tick){
             double a=tick*PI/60;
-            for(int i=0;i<16;i++,a-=.022){
+            // Emit far tail first so it cannot cover the bright leading edge.
+            for(int i=15;i>=0;i--){
+                double b=a-i*.022;
                 int c=i==0?0xff7efcf8:0xff114056+(15-i)*0x00020808;
-                bar(248+14*cos(a),274+14*sin(a),248+181*cos(a),274+181*sin(a),i==0?2.9:1.2,c);
+                bar(248+14*cos(b),274+14*sin(b),248+181*cos(b),274+181*sin(b),i==0?3.6:1.5,c);
             }
         }
         void reactor(double tick,boolean on){

@@ -4,9 +4,11 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.95.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.96.0
 
 [27 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+
+[Tanık panelleri](docs/Gemi_Donanimi.md#tanık-panelleri) · Yükseltmeleri radarda yönet. Rota bilgisayarından uçuş planını ve sıçrama sırasını izle.
 
 [Köprü ekranlarını gör](docs/Gemi_Donanimi.md#köprü-ekranları) · Gemi durumuna, seyre veya kazıya göz at. Ayrıntılar için ekran camına sağ tıkla. Yeni bir yerleşimi denemek için test kopyasında `nw_bridge_demo` şemasını kullan.
 

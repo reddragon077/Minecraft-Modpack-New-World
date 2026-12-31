@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-31 — desktop — Tanık instruments .96](2026-12-31_desktop_instruments.md) — Shared tablet, radar upgrades, two CPU pages, near sweep verification, permanent efficiency coils and optional decoration concepts.
+
 - [2026-12-31 — desktop — Native bridge .95](2026-12-31_desktop_bridge.md) — Three live wall displays, optional lit demo, six layouts, migrated stock monitors, backed-up desktop profile and isolated reload tests.
 
 - [2026-12-31 — desktop — Bridge display concepts](2026-12-31_desktop_displays.md) — Three visual mockups, stock geometry and scope for replacing ComputerCraft. No runtime change.

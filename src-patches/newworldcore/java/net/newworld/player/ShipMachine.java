@@ -90,6 +90,11 @@ final class ShipMachine extends Block implements EntityBlock {
             e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);return true;
         }
         var w=p.serverLevel();var at=e.getPos();var hub=find(w,at);
+        if(hub==null&&s.is(BuiltInRegistries.BLOCK.get(key("structure_radar")))&&Expedition.aboard(p)){
+            if(e.getHand()!=InteractionHand.MAIN_HAND||p.isSpectator()||!p.mayBuild()||!p.canInteractWithBlock(at,1))return false;
+            RadarAccess.open(p,e,at,null);
+            return true;
+        }
         if(hub==null&&s.is(BuiltInRegistries.BLOCK.get(key("mining_terminal")))&&Expedition.aboard(p)){
             e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
             if(e.getHand()==InteractionHand.MAIN_HAND&&!p.isSpectator()&&p.mayBuild()&&p.canInteractWithBlock(at,1)){
@@ -112,7 +117,7 @@ final class ShipMachine extends Block implements EntityBlock {
             var loc=hub.getBlockPos().relative(hub.face().getOpposite());
             var click=new PlayerInteractEvent.RightClickBlock(p,e.getHand(),loc,e.getHitVec().withPosition(loc));
             BridgeTraining.visitTerminal(p,true);
-            net.newworld.navigation.NavigationGuiBootstrap.onRightClick(click);
+            RadarAccess.open(p,click,at,hub);
         }else DeckMenu.open(p,at,"aux");
         return true;
     }

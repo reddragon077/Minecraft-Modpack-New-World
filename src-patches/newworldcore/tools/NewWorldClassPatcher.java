@@ -161,6 +161,8 @@ public final class NewWorldClassPatcher {
         Path baseline = Path.of(args[0]);
         Path payload = Path.of(args[1]);
         Set<String> classNames = new HashSet<>(TARGETS.keySet());
+        classNames.add("net/newworld/navigation/NavigationGuiBootstrap$NavigationContainer");
+        classNames.add("net/newworld/navigation/NavigationGuiBootstrap$LockedChestMenu");
         classNames.add(MINING_PHASE); classNames.add(MINING_DATA); classNames.add(MINING_STATE);
         classNames.add(FE_DATA_OWNER);
         classNames.add("net/newworld/core/NewWorldCore");
@@ -203,9 +205,7 @@ public final class NewWorldClassPatcher {
     private static final String FRAME="net/newworld/player/TabletFrame";
     private static final String CLIENT_SCREEN="Lnet/minecraft/client/gui/screens/Screen;";
     private static final String GRAPHICS="Lnet/minecraft/client/gui/GuiGraphics;";
-    private static final Set<String> TABLETS=Set.of("core/RoomControllerScreen","network/FENetworkNodeScreen",
-            "mining/MiningModuleScreen","mining/MiningTerminalScreen","navigation/StructureRadarScreen",
-            "navigation/NavigationTerminalScreen","navigation/RouteComputerScreen");
+    private static final Set<String> TABLETS=Set.of("core/RoomControllerScreen","network/FENetworkNodeScreen");
     private static final Set<String> SKINS=Set.of("navigation/NavigationScreenBase","navigation/Navigation0510RadarDualMode",
             "navigation/Navigation0561TrueSingleRadarUi","navigation/Navigation0550TerminalV2","navigation/Navigation0558UnifiedRadarUi",
             "navigation/Navigation0511GeologyLayoutFix","navigation/NavigationUpgradeRuntime",
@@ -471,6 +471,30 @@ public final class NewWorldClassPatcher {
             throw new IllegalStateException("Expected " + expected + " replacements in " + className
                     + " but applied " + replacements);
         }
+        if(className.equals("net/newworld/navigation/NavigationGuiBootstrap$NavigationContainer")){
+            int count=0;
+            for(var method:node.methods)for(var ins:method.instructions)if(ins instanceof MethodInsnNode call &&
+                    call.owner.equals(NAVIGATION_UPGRADE_OWNER)&&call.name.equals("upgradeSlotLabel")
+                    &&call.desc.equals("(Ljava/lang/Object;)Ljava/lang/String;")){
+                call.owner="net/newworld/player/RadarAccess";
+                call.name="stats";
+                count++;
+            }
+            if(count!=1)throw new IllegalStateException("Missing radar stats label");
+        }
+        if(className.equals("net/newworld/navigation/NavigationGuiBootstrap$LockedChestMenu")){
+            // The legacy route CPU accepted upgrade commands in every navigation menu.
+            int count=0;
+            for(var method:node.methods)if(method.name.equals("clickMenuButton")){
+                for(var ins:method.instructions)if(ins instanceof MethodInsnNode call &&
+                        call.owner.equals(NAVIGATION_UPGRADE_OWNER)&&call.name.equals("dispatchCpuButton")
+                        &&call.desc.equals("(Ljava/lang/Object;Ljava/lang/Object;I)Z")){
+                    call.owner="net/newworld/player/RadarAccess";
+                    count++;
+                }
+            }
+            if(count!=1)throw new IllegalStateException("Missing radar upgrade dispatch");
+        }
         String shortName=className.substring("net/newworld/".length());
         if(TABLETS.contains(shortName)||SKINS.contains(shortName))tabletSkin(node,TABLETS.contains(shortName));
         ClassWriter writer = new ClassWriter(0);
@@ -481,7 +505,7 @@ public final class NewWorldClassPatcher {
     // Fail the build if the baseline ever changes the number of switch calls.
     private static final Map<String,Integer> MINING_SWITCH=Map.of(
         "MiningRuntime",1,"MiningPhaseRuntime",1,"MiningRoutingRuntime",1,"ReplicationFeedRuntime",1,
-        "MiningGuiBootstrap$ModuleStatusContainer",3,"MiningGuiBootstrap",0,"MiningModuleScreen",0,
+        "MiningGuiBootstrap$ModuleStatusContainer",3,"MiningGuiBootstrap",0,
         "MiningRuntimeBootstrap",0);
     private static String miningLabel(String s){
         return s.replace("Handbrake + Mining Shield","Handbrake + excavator switch").replace("MINING SHIELD BEKLENIYOR","KAZI KAPALI").replace("MINING SHIELD","KAZI")

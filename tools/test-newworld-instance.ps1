@@ -64,6 +64,22 @@ function Get-NewWorldTextDigest([string]$Path) {
         return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($body))).Replace('-','')
     } finally { $sha.Dispose() }
 }
+# FTB also saved the four adjacent tech chapters in 14/11/12/13 order.
+# Match the entire set, retaining every source hash and rejecting mixed orders.
+$techOrder = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'chapter1\ftb-order-variant.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$variant = @($techOrder.PSObject.Properties)
+$matchesOrder = $variant.Count -eq 4
+foreach ($item in $variant) {
+    $path = Join-Path $root $item.Name
+    if (!$knownRewrites.ContainsKey($item.Name) -or !(Test-Path -LiteralPath $path -PathType Leaf) -or
+        (Get-NewWorldTextDigest $path) -ne $item.Value) {
+        $matchesOrder = $false
+        break
+    }
+}
+if ($matchesOrder) {
+    foreach ($item in $variant) { $knownRewrites[$item.Name][1] = $item.Value }
+}
 $shared = @((Join-Path $repo 'kubejs'),(Join-Path $repo 'config\ftbquests\quests'))
 foreach ($file in Get-ChildItem -LiteralPath $shared -File -Recurse) {
     $relative=$file.FullName.Substring($repo.Length+1)

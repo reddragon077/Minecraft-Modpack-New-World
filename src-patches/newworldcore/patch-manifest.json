@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.95.0-alpha-bridge",
+  "version": "0.5.96.0-alpha-instruments",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Share the Tanik 540x300 tablet across bridge and machine pages. Manage navigation upgrades from radar, expose service stages and use depth-tested wall instruments.",
     "Render ship, navigation and excavation on native modular walls. Retire peripheral integration and preserve stock display footprints.",
     "Move permanent installation into the tablet. Add five assemblies, a shared ship FE source limited to 100,000 FE/t and a separate exterior field. Use the excavator switch and handbrake for mining, routing and replication.",
     "Physical one-way matrix modules. Reuse eight sockets per FE and Warp family across research-gated stages.",

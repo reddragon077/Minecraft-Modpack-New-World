@@ -17,6 +17,7 @@ import static java.lang.Math.*;
 @EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
 public final class TabletFrame {
     private TabletFrame(){}
+    static final int WIDTH=540, HEIGHT=300;
     static final int BG=0xff07141e, CARD=0xff102632, DEEP=0xff0a1c27, LINE=0xff254654,
             INK=0xffe3f5fa, SUB=0xff99b6c2, MINT=0xff63ebd1, GOLD=0xffffc978, BLUE=0xff80bfff, CORAL=0xffff8880;
     static float fit(Screen s,int w,int h){
@@ -80,14 +81,10 @@ public final class TabletFrame {
     }
     public static Button button(Button.Builder b){return new Control(b);}
 
-    // The seven existing terminal screens keep their own menus, overlay ordering and protocol.
+    // The two remaining inventory screens keep their own menus, overlay ordering and protocol.
     record Size(int w,int h){}
     private static Size size(Screen s){
         return switch(s.getClass().getName()){
-            case "net.newworld.navigation.StructureRadarScreen","net.newworld.navigation.NavigationTerminalScreen" -> new Size(760,430);
-            case "net.newworld.navigation.RouteComputerScreen" -> new Size(560,480);
-            case "net.newworld.mining.MiningTerminalScreen" -> new Size(620,300);
-            case "net.newworld.mining.MiningModuleScreen" -> new Size(540,270);
             case "net.newworld.core.RoomControllerScreen","net.newworld.network.FENetworkNodeScreen" -> new Size(560,320);
             default -> null;
         };

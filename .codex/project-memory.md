@@ -2,6 +2,11 @@
 
 Last synchronized 2026-12-31
 
+## Tanık instruments • 31 December 2026 • .96
+
+- [Desktop checks](conversations/2026-12-31_desktop_instruments.md) · [Gallery](../docs/Gemi_Donanimi.md#tanık-panelleri). The existing .95 test world uses the new core. The navigation wall sweep was visible in 39 close and oblique samples. Radar owns navigation upgrades. The CPU has two flight pages. The eight machine systems share a separate upgrade view with the Tanık frame.
+- Preserve the player’s bridge. [Ayaz, Kor and Yörünge](../docs/Kopru_Dekor.md) are modular decoration concepts awaiting selection. Laptop remains on hold.
+
 ## Native bridge • 31 December 2026 • .95
 
 - [Desktop release and tests](conversations/2026-12-31_desktop_bridge.md) · [In-game views](../docs/Gemi_Donanimi.md#köprü-ekranları). Both forks changed. Three native displays reuse the ship feed, open the tablet and survive relog. Stock CC monitor positions migrate before chunk decoding. Back up before loading any existing world. The retired mods and their wiring are no longer required.

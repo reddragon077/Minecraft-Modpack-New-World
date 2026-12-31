@@ -8,7 +8,7 @@ import static net.newworld.player.TabletFrame.*;
 
 /** The field tablet is a launcher. A station always requires physical access. */
 public final class TabletHome extends Screen {
-    private static final int W=540,H=300;
+    private static final int W=WIDTH,H=HEIGHT;
     private static final String[] LABEL={"Gemi","Sefer","Tarama","Keşifler","Seyir","Madencilik","Beceriler","Acil dönüş"};
     private static final int[] PAGE={0,6,1,2,3,4,6,5};
     private static final int[] TINT={MINT,BLUE,GOLD,0xffc1a1ff,BLUE,GOLD,MINT,CORAL};
