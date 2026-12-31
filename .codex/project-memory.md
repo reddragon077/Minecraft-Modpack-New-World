@@ -2,10 +2,14 @@
 
 Last synchronized 2026-12-31
 
+## Ship interiors • 31 December 2026 • .97
+
+- [Desktop checks](conversations/2026-12-31_desktop_decor.md) · [Three sets](../docs/Kopru_Dekor.md). All 18 parts are registered in NewWorldCore. Recipes unlock with Güç. Ayaz for the galley and infirmary, Köz (initially Kor) for machinery, Yörünge for the bridge. Use the optional `nw_dekor` WorldEdit sample in a creative copy. Keep personal builds, the starting ship and the 27 earlier schematics intact. Laptop remains paused.
+
 ## Tanık instruments • 31 December 2026 • .96
 
 - [Desktop checks](conversations/2026-12-31_desktop_instruments.md) · [Gallery](../docs/Gemi_Donanimi.md#tanık-panelleri). The existing .95 test world uses the new core. The navigation wall sweep was visible in 39 close and oblique samples. Radar owns navigation upgrades. The CPU has two flight pages. The eight machine systems share a separate upgrade view with the Tanık frame.
-- Preserve the player’s bridge. [Ayaz, Kor and Yörünge](../docs/Kopru_Dekor.md) are modular decoration concepts awaiting selection. Laptop remains on hold.
+- Preserve the player’s bridge. [Ayaz, Kor and Yörünge](../docs/Kopru_Dekor.md) were concepts in .96. All three shipped in .97. Laptop remains on hold.
 
 ## Native bridge • 31 December 2026 • .95
 

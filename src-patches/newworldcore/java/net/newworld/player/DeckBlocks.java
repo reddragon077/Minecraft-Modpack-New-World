@@ -92,6 +92,7 @@ public final class DeckBlocks {
         MatrixStation.register(e);
         ShipMachine.register(e);
         BridgeWall.register(e);
+        ShipDecor.register(e);
         for(String name:PARTS){
             var id=ResourceLocation.fromNamespaceAndPath("newworldcore",name);
             e.register(Registries.BLOCK,id,()->{
@@ -103,6 +104,7 @@ public final class DeckBlocks {
         }
     }
     @SubscribeEvent public static void creative(BuildCreativeModeTabContentsEvent e){
+        ShipDecor.creative(e);
         if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("functional_blocks")))
             for(String name:java.util.stream.Stream.concat(PARTS.stream(),BridgeWall.PARTS.stream()).toList()) {
                 // Read the three .89 demo instruments in existing saves only.

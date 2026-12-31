@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Interior fittings in 0.5.97.0
+
+From a verified .96 installation with Minecraft closed, back up saves, both custom JARs and the WorldEdit folder. Replace only NewWorldCore, then install `structures/nw_kit/nw_dekor.schem` under `config/worldedit/schematics`. Check all 28 public layouts and both JAR hashes. Preserve personal files. The sample is optional and requires no world migration.
+
 ## Tanık instruments in 0.5.96.0
 
 Only NewWorldCore changes on a matching .95 profile. Keep DoctorWhoMod 5.8.22 and all 27 layouts. Close Minecraft, back up the existing forks and saves, and verify both hashes against `pack-lock.json`. The .95 bridge test world can be reused in a copy. On the radar choose **Yükseltmeler**. On the route computer inspect **Uçuş planı** and **Sıçrama dizisi**. Check an entire sweep close to the navigation wall.

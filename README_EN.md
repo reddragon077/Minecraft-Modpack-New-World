@@ -4,13 +4,13 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.96.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.97.0
 
 [Tanık instruments](docs/Gemi_Donanimi.md#tanık-panelleri) · Install navigation upgrades at the radar. Check the flight plan and individual jumps on the route computer.
 
 [Live bridge displays](docs/Gemi_Donanimi.md#köprü-ekranları) · Right-click a screen to open the ship tablet. Try the `nw_bridge_demo` layout in a creative copy. Back up your world before updating. Stock screens convert in place. Other ComputerCraft and Advanced Peripherals blocks and items can disappear.
 
-[27 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
+[18 ship fittings](docs/Kopru_Dekor.md) · [28 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
 
 Take the bridge lift down two floors on a new ship. The [matrix tablet](docs/Gemi_Donanimi.md#tablet) shows live stats and a separate upgrades tab for permanent parts. The fuel-free arc reactor supplies the ship and connected machines, up to 100,000 FE/t. Engage the handbrake and start excavation from either mining panel. Releasing the brake stops excavation. Shields operate independently. Existing ships keep their layout.
 

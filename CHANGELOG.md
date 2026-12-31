@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.97.0
+
+- [Ayaz, Köz ve Yörünge](docs/Kopru_Dekor.md) ile 18 ayrı yapı parçası eklendi. JEI’de setin adıyla veya çizimdeki A1–C6 koduyla ara. Tarifler gemi donanımıyla aynı araştırmada açılır.
+- [nw_dekor](structures/nw_kit/README.md#üç-dekor-seti) şeması üç örneği yan yana kurar. Mevcut gemileri ve başlangıç köprüsünü olduğu gibi bıraktık.
+
 ## 31 Aralık 2026 · 0.5.96.0
 
 - [Tanık panelleri](docs/Gemi_Donanimi.md#tanık-panelleri) ortak ölçü ve sekmeler kullanıyor. Rota bilgisayarı uçuş planını ve sıçrama dizisini ayrı gösteriyor. Beş seyir yükseltmesini radarda yönetebilirsin.

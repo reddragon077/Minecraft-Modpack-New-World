@@ -2,7 +2,7 @@
 
 ## Native bridge displays (.95)
 
-The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the models. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.
+The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the instruments and `decor.py` for the 18 fittings, material textures and recipes. Keep the block IDs aligned with `ShipDecor.java` and the grid unlocks in `ResearchStages.java`. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.
 
 To rebuild the second fork in an empty work folder, use Java 21 and a classpath containing the built core, Minecraft and its runtime libraries. Keep `Doctor-5.8.21.jar` as the verified Voyage baseline, with the SHA-256 in `bridge.py`. From the repository root, use the following commands with local working paths.
 

@@ -41,7 +41,7 @@ try {
         }
     }
 
-    # Package the 27 public ship schematics. Keep personal layouts and saves out.
+    # Package the 28 public ship schematics. Keep personal layouts and saves out.
     $schematicRoot = Join-Path $overrides 'config/worldedit/schematics'
     New-Item -ItemType Directory -Path $schematicRoot -Force | Out-Null
     foreach ($name in @('nw_sample_scanner.schem','nw_refit_arm.schem')) {
@@ -52,7 +52,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $repoRoot "structures/nw_deck/nw_$id.schem") -Destination $schematicRoot
     }
 
-    foreach ($id in @('mx_fe','mx_motor','mx_warp','mx_set','arc','shield','gravity','radar','mining','systems','wall_ship','wall_nav','wall_mine','walls','lights','bridge_demo','food','care','lab')) {
+    foreach ($id in @('mx_fe','mx_motor','mx_warp','mx_set','arc','shield','gravity','radar','mining','systems','wall_ship','wall_nav','wall_mine','walls','lights','bridge_demo','dekor','food','care','lab')) {
         Copy-Item -LiteralPath (Join-Path $repoRoot "structures/nw_kit/nw_$id.schem") -Destination $schematicRoot
     }
 

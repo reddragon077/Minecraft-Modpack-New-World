@@ -80,6 +80,8 @@ def build(root):
         save(art/"models/block"/(name+".json"), industrial.terminal(name))
     from wall import PANELS,build_panels
     build_panels(save,art,data)
+    from decor import NAMES as DECOR, build_decor
+    build_decor(save,art,data)
     fittings={**NAMES,**deck.NAMES}
     for i,loc in enumerate(["tr_tr","en_us"]):
         path=art/"lang"/(loc+".json")
@@ -89,7 +91,7 @@ def build(root):
                         ("gravity","Yer çekimi düzenleyici","Gravity regulator"),("radar","Yapı radarı","Structure radar"),
                         ("mining","Madencilik","Mining"),("base","Sistem tabanı","System base"),("shell","Sistem kasası","System housing")):
             actual["block.newworldcore.system_"+k]=(tr,en)[i]
-        actual.update({"block.newworldcore."+k:v[i] for k,v in PANELS.items()})
+        actual.update({"block.newworldcore."+k:v[i] for k,v in {**PANELS,**DECOR}.items()})
         actual["wall.newworldcore.assemble"]=("Alt ortadaki paneli ekran camıyla çevrele. En küçük ölçü 3 × 2.","Put a panel at the bottom centre and fill with display glass. Minimum 3 × 2.")[i]
         actual["wall.newworldcore.owner"]=("Panel kendi geminde çalışır.","Use this panel aboard your own ship.")[i]
         save(path,actual)
@@ -112,7 +114,7 @@ def build(root):
                  entries=[dict(type="minecraft:item",name="newworldcore:"+key)])]))
     tag=Path("data/minecraft/tags/block/mineable/pickaxe.json")
     mining=json.loads((root/tag).read_bytes())
-    for name in (*fittings,*PANELS):
+    for name in (*fittings,*PANELS,*DECOR):
         if "newworldcore:"+name not in mining["values"]:
             mining["values"].append("newworldcore:"+name)
     save(tag,mining)

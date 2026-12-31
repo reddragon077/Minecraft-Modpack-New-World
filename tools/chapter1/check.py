@@ -153,6 +153,12 @@ def audit(folder):
     fittings.update("newworldcore:"+k for k in deck.NAMES if k not in deck.LEGACY)
     from wall import PANELS
     fittings.update("newworldcore:"+k for k in PANELS)
+    from decor import NAMES as DECOR
+    assert len(DECOR)==18
+    for name in DECOR:
+        item="newworldcore:"+name
+        assert len(recipes[item])==1 and recipes[item][0][:2]==("newworldcore:chapter1/newworldcore/"+name,"crafting"),item
+        fittings.add(item)
     assert fittings <= parts
     for part in sorted(fittings):
         for _,kind,slots in recipes[part]:
@@ -382,6 +388,8 @@ def check_tablet(core):
             assert "newworldcore:"+key in tag["values"]
             assert json.loads(jar.read("assets/newworldcore/models/block/"+key+".json"))==deck.model(key)
         import industrial
+        import decor
+        decor.verify(jar, tag["values"])
         industrial.verify(jar, {**NAMES, **deck.NAMES}.keys()-deck.LEGACY)
         from wall import PANELS,build_panels
         assert not any(path.startswith("data/computercraft/") for path in jar.namelist())
