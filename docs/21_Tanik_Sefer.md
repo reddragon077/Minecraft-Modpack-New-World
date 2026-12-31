@@ -8,7 +8,9 @@
 
 ## İlk sefer
 
-**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, iki fidan, iki toprak, sefer pusulası, Tanık tableti, dört Sefer aleti ve giyilmiş Quantum zırhıyla uyanırsın. Hayatta kalma modunda zırh sana bağlıdır. Ölümden sonra aynı parçalar geri gelir. Çantandaki aletler dünyanın normal ölüm kuralını izler.
+**İlk kez oynuyorsan hayatta kalma dünyası aç.** Köprüde altı ekmek, bir pişmiş somon, bir havuç, iki fidan, iki toprak, sefer pusulası, Tanık tableti, dört Sefer aleti ve giyilmiş Quantum zırhıyla uyanırsın. Hayatta kalma modunda zırh sana bağlıdır. Ölümden sonra aynı parçalar geri gelir. Çantandaki aletler dünyanın normal ölüm kuralını izler.
+
+İlk dolu mataranı **Curios → Su** yuvasında kontrol et. **F8** ile iç, gemide **N → Sefer → Beslenme** üzerinden doldur. [Nano vizör ve yemek seçimi](Nano_Vizor.md) rehberi sefer erzağını anlatır.
 
 **Tanık tabletini** eline alıp havaya sağ tıkla. Sekiz simge gemi panelini, seferleri, taramayı, keşifleri, seyri, madenciliği, beceri günlüğünü ve acil dönüş kontrollerini açar. Sağ kenardaki kareye basarak ana ekrana dön. Ana ekrandaki aynı tuş tableti kapatır. N ve F6 çalışmaya devam eder.
 

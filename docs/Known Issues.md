@@ -1,5 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.102 • Nano vizör
+
+- [Beslenme](Nano_Vizor.md) için modlu yemekler etiket ve tokluk değerine göre yaklaşık puan alır. Her modun özel tüketim yöntemi, tam sefer dengesi ve eşli oyun henüz doğrulanmadı.
+- Vizör yalnızca mürettebatın güncel sefer verisi geldiğinde açılır. Yaratıcı modda ve izleyicide standart arayüzü görmen normal.
+
 ## 0.5.101 • Gezegen koşulları
 
 - Yankı’da bir mantar köyü oluşturulurken CTOV silahçı şablonundaki SC Guns tezgâhı, boş eşya yuvaları için günlükte 11 adet `Item must not be minecraft:air` hatası verdi. .100 sürümündeki karşılaştırma testi de aynı sonucu verdi. İki testte de oyun açık kaldı. .82’deki tamirci dükkânı düzeltmesi bu tezgâhı kapsamıyor.

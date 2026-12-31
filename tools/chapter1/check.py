@@ -169,7 +169,14 @@ def audit(folder):
     from hardware import GEAR
     lab_only={"newworldcore:"+k for k in GEAR}
     assert len(lab_only)==6 and lab_only <= parts
-    assert len(parts)==156+len(fittings)+len(legacy)+len(lab_only) and parts-recipes.keys()==legacy|lab_only, sorted(parts-recipes.keys())
+    flask="newworldcore:field_canteen"
+    assert flask in parts and len(recipes[flask])==1
+    rid,kind,inputs=recipes[flask][0]
+    assert rid==flask and kind=="crafting" and sorted(i for i in inputs if i!="_")==["minecraft:leather","minecraft:leather","minecraft:string"]
+    assert not [out for out,entries in recipes.items() if out!=flask and
+                any(t==kind and s==inputs for _,t,s in entries)], "canteen recipe collision"
+    # A spare is personal starting equipment, separate from the grid-locked ship fittings.
+    assert len(parts)==156+len(fittings)+len(legacy)+len(lab_only)+1 and parts-recipes.keys()==legacy|lab_only, sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
@@ -201,6 +208,7 @@ def audit(folder):
         assert key in known and key not in gates,key
         gates[key]={"newworldcore:"+name for name in paths}
     assert {"newworldcore:chapter1/"+k.replace(":","/") for k in fittings}<=gates["grid"]
+    assert all(flask not in ids for ids in gates.values())
     assert all(not ingredient.startswith("celestech:") for part in fittings for _,_,slots in recipes[part] for ingredient in slots)
     # MatrixBank appends these to the existing AStages recipe groups on reload.
     bank=(player/"MatrixBank.java").read_text("utf8")
@@ -358,7 +366,7 @@ def check_tablet(core):
             for marker in (b"net/newworld/player/Tanik",b"tabs",b"upgrades",b"click"):
                 assert marker in data,(name,marker)
         # Check the shipped tablet, the server dispatch and both sides of each mapped control.
-        from hardware import GEAR,SOCKETS
+        from hardware import GEAR,SOCKETS,slot_items
         def manifest(path):
             return json.loads(jar.read(path+".json"))
         badges=manifest("data/newworldcore/curios/entities/expedition")
@@ -367,7 +375,15 @@ def check_tablet(core):
             spec=manifest("data/newworldcore/curios/slots/"+slot)
             assert spec["size"]==1 and not spec["add_cosmetic"]
             tags=manifest("data/curios/tags/item/"+slot)["values"]
-            assert tags==["newworldcore:"+k for k,v in GEAR.items() if v[0]==slot]
+            assert tags==["newworldcore:"+k for k in slot_items(slot)]
+        assert slot_items("nw_water")==["field_canteen"]
+        assert manifest("assets/newworldcore/models/item/field_canteen")["textures"]["layer0"]=="newworldcore:item/field_canteen"
+        assert jar.read("assets/newworldcore/textures/item/field_canteen.png")[16:24]==(64).to_bytes(4,"big")*2
+        for icon in "health bolt water food temp target alert slot selected flask empty mask clock".split():
+            assert jar.read("assets/newworldcore/textures/gui/nano/"+icon+".png")[16:24]==(64).to_bytes(4,"big")*2
+        for lang in ("tr_tr","en_us"):
+            labels=manifest("assets/newworldcore/lang/"+lang)
+            assert all(labels[k] for k in ("item.newworldcore.field_canteen","curios.identifier.nw_water","key.newworldcore.drink"))
         gear=cls("player/FieldGear")
         for key in GEAR:
             assert key.encode() in gear
@@ -384,7 +400,7 @@ def check_tablet(core):
             assert key in atmosphere,key
         for unit in ("Auxiliary","Expedition","BridgeFeed","DeckLife","PlayerShipScreen"):
             assert b"Atmosphere" in cls("player/"+unit)
-        print("Verified five planet profiles, four Curios sockets, six lab studies and their assets")
+        print("Verified five planet profiles, five Curios sockets, canteen, six lab studies and their assets")
         helm=cls("player/Helm")
         panel=cls("player/HelmPanel")
         keys=cls("player/Helm$Key")

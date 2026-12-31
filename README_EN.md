@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.101.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.102.0
+
+[Nano visor and provisions (Turkish guide)](docs/Nano_Vizor.md) · Press **F8** to drink. Open **N → Voyage → Nutrition** aboard to refill your canteen and check five food groups. Keeping all five at 60 or above reduces water use by 10%.
 
 [Planet conditions and six modules (Turkish guide)](docs/Gezegen_Kosullari.md) · Open **N → Voyage → Climate** to check gravity, gas and radiation. Research a carbon filter with a block of coal before landing on Köz.
 

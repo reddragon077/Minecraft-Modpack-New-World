@@ -113,7 +113,45 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     }
     private String time(int t){return String.format(Locale.ROOT,"%02d:%02d",t/60,t%60);}
     static net.minecraft.nbt.CompoundTag environment;
-    private boolean conditions;
+    private boolean conditions,provisions;
+    private void supplies(GuiGraphics g,int x,int y){
+        var v=environment;
+        put(g,pick("SU VE BESLENME","WATER AND NUTRITION"),26,91,TEAL,270);
+        button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"supplies",x,y);
+        if(v==null||v.getIntArray("diet").length!=5){put(g,pick("Bağlanıyor…","Connecting..."),26,122,MUTED,200);return;}
+        int water=v.getInt("water"),sips=v.getInt("sips");
+        boolean home=v.getBoolean("home");
+        rect(g,24,111,219,164,0xff102732);
+        rect(g,251,111,264,164,0xff102732);
+        int blue=0xff59dfff;
+        put(g,pick("İÇME SUYU","HYDRATION"),35,122,LIGHT,120);
+        put(g,water+"%",196,122,water<=35?GOLD:blue,40);
+        rect(g,35,137,195,4,0xff354e5c);
+        if(water>0)rect(g,35,137,195*water/100,4,blue);
+        put(g,sips<0?pick("Su yuvası boş","Water slot empty"):pick("Matara   ","Canteen   ")+sips+pick(" / 4 yudum"," / 4 sips"),35,152,LIGHT,193);
+        for(int i=0;i<4;i++)rect(g,35+49*i,166,46,5,i<sips?blue:0xff354e5c);
+        String key=ShipControls.DRINK.getTranslatedKeyMessage().getString();
+        button(g,35,180,194,21,pick("Bir yudum iç  +20   ","Drink  +20   ")+key,sips>0&&water<100?"su":null,x,y);
+        button(g,35,206,194,21,home?pick("Matarayı doldur","Refill canteen"):pick("Dolum için gemiye dön","Refill aboard"),home&&sips>=0&&sips<4?"doldur":null,x,y);
+        put(g,pick("Curios → Su veya elde matara","Water slot or held canteen"),35,238,MUTED,196);
+        put(g,pick("Su şişesi de 20 puan verir.","Bottled water also gives 20."),35,254,MUTED,196);
+        int[] diet=v.getIntArray("diet");
+        int low=ProvisionRules.least(diet);
+        for(int i=0;i<5;i++){
+            int yy=123+i*18,n=diet[i],color=n<40?GOLD:TEAL;
+            put(g,(tr?ProvisionRules.TR:ProvisionRules.EN)[i],262,yy,LIGHT,84);
+            rect(g,350,yy+2,112,5,0xff354e5c);
+            if(n>0)rect(g,350,yy+2,n*112/100,5,color);
+            put(g,n+"%",471,yy,color,39);
+        }
+        int meal=v.getInt("meal");
+        put(g,meal>0?pick("Son öğünün katkısı   ","Last meal benefit   ")+meal+"%":pick("İlk öğün bekleniyor","Waiting for first meal"),262,219,MUTED,241);
+        if(diet[low]<40){
+            String item=Component.translatable("item.minecraft."+ProvisionRules.IDEAS[low]).getString();
+            put(g,pick("Öneri   ","Try   ")+item,262,236,GOLD,244);
+        }else put(g,diet[low]>=60?pick("Dengeli • Su kaybı −%10","Balanced • 10% less thirst"):pick("Beş besin de yeterli","All five groups sufficient"),262,236,TEAL,244);
+        put(g,pick("Beşi de 60 olunca su kaybı azalır.","All five at 60 reduce water use."),262,254,MUTED,243);
+    }
     private void gauge(GuiGraphics g,int y,String name,int value,int color){
         put(g,name,32,y,LIGHT,119);
         put(g,value+"%",169,y,value>=70?GOLD:color,54);
@@ -174,6 +212,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             button(g,26,132,212,26,pick("Sefere katıl","Join crew"),"basla",x,y);
             return;
         }
+        if(provisions){supplies(g,x,y);return;}
         if(conditions){climate(g,x,y);return;}
         if(journal){drawJournal(g,x,y);return;}
         String here=minecraft.level.dimension().location().toString();
@@ -195,6 +234,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
         button(g,36,229,111,26,pick("Beceri günlüğü","Skill log"),"journal",x,y);
         button(g,151,229,85,26,pick("Ağaç ","Tree ")+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
+        button(g,36,258,200,19,pick("Beslenme   /   Matara","Nutrition   /   Canteen"),"supplies",x,y);
         if (training) {
             int step=s.induction();
             put(g,pick("GEMİ TANITIMI","SHIP TOUR")+"    "+step+"/"+TOUR_TR.length,264,94,TEAL,244);
@@ -284,11 +324,15 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             if(x>=501&&x<526&&y>=5&&y<29){onClose();return true;}
             if(TabletFrame.home(W,H,x,y)||(x>=225&&x<282&&y>=5&&y<29)){ TabletFrame.homeScreen(this);return true; }
             if(PlayerDiscoveries0650.selectHeader(this,x,y>=44&&y<46?46:y)){
-                actions.clear(); journal=false; conditions=false; requested=0; return true;
+                actions.clear(); journal=false; conditions=false; provisions=false; requested=0; return true;
             }
             if (tab==6) {
                 for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
                     if(a.key().equals("environment")){conditions=!conditions;actions.clear();return true;}
+                    if(a.key().equals("supplies")){provisions=!provisions;actions.clear();return true;}
+                    if(provisions&&minecraft.getConnection()!=null){
+                        minecraft.getConnection().sendCommand("sefer "+a.key());actions.clear();return true;
+                    }
                     if(a.key().equals("journal")){journal=!journal;actions.clear();return true;}
                     onClose();
                     if (minecraft.getConnection()!=null) minecraft.getConnection().sendCommand("sefer "+a.key());

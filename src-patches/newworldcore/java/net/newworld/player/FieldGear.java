@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
-/** The four field sockets never resize. Unlocking a study also permits replacement modules. */
+/** The four lab sockets and the separate water slot never resize. */
 enum FieldGear {
     FILTER("carbon_filter","Karbon","minecraft:coal_block","Kömür bloğu","grid","Güç",2,50000,120),
     THERMAL("thermal_liner","Isıl astar","powah:dielectric_paste","Dielektrik macun","metals","Metalürji",3,90000,0),
@@ -39,10 +39,14 @@ enum FieldGear {
         return null;
     }
     static void register(RegisterEvent event){
+        event.register(Registries.ITEM,Canteen.ID,Canteen::new);
         for(var gear:ALL)event.register(Registries.ITEM,ResourceLocation.parse(gear.id()),()->new Module(gear));
     }
     static void creative(BuildCreativeModeTabContentsEvent e){
-        if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities")))for(var gear:ALL)e.accept(gear.item());
+        if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities"))){
+            for(var gear:ALL)e.accept(gear.item());
+            e.accept(Canteen.item());
+        }
     }
     static final class Module extends Item{
         final FieldGear gear;
@@ -69,7 +73,7 @@ enum FieldGear {
             slot(inv,"nw_climate").is(THERMAL.item()),field.is(FRAME.item())?2:field.is(ANCHOR.item())?1:0,
             slot(inv,"nw_sensor").is(METER.item()));
     }
-    private static ItemStack slot(top.theillusivec4.curios.api.type.capability.ICuriosItemHandler inv,String name){
+    static ItemStack slot(top.theillusivec4.curios.api.type.capability.ICuriosItemHandler inv,String name){
         var h=inv.getStacksHandler(name).orElse(null);
         return h==null||h.getStacks().getSlots()==0?ItemStack.EMPTY:h.getStacks().getStackInSlot(0);
     }

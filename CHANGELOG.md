@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.102.0
+
+- [Nano vizör](docs/Nano_Vizor.md) canı, Quantum şarjını, suyu ve tokluğu gösterir. Seferde pusulayı ve dönüş süresini izle. Son 15 saniyede dönüş uyarısı öğün önerisinin yerini alır.
+- Curios’ta **Su** yuvası açıldı. **F8** ile bir yudum iç. Gemide **N → Sefer → Beslenme** üzerinden dört yudumluk mataranı doldur.
+- Beş besin grubunu dengede tutarak su kaybını azalt. Yeni mürettebat ekmeğin yanında pişmiş somon ve havuç da alır.
+
 ## 31 Aralık 2026 · 0.5.101.0
 
 - [Gezegen koşulları](docs/Gezegen_Kosullari.md) geldi. Köz’de gaz vadilerde birikir, Kırağı’da buhar dalga dalga gelir. Arşiv’de örtü spor riskini artırır. Yarık’ta derinlik radyasyonu, Yankı’da zaman çekimi değiştirir.

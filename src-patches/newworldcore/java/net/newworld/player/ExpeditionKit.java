@@ -45,6 +45,16 @@ public final class ExpeditionKit {
         for(var slot:SLOTS) if(!mine(p,p.getItemBySlot(slot))) return false;
         return true;
     }
+    static int percent(ServerPlayer p){
+        double stored=0,capacity=0;
+        for(var slot:SLOTS){
+            var s=p.getItemBySlot(slot);
+            if(!mine(p,s)||!(s.getItem() instanceof IAEItemPowerStorage cell))return -1;
+            stored+=cell.getAECurrentPower(s);
+            capacity+=cell.getAEMaxPower(s);
+        }
+        return capacity>0?Math.clamp((int)Math.ceil(stored*100/capacity),0,100):-1;
+    }
     static void issue(ServerPlayer p) {
         var state=Expedition.state(p);
         if (state.getBoolean("issued79")) return;

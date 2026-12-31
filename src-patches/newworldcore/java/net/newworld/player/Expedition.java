@@ -188,6 +188,8 @@ public final class Expedition {
         award(p,"aboard");
         BridgeTraining.start(p,ship);
         give(p,"minecraft:bread",6);
+        give(p,"minecraft:cooked_salmon",1);
+        give(p,"minecraft:carrot",1);
         give(p,"minecraft:oak_sapling",2);
         give(p,"minecraft:dirt",2);
         give(p,"kubejs:field_compass",1);
@@ -293,13 +295,14 @@ public final class Expedition {
         }
         if (p.isCreative() && !home) return;
         int extra=p.isCreative()?0:Atmosphere.tick(p,t,home);
+        extra+=Provisions.tick(p,t,home);
         int air=t.getInt("air"), max=capacity(p);
         if (home) {
             if (t.getBoolean("away")) {
                 t.putBoolean("away",false);
                 award(p,"return_home");
             }
-            if (air==max) return;
+            if (air==max) {BridgeFeed.environment(p);return;}
             air=Math.min(max,air+(learned(p,"charge")?16:8));
         } else {
             t.putBoolean("away",true);
@@ -310,8 +313,8 @@ public final class Expedition {
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,Math.max(240,air*20),0,false,false));
         }
         t.putInt("air",air);
-        if (!home && air==0) {recall(p,t);return;}
-        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":Atmosphere.index(p.serverLevel().dimension())==0?" §7• Sefer → Gemiye dön":Atmosphere.line(p,t,extra))),true);
+        if (!home && air==0)recall(p,t);
+        BridgeFeed.environment(p);
     }
     private static final Map<ServerPlayer,Integer> polls=new WeakHashMap<>();
     static void sendStatus(ServerPlayer p) {
@@ -448,6 +451,7 @@ public final class Expedition {
         if (!t.getString("mode").equals("crew")) return "Yeni kayıt yükleniyor veya eski kayıt • /sefer";
         if (cmd.startsWith("zirh")) return ExpeditionKit.control(p,cmd);
         switch (cmd) {
+            case "su","doldur": Canteen.use(p,Canteen.active(p),cmd.equals("doldur"));return "";
             case "tur": return BridgeTraining.replay(p);
             case "inis": return land(p,null);
             case "dunya": return Voyage.jump(p,null);
@@ -470,7 +474,7 @@ public final class Expedition {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
-        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","beceri","numune","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
+        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","beceri","numune","su","doldur","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
         for(String page:SkillJournal.PAGES) options.add("beceri"+page);
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{

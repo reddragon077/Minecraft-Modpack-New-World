@@ -764,6 +764,18 @@ public final class ShipFinishes {
         save(OLD+"ship_warning_panel",stripes(false));
     }
     static void fieldKit() throws IOException {
+        var flask=blank(64);
+        var f=pen(flask);
+        fill(f,INK,79,14,98,63,17);fill(f,0x7191a7,86,20,84,38,9);
+        for(int x=94;x<170;x+=14)line(f,0x243e52,6,x,24,x,46);
+        fill(f,AQUA,88,51,80,7,3);
+        fill(f,INK,43,62,170,180,49);fill(f,0x9cb9c7,49,68,158,168,48);
+        fill(f,0x244457,57,78,142,150,32);fill(f,INK,68,87,120,129,28);
+        var drop=new Path2D.Double();drop.moveTo(128,95);drop.curveTo(114,121,92,141,92,159);
+        drop.curveTo(92,209,164,209,164,159);drop.curveTo(164,141,142,121,128,95);
+        f.setColor(new Color(0x34caff));f.fill(drop);line(f,ICE,8,108,166,112,174,121,179);
+        for(int j=0;j<4;j++)fill(f,AQUA,173,108+j*23,8,16,3);
+        f.dispose();save("newworldcore/textures/item/field_canteen",flask);
         String[] ids={"carbon_filter","thermal_liner","gravity_anchor","pressure_filter","dose_meter","inertial_frame"};
         int[] edge={AQUA,0xff9362,0x90baff,0x73d4fe,0xffcd4d,0xcd98ff};
         for(int i=0;i<ids.length;i++){
@@ -804,9 +816,61 @@ public final class ShipFinishes {
             g.dispose();save("newworldcore/textures/item/"+ids[i],b);
         }
     }
+    /** Supersampled visor glyphs. The client only blits the resulting sprites. */
+    static void visor() throws IOException {
+        for(String name:new String[]{"health","bolt","water","food","temp","target","alert","slot","selected","flask","empty","mask","clock"}){
+            var b=blank(64);var g=pen(b);
+            int teal=0x70fadb,cyan=0x52dbff,yellow=0xffd469;
+            switch(name){
+                case "health" -> {fill(g,teal,96,24,64,208,8);fill(g,teal,24,96,208,64,8);}
+                case "bolt" -> {
+                    g.setColor(new Color(0xcca8ff));
+                    g.fillPolygon(new int[]{113,211,147,213,60,109,42},new int[]{17,17,99,99,244,144,144},7);
+                }
+                case "water" -> {
+                    var drop=new Path2D.Double();drop.moveTo(128,9);drop.curveTo(115,50,44,102,44,157);
+                    drop.curveTo(44,268,212,268,212,157);drop.curveTo(212,103,141,50,128,9);
+                    g.setColor(new Color(cyan));g.fill(drop);line(g,0x137594,13,70,163,79,183,98,199,122,205);
+                }
+                case "food" -> {
+                    for(int x=30;x<130;x+=43)line(g,yellow,19,x,26,x,97,73,127,73,226);
+                    fill(g,yellow,162,18,62,115,60);line(g,yellow,24,193,75,193,226);
+                }
+                case "temp" -> {
+                    fill(g,teal,88,8,80,196,80);disk(g,teal,128,179,66);
+                    fill(g,INK,104,25,48,159,46);disk(g,INK,128,179,50);
+                    line(g,teal,18,128,91,128,174);disk(g,teal,128,179,32);
+                    for(int i=0;i<3;i++)line(g,teal,10,181,42+i*28,204,42+i*28);
+                }
+                case "target" -> {line(g,teal,27,128,18,235,128,128,238,21,128,128,18);disk(g,teal,128,128,23);}
+                case "clock" -> {ring(g,ICE,20,128,128,102);line(g,ICE,20,128,66,128,128,178,154);}
+                case "mask" -> {
+                    line(g,yellow,18,41,133,41,83,69,37,128,17,187,37,215,83,215,133);
+                    line(g,yellow,18,65,89,107,104,97,125,78,121,65,89);
+                    line(g,yellow,18,191,89,149,104,159,125,178,121,191,89);
+                    for(int x:new int[]{51,205})ring(g,yellow,18,x,171,32);
+                    ring(g,yellow,20,128,191,38);
+                    disk(g,yellow,128,191,13);
+                }
+                case "alert" -> {line(g,0xff9565,20,128,20,239,222,17,222,128,20);line(g,0xff9565,24,128,95,128,142);disk(g,0xff9565,128,184,13);}
+                case "flask","empty" -> {
+                    line(g,name.equals("empty")?0x54717d:cyan,21,95,25,161,25,161,94,197,133,197,224,59,224,59,133,95,94,95,25);
+                    if(name.equals("flask"))fill(g,cyan,60,128,136,98,12);
+                }
+                default -> {
+                    boolean selected=name.equals("selected");
+                    var poly=new Polygon(new int[]{7,39,217,249,249,217,39,7},new int[]{39,7,7,39,217,249,249,217},8);
+                    g.setColor(new Color(selected?0xdf103836:0xc008141b,true));g.fill(poly);
+                    stroke(g,selected?teal:0x89a6aa,selected?13:6);g.draw(poly);
+                    if(selected)line(g,ICE,8,83,9,172,9);
+                }
+            }
+            g.dispose();save("newworldcore/textures/gui/nano/"+name,b);
+        }
+    }
     public static void main(String[] args)throws IOException{
         root=Path.of(args[0],"assets");
-        surfaces();decor();equipment();legacy();fieldKit();
+        surfaces();decor();equipment();legacy();fieldKit();visor();
         System.out.println("Generated "+files+" ship maps. Seam checks passed for "+SKINS.length+" finishes.");
     }
 }

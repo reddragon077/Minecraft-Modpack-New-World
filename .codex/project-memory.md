@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## Nano visor • 31 December 2026 • .102
+
+The accepted HUD integrates with the existing crew expedition. The Water slot joins the four lab slots. Issue one full canteen aboard, including to existing crew. Drink with F8 or use N → Sefer → Beslenme / Matara. Water and five diet groups persist per player, sips per item. Keep the tablet and physical galley in sync. No third-party additions or laptop sync. See [the desktop record](conversations/2026-12-31_desktop_nano.md).
+
 ## Planet conditions • 31 December 2026 • .101
 
 - [Tests and follow-up](conversations/2026-12-31_desktop_planets.md) · [Surface guide](../docs/Gezegen_Kosullari.md). The five existing destinations use player gravity and crew exposure. The ship regulator has priority within a powered shield. No new dimensions or ship layout edits.

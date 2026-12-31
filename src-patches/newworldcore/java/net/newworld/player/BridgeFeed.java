@@ -41,6 +41,7 @@ public final class BridgeFeed {
     static void environment(ServerPlayer p){
         var v=new CompoundTag();
         Atmosphere.snapshot(p,v);
+        Provisions.snapshot(p,v);
         PacketDistributor.sendToPlayer(p,new Frame(-2,v));
     }
     static void open(ServerPlayer p,int page){

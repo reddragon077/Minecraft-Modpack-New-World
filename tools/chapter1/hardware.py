@@ -66,20 +66,45 @@ GEAR = {
     "inertial_frame": ("nw_field","Atalet kafesi","Inertial frame","Saha • 1 g ve ışınım tozuna karşı yalıtım","Field • 1 g and fallout insulation"),
 }
 SOCKETS = {"nw_air":("Solunum","Breathing"),"nw_climate":("İklim","Climate"),
-           "nw_field":("Saha","Field"),"nw_sensor":("Sensör","Sensor")}
+           "nw_field":("Saha","Field"),"nw_sensor":("Sensör","Sensor"),"nw_water":("Su","Water")}
+
+def slot_items(key):
+    return ["field_canteen"] if key=="nw_water" else [k for k,v in GEAR.items() if v[0]==key]
 
 def equipment(save,art,data):
     save(data/"curios/entities/expedition.json",dict(entities=["minecraft:player"],slots=list(SOCKETS)))
     for i,key in enumerate(SOCKETS):
-        items=[k for k,v in GEAR.items() if v[0]==key]
+        items=slot_items(key)
         save(data/"curios/slots"/(key+".json"),dict(size=1,operation="SET",order=950+i,
             icon="newworldcore:item/"+items[0],add_cosmetic=False,use_native_gui=True,render_toggle=False))
         save(Path("data/curios/tags/item")/(key+".json"),dict(values=["newworldcore:"+k for k in items]))
+    save(art/"models/item/field_canteen.json",dict(parent="minecraft:item/generated",textures=dict(layer0="newworldcore:item/field_canteen")))
+    save(data/"recipe/field_canteen.json",dict(type="minecraft:crafting_shaped",category="equipment",
+        pattern=[" S","LL"],key=dict(S=dict(item="minecraft:string"),L=dict(item="minecraft:leather")),
+        result=dict(id="newworldcore:field_canteen",count=1)))
     for key in GEAR:
         save(art/"models/item"/(key+".json"),dict(parent="minecraft:item/generated",textures=dict(layer0="newworldcore:item/"+key)))
         save(data/"advancement/chapter1"/(key+".json"),dict(criteria=dict(verified=dict(trigger="minecraft:impossible"))))
 
 def labels(actual,i):
+    actual["key.newworldcore.drink"]=("Mataradan iç","Drink from canteen")[i]
+    actual["item.newworldcore.field_canteen"]=("Sefer matarası","Field canteen")[i]
+    actual["item.newworldcore.field_canteen.hint"]=("Su yuvasına tak veya elde iç. Gemide Shift + sağ tıkla doldur.","Equip in Water or drink by hand. Sneak and use aboard to refill.")[i]
+    for key,pair in {
+        "issue":("Tanık • Dolu matara verildi. N → Sefer → Beslenme","Witness • Full canteen issued. N → Voyage → Nutrition"),
+        "sips":("İçme suyu • %s / 4 yudum","Water • %s / 4 sips"),
+        "crew":("Önce mürettebata katıl.","Join the crew first."),
+        "missing":("Matarayı Su yuvasına tak veya eline al.","Equip a canteen in Water or hold it."),
+        "aboard":("Dolum için gemiye dön.","Return to the ship to refill."),
+        "full":("Matara zaten dolu.","Canteen is full."),
+        "empty":("Matara boş. Gemide doldur veya su şişesi iç.","Empty. Refill aboard or drink bottled water."),
+        "hydrated":("Su seviyen tam.","Already hydrated."),
+        "filled":("Matara doldu • 4 yudum","Refilled • 4 sips"),
+        "drank":("Bir yudum içtin.","Took a sip."),
+        "warn35":("Tanık • Su azalıyor. Mataranı kontrol et.","Witness • Check your water supply."),
+        "warn15":("Tanık • Su iç veya gemiye dön.","Witness • Drink or return to ship."),
+        "warn0":("Tanık • Su tükendi. Sefer süresi hızla azalıyor.","Witness • Dehydrated. Life support drains faster."),
+    }.items():actual["nano.newworldcore."+key]=pair[i]
     for k,v in SOCKETS.items():actual["curios.identifier."+k]=v[i]
     for k,v in GEAR.items():
         actual["item.newworldcore."+k]=v[1+i]

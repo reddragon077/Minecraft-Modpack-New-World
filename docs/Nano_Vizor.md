@@ -1,0 +1,50 @@
+# Tanık • Nano vizör
+
+Hayatta kalma modunda gemine dön. Mürettebata katıldıysan ilk saniyelerde **Curios → Su** yuvasına dört yudumluk dolu bir matara gelir. Yuva doluysa çantana bak. İlk matarayı yalnızca bir kez alırsın. Eski mürettebat kayıtları da bu hakkı kullanır.
+
+![Köz'de nano vizör ve sefer sayacı](gorseller/tanik/vizor.png)
+
+Sol altta canın, Quantum zırhının toplam şarjı, suyun ve tokluğun var. Küçük şişeler matarada kalan yudumları gösterir. Sol üstteki çekim değeri o anda hissettiğin çekimdir. Geminin kalkanı ve düzenleyicisi bunu değiştirebilir.
+
+Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı boyuttaysan elmas işareti kapının yönünü gösterir. Mesafe yatay düzlemde ölçülür. Son 15 saniyede dönüş uyarısı beslenme önerisinin önüne geçer. Sağ alt köşede [gezegen koşullarına](Gezegen_Kosullari.md) göre ısı, filtre, gaz veya ışınım bilgisi belirir.
+
+**Köz'de ağır gaz** aşağıdaki denemede filtreyi saniyede iki puan tüketiyor. Y 68'in üzerine çıkabilir veya geminin etkin dış kalkanına dönebilirsin.
+
+![Köz'de karbon filtresinin kalan kapasitesi ve protein uyarısı](gorseller/tanik/vizor_gaz.png)
+
+## Bir sonraki sefere hazırlan
+
+1. **N → Sefer → Beslenme / Matara** sayfasına gir. N başka bir modun ekranını açarsa Tanık tabletini eline alıp havaya sağ tıkla ve Sefer'i seç. **Matarayı doldur** düğmesini kendi geminde kullanabilirsin. Mutfaktaki su filtresi de eksik yudumları tamamlar.
+2. **F8** ile bir yudum iç. Her yudum 20 puan kazandırır ve su 100'ü aşmaz. Su zaten tamsa yudum harcanmaz. Tuşu Denetimler'den değiştirebilirsin.
+3. İstersen matarayı eline alıp sağ tıkla iç veya gemide **Shift + sağ tık** ile doldur. F8 ve tablet öncelikle takılı matarayı kullanır. Normal su şişesi de 20 puan verir.
+4. Yedek matara için iki deriyi yan yana koy ve sağdakinin üstüne bir ip yerleştir. Yedek boş çıkar. Gemiden ayrılmadan doldur.
+
+![Tanık tabletinde su ve beş besin grubu](gorseller/tanik/beslenme.png)
+
+## Su ne kadar dayanır?
+
+| Ortam | Dakikada su kaybı | 8 dakikada kayıp |
+| --- | ---: | ---: |
+| Yeryüzü, Yarık veya etkin kalkan | 4 | 32 |
+| Köz | 8 | 64 |
+| Köz, ısıl astarla | 5 | 40 |
+| Kırağı | 3 | 24 |
+| Arşiv ve Yankı | 5 | 40 |
+
+Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. Sıfırda soğutma sistemi her saniye bir saniye ek yaşam desteği harcar. Su kaybı doğrudan can götürmez. Gemide su ve besin kaybı durur. Matarayı doldurmakla içmek ayrı işlemlerdir.
+
+## Öğün planı
+
+Tokluk, Minecraft'ın açlık değerini izler. Beslenme beş ayrı gruptan oluşur. Her biri 50 puanla başlar, sahada her 45 saniyede birer puan azalır. En düşük grup 40'ın altına indiğinde vizör bir yemek önerir. Beş grup da en az 60 olduğunda **su kaybı %10 azalır**.
+
+| Eksik grup | Örnek öğün | Bu gruba katkısı |
+| --- | --- | ---: |
+| Karbonhidrat | Ekmek | +16 |
+| Protein | Pişmiş somon | +18 |
+| Yağ | Biftek | +17 |
+| Vitamin | Havuç | +27 |
+| Mineral | Mantar güveci | +19 |
+
+Bir öğün birden fazla gruba katkı sağlar. Son sekiz öğünde aynı yiyeceği iki veya daha fazla kez yediysen yeni porsiyonun katkısı her tekrarda %10 düşer, en az %60 kalır. Tanık son öğünün katkı oranını gösterir. Modlu yiyecekler için besin etiketi ve tokluk değerinden yaklaşık oyun puanları hesaplanır.
+
+Su, besin dengesi ve öğün geçmişi oyuncuya aittir. Mataradaki yudumlar eşyanın üzerinde saklanır. Yaratıcı ve izleyici modunda standart arayüz kullanılır. F1 vizörü de gizler.

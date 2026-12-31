@@ -50,6 +50,7 @@ Sayaç, kalan yaşam desteğini saniye cinsinden gösterir. Yük yüksekse uyar�
 | Isı / soğuk | %60'ta yavaşlama | %80 | Siper, astar veya gemi |
 | Zehir | %40'ta zayıflık, korumasız gazda %80'de zehirlenme | %60 | Temiz hava, uygun filtre veya arındırma |
 | Işınım tozu | %70'te kazı yavaşlar | %80 | Atalet kafesiyle birikimi durdur, arındırmayı kullan |
+| [Su](Nano_Vizor.md) | %35 ve %15’te uyarı | %0 | F8 ile mataradan iç veya bir su şişesi kullan |
 
 **İnmiş geminin dış kalkanı** gezegenin sıcaklık, gaz ve ışınım etkilerini keser. Normal saha sayacı işler. Yer çekimi düzenleyicisi de açıksa kalkanın içinde seçtiğin 0,5 / 1 / 1,5 g ayarı geçerlidir. Dışarı adım attığında yüzey çekimi ve taktığın parça yeniden devreye girer.
 

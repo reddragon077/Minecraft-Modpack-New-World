@@ -70,6 +70,13 @@ final class DeckLife {
                 raw.shrink(1);give(p,new ItemStack(out));return "Porsiyon hazır.";
             }
             case "galley_sink" -> {
+                var bottle=Canteen.active(p);
+                if(!test&&Canteen.left(bottle)>=0&&Canteen.left(bottle)<ProvisionRules.MAX_SIPS){
+                    lines(v,"Mutfak  /  Su filtresi","Takılı veya eldeki matara   ·   "+Canteen.left(bottle)+" / 4",
+                        "Geminin içme suyu hattı","Dolu mataradan sonra cam şişe doldurabilirsin.","Matarayı doldur");
+                    if(!run)break;
+                    return Canteen.change(p,bottle,true).equals("filled")?"Matara dolu.":"Matara doldurulamadı.";
+                }
                 var water=first(p,Items.WATER_BUCKET);var flask=first(p,Items.GLASS_BOTTLE);
                 lines(v,"Mutfak  /  Su filtresi","Bir su kovası ve bir cam şişe gerekir.",
                     "Çıktı   ·   Su şişesi ve boş kova","Filtreleme   ·   100 FE",water.isEmpty()||flask.isEmpty()?"":"Şişeyi doldur");

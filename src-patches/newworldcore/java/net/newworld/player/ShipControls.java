@@ -15,12 +15,14 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
 public final class ShipControls {
+    public static final KeyMapping DRINK = new KeyMapping("key.newworldcore.drink",
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F8, "key.categories.newworldcore");
     public static final KeyMapping SKILLS = new KeyMapping("key.newworldcore.expedition_skills",
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F6, "key.categories.newworldcore");
 
     @EventBusSubscriber(modid="newworldcore",value=Dist.CLIENT)
     public static final class Keys {
-        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) { event.register(SKILLS); }
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) { event.register(SKILLS); event.register(DRINK); }
     }
 
     @SubscribeEvent public static void toast(ToastAddEvent event) {
@@ -42,6 +44,9 @@ public final class ShipControls {
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
+        while(DRINK.consumeClick()){
+            if(mc.player!=null&&mc.screen==null&&mc.getConnection()!=null)mc.getConnection().sendCommand("sefer su");
+        }
         while(SKILLS.consumeClick()) {
             if (mc.player!=null && mc.screen==null && mc.getConnection()!=null)
                 mc.getConnection().sendCommand("sefer beceri");

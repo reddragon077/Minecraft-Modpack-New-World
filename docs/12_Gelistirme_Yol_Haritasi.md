@@ -4,6 +4,7 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [~] 31 Aralık • .102 [Nano vizör](Nano_Vizor.md). Onaylanan tasarımla mürettebat ekranına su, tokluk, zırh şarjı, gemi yönü ve sefer uyarıları eklendi. Matara ve beş besin grubu oyuncuya bağlı. [Deneme kaydı](../.codex/conversations/2026-12-31_desktop_nano.md). Tam sefer dengesi ve eşli oyun testi açık.
 - [~] 31 Aralık • .101 [Gezegen koşulları](Gezegen_Kosullari.md). Kullanıcının isteğiyle seferlere değişken çekim, ısı, gaz, spor ve radyasyon eklendi. Altı araştırma, dört Curios yuvası, arındırma ve kalkan bağlandı. [Deneme kaydı](../.codex/conversations/2026-12-31_desktop_planets.md) beş ayrı yüzeyde alınan ölçümleri içeriyor. Doğal ilerlemeyle tam sefer ve uzun dönem denge testi açık.
 
 - [~] 31 Aralık • .100 [Köprü F1 kumandası](Gemi_Donanimi.md#köprü-konsolu). Dört Tanık sayfası orijinal konsol üzerinden çalışıyor. [Ayrı test kopyasında](../.codex/conversations/2026-12-31_desktop_helm.md) Yeryüzü sıçraması, WE tüketimi, gövdenin faz dışına çıkıp geri gelmesi ve süre dolunca veya hedef değişince onayın iptali kontrol edildi. F1 ile gezegenler arası gidiş dönüş henüz denenmedi. Asıl konsol gemide kalacak.

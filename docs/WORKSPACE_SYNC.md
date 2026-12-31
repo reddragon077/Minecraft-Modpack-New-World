@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Nano visor in 0.5.102.0
+
+Laptop sync remains paused. A later approved .101 upgrade needs only NewWorldCore with the game closed and the usual backups. Check **N → Voyage → Nutrition**, the new Water slot and the remappable drink key on a survival copy. Keep personal key bindings, layouts and saves out of Git.
+
 ## Planet conditions in 0.5.101.0
 
 Laptop sync remains paused. For a later requested update from .100, with the game closed, back up the worlds, schematics and two custom JARs. Only NewWorldCore changes. Keep the current Curios, Mekanism and DoctorWhoMod pins. Use a copy of a survival crew world to test **N → Sefer → Çevre** and the six lab studies. No extra scripts or layout changes are needed.

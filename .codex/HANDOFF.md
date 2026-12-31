@@ -1,8 +1,10 @@
 # New World current handoff
 
-Updated 2026-12-31 • REDDRAGON07 • main • planet conditions .101
+Updated 2026-12-31 • REDDRAGON07 • main • nano visor .102
 
 ## Desktop player check
+
+[.102 test record](conversations/2026-12-31_desktop_nano.md) · [Nano visor](../docs/Nano_Vizor.md). Open a survival crew copy aboard the ship. Check **Curios → Su** and **N → Sefer → Beslenme / Matara**. Spend 15 seconds on Earth before pressing F8, then try the galley refill. Compare the five bars before and after a meal. Use an ordinary expedition to assess pacing. Laptop sync stays paused.
 
 [.101 test record](conversations/2026-12-31_desktop_planets.md) · [Planet guide](../docs/Gezegen_Kosullari.md). On a copy of a survival crew save, open **N → Sefer → Çevre**. At the lab or sample scanner, start **Çevre → Karbon** with one coal block after the grid study. Equip it in Curios → Solunum. Compare the reading at Y 68 and Y 69 on Köz. Powered shield and regulator override the surface for nearby players. Rinse clears accumulated dust and toxins. Unaccelerated first flight and long-term balancing remain open. Keep the laptop paused.
 
@@ -16,7 +18,7 @@ Updated 2026-12-31 • REDDRAGON07 • main • planet conditions .101
 
 [.97 tests](conversations/2026-12-31_desktop_decor.md) · Three sets are in the desktop profile. In an empty creative test copy face south, allow 29 wide × 7 deep × 7 high, floor one below the feet and rows 3–9 ahead. Use `//schem load nw_dekor` then `//paste -a`. All 18 pieces are independent. The player will lay out the kitchen and infirmary with Ayaz, machine deck with Köz and bridge with Yörünge. Do not overwrite an existing ship.
 
-On desktop use the existing .95 test world with .101 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
+On desktop use the existing .95 test world with .102 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
 
 Open **New World - Köprü Ekranları .95 [TEST]** on desktop. Empty-hand right-click anywhere on the three walls for the overview, navigation and mining pages. To see all three in a frame, face south with 21 × 3 × 8 clear, first occupied row three blocks ahead, then `//schem load nw_bridge_demo` and `//paste -a`. The six new layouts are optional. No player interior was opened or redesigned. Laptop sync remains paused.
 
@@ -40,10 +42,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.101.0-alpha-planets.jar` (8962004 bytes) SHA-256 `dc97d051abb207dc7c9e3528e192bddeba55643741fa14cb473ddc7546393a96`
+- `NewWorldCore-1.21.1-NeoForge-0.5.102.0-alpha-nano.jar` (9007133 bytes) SHA-256 `b8581f6b5c5613c0d7cc8a9f44efc26f86c5b3ebfc77d64fcdf32f9ed5456f3f`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Verified on desktop with `tools/test-newworld-instance.ps1` including launcher checks. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 29 layout hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-planet101-20261231-204000` contains 12 saves, 31 schematics and both custom JARs from the .100 profile. Only NewWorldCore changed. The other 5,404 files matched the backup. No personal save opened. See [the original .95 migration](conversations/2026-12-31_desktop_bridge.md) for CC removal.
+Verified on desktop with `tools/test-newworld-instance.ps1` including launcher checks. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 29 layout hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-nano102-20261231-214357` contains 12 saves, 31 schematics and both custom JARs from the .101 profile. Only NewWorldCore changed. The other 5,404 files matched the backup. No personal save opened. See [the original .95 migration](conversations/2026-12-31_desktop_bridge.md) for CC removal.
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 
