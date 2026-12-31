@@ -4,6 +4,8 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [x] 31 Aralık • .99 [Birleşen gemi yüzeyleri](Kopru_Dekor.md). [Masaüstü testinde](../.codex/conversations/2026-12-31_desktop_surfaces.md) 26 bloğun 68.096 yüz bağlantısı kontrol edildi. İki bölgenin sınırında blok sökülüp eklendiğinde kenarlar güncellendi. Her iki galeri ve mevcut 29 şema doğrulandı.
+
 - [x] 31 Aralık • .98 [Gemi içi dekor D1–S6](Kopru_Dekor.md). [Masaüstü testinde](../.codex/conversations/2026-12-31_desktop_outfit.md) 36 yeni blok ve tarif, toplam 54 parça için 648 yerleştirme denemesi ve 750 blok durumu doğrulandı. WorldEdit ikinci galeride 1.003 blok yerleştirdi. Otomatik bağlantı, redstone feneri ve elle görünüm değişimi çalıştı.
 - [~] S1 ve S2 için otomatik moda dönüş sınandı. Yolculuk sırasında alarm önceliği, varışta gezegen değişimi, F3 ile el freni ve özel plaka adının yeniden yüklenmesi oyun içinde ayrıca denenecek.
 

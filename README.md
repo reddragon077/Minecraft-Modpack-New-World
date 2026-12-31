@@ -4,9 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.98.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.99.0
 
-[54 gemi dekoru](docs/Kopru_Dekor.md) · [29 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+[Birleşen yüzeyler ve 54 gemi dekoru](docs/Kopru_Dekor.md) · [29 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 
 [Tanık panelleri](docs/Gemi_Donanimi.md#tanık-panelleri) · Yükseltmeleri radarda yönet. Rota bilgisayarından uçuş planını ve sıçrama sırasını izle.
 

@@ -2,7 +2,23 @@
 
 [Gemi donanımı](Gemi_Donanimi.md) · [WorldEdit rehberi](../structures/nw_kit/README.md) · [Yeni galeri](../structures/nw_kit/nw_dekor2.schem) · [İlk üç set](#ilk-üç-set)
 
-**0.5.98.0** ile 36 yeni parçayı Ayaz, Yörünge ve Köz setleriyle birlikte kullanabilirsin. Hepsi yaratıcı envanterde **Yapı Blokları** sekmesinde. JEI’de adını veya kodunu ara. Örneğin `Köprü F4` ekran çerçevesini bulur. Hayatta kalmada tarifler **Güç** araştırmasıyla açılır. Blokları kazmayla geri al.
+## Birleşen yüzeyler
+
+**0.5.99.0** sürümünde aynı panelleri yan yana veya üst üste koy. Çerçeve dış kenara taşınır. Ortadan bir blok aldığında, yeni boşluğun çevresinde de bir kenar oluşur. Kendi gemindeki panelleri söküp yeniden yerleştirmen gerekmez.
+
+| Parça | Nasıl birleşir? |
+|---|---|
+| Ayaz A1, Köz B1, Yörünge C1 | Aynı bloğun duvar, zemin ve tavan yüzleri birleşir. Renk değiştiğinde kenar geri gelir. |
+| Yörünge C2 | Aynı düzlemdeki füme camların arasındaki metal dikmeler kalkar. İki taraftan da kurabilirsin. |
+| Gövde D2 | Aynı kaplamayı bitişik bloklarda aynı duvara, zemine veya tavana yerleştir. |
+| Gövde D3 | Aynı kaplamadaki alt yarımlar kendi aralarında, üst yarımlar da kendi aralarında birleşir. |
+| Eski gemi gövdesi ve matrisler | Aynı kimlikteki paneller, ızgaralar, camlar ve matris duvarları yan yana birleşir. |
+
+Ana panellerin çözünürlüğü 256 × 256. [İç köşe örneğinde](gorseller/dekor/kose.png) kenarın eksik bloğu nasıl izlediğini görebilirsin.
+
+Ek kaynak paketi gerekmez. Çekmece, basamak, dolap kapağı ve yön levhası gibi parçalar kendi çizgilerini korur.
+
+54 dekor parçasını yaratıcı envanterde **Yapı Blokları** sekmesinde bulabilirsin. JEI’de adını veya kodunu ara. Örneğin `Köprü F4` ekran çerçevesini bulur. Hayatta kalmada tarifler **Güç** araştırmasıyla açılır. Blokları kazmayla geri al.
 
 ## İkinci galeri
 
@@ -133,7 +149,7 @@ Makine katı için ızgara, kehribar işaretler ve bakır korkuluklar. [İlk çi
 
 | Kod | Parça | Kullanım | Tarif çıktısı |
 |---|---|---|---:|
-| B1 | Gövde kirişi | Bakır kilitleri sana bakan taşıyıcı | 12 |
+| B1 | Gövde kirişi | Bitişik bloklarla birleşen bakır kenarlı taşıyıcı | 12 |
 | B2 | Izgara platform | Yarım blok. Yan yüzün üst kısmına takarsan üst yarıya oturur | 6 |
 | B3 | Servis merdiveni | Dört küçük basamak | 6 |
 | B4 | Bakır korkuluk | Yan yana uzayan alçak korkuluk | 8 |

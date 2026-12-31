@@ -1,10 +1,9 @@
 """Second ship kit. Artwork IDs follow the player's D1–S6 design boards.
 Each row defines an item, a crafting pattern and the number of selectable shapes.
 """
-from math import sqrt, sin, cos
+from math import sqrt
 from pathlib import Path
 from deck import Plan
-from finishes import Surface, grade, pattern
 
 GROUPS=(("D","Gövde","Hull"),("E","Geçit","Passage"),("F","Köprü","Bridge"),
         ("G","Makine","Engineering"),("H","Yaşam","Habitat"),("S","Gemi","Ship"))
@@ -57,90 +56,6 @@ WALL={"seam","sign","alarm","medal","dock","vent","ladder","cupboard","samples",
 FULL={"path","sill","hatch","drain","wreck"}
 DOUBLE={"screen","seat"}
 NETWORK={"path","tray"}
-PLANETS=[(68,161,207),(220,71,16),(133,216,245),(206,169,97),(131,65,196),(43,208,169)]
-RED=(251,49,36)
-MINT=(70,245,209)
-GOLD=(255,184,55)
-PAPER=(219,235,237)
-INK=(13,23,34)
-LED={"scarlet":RED,"teal":MINT,"indigo":(90,141,255),"bud":(140,201,55)}
-SOLID={"pad":(49,51,65),"rubber":(21,22,30),"safety":(219,148,32),"crimson":(152,40,28),
-       "wood":(154,103,44),"mist":(181,207,215),"charcoal":(54,62,71)}
-def texture(name):
-    if name=="clear":
-        return Surface(64,lambda x,y:(190,236,241,110 if min(x,y,63-x,63-y)<3 else 36))
-    if name=="frosted":
-        return Surface(64,lambda x,y:(*grade((182,216,226),10*pattern(x,y)+8*sin((x+y)*.19)),192))
-    if name.startswith("gem"):
-        c=PLANETS[int(name[-1])]
-        return Surface(32,lambda x,y:grade(c,24*sin(y*.12)+55*(x<5)-25*(x>21)+pattern(x//4,y//6)*7))
-    if name in SOLID:
-        return Surface(64,lambda x,y:grade(SOLID[name],4*pattern(x,y)+3*pattern(x//4,y//4)+
-                                         (17 if min(x,y)<2 else -16 if max(x,y)>60 else 0)))
-    if name=="stripe":
-        return Surface(64,lambda x,y:grade(GOLD if (x+y//2)%24<12 else INK,5*pattern(x,y)))
-    if name.startswith(("planet","orbit")):
-        sky=name.startswith("orbit")
-        t=Surface(64,lambda x,y:grade((9,19,45) if sky else INK,10*sin((x+y)*.15)))
-        for n in range(116):
-            t.rect(n*37%64,(n*n*3+7*n+13)%63,1,1,(75,150,220))
-        if sky:
-            for j in range(0,64,8):
-                t.rect(j,0,1,64,(21,60,100));t.rect(0,j,64,1,(21,60,100))
-        i=int(name[-1])
-        c=PLANETS[i]
-        t.disk(32,32,25,grade(c,37),23)
-        for y in range(8,57):
-            for x in range(8,57):
-                dx,dy=x-32,y-32
-                if dx**2+dy**2>23**2:continue
-                f=sin(x*.32+y*.21)+cos(y*.4)+.6*pattern(x//4,y//3)
-                rgb=(111,166,72) if i==0 and f>.45 else (244,156,44) if i==1 and f>1 else c
-                t.rect(x,y,1,1,grade(rgb,12*f-1.45*dx-1.9*dy-40*((dx+dy)>15)))
-        if sky:t.line(3,46,60,18,(125,207,255))
-        return t
-    if name.startswith("direction"):
-        i=int(name[-1]); c=(MINT,GOLD,(175,147,255))[i//2]
-        t=Surface(64,INK)
-        digit=("02","03","01")[i//2]
-        for j,n in enumerate(digit):
-            from finishes import FONT
-            for y,v in enumerate(FONT[n]):
-                for x in range(3):
-                    if int(v)&(4>>x):t.rect(5+x*2+j*8,17+y*6,2,6,PAPER)
-        t.rect(25,30,16,4,PAPER)
-        for j in range(12):
-            x=25+j//2 if i%2 else 39-j//2
-            for y in (31-j,31+j):t.rect(x,y,2,3,PAPER)
-        t.rect(45,14,16,36,c)
-        if i<2:t.rect(51,20,4,24,INK);t.rect(47,28,12,8,INK)
-        elif i<4:
-            for j in (48,52,56):t.rect(j,21,2,22,INK)
-        else:t.line(47,42,53,21,INK,2);t.line(53,21,58,42,INK,2);t.rect(50,34,6,3,INK)
-        return t
-    if name in ("alarm_on","alarm_off"):
-        t=Surface(32,(98,10,8) if name.endswith("on") else (48,29,31))
-        if name.endswith("on"):
-            t.line(6,6,23,23,(255,208,105),3);t.line(23,6,6,23,(255,208,105),3)
-        else:t.rect(6,14,20,4,(173,91,68))
-        return t
-    if name in ("diag","keys"):
-        t=Surface(64,INK);t.rim(2,2,60,60,(53,96,108))
-        if name=="diag":
-            for r in (6,14,22):t.disk(26,31,r,MINT,r-1)
-            t.line(26,31,38,12,MINT,2)
-            for j in (12,22,32,42):t.rect(51,j,7,4,MINT if j!=32 else GOLD)
-        else:
-            for j in range(7):
-                t.rect(6,6+j*8,40-(j*9)%29,3,MINT)
-                t.rect(48,j*8+5,10,5,GOLD if j==4 else PAPER)
-        return t
-    if name=="burn":
-        def scar(x,y):
-            d=abs(y-59+int(x/6)*6+3*pattern(x//5,7))
-            return grade((80,82,92) if d>12 else (123,65,32) if d>8 else (22,20,22),18*pattern(x,y))
-        return Surface(64,scar)
-    return None
 
 def geometry(key,v,extra,model):
     """16 model units per voxel. Local front is north. Wall-mounted parts sit against +Z."""
@@ -173,8 +88,9 @@ def geometry(key,v,extra,model):
             b(mat,half-half*sqrt(2),y,half,half+half*sqrt(2),Y,half+.06,turn=("y",45,half,8,half),only=("north",))
     elif key in ("skin","slab"):
         mat=(white,"forge",navy)[v]
-        if extra=="wall":b(mat,0,0,14,16,16,16)
-        else:b(mat,0,0,0,16,2 if key=="skin" else 8,16)
+        tile="skin_"+("ayaz","koz","yorunge")[v]+"_00"
+        if extra=="wall":b(mat,0,0,14,16,16,16,faces=dict(north=tile,south=tile))
+        else:b(mat,0,0,0,16,2 if key=="skin" else 8,16,faces=dict(up=tile,down=tile))
     elif key=="skylight":
         for x,X,mat in ((0,1,silver),(1,15,"smoke"),(15,16,silver)):
             b(mat,x,-2.8,7.5,X,18.8,8.5,turn=("x",45,8,8,8))
@@ -214,9 +130,10 @@ def geometry(key,v,extra,model):
         b("steel",0,4,14,16,12,16)
         screen(.4,4.4,13.9,15.6,11.6,"direction"+str(v))
     elif key=="path":
-        b("steel_face",0,0,0,16,15.92,16)
+        b("steel",0,0,0,16,15.92,16)
         for w,h,c in ((1.6,15.96,dark),(1,16,"uv" if v else "ice")):
-            b(c,8-w,15.92,8-w,8+w,h,8+w,only=("up",))
+            joint=c if c==dark else "joint_"+c+"_"+str(extra)
+            b(joint,8-w,15.92,8-w,8+w,h,8+w,only=("up",))
             for i,rect in enumerate(((8-w,0,8+w,8-w),(8+w,8-w,16,8+w),
                                      (8-w,8+w,8+w,16),(0,8-w,8-w,8+w))):
                 if extra & (1<<i):
@@ -277,9 +194,13 @@ def geometry(key,v,extra,model):
             x=13 if v%2==0 else 0
             y=13 if v<6 else 0
             b(silver,x,y,12.2,x+3,y+3,16)
-            b("uv",x+.65,y+.65,12,x+2.35,y+2.35,12.2)
+            turn=(2 if x else 8) | (4 if y else 1)
+            b("joint_uv_"+str(turn),x+.65,y+.65,12,x+2.35,y+2.35,12.2)
             b("uv",x if x else 2.35,y+.65,12,x+.65 if x else 3,y+2.35,12.2)
             b("uv",x+.65,y if y else 2.35,12,x+2.35,y+.65 if y else 3,12.2)
+            # The horizontal return is shorter than its width, but still lit across Y.
+            m.parts[-2]["faces"]["north"].pop("rotation",None)
+            m.parts[-1]["faces"]["north"]["rotation"]=90
     elif key=="seat":
         if extra!="upper":
             b("steel",2,0,2,14,2,14)
@@ -482,6 +403,7 @@ def specs(key):
                 if extra is not None:path+="_"+str(extra)
                 obj=dict(model="newworldcore:block/decor_"+path,y=(90*i+dy)%360)
                 if x:obj["x"]=x
+                if key in ("skin","slab"):obj["uvlock"]=True
                 yield {**props,**add},obj,path,(style,extra)
 
 def save_models(save,art,model):

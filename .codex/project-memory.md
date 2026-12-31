@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## Connected surfaces • 31 December 2026 • .99
+
+- [Desktop checks](conversations/2026-12-31_desktop_surfaces.md) · [Gallery](../docs/Kopru_Dekor.md). A1/B1/C1 full panels, C2 partitions, D2 cladding, D3 half panels and the legacy ship and matrix panels join on the client. No saved state migration. The player places the rooms. Keep the existing layouts, saved worlds and native TANIK screens. Laptop sync is paused.
+
 ## Ship interiors • 31 December 2026 • .98
 
 - [Checks and deployment](conversations/2026-12-31_desktop_outfit.md) · [Guide](../docs/Kopru_Dekor.md). D1–S6 add 36 pieces for manual builds. 54 total, both galleries retained. The optional `nw_dekor2` sample uses 35 × 10 × 8 including the floor. S1/S2 may follow ship state or display a fixed style. F3 uses the existing brake. G6 is climbable. The chair, cupboards, pipe, cable tray and F6 are props. Preserve the starter ship and all player layouts. Laptop sync remains paused.

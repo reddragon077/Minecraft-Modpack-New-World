@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.99.0
+
+- [Birleşen gemi yüzeyleri](docs/Kopru_Dekor.md) ile duvar, tavan ve zeminin dış hatları yerleştirdiğin blokların şeklini izliyor. Köz B1 panelleri artık bakır kenarlı tek bir yüzey oluşturuyor.
+- Füme bölmeler, ince kaplamalar ve yarım paneller de uyumlu komşularıyla birleşiyor. Işık şeritlerinin dönüşleri, cam, mobilyalar, gezegen panoları, makine yüzeyleri ve matris kaplamaları yenilendi.
+- Aynı blok kimlikleri, tarifler ve 29 şema korunuyor. .98 kullananlar için yalnızca NewWorldCore dosyası değişti.
+
 ## 31 Aralık 2026 · 0.5.98.0
 
 - [36 yeni dekor](docs/Kopru_Dekor.md) ile gemi için toplam 54 parça seçebilirsin. Gömme ışıklar ve kablo tavaları komşularına bağlanır. Kapı kasası, ekran çerçevesi, boru ve diğer seçenekli parçalar boş elle sağ tıklayınca biçim değiştirir.

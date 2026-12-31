@@ -1,12 +1,18 @@
 # Chapter 1 development
 
+## Ship surfaces (.99)
+
+The PowerShell build runs `ShipFinishes.java` on the JDK after `hardware.py`. Only the resulting PNG files go into the resource tree. Keep `finishes.py` in sync with both material lists. It checks image dimensions and the 17 source sprites for each finish. The generator verifies adjoining pixels before packaging.
+
+`ShipSurfaces.java` uses the four face edges in top, right, bottom, left order. A missing diagonal between connected edges selects an inner return on that quadrant. The 16 straight variants and the return cover 47 layouts. Keep standard cube UVs and lock them on rotated cladding. For a visual check, build a 3 × 3 panel across a chunk boundary, remove a corner, remove the next edge and replace both. Also check the reverse side of glass and a differently styled slab.
+
 ## Ship kit (.98)
 
 `decor.py` generates A1–C6 and calls `outfit.py` for D1–S6. Match the style counts and placement properties in `InteriorKit.java`. `ShipLights.java` groups loaded lights per interior. `shipkit.py --write` exports both opt-in galleries. Run `check.py --core <jar> --export <audit-folder>` for the recipe locks, generated block states, textures, axis-aligned face overlaps, paired furniture and gallery connections. Check new shapes in a disposable WorldEdit paste.
 
 ## Native bridge displays (.95)
 
-The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the instruments and `decor.py` for the 18 fittings, material textures and recipes. Keep the block IDs aligned with `ShipDecor.java` and the grid unlocks in `ResearchStages.java`. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.
+The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the instruments and `decor.py` for the 18 original fittings and recipes. Keep the block IDs aligned with `ShipDecor.java` and the grid unlocks in `ResearchStages.java`. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.
 
 To rebuild the second fork in an empty work folder, use Java 21 and a classpath containing the built core, Minecraft and its runtime libraries. Keep `Doctor-5.8.21.jar` as the verified Voyage baseline, with the SHA-256 in `bridge.py`. From the repository root, use the following commands with local working paths.
 

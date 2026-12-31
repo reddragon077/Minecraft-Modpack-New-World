@@ -72,10 +72,6 @@ def build(root):
     for name in ("station_fe","station_warp","station_engine","matrix_shell","matrix_plinth",
                  "system_arc","system_shield","system_gravity","system_radar","system_mining","system_shell","system_base"):
         save(art/"blockstates"/(name+".json"),{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
-    for name, content in industrial.textures():
-        save(art/"textures/block/industrial"/name, content)
-    from finishes import matrix_metals
-    save(art/"textures/entity/matrix_metals.png",matrix_metals())
     for name in industrial.TERMINALS:
         save(art/"models/block"/(name+".json"), industrial.terminal(name))
     from wall import PANELS,build_panels

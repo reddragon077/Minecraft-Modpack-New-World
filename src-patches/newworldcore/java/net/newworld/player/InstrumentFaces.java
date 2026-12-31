@@ -51,7 +51,7 @@ public final class InstrumentFaces {
             return new Face(original,bridge,Map.copyOf(choices));
         });
     }
-    private static BakedQuad withSprite(BakedQuad q,TextureAtlasSprite next){
+    static BakedQuad withSprite(BakedQuad q,TextureAtlasSprite next){
         var last=q.getSprite();
         int[] data=q.getVertices().clone();
         for(int i=IQuadTransformer.UV0;i+1<data.length;i+=IQuadTransformer.STRIDE){

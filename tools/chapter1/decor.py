@@ -1,10 +1,10 @@
 """Ship interior sets. Native 1.21.1 block models, no render loop or external resource pack."""
 import json
-from math import sqrt, sin
+from math import sqrt
 from pathlib import Path
 from deck import Plan
 import outfit
-from finishes import Surface, grade, pattern
+from finishes import verify_surfaces
 
 # Keep the drawing codes searchable in either locale. One bulk recipe per fitting.
 PARTS = {
@@ -14,7 +14,7 @@ PARTS = {
     "ayaz_strip":    ("Şerit LED","Strip light",["AAA","LLL"],12),
     "ayaz_elbow":    ("Köşe karosu","Corner tile",[" T "," TT","AAA"],8),
     "ayaz_lamp":     ("Çift tavan lambası","Twin ceiling light",["AAA","LAL","GGG"],6),
-    "koz_hull":      ("Gövde kirişi","Ribbed hull",["ICI","SBS","ICI"],12),
+    "koz_hull":      ("Gövde kirişi","Copper-edged hull",["ICI","SBS","ICI"],12),
     "koz_grate":     ("Izgara platform","Grated catwalk",["KKK","I I"],6),
     "koz_steps":     ("Servis merdiveni","Service stairs",["  K"," KK","KLK"],6),
     "koz_rail":      ("Bakır korkuluk","Copper railing",["CCC","K K","KIK"],8),
@@ -37,64 +37,10 @@ DIR = ("north","east","south","west")
 SIDES = DIR+("up","down")
 INVERT = {"ayaz_wedge","ayaz_steps","koz_grate","koz_steps","koz_brace","yorunge_bend"}
 TINT = {"yorunge_glass","yorunge_arrow"}
-METAL = dict(pearl=(225,222,216),chalk=(183,190,194),steel=(91,96,108),iron=(94,83,77),
-             forge=(66,60,58),copper=(185,96,48),titanium=(158,161,178),navy=(51,54,83),
-             inset=(24,26,39),night=(34,35,58))
-LIGHT = dict(ice=(49,238,244),amber=(255,161,44),uv=(152,116,255),milk=(255,235,207))
-LIGHT.update(outfit.LED)
+LIGHT = {"ice","amber","uv","milk","scarlet","teal","indigo","bud"}
 NAMES.update(outfit.NAMES)
 MATERIALS.update(outfit.MATERIALS)
 PREFIX = "newworldcore:block/decor/"
-
-def finish(name):
-    """64 texels across a full panel, with small brushed highlights and recessed fasteners."""
-    if name in LIGHT:
-        return Surface(32,lambda x,y:grade(LIGHT[name],48*sin(y/31*3.14)**2-22))
-    if name=="smoke":
-        return Surface(64,lambda x,y:(*grade((39,51,81),13*((x+y)%56<6)+7*sin(.1*x+.04*y)),124))
-    if name=="chevrons":
-        return Surface(64,lambda x,y:(255,247,223,255) if abs(x-31.5)<14 and
-                       int(y-abs(x-31.5)*.68) in (*range(16,22),*range(30,36)) else (0,0,0,0))
-    special=outfit.texture(name)
-    if special is not None:return special
-    base=name.split("_")[0]
-    c=METAL[base]
-    def pixel(x,y):
-        dx,dy=min(x,63-x),min(y,63-y)
-        d=min(dx,dy)
-        grain=3*pattern(x,y)+2*pattern(x//4,y//4)+1.5*pattern(y,7)+4*sin(.09*x-.055*y)
-        edge=1 if x==d or y==d else -1
-        bright=0
-        if name.endswith("_face"):
-            if d==0:bright=-44
-            if d==1:bright=19*edge
-            if base=="navy":
-                line=min(d-7,dx+dy-21)
-                if min(dx,dy)>=4 and max(dx,dy)<=7:bright=34 if d==4 else -26
-            else:
-                line=d-7
-                if max(dx,dy) in (4,5) and d>=3:bright=-58
-            if line in (0,1):bright=-30 if base=="navy" else -60
-            if line==2:bright=-14*edge
-            if line>2:bright=-6
-            if 10<=dx<=12 and 10<=dy<=12:bright=-27
-        elif name.endswith("_bolt"):
-            if d<3:bright=22*edge
-            if d==3:bright=-14
-            if min(dx,dy)>13:
-                bright=-46 if d<18 or abs(x-y)<4 else 13
-        elif name=="forge_hazard":
-            if 34<=y<=49:
-                return grade(METAL["copper"] if (x+y)%32<16 else c,grain+14)
-        elif name=="pearl_triangle":
-            if y<x:return (0,0,0,0)
-            if min(y-x,63-y,x) in (5,6,7):bright=-55
-            if y-x<=2:bright=-21
-        else:
-            if d<2:bright=14*edge
-            if d==2:bright=-6
-        return grade(c,bright+grain)
-    return Surface(64,pixel)
 
 class Model:
     def __init__(self,particle):
@@ -108,13 +54,14 @@ class Model:
         if turn:
             axis,angle,*pivot=turn
             elem["rotation"]=dict(axis=axis,angle=angle,origin=pivot)
-        if mat in LIGHT or mat in ("chevrons","diag","keys","alarm_on") or mat.startswith(("orbit","gem","direction")):
+        if mat in LIGHT or mat.startswith("joint_") or mat in ("chevrons","diag","keys","alarm_on") or mat.startswith(("orbit","gem","direction")):
             elem.update(shade=False,neoforge_data=dict(block_light=15,sky_light=15,ambient_occlusion=False))
         for direction in only:
             tex=(faces or {}).get(direction,mat)
             self.used.add(tex)
             side=dict(texture="#"+tex,uv=[0,0,16,16])
-            if mat in LIGHT and direction in DIR and Y-y>max(X-x,Z-z):
+            if mat in LIGHT and ((direction in DIR and Y-y>max(X-x,Z-z))
+                                 or (direction in ("up","down") and Z-z>X-x)):
                 side["rotation"]=90
             if cull:side["cullface"]=direction
             if tex=="pearl_triangle" and direction=="west":side["uv"]=[16,0,0,16]
@@ -129,8 +76,8 @@ class Model:
 def geometry(key):
     m=Model({"ayaz":"pearl","koz":"iron","yorunge":"navy"}[key.split("_")[0]])
     b=m.box
-    if key in ("ayaz_panel","yorunge_panel"):
-        b(m.particle+"_face",0,0,0,16,16,16,cull=True)
+    if key in ("ayaz_panel","yorunge_panel","koz_hull"):
+        b("skin_"+key.split("_")[0]+"_00",0,0,0,16,16,16,cull=True)
     elif key=="ayaz_wedge":
         b("pearl_triangle",5,0,0,11,16,16,only=("west","east"))
         b("chalk",5,0,0,11,16,16,only=("south","down"))
@@ -166,7 +113,8 @@ def geometry(key):
           faces=dict(up="steel_face" if key=="ayaz_elbow" else "iron_face"))
         if key=="ayaz_elbow":
             for mat,w,y in (("inset",1.35,1.95),("ice",.9,2)):
-                b(mat,8-w,1.9,0,8+w,y,8+w,only=("up",))
+                b(mat,8-w,1.9,0,8+w,y,8-w,only=("up",))
+                b("joint_ice_3" if mat=="ice" else mat,8-w,1.9,8-w,8+w,y,8+w,only=("up",))
                 b(mat,8+w,1.9,8-w,16,y,8+w,only=("up",))
         else:
             for z in (1,9):b("amber",7,1.9,z,9,2,z+6,only=("up",))
@@ -176,15 +124,6 @@ def geometry(key):
         b("steel",1.25,12.2,1,14.75,12.5,15)
         for x in (1.8,8.4):
             b("milk",x,12,1.55,x+5.8,12.2,14.45)
-    elif key=="koz_hull":
-        # Recess the webs between ribs. The outer ribs alone own the hazard faces.
-        for x in (0,6.5,13):
-            sides={"west":"forge_hazard"} if x==0 else {"east":"forge_hazard"} if x==13 else {}
-            b("iron",x,0,.04,x+3,16,16,faces=sides)
-            for y in (.6,13.15):b("iron_bolt",x+.4,y,.0,x+2.6,y+2.2,.05,only=("north",))
-        for x in (3,9.5):
-            b("forge",x,0,1.4,x+3.5,15.75,16,only=("north","south","up","down"))
-            b("copper",x,6,.35,x+3.5,10,1.4,faces=dict(north="copper_bolt"))
     elif key=="koz_grate":
         for x in (0,14):b("iron",x,0,0,x+2,8,16,faces=dict(north="iron_bolt"))
         for z in (0,14):b("iron",2,0,z,14,8,z+2)
@@ -208,12 +147,10 @@ def geometry(key):
         b("amber",7.5,1.4,5.8,8.5,14.6,5.95,turn=("x",45,8,8,8))
         b("iron",7,1,9.4,9,10,10.6,turn=("x",-45,8,5.5,10))
     elif key=="yorunge_glass":
-        for x in (0,15):b("titanium",x,0,6,x+1,16,10)
-        for y in (0,15):b("titanium",1,y,6,15,y+1,10)
-        b("smoke",1,1,7,15,15,9,only=("north","south"))
+        b("titanium",0,0,6,16,16,10,faces=dict(north="skin_glass_00",south="skin_glass_00"))
     elif key in ("yorunge_trim","yorunge_trim_foot","yorunge_trim_vertical","yorunge_bend"):
         if key=="yorunge_trim_foot":
-            b("navy_face",0,0,5,16,5,11)
+            b("navy",0,0,5,16,5,11)
         # A mitered turn links the centred vertical rail to the centred horizontal one.
         for i,j,tex in ((5,5.45,"titanium"),(5.45,6.25,"navy"),(6.25,7.25,"uv"),
                         (7.25,8.75,"night"),(8.75,9.75,"uv"),(9.75,10.55,"navy"),(10.55,11,"titanium")):
@@ -269,7 +206,7 @@ def variants(key):
                 states[f+",vertical=false,foot="+foot]=dict(model=horizontal,y=yaw)
                 states[f+",vertical=true,foot="+foot]=dict(model=path+"_vertical",y=yaw)
         else:
-            states[f]=dict(model=path,y=yaw)
+            states[f]=dict(model=path,y=0 if key=="koz_hull" else yaw)
     return states
 
 def build_decor(save,art,data):
@@ -295,8 +232,7 @@ def build_decor(save,art,data):
                      for a,v in MATERIALS.items() if a in "".join(rows)}
         save(data/"recipe/chapter1/newworldcore"/(name+".json"),dict(type="minecraft:crafting_shaped",
              category="building",pattern=rows,key=ingredients,result=dict(id="newworldcore:"+name,count=count)))
-    for mat in sorted(materials):
-        save(art/"textures/block/decor"/(mat+".png"),finish(mat).png())
+    return materials
 
 def gallery():
     """Three walk-in cutaways. Looking south, x decreases from left to right."""
@@ -367,7 +303,7 @@ def verify(jar,tag):
         raw=jar.read(path.as_posix())
         assert (raw==value if isinstance(value,bytes) else json.loads(raw)==value),path
     art=Path("assets/newworldcore")
-    build_decor(check,art,Path("data/newworldcore"))
+    verify_surfaces(jar,build_decor(check,art,Path("data/newworldcore")))
     g=gallery()
     assert g.size==(29,7,7) and g.anchor==(14,1,-3)
     root=Path(__file__).resolve().parents[2]

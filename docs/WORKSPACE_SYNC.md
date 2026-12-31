@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Connected ship surfaces in 0.5.99.0
+
+For a .98 test profile, close the game, back up saves, both project JARs and WorldEdit work, then replace only NewWorldCore. Keep the existing DoctorWhoMod and both galleries. No new loader, resource pack, world migration or schematic paste is required. For older profiles also review the intervening updates below.
+
 ## Extended ship kit in 0.5.98.0
 
 With Minecraft closed, back up the saves, both custom JARs and the WorldEdit folder. From .97 replace NewWorldCore and add `structures/nw_kit/nw_dekor2.schem` under `config/worldedit/schematics`. Verify the 29 public layout hashes and both custom JARs against the checkout. Keep the original gallery and all player files. The new gallery is opt-in.

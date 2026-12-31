@@ -2,7 +2,7 @@
 Accessories share sheet metal, gaskets, switchgear and optical finishes.
 """
 import json
-from finishes import LIGHTS, TERMINALS, textures
+from finishes import LIGHTS, TERMINALS, INDUSTRIAL, verify_png
 
 PREFIX="newworldcore:block/industrial/"
 SIDES=("north","east","south","west","up","down")
@@ -325,14 +325,13 @@ def model(key,stage=0):
 def verify(jar,active):
     art="assets/newworldcore/"
     assert len(active)==16 and "net/newworld/player/InstrumentFaces.class" in jar.namelist()
-    from finishes import matrix_metals
-    assert jar.read(art+"textures/entity/matrix_metals.png")==matrix_metals()
+    verify_png(jar,art+"textures/entity/matrix_metals.png",1024)
     assert "net/newworld/player/MatrixRenderer.class" in jar.namelist()
     assert "MatrixBankMixin" in json.loads(jar.read("newworldcore.mixins.json"))["mixins"]
     assert json.loads(jar.read(art+"blockstates/matrix_bank.json"))["variants"][""]["model"]=="newworldcore:block/matrix_bank"
-    generated=dict(textures())
-    for file,png in generated.items():
-        assert jar.read(art+"textures/block/industrial/"+file)==png,file
+    generated={name+".png" for name in INDUSTRIAL}
+    for file in generated:
+        verify_png(jar,art+"textures/block/industrial/"+file,128)
     for name in TERMINALS:
         assert json.loads(jar.read(art+"models/block/"+name+".json"))==terminal(name)
     for key in sorted(active):
