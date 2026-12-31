@@ -39,6 +39,10 @@ final class ProvisionRules {
     }
     static boolean supplement(String id,int[] diet,boolean home){
         if(diet.length!=SIZE)return false;
+        int[] serving=galley(id);
+        if(serving!=null&&home){
+            for(int i=0;i<SIZE;i++)if(serving[i]>=10&&diet[i]<OPTIMAL)return true;
+        }
         for(int i=0;i<SIZE;i++)if((home?diet[i]<OPTIMAL:diet[i]<=DEFICIT)&&IDEAS[i].equals(id))return true;
         return false;
     }
@@ -62,8 +66,53 @@ final class ProvisionRules {
         return low;
     }
 
+    // Aboard, substantial servings can replenish a group they supply. No new field bypass.
+    static int[] galley(String id){
+        return switch(id){
+            case "newworldcore:bridge_sandwich" -> new int[]{17,18,12,15,11};
+            case "newworldcore:watch_stew" -> new int[]{14,20,16,11,18};
+            case "newworldcore:hydro_salad" -> new int[]{10,4,1,28,21};
+            case "newworldcore:crew_breakfast" -> new int[]{16,16,15,6,12};
+            case "newworldcore:nursery_soup" -> new int[]{18,7,2,19,23};
+            case "newworldcore:vitamin_mix" -> new int[]{10,1,0,32,8};
+            case "newworldcore:trail_bar" -> new int[]{24,5,14,3,7};
+            case "newworldcore:field_ration" -> new int[]{22,23,20,20,21};
+            case "newworldcore:cultured_protein" -> new int[]{9,30,9,4,11};
+            case "newworldcore:nano_meal" -> new int[]{35,35,35,35,35};
+            case "farmersdelight:beef_stew","farmersdelight:steak_and_potatoes","farmersdelight:roasted_mutton_chops",
+                 "farmersdelight:roast_chicken","farmersdelight:shepherds_pie" -> new int[]{14,21,15,13,14};
+            case "farmersdelight:chicken_soup","farmersdelight:fish_stew","farmersdelight:baked_cod_stew",
+                 "farmersdelight:grilled_salmon" -> new int[]{10,22,9,14,17};
+            case "farmersdelight:mixed_salad","farmersdelight:fruit_salad","farmersdelight:nether_salad",
+                 "farmersdelight:gleaming_salad" -> new int[]{9,4,1,25,17};
+            case "farmersdelight:onion_soup","farmersdelight:vegetable_soup","farmersdelight:ratatouille",
+                 "farmersdelight:pumpkin_soup" -> new int[]{12,6,3,20,19};
+            case "farmersdelight:chicken_sandwich","farmersdelight:bacon_sandwich","farmersdelight:hamburger",
+                 "farmersdelight:mutton_wrap","corn_delight:taco" -> new int[]{17,18,12,11,10};
+            case "farmersdelight:egg_sandwich","farmersdelight:bacon_and_eggs","corn_delight:corn_dog",
+                 "corn_delight:classic_corn_dog" -> new int[]{13,16,15,3,8};
+            case "farmersdelight:pasta_with_meatballs","farmersdelight:pasta_with_mutton_chop",
+                 "farmersdelight:squid_ink_pasta","farmersdelight:noodle_soup","farmersdelight:fried_rice",
+                 "farmersdelight:stuffed_potato","corn_delight:cornbread_stuffing" -> new int[]{21,15,10,9,13};
+            case "farmersdelight:mushroom_rice","farmersdelight:vegetable_noodles",
+                 "farmersdelight:stuffed_pumpkin" -> new int[]{20,9,4,16,18};
+            case "farmersdelight:cooked_rice","corn_delight:cornbread","corn_delight:grilled_corn",
+                 "corn_delight:boiled_corn" -> new int[]{18,4,2,5,8};
+            case "corn_delight:corn_soup","corn_delight:creamed_corn","corn_delight:creamy_corn_drink" -> new int[]{15,10,8,13,13};
+            case "farmersdelight:cabbage_rolls","farmersdelight:dumplings","farmersdelight:cod_roll",
+                 "farmersdelight:salmon_roll","farmersdelight:kelp_roll_slice" -> new int[]{7,8,4,5,6};
+            case "farmersdelight:bone_broth" -> new int[]{0,11,5,2,19};
+            case "farmersdelight:cabbage","farmersdelight:tomato","farmersdelight:onion" -> new int[]{4,1,0,11,5};
+            case "farmersdelight:beef_patty","farmersdelight:cooked_bacon","farmersdelight:fried_egg",
+                 "farmersdelight:cooked_mutton_chops","farmersdelight:cooked_chicken_cuts",
+                 "farmersdelight:cooked_salmon_slice","farmersdelight:cooked_cod_slice" -> new int[]{0,10,7,2,5};
+            default -> null;
+        };
+    }
     // Game points per serving. Prefer specific recipes, then the pack's food tags.
     static int[] meal(String id,int nutrition){
+        int[] serving=galley(id);
+        if(serving!=null)return serving;
         return switch(id){
             case "minecraft:bread" -> new int[]{16,4,2,2,4};
             case "minecraft:baked_potato" -> new int[]{17,3,0,10,13};

@@ -166,7 +166,24 @@ def audit(folder):
                 same=[out for out,entries in recipes.items() if out!=part and
                       any(t==kind and s==slots for _,t,s in entries)]
                 assert not same,(part,same)
-    from hardware import GEAR
+    from hardware import GEAR, GALLEY
+    galley={"newworldcore:"+k for k in GALLEY}
+    assert len(galley)==11 and galley<=parts
+    java=ROOT/"src-patches/newworldcore/java/net/newworld/player"
+    menu=(java/"Galley.java").read_text("utf8")
+    dishes=(java/"GalleyFood.java").read_text("utf8")
+    required=[namespace+":"+key for namespace,names in re.findall(r'section\(list,\d,"([^"]+)","([^"]+)"\)',menu) for key in names.split()]
+    assert len(required)==len(set(required))==132
+    live={rid for entries in recipes.values() for rid,_,_ in entries}
+    assert not set(required)-live,sorted(set(required)-live)
+    own=re.findall(r'\("([^"]+)",\d+,\d+,"[^"]*","([^"]+)"\)',dishes)
+    assert {name for name,_ in own}==set(GALLEY)
+    for name,materials in own:
+        for material in materials.split():
+            assert full(material) in items,(name,material)
+    crops=re.findall(r'new Crop\("([^"]+)","([^"]+)"',(java/"Hydroponics.java").read_text("utf8"))
+    assert len(crops)==13 and all(full(i) in items for crop in crops for i in crop)
+    print(f"Galley: {len(required)} live recipes, {len(own)} ship preparations, {len(crops)} seed/produce pairs verified")
     lab_only={"newworldcore:"+k for k in GEAR}
     assert len(lab_only)==6 and lab_only <= parts
     flask="newworldcore:field_canteen"
@@ -176,7 +193,7 @@ def audit(folder):
     assert not [out for out,entries in recipes.items() if out!=flask and
                 any(t==kind and s==inputs for _,t,s in entries)], "canteen recipe collision"
     # A spare is personal starting equipment, separate from the grid-locked ship fittings.
-    assert len(parts)==156+len(fittings)+len(legacy)+len(lab_only)+1 and parts-recipes.keys()==legacy|lab_only, sorted(parts-recipes.keys())
+    assert len(parts)==156+len(fittings)+len(legacy)+len(lab_only)+1+len(galley) and parts-recipes.keys()==legacy|lab_only|galley, sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
@@ -520,6 +537,14 @@ def check_tablet(core):
         assert b"loadFromResource" in cls("mixin/VillageTemplateMixin")
         for block in (b"pneumaticcraft:display_table", b"pneumaticcraft:display_shelf"):
             assert block in cls("core/VillageTables"), block
+        from hardware import GALLEY
+        for name in GALLEY:
+            art="assets/newworldcore/"
+            model=json.loads(jar.read(art+"models/item/"+name+".json"))
+            assert model["textures"]["layer0"]=="newworldcore:item/"+name
+            assert jar.read(art+"textures/item/"+name+".png").startswith(b"\x89PNG")
+            for loc in ("en_us","tr_tr"):
+                assert "item.newworldcore."+name in json.loads(jar.read(art+"lang/"+loc+".json"))
         assert not any(p.startswith("probe/") for p in jar.namelist())
     print("Tablet, ship, station, two legacy hooks, five instruments and machine controls checked")
 

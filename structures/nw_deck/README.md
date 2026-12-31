@@ -18,8 +18,8 @@ Yeni geminin [FE, motor ve Warp makineleri](../../docs/Gemi_Donanimi.md) alt gü
 
 | Birim | Şema adı | Ölçü | Kullanım |
 |---|---|---|---|
-| Mutfak | `nw_galley` | 5×1×2 | Ocak envanter sırasına göre bir et, balık veya patates pişirir (300 FE). Evye bir su kovası ve cam şişeden su şişesi hazırlar (100 FE). Kovayı geri verir. |
-| Fidanlık | `nw_nursery` | 2×2×3 | Tepsiyi aç, buğday tohumu ek. Lamba ve tepsiyi aynı yöne çevir, aralarında bir blok boşluk bırak. Arkadaki taşıyıcılar görseldir. İki 60 saniyelik aşama 200'er FE harcar. Hasatta bir buğday ve bir tohum al. Tepsiler bağımsızdır. |
+| Mutfak | `nw_galley` | 5×1×2 | [Sefer ocağında](../../docs/Gemi_Mutfagi.md) tarif seç. Evye önce matarayı doldurur. Bir su kovası ve cam şişeden 100 FE ile su şişesi hazırlar, kovayı geri verir. |
+| Fidanlık | `nw_nursery` | 2×2×3 | Gemi başına dört etkin tepsi. Üstteki lamba ile bir blok boşluk bırak. Ekimlik, su şişesi ve kemik tozu kullan. İki aşamanın ardından ürün ve ekimliği al. |
 | Arındırma | `nw_wash` | 4×1×4 | İki sütun ve iki başlık birlikte çalışır. Zehir veya yüzey kiri için bir su kovası ve 500 FE kullan. Kova geri gelir. Radyasyon ve gaz takibi henüz yok. |
 | Revir | `nw_infirmary` | 3×3×3 | Koltuğun iki blok üstünde tanı kolu bulunur. Eksik sağlık için bir bal şişesi ve 800 FE ile 4 sağlık yenile. Yaratıcı modda tam sağlık normaldir. |
 | Numune tarayıcı | `nw_sample_scanner` | 3×2×2 | Gemide numune inceleme ve kart basımı |

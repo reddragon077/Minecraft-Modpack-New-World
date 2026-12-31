@@ -2847,13 +2847,49 @@
       "fileID": 9335344,
       "enabled": true,
       "sha1": "8be21e4cc732c14d6300e2a20c3dcb7765c6e5a2"
+    },
+    {
+      "name": "Farmer's Delight",
+      "category": "mods",
+      "fileName": "FarmersDelight-1.21.1-1.3.4.jar",
+      "projectID": 398521,
+      "fileID": 8765184,
+      "enabled": true,
+      "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657"
+    },
+    {
+      "name": "Mysterious Mountain Lib",
+      "category": "mods",
+      "fileName": "mysterious_mountain_lib-1.2.15-1.21.1.jar",
+      "projectID": 368098,
+      "fileID": 7878548,
+      "enabled": true,
+      "sha1": "8cede0ac47ae320e5efff101305d4c8e298c7120"
+    },
+    {
+      "name": "Corn Delight",
+      "category": "mods",
+      "fileName": "corn_delight-1.2.10-1.21.1.jar",
+      "projectID": 577805,
+      "fileID": 8021963,
+      "enabled": true,
+      "sha1": "644fa3a8a9ea1be375c1aefff5cf919e36a7835f"
+    },
+    {
+      "name": "Storage Delight (Forge & Neoforge)",
+      "category": "mods",
+      "fileName": "storagedelight-26.09.17-1.21-neoforge.jar",
+      "projectID": 979761,
+      "fileID": 8908145,
+      "enabled": true,
+      "sha1": "1efd4c49d6f285001dae886c69fee72cd97f9945"
     }
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.104.0-alpha-balance.jar",
-      "sha256": "68ccc643d1ddb484ccf62b9d7ea37624a159e741a9462fb719a7a33656d33189",
-      "size": 9013148
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.105.0-alpha-galley.jar",
+      "sha256": "bf7cf89302759d25a2ba8395835447b5e76c4b51b3f9c63bed3e1f476b5d3019",
+      "size": 9085662
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar",

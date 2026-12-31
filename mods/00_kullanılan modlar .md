@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 307 |
+| CurseForge mod girdisi | 311 |
 | Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 316 |
-| Etkin / devre dışı | 315 / 1 |
+| CurseForge toplamı | 320 |
+| Etkin / devre dışı | 319 / 1 |
 | Projeye özel fork JAR'ı | 2 |
 | Modrinth mod girdisi | 0 |
-| Toplam paket girdisi | 318 |
+| Toplam paket girdisi | 322 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,7 +23,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.104.0-alpha-balance.jar` | 8,6 MiB | `68ccc643d1ddb484ccf62b9d7ea37624a159e741a9462fb719a7a33656d33189` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `NewWorldCore-1.21.1-NeoForge-0.5.105.0-alpha-galley.jar` | 8,66 MiB | `bf7cf89302759d25a2ba8395835447b5e76c4b51b3f9c63bed3e1f476b5d3019` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
 | `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` | 4,55 MiB | `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## Durum açıklaması
@@ -32,7 +32,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (307)
+## Modlar (311)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
@@ -109,6 +109,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 | ConnectedTexturesMod | `CTM-1.21-1.2.1+3.jar` | 267602 | 5587515 | Etkin |
 | Construction Sticks | `ConstructionSticks-1.21.1-1.5.0.jar` | 1156098 | 8763707 | Etkin |
 | Controlling | `Controlling-neoforge-1.21.1-19.0.7.jar` | 250398 | 9874881 | Etkin |
+| Corn Delight | `corn_delight-1.2.10-1.21.1.jar` | 577805 | 8021963 | Etkin |
 | CreativeCore | `CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar` | 257814 | 9788664 | Etkin |
 | Cristel Lib | `cristellib-neoforge-1.21.1-3.1.7.jar` | 856996 | 8241767 | Etkin |
 | Cucumber Library | `Cucumber-1.21.1-8.0.16.jar` | 272335 | 8035802 | Etkin |
@@ -138,6 +139,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 | ExtraLib | `ExtraLib-3.3.1-1.21.1-NeoForge.jar` | 1083780 | 9340488 | Etkin |
 | ExtraQuests [FTB Quests] | `ExtraQuests-2.0.2-1.21.1-NeoForge.jar` | 964194 | 9704008 | Etkin |
 | Falling Leaves | `Falling Leaves-1.0.jar` | 1359282 | 7068613 | Etkin |
+| Farmer's Delight | `FarmersDelight-1.21.1-1.3.4.jar` | 398521 | 8765184 | Etkin |
 | FastBoot | `fastboot-1.21.x-v1.3neo.jar` | 1030285 | 6998687 | Etkin |
 | FerriteCore ((Neo)Forge) | `ferritecore-7.0.3-neoforge.jar` | 429235 | 7524151 | Etkin |
 | Flux Networks | `FluxNetworks-1.21.1-8.0.0.jar` | 248020 | 6089446 | Etkin |
@@ -247,6 +249,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 | More Overlays Updated | `moreoverlays-1.24.2-mc1.21.1-neoforge.jar` | 391382 | 6981252 | Etkin |
 | Mouse Tweaks | `MouseTweaks-neoforge-mc1.21-2.26.1.jar` | 60089 | 5637846 | Etkin |
 | Multi Builder Tool | `MultiBuilderTool-1.21.1-1.1.34.jar` | 827020 | 10555953 | Etkin |
+| Mysterious Mountain Lib | `mysterious_mountain_lib-1.2.15-1.21.1.jar` | 368098 | 7878548 | Etkin |
 | Mystical Agradditions | `MysticalAgradditions-1.21.1-8.0.16.jar` | 256247 | 10129656 | Etkin |
 | Mystical Agriculture | `MysticalAgriculture-1.21.1-8.0.30.jar` | 246640 | 10120346 | Etkin |
 | Mystical Agriculture Tiered Crystals | `matc-1.7.1.jar` | 299045 | 5863210 | Etkin |
@@ -312,6 +315,7 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 | Soulplied Energistics | `soulplied_energistics-1.0.3.jar` | 1143614 | 8333758 | Etkin |
 | Sound Physics Remastered | `sound-physics-remastered-neoforge-1.21.1-1.5.2.jar` | 535489 | 9279974 | Etkin |
 | spark | `spark-1.10.124-neoforge.jar` | 361579 | 6225208 | Etkin |
+| Storage Delight (Forge & Neoforge) | `storagedelight-26.09.17-1.21-neoforge.jar` | 979761 | 8908145 | Etkin |
 | Structory | `Structory_26.2_v1.3.7.jar` | 636540 | 8396883 | Etkin |
 | Super Factory Manager ( SFM ) | `Super Factory Manager (SFM)-MC1.21.1-4.34.0.jar` | 306935 | 8370241 | Etkin |
 | SuperMartijn642's Core Lib | `supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar` | 454372 | 9689805 | Etkin |

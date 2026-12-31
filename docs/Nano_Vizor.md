@@ -14,6 +14,8 @@ Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı 
 
 ## Bir sonraki sefere hazırlan
 
+[Sefer ocağında](Gemi_Mutfagi.md) bir tarifi seçerek beş grubun bir porsiyon sonrasındaki değerlerini ve beklenen Denge süresini görebilirsin. Hazırlama sırasında yemek çantana gelir. Puanlar yediğinde değişir.
+
 1. **N → Sefer → Beslenme / Matara** sayfasına gir. N başka bir modun ekranını açarsa Tanık tabletini eline alıp havaya sağ tıkla ve Sefer'i seç. **Matarayı doldur** düğmesini kendi geminde kullanabilirsin. Mutfaktaki su filtresi de eksik yudumları tamamlar.
 2. **F8** ile bir yudum iç. Her yudum 20 puan kazandırır ve su 100'ü aşmaz. Su zaten tamsa yudum harcanmaz. Tuşu Denetimler'den değiştirebilirsin.
 3. İstersen matarayı eline alıp sağ tıkla iç veya gemide **Shift + sağ tık** ile doldur. F8 ve tablet öncelikle takılı matarayı kullanır. Normal su şişesi de 20 puan verir.

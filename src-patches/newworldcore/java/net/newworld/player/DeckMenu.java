@@ -83,6 +83,8 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final ShipMachine.Hub hub;
     private final List<RoomStops.Stop> stops;
     private int page;
+    private int choice;
+    private final CompoundTag catalogue=new CompoundTag();
     private RoomStops.Stop selected;
     private RoomStops.Cost quote;
     private long next,refresh,until;
@@ -103,7 +105,10 @@ public final class DeckMenu extends AbstractContainerMenu {
                 bank!=null?MatrixBank.anchor(world,bank.port):null;
         block=world==null||pos==null?"":key(world.getBlockState(pos));
         stops=world!=null&&kind.equals("list")?RoomStops.get(world).active(world):List.of();
+        if(user!=null&&kind.equals("galley_hob"))Galley.catalogue(user,catalogue);
     }
+    boolean garden(){return kind.equals("grow_bed")||kind.equals("grow_lamp");}
+    private BlockPos bed(){return kind.equals("grow_lamp")?pos.below(2):pos;}
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
     @Override public boolean stillValid(Player p){
         if(user==null)return true;
@@ -131,7 +136,16 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
-        if(kind.equals("helm")){
+        if(kind.equals("galley_hob")||garden()){
+            int limit=garden()?Hydroponics.CROPS.size():Galley.BOOK.size();
+            if(id>=Galley.SELECT&&id<Galley.SELECT+limit){
+                choice=id-Galley.SELECT;respond("");
+            }else if(id==Galley.PREPARE+choice && view.getInt("selected")==choice && view.getBoolean("can")){
+                if(garden()&&view.getInt("stage")!=world.getBlockState(bed()).getOptionalValue(GROWTH).orElse(-1))return false;
+                respond(garden()?Hydroponics.panel(user,bed(),choice,new CompoundTag(),true)
+                    :Galley.prepare(user,choice,new CompoundTag(),true));
+            }else return false;
+        }else if(kind.equals("helm")){
             String result=helm.act(user,id,view);
             if(result==null)return false;
             if(user.containerMenu==this)respond(result);
@@ -181,7 +195,11 @@ public final class DeckMenu extends AbstractContainerMenu {
         refresh=world.getGameTime()+10;
         var v=new CompoundTag();
         v.putBoolean("demo",demo(user));
-        if(kind.equals("helm"))helm.snapshot(user,v);
+        if(kind.equals("galley_hob")||garden()){
+            v.putInt("selected",choice);
+            if(!garden())v.merge(catalogue);
+            v.putString("hint",garden()?Hydroponics.panel(user,bed(),choice,v,false):Galley.prepare(user,choice,v,false));
+        }else if(kind.equals("helm"))helm.snapshot(user,v);
         else if(kind.equals("bank")){
             if(bank!=null)bank.snapshot(user,v);
         }else if(kind.equals("mine")){

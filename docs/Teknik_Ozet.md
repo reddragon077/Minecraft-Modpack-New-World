@@ -2,14 +2,14 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Donanım Güvertesi 0.5.90.0
+## Gemi mutfağı 0.5.105.0
 
-Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 308 modun 307'si etkin. Beş kaynak paketi ve dört shader paketiyle toplam 317 CurseForge kaydı var. CC: Tweaked, NewWorldCore ve DoctorWhoMod ile 310 etkin JAR kullanılıyor.
+Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 311 modun 310'u etkin. Beş kaynak paketi ve dört shader paketiyle toplam 320 CurseForge kaydı var. NewWorldCore ve DoctorWhoMod ile 312 etkin JAR kullanılıyor.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.90.0-alpha-industrial` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
-| DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
+| NewWorldCore `0.5.105.0-alpha-galley` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |
 | JEI ve EMI | Ana tarif görüntüleyici JEI. EMI eklentileri kurulu, Reliable EMI kapalı. |
@@ -17,6 +17,8 @@ Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü.
 [Gemi atölyesi](../structures/nw_lab/README.md) iki farklı paneli tek bir 3 × 2 × 2 düzende destekler. Parçalar yeni bir sürekli dünya taraması başlatmaz. Sunucu, etkileşimde ve açık menünün geçerlilik kontrolünde yerel blokları doğrular. CelesTech'in beş görevi isteğe bağlıdır. Mod hâlâ kurulu ve yan görevlerde kullanılıyor.
 
 ## Sistemlerin durumu
+
+- [Gemi mutfağı](Gemi_Mutfagi.md) 132 kayıtlı tarifi ve gemiye özgü 11 işlemi sunar. Dört etkin tepsinin ekimleri gemi boyutunda saklanır. Fidanlık yalnızca planlanmış blok güncellemelerinde büyür.
 
 - **Keşif ve seyir.** Yapılar ve cevher yatakları ortak keşif geçmişinde tutulur. Favoriler ve kayıtlı konumlar hedefe dönüştürülebilir. Hedef gönderme, rotayı hesaplama ve uçuş ayrı adımlardır. [Seyir testleri](15_Player_Navigation_Runtime_Kabul.md)
 - **Madencilik.** El freni, kalkan, iki aşamalı tarama, çıkarma ve depolama gemi panelinden takip edilir. Ölçümü eksik kalan eski yataklarda tahmini rezerv gösterilir. [Madencilik testleri](16_Player_Mining_Runtime_Kabul.md)

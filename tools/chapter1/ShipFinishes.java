@@ -868,9 +868,71 @@ public final class ShipFinishes {
             g.dispose();save("newworldcore/textures/gui/nano/"+name,b);
         }
     }
+    static void galley()throws IOException{
+        int ink=0x102537,steel=0x385366,light=0xbae0e7,mint=0x55efd2,ice=0xecf7eb;
+        String[] names={"bridge_sandwich","watch_stew","hydro_salad","crew_breakfast","nursery_soup",
+            "vitamin_mix","trail_bar","field_ration","soy_bean","cultured_protein","nano_meal"};
+        for(int n=0;n<names.length;n++){
+            var b=blank(64);var g=pen(b);
+            switch(n){
+                case 0 -> {
+                    g.rotate(-.32,128,128);
+                    fill(g,ink,21,51,214,158,68);
+                    fill(g,0xb9652b,30,134,196,64,55);
+                    line(g,0xfb9652,30,40,147,213,147);
+                    for(int i=0;i<7;i++)disk(g,i%2==0?0xbde659:0x72be47,39+i*29,124,19);
+                    fill(g,0xe59443,30,57,196,66,52);
+                    fill(g,0xffd388,37,60,182,46,41);
+                    for(int i=0;i<4;i++)line(g,ice,8,65+36*i,84,77+36*i,78);
+                }
+                case 1,2,4 -> {
+                    int c=n==2?0x478733:n==1?0x9a3925:0xe49135;
+                    fill(g,ink,29,94,198,132,96);fill(g,steel,40,115,176,99,81);
+                    line(g,mint,9,85,193,171,193);
+                    g.setColor(new Color(light));g.fillOval(14,41,228,123);
+                    g.setColor(new Color(c));g.fillOval(23,49,210,102);
+                    for(int j=0;j<12;j++){
+                        int x=56+j%4*40+j/4*7,y=65+30*(j/4);
+                        disk(g,(j%3==0)?0x9cdc51:(j%3==1)?(n==2?0xf3483e:0xffdc87):c,x,y,n==2?21:14);
+                        line(g,j%2==0?0x45ac58:0xffebbf,7,x,y-5,x+10,y-10);
+                    }
+                }
+                case 3,7 -> {
+                    g.rotate(-.24,128,128);
+                    fill(g,ink,20,36,216,184,26);fill(g,light,28,44,200,168,20);
+                    fill(g,steel,40,54,104,147,16);fill(g,ink,153,54,64,147,16);
+                    for(int j=0;j<3;j++)fill(g,new int[]{0x8ebd42,0xff9f43,0xc05029}[j],161,63+45*j,49,36,12);
+                    if(n==3){disk(g,ice,92,121,47);disk(g,0xffaf21,92,121,25);}
+                    else{fill(g,0x386275,45,59,94,138,12);line(g,mint,14,64,122,118,122);line(g,mint,14,91,95,91,150);}
+                }
+                case 5,10 -> {
+                    g.rotate(.48,128,128);
+                    int c=n==5?0xff8236:0x4be9e4;
+                    fill(g,ink,62,40,132,192,47);fill(g,light,71,56,114,164,30);
+                    fill(g,c,80,93,96,118,24);fill(g,steel,75,19,106,53,15);
+                    fill(g,c,80,28,96,14,8);line(g,ice,11,94,89,94,165);
+                    line(g,ink,13,119,148,157,148);line(g,ink,13,138,129,138,167);
+                }
+                case 6,9 -> {
+                    g.rotate(.63,128,128);
+                    fill(g,ink,60,19,136,216,18);fill(g,n==6?0xd58a3b:0xe07765,68,27,120,190,18);
+                    for(int i=0;i<9;i++)fill(g,i%3==1?0xb74637:0xffda9d,79+i%3*33,42+i/3*28,24,16,9);
+                    fill(g,steel,51,118,154,112,10);fill(g,n==6?0xffcb58:mint,51,119,154,20,4);
+                    for(int i=0;i<3;i++)line(g,ice,11,87+i*30,197,108+i*30,162);
+                }
+                case 8 -> {
+                    g.rotate(-.56,128,128);
+                    fill(g,ink,26,61,204,134,115);fill(g,0x699134,36,70,184,115,105);
+                    fill(g,0xc8e965,42,71,166,87,86);line(g,0x485d26,14,93,134,126,146,158,136);
+                    line(g,ice,11,78,103,102,94);
+                }
+            }
+            g.dispose();save("newworldcore/textures/item/"+names[n],b);
+        }
+    }
     public static void main(String[] args)throws IOException{
         root=Path.of(args[0],"assets");
-        surfaces();decor();equipment();legacy();fieldKit();visor();
+        surfaces();decor();equipment();legacy();fieldKit();visor();galley();
         System.out.println("Generated "+files+" ship maps. Seam checks passed for "+SKINS.length+" finishes.");
     }
 }

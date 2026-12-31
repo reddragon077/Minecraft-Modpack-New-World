@@ -4,7 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.104.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.105.0
+
+[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) · Sefer ocağında bir öğün seç, yemeden önce besin etkilerini gör. Geminin dört etkin tepsisinde 13 üründen dilediğini yetiştir.
 
 [Nano vizör ve sefer erzağı](docs/Nano_Vizor.md) · **F8** ile su iç. Gemide **N → Sefer → Beslenme / Matara** üzerinden mataranı doldur. İlk inişten önce ekmek ve pişmiş somonla [Denge I](docs/Nano_Vizor.md#dengeli-beslenme) kazan.
 
@@ -98,6 +100,6 @@ Bu **tek oyunculu alpha** için yeni bir hayatta kalma dünyası öneriyoruz. Es
 
 [Güncel yol haritası](docs/12_Gelistirme_Yol_Haritasi.md) · [Belge haritası](docs/README.md) · [Sistemler ve proje yapısı](docs/Teknik_Ozet.md)
 
-Bu sürümde 308 etkin mod dosyası var. CurseForge eklentileri [manifest.json](manifest.json), kesin sürümler ve dosya özetleri [pack-lock.json](pack-lock.json) içinde. Ayarlar [config/newworldcore](config/newworldcore) altında.
+Bu sürümde 312 etkin mod dosyası var. CurseForge eklentileri [manifest.json](manifest.json), kesin sürümler ve dosya özetleri [pack-lock.json](pack-lock.json) içinde. Ayarlar [config/newworldcore](config/newworldcore) altında.
 
 </details>

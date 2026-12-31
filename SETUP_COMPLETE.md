@@ -1,6 +1,6 @@
 # Proje altyapısı ve senkronizasyon durumu
 
-Son güncelleme: 29 Eylül 2026
+Son güncelleme 1 Ocak 2027
 
 İlk depo kurulumu tamamlanmış ve proje artık iki bilgisayarlı geliştirmeye uygun hale getirilmiştir.
 
@@ -19,8 +19,8 @@ Son güncelleme: 29 Eylül 2026
 
 | Makine | Durum | Rol |
 |---|---|---|
-| laptop | Doğrulanan test noktası | Güncel .72.1 ve temel kullanıcı kabulü; geliştirme duraklatıldı |
-| desktop | Kayıtlı | machines/desktop.json; bu kapanışta çalışma ortamı yeniden doğrulanmadı |
+| laptop | Test | Eşitleme kullanıcı isteğiyle duraklatıldı. |
+| desktop | Geliştirme ve test | REDDRAGON07 üzerinde NewWorldCore .105 ve DoctorWhoMod 5.8.22. |
 
 ## Günlük çalışma
 
@@ -30,8 +30,8 @@ Teknik komutlar ve güvenlik sınırları [`docs/WORKSPACE_SYNC.md`](docs/WORKSP
 
 ## Mevcut geliştirme kapısı
 
-Kurulu laptop/repo NewWorldCore `0.5.72.1-alpha-unified-ship-alerts`. Navigation, Mining, ana kapıya Emergency dönüş ve son temel FE/History/HUD kabulü kaydedildi; genişletilmiş kontroller açık. Aşama 12 kısmi, geliştirme kullanıcı isteğiyle duraklatıldı.
+[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) için NewWorldCore `0.5.105.0-alpha-galley` ile dört yeni CurseForge dosyası birlikte gerekir. [Ayrıntılı geçiş adımları](docs/Kurulum.md) ve [güncel doğrulama kaydı](.codex/HANDOFF.md) bilgisayar değişiminde önceliklidir.
 
-275 CurseForge öğesi (267 mod, 4 resourcepack, 4 shaderpack; 274 etkin, 1 devre dışı) sabitlenmiştir; iki özel fork ayrıca repoda tutulur. Bu belge güncellemesi sürüm envanterini veya oyun dosyalarını değiştirmez.
+Toplam 320 CurseForge öğesi var. 311 modun 310'u etkin. Beş kaynak paketi, dört shader paketi ve repodaki iki özel fork ayrıca kullanılmaktadır.
 
 [Oyuncu rehberi](docs/19_Oyuncu_Rehberi.md) · [Değişiklikler](CHANGELOG.md) · [Yol haritası](docs/12_Gelistirme_Yol_Haritasi.md).

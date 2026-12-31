@@ -1,5 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.105 • Mutfak ve hidroponik tarım
+
+- [Sefer ocağı](Gemi_Mutfagi.md) ana envanterdeki ve hızlı erişim çubuğundaki malzemeleri kullanır. Dolap ve ME deposundan çekmez. Dört etkin tepsi sınırı NewWorldCore hidroponik tepsileri içindir. Normal tarım alanlarını kapsamaz.
+- Eski ekimlerde ürün buğday kabul edilir. Eski kayıtta dörtten fazla dolu tepsinin geçişi ve aynı gemide eşli kullanım henüz sınanmadı.
+- Mysterious Mountain Lib başlangıçta bir ses dosyasını bulamadığını bildiriyor. Bu uyarı tek oyunculu testte mutfağı veya büyümeyi durdurmadı.
+
 ## 0.5.104 • Dengeli beslenme
 
 - [Denge I ve II](Nano_Vizor.md#dengeli-beslenme) için ilk oranlar belirlendi. Normal seferlerde erzak tüketimi ve eşli oyun dengesi ayrıca izlenecek. İyileşme bonusu, NeoForge iyileşme olayını kullanan can kazanımlarına uygulanır.

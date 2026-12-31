@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-01 — desktop — galley .105](2027-01-01_desktop_galley.md) — Ship cooking, four active hydroponic trays and four new CurseForge pins. Laptop sync remains paused.
+
 - [2026-12-31 — desktop — balanced meals .104](2026-12-31_desktop_balance.md) — Two levels of field bonuses, preflight meals and time remaining on Tanık. Laptop sync remains paused.
 - [2026-12-31 — desktop — nutrition effects .103](2026-12-31_desktop_diet.md) — Reversible field penalties, Tanık food recommendations and recovery at full hunger. Laptop sync remains paused.
 - [2026-12-31 — desktop — nano visor .102](2026-12-31_desktop_nano.md) — Personal canteen, five food groups, survival HUD and tablet. Laptop sync remains paused.

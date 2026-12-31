@@ -96,7 +96,7 @@ Gemi durumu ekranında FE ile WE ayrı kadranlarda. Navigasyon ekranı seçilen 
 
 ![Önden görülen Warp, motor ve FE matris istasyonları](gorseller/donanim/kit-matris.png)
 
-Bu istasyonlar aşağıdaki makinelere erişir. Denetleyicileri, kasaları ve kabloları koru. Mutfak ile fidanlık için `nw_food`, revir ile arındırma için `nw_care`, iki tezgâh ve arşiv için `nw_lab` kullan. Arındırma dört ızgarayı zeminle aynı hizaya yerleştirir.
+Bu istasyonlar aşağıdaki makinelere erişir. Denetleyicileri, kasaları ve kabloları koru. [Mutfak ve fidanlık](Gemi_Mutfagi.md) için `nw_food`, revir ile arındırma için `nw_care`, iki tezgâh ve arşiv için `nw_lab` kullan. Arındırma dört ızgarayı zeminle aynı hizaya yerleştirir.
 
 ## Köprünün alt katı · .91
 
@@ -212,7 +212,7 @@ Grafit taşıyıcıların üstünde açık renk seramik kapaklar kullan. Sarı m
 | Çizim | Blok ölçüsü | Yerleşim notu |
 |---|---|---|
 | [Mutfak](gorseller/donanim/01-mutfak.png) | 5 × 1 × 2 | Erzak, evye, hazırlık yüzeyi, ocak ve sefer kutusu. Öndeki sırayı boş bırak. |
-| [Hidroponik fidanlık](gorseller/donanim/02-fidanlik.png) | 2 × 2 × 3 | Dört tepsinin üstünde ortak aydınlatma. Servis deposunu duvara al. Toplu üretim gezegen istasyonlarında kalır. |
+| [Hidroponik fidanlık](gorseller/donanim/02-fidanlik.png) | 2 × 2 × 3 | Her tepsinin iki blok üzerinde bir Fidanlık ışığı bulunur. Servis deposunu duvara al. Toplu üretim gezegen istasyonlarında kalır. |
 | [Arındırma](gorseller/donanim/03-arindirma.png) | 4 × 1 × 3 | İki ızgarayı zeminle aynı hizada göm. Yanlara temiz su ve atık filtresi için birer blok daha ayır. Acil dönüş yolu hep açık kalır. |
 | [Revir](gorseller/donanim/04-revir.png) | 3 × 3 × 3 | Kısa muayene masası, tavandan katlanan kol ve zırh üzerinde bölgesel işaret. Uyumaya gerek yok. |
 | [Numune tarayıcı](gorseller/donanim/05-numune.png) | 3 × 2 × 2 | Önde çekmece, tarama başlığı ve ekran. Mevcut araştırmaları ve FE kurallarını kullanır. Oyundaki ilk model sabit. |

@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.105.0
+
+- [Sefer ocağı](docs/Gemi_Mutfagi.md) artık çantandan tarif hazırlıyor. Beş sekmeden birinde seçtiğin yemeğin besin etkilerini ve Denge süresini görebilirsin. Kumanyalar JEI bilgi sayfalarında listeleniyor.
+- Farmer's Delight ve Corn Delight yemekleri, Mysterious Mountain Lib ve Storage Delight dolapları pakete eklendi. Güncelleme için [kurulum notlarını](docs/Kurulum.md) izle.
+- Gemi genelinde dört etkin hidroponik tepsi kullanılabilir. 13 ürün, iki aşamalı büyüme ve hasatta geri alınan ekimlikle çalışır.
+
 ## 31 Aralık 2026 · 0.5.104.0
 
 - [Dengeli beslenme](docs/Nano_Vizor.md#dengeli-beslenme) sahada hareketi, kazıyı, saldırı hızını ve iyileşmeyi artırır. En düşük grubun 60'a ulaştığında %10, 80'e ulaştığında %20 su tasarrufu sağlarsın.

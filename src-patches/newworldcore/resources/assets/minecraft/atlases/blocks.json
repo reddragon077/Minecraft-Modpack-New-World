@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "farmersdelight:block/heating_tray_top",
+      "sprite": "farmersdelight:block/tray_top"
+    }
+  ]
+}

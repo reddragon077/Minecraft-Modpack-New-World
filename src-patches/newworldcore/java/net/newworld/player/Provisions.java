@@ -103,7 +103,7 @@ public final class Provisions {
         if(!p.isShiftKeyDown()||p.isCreative()||p.isSpectator()||!p.isAlive()||p.isUsingItem()||p.canEat(false))return;
         var s=e.getItemStack();
         var id=BuiltInRegistries.ITEM.getKey(s.getItem());
-        if(!id.getNamespace().equals("minecraft")||!supplement(id.getPath(),diet,home)
+        if(!supplement(id.getNamespace().equals("minecraft")?id.getPath():id.toString(),diet,home)
                 ||s.getFoodProperties(p)==null||p.getCooldowns().isOnCooldown(s.getItem()))return;
         p.startUsingItem(e.getHand());
         if(p.isUsingItem()){
@@ -117,6 +117,7 @@ public final class Provisions {
             startSupplement(e,levels(Expedition.state(p)),Expedition.aboard(p));
     }
     private static String foodKey(ItemStack s,String id){
+        if(ProvisionRules.galley(id)!=null)return id;
         if(id.startsWith("minecraft:")&&!id.matches("minecraft:(.*berries|melon_slice|beetroot|cod|salmon|beef|chicken|mutton|rabbit|porkchop)"))return id;
         return s.getTags().map(k->k.location().toString()).map(k->switch(k){
             case "c:foods/fruit","c:foods/fruits","c:foods/berries" -> "fruit";
@@ -125,6 +126,18 @@ public final class Provisions {
             case "c:foods/bread","c:foods/breads" -> "grain";
             default -> "";
         }).filter(k->!k.isEmpty()).findFirst().orElse(id);
+    }
+    static int[] portion(ServerPlayer p,ItemStack s,int nutrition){
+        var t=Expedition.state(p);
+        String id=BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+        int[] points=meal(foodKey(s,id),nutrition);
+        for(int i=0;i<SIZE;i++)points[i]=benefit(points[i],previous(t,id));
+        return points;
+    }
+    private static int previous(CompoundTag t,String id){
+        int repeats=0;
+        for(int i=0;i<8;i++)if(id.equals(t.getString("meal"+i)))repeats++;
+        return repeats;
     }
     @SubscribeEvent public static void consumed(LivingEntityUseItemEvent.Finish e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||p.isCreative()||!p.isAlive())return;
@@ -137,10 +150,10 @@ public final class Provisions {
             var food=s.getFoodProperties(p);
             if(food==null||food.nutrition()<1)return;
             String id=BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
-            int[] points=meal(foodKey(s,id),food.nutrition()),v=levels(t);
-            int repeats=0;
-            for(int i=0;i<8;i++)if(id.equals(t.getString("meal"+i)))repeats++;
-            for(int i=0;i<SIZE;i++)v[i]=Math.min(100,v[i]+benefit(points[i],repeats));
+            int[] points=portion(p,s,food.nutrition()),v=levels(t);
+            int repeats=previous(t,id);
+            for(int i=0;i<SIZE;i++)v[i]=Math.min(100,v[i]+points[i]);
+            if(id.equals("newworldcore:vitamin_mix"))t.putInt("water102",Math.min(100,water(t)+10));
             t.putIntArray("diet102",v);
             modifiers(p,Expedition.aboard(p)?null:v);
             int index=t.getInt("mealIndex")&7;

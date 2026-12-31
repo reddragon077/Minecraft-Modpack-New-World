@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Galley and hydroponics in 0.5.105.0
+
+Keep laptop sync paused. When authorized to move from .104, close Minecraft and back up saves, schematics and both forks. Replace the core and install the four locked files for Farmer's Delight, Corn Delight, Mysterious Mountain Lib and Storage Delight together. Keep DoctorWhoMod 5.8.22. Wait for CurseForge to recognize the files before refreshing a lock from the launcher. Older installations also need all intervening changes. Use the full profile verifier. Existing ship layouts do not need another paste.
+
 ## Balanced meals in 0.5.104.0
 
 Laptop sync is paused. A future approved upgrade from .103 changes only NewWorldCore. Preserve the existing nutrition history and field timer. Check **N → Voyage → Nutrition / Canteen → Diet effects** in a survival copy. At full hunger the suggested food works below 80 aboard, and at 25 or below in the field.

@@ -9,6 +9,7 @@ param(
     [string]$AsmTreeJar,
     [string]$OutputJar,
     [string]$SkillsJar,
+    [string]$FarmersDelightJar,
     [string]$MinecraftInstall = (Join-Path $env:USERPROFILE 'curseforge\minecraft\Install')
 )
 
@@ -121,6 +122,8 @@ try {
         $modsToml = $modsToml.Replace($oldVersionLine, $newVersionLine)
         $modsToml = $modsToml -replace '(?ms)^\[\[dependencies\.newworldcore\]\]\s*modId = "computercraft".*?(?=^\[\[)', ''
         if ($modsToml.Contains('computercraft')) { throw 'Unexpected peripheral dependency' }
+        $modsToml += "`n[[dependencies.newworldcore]]`n" + 'modId="farmersdelight"' + "`n" + 'type="required"' + "`n" + 'versionRange="[1.3.4,1.4)"' + "`n"
+        $modsToml += "[[dependencies.newworldcore]]`n" + 'modId="corn_delight"' + "`n" + 'type="required"' + "`n" + 'versionRange="[1.2.10,)"' + "`n"
         $modsToml += "`n[[mixins]]`n" + 'config = "newworldcore.mixins.json"'
         Write-Utf8 (Join-Path $payloadRoot 'META-INF\neoforge.mods.toml') $modsToml
         Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $payloadRoot 'META-INF\newworld-geology-patch.json') -Force
@@ -147,6 +150,11 @@ try {
     if (-not $SkillsJar) { $SkillsJar = Join-Path $MinecraftInstall ("..\Instances\New World\mods\" + $skills[0].fileName) }
     if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
+    $fd = @($lock.addons | Where-Object projectID -eq 398521)
+    if ($fd.Count -ne 1) { throw 'Expected one Farmer''s Delight pin.' }
+    if (!$FarmersDelightJar) { $FarmersDelightJar = Join-Path (Split-Path $SkillsJar -Parent) $fd[0].fileName }
+    if ((Get-FileHash -LiteralPath $FarmersDelightJar -Algorithm SHA1).Hash -ne $fd[0].sha1) { throw 'Farmer''s Delight JAR mismatch.' }
+    $compile += (Resolve-Path -LiteralPath $FarmersDelightJar).Path
     # Verify the equipment, tablet, recipe viewer and portal APIs used by this build.
     foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','curios-neoforge-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar','MultiBuilderTool-*.jar','ftb-quests-neoforge-*.jar','ftb-teams-neoforge-*.jar','architectury-*.jar')) {
         $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })

@@ -1,8 +1,10 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 31 Aralık 2026
+Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
+
+- [~] 1 Ocak • .105 [Sefer ocağı ve hidroponik tarım](Gemi_Mutfagi.md). [İstemci testinde](../.codex/conversations/2027-01-01_desktop_galley.md) beş sekmeden üretim, malzeme kontrolü, tokken beslenme, dört tepsi sınırı, yeniden yükleme, doğal büyüme ve hasatla yer açılması doğrulandı. Uzun sefer dengesi ve eşli oyun testi açık.
 
 - [~] 31 Aralık • .104 [Dengeli beslenme](Nano_Vizor.md#dengeli-beslenme) için 60 ve 80 puanda iki bonus kademesi eklendi. [İstemci testinde](../.codex/conversations/2026-12-31_desktop_balance.md) gemide başlangıç öğünü, Tanık'ta kalan süre, 80 → 79 ve 60 → 59 geçişleri doğrulandı. Doğal sefer dengesi ve eşli oyun testi açık.
 - [~] 31 Aralık • .103 Kullanıcının isteğiyle [besin eksiklikleri](Nano_Vizor.md#besin-etkileri) için iki etki düzeyi, vizörde uyarı ve Tanık'ta yemek önerileri eklendi. [Ayrı dünyada](../.codex/conversations/2026-12-31_desktop_diet.md) gemiye dönüş, mod değişimi, sahada toparlanma ve tokken yemek doğrulandı. Tam sefer dengesi ve eşli oyun testi açık.

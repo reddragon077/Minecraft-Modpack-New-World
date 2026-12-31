@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.104.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.105.0
+
+[Galley and hydroponics (Turkish guide)](docs/Gemi_Mutfagi.md) · Use your ship's range for Farmer's Delight and Corn Delight recipes. Check a meal's effect before cooking. Choose from 13 crops across four active trays per ship.
 
 [Nano visor and provisions (Turkish guide)](docs/Nano_Vizor.md) · Press **F8** to drink. Open **N → Voyage → Nutrition / Canteen → Diet effects** for bonuses, penalties and meal suggestions. Bring all five groups to 60 or 80 to improve movement, mining, attack speed and healing while saving 10% or 20% water.
 

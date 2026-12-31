@@ -1,8 +1,10 @@
 # New World current handoff
 
-Updated 2026-12-31 • REDDRAGON07 • main • balanced meals .104
+Updated 2027-01-01 • REDDRAGON07 • main • galley .105
 
 ## Desktop player check
+
+[.105 test record](conversations/2027-01-01_desktop_galley.md) · [Gemi mutfağı](../docs/Gemi_Mutfagi.md). In a survival copy, take a bread, a cooked salmon and a carrot to Sefer ocağı → Kumanya. The first sandwich from fresh 50s and a zero timer projects 01:30 of Denge I. Put a grow light two blocks above each tray, leaving one air block. Use one seed, water bottle and bone meal per planting. Check the practical pacing of four active trays. Keep the player's interior and personal layouts untouched. Do not update the laptop until requested.
 
 [.104 test record](conversations/2026-12-31_desktop_balance.md) · [Balanced meals](../docs/Nano_Vizor.md#dengeli-beslenme). From fresh 50s aboard, sneak and hold Use with bread then cooked salmon. Check N → Sefer → Beslenme / Matara → Besin etkileri. Denge I should show 03:45 ready for the first landing. Try steak, carrot and another bread for Denge II. Assess the two levels during normal play. Laptop sync stays paused.
 
@@ -22,7 +24,7 @@ Updated 2026-12-31 • REDDRAGON07 • main • balanced meals .104
 
 [.97 tests](conversations/2026-12-31_desktop_decor.md) · Three sets are in the desktop profile. In an empty creative test copy face south, allow 29 wide × 7 deep × 7 high, floor one below the feet and rows 3–9 ahead. Use `//schem load nw_dekor` then `//paste -a`. All 18 pieces are independent. The player will lay out the kitchen and infirmary with Ayaz, machine deck with Köz and bridge with Yörünge. Do not overwrite an existing ship.
 
-On desktop use the existing .95 test world with .104 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
+On desktop use the existing .95 test world with .105 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
 
 Open **New World - Köprü Ekranları .95 [TEST]** on desktop. Empty-hand right-click anywhere on the three walls for the overview, navigation and mining pages. To see all three in a frame, face south with 21 × 3 × 8 clear, first occupied row three blocks ahead, then `//schem load nw_bridge_demo` and `//paste -a`. The six new layouts are optional. No player interior was opened or redesigned. Laptop sync remains paused.
 
@@ -46,10 +48,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.104.0-alpha-balance.jar` (9013148 bytes) SHA-256 `68ccc643d1ddb484ccf62b9d7ea37624a159e741a9462fb719a7a33656d33189`
+- `NewWorldCore-1.21.1-NeoForge-0.5.105.0-alpha-galley.jar` (9085662 bytes) SHA-256 `bf7cf89302759d25a2ba8395835447b5e76c4b51b3f9c63bed3e1f476b5d3019`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Verified on desktop with `tools/test-newworld-instance.ps1` including launcher checks. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 29 layout hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-balance104-20261231-231915` contains 12 saves, 31 schematics and both custom JARs from the .103 profile. Only NewWorldCore changed. The other 5,404 files matched the backup. No personal save opened. See [the original .95 migration](conversations/2026-12-31_desktop_bridge.md) for CC removal.
+Desktop .105 installation verified on NeoForge 21.1.268. The full profile check passed after CurseForge indexed all four additions, with 320 pinned add-ons and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-galley105-20270101-000041` contains 12 saves, 31 schematics and both custom JARs from .104. Upgrade NewWorldCore and the four new pins together. DoctorWhoMod is unchanged. See [profile verification](conversations/2027-01-01_desktop_galley.md) and [the original .95 migration](conversations/2026-12-31_desktop_bridge.md).
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

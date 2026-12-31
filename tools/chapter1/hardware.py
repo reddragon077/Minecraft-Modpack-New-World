@@ -71,6 +71,20 @@ SOCKETS = {"nw_air":("Solunum","Breathing"),"nw_climate":("İklim","Climate"),
 def slot_items(key):
     return ["field_canteen"] if key=="nw_water" else [k for k,v in GEAR.items() if v[0]==key]
 
+GALLEY={
+    "bridge_sandwich":("Köprü Sandviçi","Bridge Sandwich"),
+    "watch_stew":("Nöbetçi Güveci","Watchkeeper's Stew"),
+    "hydro_salad":("Hidroponik Salata","Hydroponic Salad"),
+    "crew_breakfast":("Mürettebat Kahvaltısı","Crew Breakfast"),
+    "nursery_soup":("Fidanlık Çorbası","Nursery Soup"),
+    "vitamin_mix":("Vitamin Konsantresi","Vitamin Concentrate"),
+    "trail_bar":("Enerji Barı","Trail Bar"),
+    "field_ration":("Sefer Kumanyası","Field Ration"),
+    "soy_bean":("Soya Fasulyesi","Soybean"),
+    "cultured_protein":("Kültür Proteini","Cultured Protein"),
+    "nano_meal":("Nano Besin Kapsülü","Nano Meal Capsule")
+}
+
 def equipment(save,art,data):
     save(data/"curios/entities/expedition.json",dict(entities=["minecraft:player"],slots=list(SOCKETS)))
     for i,key in enumerate(SOCKETS):
@@ -121,6 +135,8 @@ def build(root):
     art=Path("assets/newworldcore")
     data=Path("data/newworldcore")
     equipment(save,art,data)
+    for key in GALLEY:
+        save(art/"models/item"/(key+".json"),dict(parent="minecraft:item/generated",textures=dict(layer0="newworldcore:item/"+key)))
     # Same base plate for every tier. The bridge renderer supplies removable equipment.
     save(art/"blockstates/matrix_bank.json",{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
     save(art/"models/block/matrix_bank.json",{"parent":"minecraft:block/cube_all",
@@ -139,6 +155,7 @@ def build(root):
     for i,loc in enumerate(["tr_tr","en_us"]):
         path=art/"lang"/(loc+".json")
         actual=json.loads((root/path).read_bytes())
+        actual.update({"item.newworldcore."+k:v[i] for k,v in GALLEY.items()})
         labels(actual,i)
         actual.update({"block.newworldcore."+k:v[i] for k,v in fittings.items()})
         for k,tr,en in (("arc","Ark reaktörü","Arc reactor"),("shield","Kalkan jeneratörü","Shield generator"),

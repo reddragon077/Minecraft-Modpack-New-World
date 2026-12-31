@@ -2,13 +2,13 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.104.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.105.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
-.101, .102 veya .103 sürümünden geçişte yedek aldıktan sonra yalnızca NewWorldCore JAR dosyasını değiştir. Mürettebat kaydın varsa gemine dön ve **Curios → Su** yuvasını kontrol et. Mevcut besin değerlerini ve bonuslarını **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında görebilirsin. [Nano vizör](Nano_Vizor.md) için ek kaynak paketi gerekmez.
+.104 ve öncesinden geçerken oyun kapalıyken yedek al. NewWorldCore JAR dosyasını yenile ve [kilitteki](../pack-lock.json) dört yeni dosyayı aynı güncellemede kur. [Gemi mutfağı](Gemi_Mutfagi.md) için Farmer's Delight 1.3.4, Corn Delight 1.2.10, Mysterious Mountain Lib 1.2.15 ve Storage Delight 26.09.17 pakete eklendi. Önceki NewWorldCore kopyasını mods klasörü dışında tut. .104'ten geçerken DoctorWhoMod değişmez. Mürettebat kaydın varsa gemine dön ve **Curios → Su** yuvasını kontrol et. Mevcut besin değerlerini ve bonuslarını **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında görebilirsin. [Nano vizör](Nano_Vizor.md) için ek kaynak paketi gerekmez.
 
 Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle ComputerCraft, Advanced Peripherals, Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
 
-.98, .99 veya .100 sürümünden geçiyorsan oyun kapalıyken profilini yedekle ve yalnızca NewWorldCore JAR dosyasını yenile. [Birleşen yüzeyler](Kopru_Dekor.md) mevcut yapılarında otomatik görünür. [Köprü F1](Gemi_Donanimi.md#köprü-konsolu) doğrudan çalışır. Orijinal TARDIS konsolunu koru. [Çevre araştırmaları](Gezegen_Kosullari.md) mevcut numune tarayıcında açılır. Curios ve Mekanism zaten pakette var.
+.98, .99 veya .100 sürümünden geçiyorsan oyun kapalıyken profilini yedekle ve yukarıdaki dört modla birlikte NewWorldCore JAR dosyasını yenile. [Birleşen yüzeyler](Kopru_Dekor.md) mevcut yapılarında otomatik görünür. [Köprü F1](Gemi_Donanimi.md#köprü-konsolu) doğrudan çalışır. Orijinal TARDIS konsolunu koru. [Çevre araştırmaları](Gezegen_Kosullari.md) mevcut numune tarayıcında açılır. Curios ve Mekanism zaten pakette var.
 
 [29 WorldEdit şeması](../structures/nw_kit/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
 

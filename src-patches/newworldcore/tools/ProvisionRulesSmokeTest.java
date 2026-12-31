@@ -7,10 +7,21 @@ public final class ProvisionRulesSmokeTest {
     public static void main(String[] args){
         int[] expected={32,64,24,40,32,40};
         int[] normal={50,50,50,50,50},balanced={60,60,60,60,60};
+        for(var dish:new String[]{"bridge_sandwich","field_ration","nano_meal"}){
+            var served=meal("newworldcore:"+dish,7);
+            for(int i=0;i<SIZE;i++)served[i]+=normal[i];
+            check(balance(served)==(dish.equals("nano_meal")?2:1));
+            check(remaining(served,0)==switch(dish){case "bridge_sandwich"->90;case "field_ration"->495;default->270;});
+        }
+        check(meal("farmersdelight:beef_stew",8)[PROTEIN]==21);
+        check(meal("corn_delight:corn_soup",6)[MINERALS]==13);
         for(int i=0;i<6;i++)check(480*waterRate(i,false,false,false,normal)/600==expected[i]);
         check(waterRate(1,true,false,false,normal)==40);
         check(waterRate(1,false,true,false,normal)==50);
         check(waterRate(1,false,false,true,balanced)==90);
+        check(supplement("newworldcore:bridge_sandwich",normal,true));
+        check(!supplement("newworldcore:bridge_sandwich",normal,false));
+        check(!supplement("newworldcore:field_ration",new int[]{80,80,80,80,80},true));
         int[] steps={5,10,8,15,10};
         for(int i=0;i<SIZE;i++){
             int[] diet=normal.clone();

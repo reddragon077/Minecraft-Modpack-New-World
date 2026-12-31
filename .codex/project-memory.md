@@ -1,6 +1,10 @@
 # New World project memory
 
-Last synchronized 2026-12-31
+Last synchronized 2027-01-01
+
+## Galley and hydroponics • 1 January 2027 • .105
+
+[Desktop tests](conversations/2027-01-01_desktop_galley.md) · [Player guide](../docs/Gemi_Mutfagi.md). Keep the owner's layout. Use the existing Sefer ocağı and four active trays per interior, including mature crops and unloaded trays. Farming at scale belongs on planets. The hob reads the server's live recipes and the user's main inventory. The ship's own meals use the same projections as the nutrition ledger. Farmer's Delight, Corn Delight, Mysterious Mountain Lib and Storage Delight now ship together. The SC Guns knife recipe is active. Laptop sync remains paused.
 
 ## Balanced meals • 31 December 2026 • .104
 

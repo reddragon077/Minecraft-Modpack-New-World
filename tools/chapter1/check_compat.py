@@ -44,7 +44,9 @@ def check(export):
                 optional.add(key)
             elif key == "scguns:anthralite/anthralite_knife_smithing":
                 assert exists == {data["base"]["item"], data["result"]["id"]}, key
-                optional.add(key)
+                assert exists == {"farmersdelight:iron_knife","scguns:anthralite_knife"}
+                assert serializer == "minecraft:smithing_transform"
+                active[key] = serializer
             elif serializer.startswith("minecraft:crafting_"):
                 assert data["category"] in {"misc", "equipment"}, key
                 book[key] = serializer
@@ -59,9 +61,9 @@ def check(export):
                         assert data["per_tick_usage"] and data["chemical_input"]["chemical"], key
                 if serializer == "immersiveengineering:crusher":
                     assert data["result"]["count"] > 0 and "id" in data["result"], key
-    assert len(optional) == 15 and len(book) == 23
+    assert len(optional) == 14 and len(book) == 23
     assert Counter(t.split(":")[0] for t in active.values()) == {
-        "mekanism": 15, "immersiveengineering": 7, "scguns": 2, "justenoughbreeding": 6
+        "mekanism": 15, "immersiveengineering": 7, "scguns": 2, "justenoughbreeding": 6, "minecraft": 1
     }
     if export:
         types = rows(export / "recipe-types.tsv")
@@ -71,7 +73,7 @@ def check(export):
         assert optional.isdisjoint(types), sorted(optional.intersection(types))
         for tag in sorted(required_tags):
             assert int(tags.get(tag, "0")) > 0, tag
-    print("30 active, 15 optional, 23 book categories" + (" verified in game" if export else " checked on disk"))
+    print("31 active, 14 optional, 23 book categories" + (" verified in game" if export else " checked on disk"))
 
 
 if __name__ == "__main__":

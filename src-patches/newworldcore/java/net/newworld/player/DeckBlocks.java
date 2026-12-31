@@ -72,16 +72,15 @@ public final class DeckBlocks {
         @Override protected void onPlace(BlockState s,net.minecraft.world.level.Level w,BlockPos pos,BlockState old,boolean moving){
             super.onPlace(s,w,pos,old,moving);
             int stage=s.getValue(GROWTH);
-            if(!w.isClientSide && stage>0 && stage<3 && !old.is(this))w.scheduleTick(pos,this,1200);
+            if(w instanceof ServerLevel level && stage>0 && !old.is(this))Hydroponics.adopt(level,pos,stage);
+        }
+        @Override protected void onRemove(BlockState s,net.minecraft.world.level.Level w,BlockPos pos,BlockState next,boolean moving){
+            if(w instanceof ServerLevel level && (!next.is(this)||next.getValue(GROWTH)==0) && s.getValue(GROWTH)>0)
+                Hydroponics.get(level).release(pos);
+            super.onRemove(s,w,pos,next,moving);
         }
         @Override protected void tick(BlockState s,ServerLevel w,BlockPos pos,RandomSource r){
-            int n=s.getValue(GROWTH);
-            if(n==0 || n>=3)return;
-            if(ready(w,pos) && DeckLife.pay(w,200)){
-                w.setBlockAndUpdate(pos,s.setValue(GROWTH,n+1));
-                if(n==2)return;
-            }
-            w.scheduleTick(pos,this,1200);
+            Hydroponics.advance(w,pos,s);
         }
     }
     static boolean ready(ServerLevel w,BlockPos pos){
@@ -94,6 +93,7 @@ public final class DeckBlocks {
         BridgeWall.register(e);
         ShipDecor.register(e);
         FieldGear.register(e);
+        GalleyFood.register(e);
         for(String name:PARTS){
             var id=ResourceLocation.fromNamespaceAndPath("newworldcore",name);
             e.register(Registries.BLOCK,id,()->{
@@ -107,6 +107,7 @@ public final class DeckBlocks {
     @SubscribeEvent public static void creative(BuildCreativeModeTabContentsEvent e){
         ShipDecor.creative(e);
         FieldGear.creative(e);
+        GalleyFood.creative(e);
         if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("functional_blocks")))
             for(String name:java.util.stream.Stream.concat(PARTS.stream(),BridgeWall.PARTS.stream()).toList()) {
                 // Read the three .89 demo instruments in existing saves only.
