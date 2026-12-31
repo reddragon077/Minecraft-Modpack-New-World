@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Balanced meals in 0.5.104.0
+
+Laptop sync is paused. A future approved upgrade from .103 changes only NewWorldCore. Preserve the existing nutrition history and field timer. Check **N → Voyage → Nutrition / Canteen → Diet effects** in a survival copy. At full hunger the suggested food works below 80 aboard, and at 25 or below in the field.
+
 ## Nutrition in 0.5.103.0
 
 Laptop sync remains paused. An approved update from .102 requires only NewWorldCore. Keep the existing diet, hydration and meal history in the save. Check **N → Voyage → Nutrition / Canteen → Diet effects** on a survival copy. Effects pause aboard the owner's ship and resume on departure if the deficiency remains.

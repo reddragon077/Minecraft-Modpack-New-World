@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## Balanced meals • 31 December 2026 • .104
+
+The lowest of the five groups sets the field bonus. At 60 movement, mining, attack speed and healing improve by 3/6/4/5% and water use drops 10%. At 80 double those values. Use the existing 45-second field clock, pause aboard and preserve deficiencies from .103. At full hunger sneak and hold Use with each group's suggested food below 80 aboard, or at 25 or below outside. Laptop sync remains paused. See [the desktop record](conversations/2026-12-31_desktop_balance.md).
+
 ## Diet effects • 31 December 2026 • .103
 
 Keep the existing .102 personal nutrition stores. Below 40 the visor warns. Values of 25 and 10 trigger mild and severe effects outdoors. A score of 26 removes the effect. Movement, mining, attack speed, healing and water consumption are separate. In the player's own ship the effects pause. Open N → Sefer → Beslenme / Matara → Besin etkileri. At full hunger sneak and hold Use with the suggested food for a deficient group. Laptop sync is still paused. See [the desktop record](conversations/2026-12-31_desktop_diet.md).

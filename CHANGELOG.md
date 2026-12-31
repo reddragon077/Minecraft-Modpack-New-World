@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.104.0
+
+- [Dengeli beslenme](docs/Nano_Vizor.md#dengeli-beslenme) sahada hareketi, kazıyı, saldırı hızını ve iyileşmeyi artırır. En düşük grubun 60'a ulaştığında %10, 80'e ulaştığında %20 su tasarrufu sağlarsın.
+- Tanık kademeni ve kalan süreyi gösterir. Tokken gemide 80'in altındaki grup için önerilen yemeği eline al, eğil ve sağ tıkı basılı tut. Dışarıda tokken yemek için ilgili grup 25 veya altında olmalı.
+
 ## 31 Aralık 2026 · 0.5.103.0
 
 - [Besin etkileri](docs/Nano_Vizor.md#besin-etkileri) sayfasından eksik grubun sahada neyi değiştirdiğini ve hangi yemeğin işe yaradığını görebilirsin. 25 puanda hafif, 10 puanda ağır etki başlar. Gemide etkiler durur.

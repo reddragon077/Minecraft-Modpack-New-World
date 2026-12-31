@@ -4,9 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.103.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.104.0
 
-[Nano visor and provisions (Turkish guide)](docs/Nano_Vizor.md) · Press **F8** to drink. Open **N → Voyage → Nutrition / Canteen → Diet effects** to see field penalties and suggested meals. Eating enough to bring a group above 25 clears its penalty. Keeping all five at 60 or above reduces water use by 10%.
+[Nano visor and provisions (Turkish guide)](docs/Nano_Vizor.md) · Press **F8** to drink. Open **N → Voyage → Nutrition / Canteen → Diet effects** for bonuses, penalties and meal suggestions. Bring all five groups to 60 or 80 to improve movement, mining, attack speed and healing while saving 10% or 20% water.
 
 [Planet conditions and six modules (Turkish guide)](docs/Gezegen_Kosullari.md) · Open **N → Voyage → Climate** to check gravity, gas and radiation. Research a carbon filter with a block of coal before landing on Köz.
 

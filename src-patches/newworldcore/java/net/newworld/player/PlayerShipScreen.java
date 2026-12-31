@@ -117,27 +117,51 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     private int dietColor(int n){
         return n<=ProvisionRules.CRITICAL?TabletFrame.CORAL:n<=ProvisionRules.DEFICIT?0xffffad70:n<ProvisionRules.LOW?GOLD:TEAL;
     }
-    private void dietReport(GuiGraphics g,int[] diet){
+    private String bonusLine(int[] diet,boolean home){
+        int tier=ProvisionRules.balance(diet);
+        if(tier==0)return pick("Beş grubu da 60'a çıkar.","Raise all five groups to 60.");
+        String name=tier==2?pick("Denge II","Balance II"):pick("Denge I","Balance I");
+        return name+(home?pick("  /  Hazır  ","  /  Ready  "):pick("  /  Kalan  ","  /  Left  "))
+                +time(ProvisionRules.remaining(diet,environment.getInt("mealSeconds")));
+    }
+    private void dietReport(GuiGraphics g,int[] diet,boolean home){
+        int tier=ProvisionRules.balance(diet),low=ProvisionRules.least(diet);
+        int goal=tier==0?ProvisionRules.BALANCED:ProvisionRules.OPTIMAL;
+        int accent=tier==2?TabletFrame.BLUE:TEAL;
         String[] headers=tr?new String[]{"BESİN","DÜZEY","SAHA ETKİSİ","ÖNERİLEN ÖĞÜN"}:
                 new String[]{"NUTRIENT","LEVEL","FIELD EFFECT","SUGGESTED FOOD"};
         int[] offsets={34,127,243,371};
         for(int j=0;j<4;j++)put(g,headers[j],offsets[j],116,MUTED,130);
         for(int i=0;i<ProvisionRules.SIZE;i++){
-            int n=diet[i],yy=130+i*21,tint=dietColor(n);
+            int n=diet[i],yy=130+i*21,tint=tier>0?accent:dietColor(n);
             rect(g,24,yy,491,19,i%2==0?0xff142f3c:0xff102732);
             put(g,(tr?ProvisionRules.TR:ProvisionRules.EN)[i],34,yy+6,LIGHT,89);
             rect(g,127,yy+8,65,4,0xff354e5c);
             if(n>0)rect(g,127,yy+8,Math.max(1,65*n/100),4,tint);
+            if(tier<2)rect(g,127+65*goal/100,yy+6,1,8,LIGHT);
             put(g,n+"%",199,yy+6,tint,40);
-            String effect=ProvisionRules.effect(i,n,tr);
+            String effect=ProvisionRules.effect(i,diet,tr);
             if(effect.isEmpty())effect=n<ProvisionRules.LOW?pick("Uyarı","Warning"):"Normal";
             put(g,effect,243,yy+6,tint,122);
             String item=Component.translatable("item.minecraft."+ProvisionRules.IDEAS[i]).getString();
-            put(g,item,371,yy+6,n<=ProvisionRules.DEFICIT?LIGHT:MUTED,137);
+            put(g,item,371,yy+6,n<goal?LIGHT:MUTED,137);
         }
-        put(g,pick("26 ve üzeri etkisiz   /   11–25 hafif   /   0–10 ağır","26+ no penalty   /   11–25 mild   /   0–10 severe"),26,242,LIGHT,487);
-        put(g,pick("Tokken eksik besin için önerilen yemeği eline al, eğil ve sağ tıkı basılı tut.",
-                "If full, hold the suggested food for a deficiency, sneak and hold Use."),26,259,MUTED,487);
+        if(diet[low]<=ProvisionRules.DEFICIT){
+            put(g,pick("0–10 ağır   /   11–25 hafif   /   26'da ceza kalkar   /   Beşi de 60 olursa Denge I",
+                    "0–10 severe   /   11–25 mild   /   26 clears penalties   /   All at 60 for Balance I"),26,242,LIGHT,487);
+        }else{
+            put(g,bonusLine(diet,home),26,242,accent,198);
+            String next=tier==2?pick("Süre bitince Denge I'e geçersin.","Balance I follows when time runs out."):
+                    (tr?ProvisionRules.TR:ProvisionRules.EN)[low]+"  +"+(goal-diet[low])+pick("  /  Hedef  ","  /  Goal  ")+goal;
+            put(g,next,243,242,LIGHT,266);
+        }
+        String tip=home?pick("Tokken 80'in altındaki gruplar için önerilen yemekle eğil ve sağ tıkı basılı tut.",
+                "If full, sneak and hold Use with the suggested food for a group below 80."):
+                diet[low]<=ProvisionRules.DEFICIT?pick("Tokken eksik besin için önerilen yemeği eline al, eğil ve sağ tıkı basılı tut.",
+                "If full, hold the suggested food for a deficiency, sneak and hold Use."):
+                pick("En düşük grup kademeyi belirler. Denge I için 60, Denge II için 80 gerekir.",
+                "The lowest group sets the tier. Balance I needs 60, Balance II needs 80.");
+        put(g,tip,26,259,MUTED,487);
     }
     private void supplies(GuiGraphics g,int x,int y){
         var v=environment;
@@ -147,7 +171,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         button(g,271,86,127,18,dietDetails?pick("‹ Beslenme","‹ Nutrition"):pick("Besin etkileri ›","Diet effects ›"),"diet",x,y);
         button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"supplies",x,y);
         if(v==null||v.getIntArray("diet").length!=ProvisionRules.SIZE){put(g,pick("Bağlanıyor…","Connecting..."),26,122,MUTED,200);return;}
-        if(dietDetails){dietReport(g,v.getIntArray("diet"));return;}
+        if(dietDetails){dietReport(g,v.getIntArray("diet"),home);return;}
         int water=v.getInt("water"),sips=v.getInt("sips");
         rect(g,24,111,219,164,0xff102732);
         rect(g,251,111,264,164,0xff102732);
@@ -174,13 +198,18 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         }
         int meal=v.getInt("meal");
         put(g,meal>0?pick("Son öğünün katkısı   ","Last meal benefit   ")+meal+"%":pick("İlk öğün bekleniyor","Waiting for first meal"),262,219,MUTED,241);
+        if(diet[low]>=ProvisionRules.BALANCED){
+            put(g,bonusLine(diet,home),262,236,TEAL,244);
+            put(g,ProvisionRules.effect(ProvisionRules.MINERALS,diet,tr)+pick("  /  4 ek bonus","  /  4 other bonuses"),262,254,LIGHT,244);
+            return;
+        }
         if(diet[low]<ProvisionRules.LOW){
             String item=Component.translatable("item.minecraft."+ProvisionRules.IDEAS[low]).getString();
             put(g,pick("Öneri   ","Try   ")+item,262,236,GOLD,244);
-        }else put(g,diet[low]>=ProvisionRules.BALANCED?pick("Dengeli • Su kaybı −%10","Balanced • 10% less thirst"):pick("Beş besin de yeterli","All five groups sufficient"),262,236,TEAL,244);
+        }else put(g,pick("En düşük   ","Lowest   ")+(tr?ProvisionRules.TR:ProvisionRules.EN)[low],262,236,TEAL,244);
         if(diet[low]<=ProvisionRules.DEFICIT)
-            put(g,home?pick("Gemide etkiler askıda","Effects paused aboard"):ProvisionRules.effect(low,diet[low],tr),262,254,dietColor(diet[low]),243);
-        else put(g,pick("Beşi de 60 olunca su kaybı azalır.","All five at 60 reduce water use."),262,254,MUTED,243);
+            put(g,home?pick("Gemide etkiler askıda","Effects paused aboard"):ProvisionRules.effect(low,diet,tr),262,254,dietColor(diet[low]),243);
+        else put(g,bonusLine(diet,home),262,254,MUTED,243);
     }
     private void gauge(GuiGraphics g,int y,String name,int value,int color){
         put(g,name,32,y,LIGHT,119);

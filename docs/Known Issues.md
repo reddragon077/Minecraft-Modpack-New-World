@@ -1,5 +1,9 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.104 • Dengeli beslenme
+
+- [Denge I ve II](Nano_Vizor.md#dengeli-beslenme) için ilk oranlar belirlendi. Normal seferlerde erzak tüketimi ve eşli oyun dengesi ayrıca izlenecek. İyileşme bonusu, NeoForge iyileşme olayını kullanan can kazanımlarına uygulanır.
+
 ## 0.5.103 • Besin etkileri
 
 - [Besin etkileri](Nano_Vizor.md#besin-etkileri) için sınır değerleri ayrı test dünyasında denendi. Eşli oyun, uzun seferlerde denge ve can değerini doğrudan değiştiren modlar ayrıca kontrol edilmeli. Vitamin etkisi NeoForge iyileşme olayını kullanan can kazanımlarında çalışır.

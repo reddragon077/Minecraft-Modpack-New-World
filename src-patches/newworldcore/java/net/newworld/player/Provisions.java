@@ -26,19 +26,19 @@ public final class Provisions {
     private Provisions(){}
     // Attribute keys are scoped to each attribute. Our modifiers never overwrite potions or gear.
     private static final ResourceLocation DIET=ResourceLocation.parse("newworldcore:field_nutrition");
-    private static void adjust(AttributeInstance a,int penalty){
+    private static void adjust(AttributeInstance a,int percent){
         if(a==null)return;
         var current=a.getModifier(DIET);
-        if(penalty==0){
+        if(percent==0){
             if(current!=null)a.removeModifier(DIET);
-        }else if(current==null||current.amount()!=-penalty/100.0){
-            a.addOrUpdateTransientModifier(new AttributeModifier(DIET,-penalty/100.0,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }else if(current==null||current.amount()!=percent/100.0){
+            a.addOrUpdateTransientModifier(new AttributeModifier(DIET,percent/100.0,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
     private static void modifiers(ServerPlayer p,int[] diet){
-        adjust(p.getAttribute(Attributes.MOVEMENT_SPEED),diet==null?0:severity(CARBS,diet[CARBS]));
-        adjust(p.getAttribute(Attributes.BLOCK_BREAK_SPEED),diet==null?0:severity(PROTEIN,diet[PROTEIN]));
-        adjust(p.getAttribute(Attributes.ATTACK_SPEED),diet==null?0:severity(FAT,diet[FAT]));
+        adjust(p.getAttribute(Attributes.MOVEMENT_SPEED),diet==null?0:change(CARBS,diet));
+        adjust(p.getAttribute(Attributes.BLOCK_BREAK_SPEED),diet==null?0:change(PROTEIN,diet));
+        adjust(p.getAttribute(Attributes.ATTACK_SPEED),diet==null?0:change(FAT,diet));
     }
     private static boolean crew(ServerPlayer p){
         return p.isAlive()&&"crew".equals(Expedition.state(p).getString("mode"));
@@ -60,8 +60,8 @@ public final class Provisions {
     @SubscribeEvent(priority=EventPriority.LOW)
     public static void healing(LivingHealEvent e){
         if(e.getEntity() instanceof ServerPlayer p&&e.getAmount()>0&&field(p)){
-            int penalty=severity(VITAMINS,levels(Expedition.state(p))[VITAMINS]);
-            if(penalty>0)e.setAmount(e.getAmount()*(100-penalty)/100f);
+            int percent=change(VITAMINS,levels(Expedition.state(p)));
+            if(percent!=0)e.setAmount(e.getAmount()*(100+percent)/100f);
         }
     }
     static int water(CompoundTag t){return t.contains("water102")?Math.clamp(t.getInt("water102"),0,100):100;}
@@ -78,7 +78,7 @@ public final class Provisions {
         boolean shield=site!=0&&Auxiliary.protectedAt(p.serverLevel(),p.position());
         int[] diet=levels(t);
         int seconds=t.getInt("mealSeconds")+1;
-        if(seconds>=45){
+        if(seconds>=DECAY_SECONDS){
             for(int i=0;i<SIZE;i++)diet[i]=Math.max(0,diet[i]-1);
             t.putIntArray("diet102",diet);
             seconds=0;
@@ -96,14 +96,14 @@ public final class Provisions {
         // Dry suit cooling draws on the existing recall clock. No direct health or hunger damage.
         return now==0?1:0;
     }
-    // Full hunger must not trap a player with a deficiency. Start normal use, so the
-    // game still owns timing, interruption, item consumption and empty bowl returns.
-    static void startSupplement(PlayerInteractEvent.RightClickItem e,int[] diet){
+    // Aboard, crew can prepare for the next outing. In the field only deficiencies
+    // bypass full hunger. Normal use handles interruptions, food cost and empty bowls.
+    static void startSupplement(PlayerInteractEvent.RightClickItem e,int[] diet,boolean home){
         var p=e.getEntity();
         if(!p.isShiftKeyDown()||p.isCreative()||p.isSpectator()||!p.isAlive()||p.isUsingItem()||p.canEat(false))return;
         var s=e.getItemStack();
         var id=BuiltInRegistries.ITEM.getKey(s.getItem());
-        if(!id.getNamespace().equals("minecraft")||!supplement(id.getPath(),diet)
+        if(!id.getNamespace().equals("minecraft")||!supplement(id.getPath(),diet,home)
                 ||s.getFoodProperties(p)==null||p.getCooldowns().isOnCooldown(s.getItem()))return;
         p.startUsingItem(e.getHand());
         if(p.isUsingItem()){
@@ -114,7 +114,7 @@ public final class Provisions {
     @SubscribeEvent(priority=EventPriority.LOW)
     public static void supplementUse(PlayerInteractEvent.RightClickItem e){
         if(e.getEntity() instanceof ServerPlayer p&&p.isShiftKeyDown()&&crew(p))
-            startSupplement(e,levels(Expedition.state(p)));
+            startSupplement(e,levels(Expedition.state(p)),Expedition.aboard(p));
     }
     private static String foodKey(ItemStack s,String id){
         if(id.startsWith("minecraft:")&&!id.matches("minecraft:(.*berries|melon_slice|beetroot|cod|salmon|beef|chicken|mutton|rabbit|porkchop)"))return id;
@@ -160,6 +160,7 @@ public final class Provisions {
         v.putInt("water",water(t));
         v.putInt("sips",Canteen.left(Canteen.active(p)));
         v.putIntArray("diet",levels(t));
+        v.putInt("mealSeconds",t.getInt("mealSeconds"));
         v.putInt("meal",t.getInt("lastMeal"));
         v.putInt("charge",ExpeditionKit.percent(p));
         if(!home){

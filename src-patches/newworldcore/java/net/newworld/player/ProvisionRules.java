@@ -3,26 +3,43 @@ package net.newworld.player;
 /** Expedition timing is in active server seconds. Fractional costs survive landing and reconnect. */
 final class ProvisionRules {
     private ProvisionRules(){}
-    static final int SIZE=5, LOW=40, DEFICIT=25, CRITICAL=10, BALANCED=60, SIP=20, MAX_SIPS=4;
+    static final int SIZE=5, LOW=40, DEFICIT=25, CRITICAL=10, BALANCED=60, OPTIMAL=80, DECAY_SECONDS=45, SIP=20, MAX_SIPS=4;
     static final int CARBS=0, PROTEIN=1, FAT=2, VITAMINS=3, MINERALS=4;
     static final String[] TR={"Karbonhidrat","Protein","Yağ","Vitamin","Mineral"};
     static final String[] EN={"Carbs","Protein","Fat","Vitamins","Minerals"};
     static final String[] IDEAS={"bread","cooked_salmon","cooked_beef","carrot","mushroom_stew"};
     private static final int[] STEP={5,10,8,15,10};
+    private static final int[] BONUS={3,6,4,5,10};
     private static final String[] EFFECT_TR={"Hareket","Kazı hızı","Saldırı hızı","İyileşme","Su kaybı"};
     private static final String[] EFFECT_EN={"Movement","Mining speed","Attack speed","Healing","Water loss"};
 
     static int stage(int points){return points<=CRITICAL?2:points<=DEFICIT?1:0;}
     static int severity(int group,int points){return STEP[group]*stage(points);}
-    static String effect(int group,int points,boolean tr){
-        int percent=severity(group,points);
-        if(percent==0)return "";
-        String sign=group==MINERALS?"+":"−";
+    static int balance(int[] diet){
+        int min=diet[least(diet)];
+        return min>=OPTIMAL?2:min>=BALANCED?1:0;
+    }
+    // Positive means improved performance, or water saved for MINERALS.
+    static int change(int group,int[] diet){
+        return BONUS[group]*balance(diet)-severity(group,diet[group]);
+    }
+    static int remaining(int[] diet,int elapsed){
+        int tier=balance(diet);
+        if(tier==0)return 0;
+        int steps=diet[least(diet)]-(tier==2?OPTIMAL:BALANCED)+1;
+        return steps*DECAY_SECONDS-Math.clamp(elapsed,0,DECAY_SECONDS-1);
+    }
+    static String effect(int group,int[] diet,boolean tr){
+        int change=change(group,diet);
+        if(change==0)return "";
+        int percent=Math.abs(change);
+        boolean increase=group==MINERALS?change<0:change>0;
+        String sign=increase?"+":"−";
         return (tr?EFFECT_TR:EFFECT_EN)[group]+" "+sign+(tr?"%"+percent:percent+"%");
     }
-    static boolean supplement(String id,int[] diet){
+    static boolean supplement(String id,int[] diet,boolean home){
         if(diet.length!=SIZE)return false;
-        for(int i=0;i<SIZE;i++)if(diet[i]<=DEFICIT&&IDEAS[i].equals(id))return true;
+        for(int i=0;i<SIZE;i++)if((home?diet[i]<OPTIMAL:diet[i]<=DEFICIT)&&IDEAS[i].equals(id))return true;
         return false;
     }
 
@@ -33,7 +50,7 @@ final class ProvisionRules {
             case 3,5 -> 5;
             default -> 4;
         };
-        int factor=diet[least(diet)]>=BALANCED?90:100+severity(MINERALS,diet[MINERALS]);
+        int factor=100-change(MINERALS,diet);
         return (rate+(sprint?2:0))*factor/10; // tenths per minute, including running
     }
     static int drink(int water){return Math.min(100,water+SIP);}

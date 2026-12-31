@@ -2851,9 +2851,9 @@
   ],
   "customMods": [
     {
-      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.103.0-alpha-diet.jar",
-      "sha256": "8b98bd3d6228b735f3254d28dc784947c4a962bbdeb7c47184654f5348ec61ef",
-      "size": 9011686
+      "fileName": "NewWorldCore-1.21.1-NeoForge-0.5.104.0-alpha-balance.jar",
+      "sha256": "68ccc643d1ddb484ccf62b9d7ea37624a159e741a9462fb719a7a33656d33189",
+      "size": 9013148
     },
     {
       "fileName": "DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar",

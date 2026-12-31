@@ -33,6 +33,30 @@ Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı 
 
 Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. Sıfırda soğutma sistemi her saniye bir saniye ek yaşam desteği harcar. Su kaybı doğrudan can götürmez. Gemide su ve besin kaybı durur. Matarayı doldurmakla içmek ayrı işlemlerdir.
 
+## Dengeli beslenme
+
+**N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında en düşük puanlı gruba bak. Beş grup da 60'a ulaştığında Denge I, 80'e ulaştığında Denge II başlar. Denge II sütunu toplam bonusu gösterir. Kademeler birbirine eklenmez.
+
+| Sahadaki etki | Denge I · 60–79 | Denge II · 80–100 |
+| --- | ---: | ---: |
+| Hareket hızı | +%3 | +%6 |
+| Kazı hızı | +%6 | +%12 |
+| Saldırı hızı | +%4 | +%8 |
+| Kazanılan can | +%5 | +%10 |
+| Su tüketimi | −%10 | −%20 |
+
+Tanık, vizörde geçerli kademeyi ve bir alt kademeye geçene kadar kalan süreyi gösterir. Acil uyarılar önceliklidir. 80'den 79'a inersen Denge I sürer. 60'tan 59'a indiğinde bonuslar biter. Gemide hem etkiler hem süre durur. Yeni bir öğün puanlarını artırır, devam eden 45 saniyelik besin döngüsünü sıfırlamaz.
+
+**İlk inişten önce** gemide bir ekmek ve bir pişmiş somon ye. Beş grup başlangıçtaki 50 puandan sırasıyla 66, 72, 64, 64 ve 65'e çıkar. En düşük puan 64 olduğu için ilk seferin 3 dakika 45 saniyesinde Denge I kazanırsın.
+
+![Gemide ekmek ve somondan sonra Denge I hazır, kalan süre 03:45](gorseller/tanik/denge_hazir.png)
+
+**Daha uzun bir sefer için** aynı öğünün ardından bir biftek, bir havuç ve bir ekmek daha ye. Tam katkıyla puanların 89, 99, 83, 97 ve 87 olur. Saha sürenin ilk 3 dakikasında Denge II, sonraki 15 dakikasında Denge I geçerli olur. Gemide geçirdiğin zaman bu sürelere dahil değildir. Yaşam desteği sayacı ayrı işler.
+
+Tokken gemide 80'in altındaki gruplar için Tanık'ın önerdiği yemeği eline al. Havaya bak, eğil ve sağ tıkı basılı tut. Sahada bu kolaylık yalnızca 25 ve altındaki eksik gruplar için geçerlidir.
+
+![Sahada Denge II ile beş bonusun ve kalan sürenin görünümü](gorseller/tanik/denge_saha.png)
+
 ## Besin etkileri
 
 **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında her besin için kalan puanı, sahadaki etkiyi ve önerilen yemeği görebilirsin. Tanık en düşük gruba öncelik verir. Acil dönüş ve su uyarılarını önce gösterir.
@@ -51,11 +75,11 @@ Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. 
 
 Gemine dönünce etkiler durur. Besin puanların korunur, bu yüzden yemeğini yemeden tekrar dışarı çıkarsan aynı etkiler geri gelir. Besin eksikliği canını doğrudan azaltmaz. Vitamin azlığı can kazanımını, mineral azlığı ise tablodaki su tüketimini etkiler. Örneğin Yeryüzü'nde dakikada 4 su yerine ağır mineral eksikliğiyle 4,8 su harcarsın.
 
-**Tokken** 25 veya altındaki bir grup için tablodaki yemeği eline al. Havaya bak, eğil ve yeme işlemi bitene kadar sağ tıkı basılı tut. Önerilen yemeği tüketirsin. Acıktığında diğer yiyeceklerle de puan kazanabilirsin.
+Acıktığında tablodaki öneriler dışında kalan yiyeceklerle de puan kazanabilirsin.
 
 ## Öğün planı
 
-Tokluk, Minecraft'ın açlık değerini izler. Beslenme beş ayrı gruptan oluşur. Her biri 50 puanla başlar, sahada her 45 saniyede birer puan azalır. En düşük grup 40'ın altına indiğinde vizör bir yemek önerir. Beş grup da en az 60 olduğunda **su kaybı %10 azalır**.
+Tokluk, Minecraft'ın açlık değerini izler. Beslenme beş ayrı gruptan oluşur. Her biri 50 puanla başlar, sahada her 45 saniyede birer puan azalır. En düşük grup 40'ın altına indiğinde vizör bir yemek önerir.
 
 | Eksik grup | Örnek öğün | Bu gruba katkısı |
 | --- | --- | ---: |

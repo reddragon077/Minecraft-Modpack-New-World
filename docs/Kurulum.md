@@ -2,9 +2,9 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.103.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.104.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
-.101 veya .102 sürümünden geçişte yedek aldıktan sonra yalnızca NewWorldCore JAR dosyasını değiştir. Mürettebat kaydın varsa gemine dön ve **Curios → Su** yuvasını kontrol et. Mevcut besin değerlerini **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında görebilirsin. [Nano vizör](Nano_Vizor.md) için ek kaynak paketi gerekmez.
+.101, .102 veya .103 sürümünden geçişte yedek aldıktan sonra yalnızca NewWorldCore JAR dosyasını değiştir. Mürettebat kaydın varsa gemine dön ve **Curios → Su** yuvasını kontrol et. Mevcut besin değerlerini ve bonuslarını **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında görebilirsin. [Nano vizör](Nano_Vizor.md) için ek kaynak paketi gerekmez.
 
 Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle ComputerCraft, Advanced Peripherals, Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
 

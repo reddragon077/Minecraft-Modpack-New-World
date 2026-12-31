@@ -35,8 +35,8 @@ public final class NanoVisor {
         final ResourceLocation texture=ResourceLocation.parse("newworldcore:textures/gui/nano/"+name().toLowerCase(Locale.ROOT)+".png");
     }
     private static CompoundTag last;
-    private static int received,low;
-    private static String clock="",gravity="";
+    private static int received,low,tier;
+    private static String clock="",gravity="",bonusTime="";
     private static final Vector4f marker=new Vector4f();
     private static boolean visible;
     private static ItemStack suggestion=ItemStack.EMPTY;
@@ -48,6 +48,11 @@ public final class NanoVisor {
         received=Minecraft.getInstance().gui.getGuiTicks();
         int i=ProvisionRules.least(diet);
         low=diet[i]<ProvisionRules.LOW?i:-1;
+        tier=ProvisionRules.balance(diet);
+        if(tier>0){
+            int remaining=ProvisionRules.remaining(diet,v.getInt("mealSeconds"));
+            bonusTime=String.format(Locale.ROOT,"%02d:%02d",remaining/60,remaining%60);
+        }
         suggestion=low<0?ItemStack.EMPTY:new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
             ResourceLocation.withDefaultNamespace(ProvisionRules.IDEAS[low])));
         int air=v.getInt("air");
@@ -239,9 +244,12 @@ public final class NanoVisor {
             int n=v.getIntArray("diet")[low];
             if(!home&&n<=ProvisionRules.DEFICIT){
                 tone=n<=ProvisionRules.CRITICAL?HOT:GOLD;
-                warn=(mc.gui.getGuiTicks()/60)%2==0?label+"  "+n+"%":ProvisionRules.effect(low,n,tr);
+                warn=(mc.gui.getGuiTicks()/60)%2==0?label+"  "+n+"%":ProvisionRules.effect(low,v.getIntArray("diet"),tr);
             }else warn=label+pick(" düşük"," low");
             meal=true;
+        }else if(!home&&tier>0){
+            tone=tier==2?BLUE:MINT;
+            warn=(tier==2?pick("DENGE II","BALANCE II"):pick("DENGE I","BALANCE I"))+"   "+bonusTime;
         }
         if(!warn.isEmpty()){
             y-=22;bezel(x,y,179,22,tone);

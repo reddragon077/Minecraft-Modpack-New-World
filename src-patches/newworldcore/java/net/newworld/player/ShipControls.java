@@ -46,7 +46,7 @@ public final class ShipControls {
     public static void supplementUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
         var frame=PlayerShipScreen.environment;
         if(e.getLevel().isClientSide()&&frame!=null&&e.getEntity().isShiftKeyDown())
-            Provisions.startSupplement(e,frame.getIntArray("diet"));
+            Provisions.startSupplement(e,frame.getIntArray("diet"),frame.getBoolean("home"));
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {

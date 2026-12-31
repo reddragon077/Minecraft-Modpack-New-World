@@ -4,6 +4,7 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [~] 31 Aralık • .104 [Dengeli beslenme](Nano_Vizor.md#dengeli-beslenme) için 60 ve 80 puanda iki bonus kademesi eklendi. [İstemci testinde](../.codex/conversations/2026-12-31_desktop_balance.md) gemide başlangıç öğünü, Tanık'ta kalan süre, 80 → 79 ve 60 → 59 geçişleri doğrulandı. Doğal sefer dengesi ve eşli oyun testi açık.
 - [~] 31 Aralık • .103 Kullanıcının isteğiyle [besin eksiklikleri](Nano_Vizor.md#besin-etkileri) için iki etki düzeyi, vizörde uyarı ve Tanık'ta yemek önerileri eklendi. [Ayrı dünyada](../.codex/conversations/2026-12-31_desktop_diet.md) gemiye dönüş, mod değişimi, sahada toparlanma ve tokken yemek doğrulandı. Tam sefer dengesi ve eşli oyun testi açık.
 - [~] 31 Aralık • .102 [Nano vizör](Nano_Vizor.md). Onaylanan tasarımla mürettebat ekranına su, tokluk, zırh şarjı, gemi yönü ve sefer uyarıları eklendi. Matara ve beş besin grubu oyuncuya bağlı. [Deneme kaydı](../.codex/conversations/2026-12-31_desktop_nano.md). Tam sefer dengesi ve eşli oyun testi açık.
 - [~] 31 Aralık • .101 [Gezegen koşulları](Gezegen_Kosullari.md). Kullanıcının isteğiyle seferlere değişken çekim, ısı, gaz, spor ve radyasyon eklendi. Altı araştırma, dört Curios yuvası, arındırma ve kalkan bağlandı. [Deneme kaydı](../.codex/conversations/2026-12-31_desktop_planets.md) beş ayrı yüzeyde alınan ölçümleri içeriyor. Doğal ilerlemeyle tam sefer ve uzun dönem denge testi açık.
