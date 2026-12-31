@@ -2,6 +2,12 @@
 
 Last synchronized 2026-12-31
 
+## Planet conditions • 31 December 2026 • .101
+
+- [Tests and follow-up](conversations/2026-12-31_desktop_planets.md) · [Surface guide](../docs/Gezegen_Kosullari.md). The five existing destinations use player gravity and crew exposure. The ship regulator has priority within a powered shield. No new dimensions or ship layout edits.
+- A field module goes into one of four Curios slots. Leave Quantum armor intact. Lab studies and repeat printing use ship FE above reserve. Mekanism owns the dose. Rinsing removes surface contamination only.
+- Work on REDDRAGON07. Laptop sync is paused. The next acceptance check is a normal expedition with unaccelerated research.
+
 ## F1 helm • 31 December 2026 • .100
 
 - [Checks](conversations/2026-12-31_desktop_helm.md) · [Player guide](../docs/Gemi_Donanimi.md#köprü-konsolu). F1 middle and wings open a Tanık panel. Shift + empty-hand use changes shape. No separate physical controls required. Keep the original DWM console in loaded ship space for the actual control storage, monitor and sonic slot. Do not remove or relocate it automatically. Existing brake, bridge screens and room builds stay in place. The user paused laptop sync.

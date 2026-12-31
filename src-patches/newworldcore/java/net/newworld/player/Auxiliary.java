@@ -205,7 +205,7 @@ public final class Auxiliary extends SavedData {
             }
             case SHIELD -> {
                 t.putString("line1","Dış yarıçap   "+RADIUS[a.range]+" blok    "+fmt(a.draw(Device.SHIELD))+" FE/t");
-                t.putString("line2","Isı perdesi   •   Zehir filtresi   •   İtme");
+                t.putString("line2","Isı • Gaz • Gezegen ışınımı • İtme");
                 t.putString("line3","Yer çekimi   "+(a.regulator?PROFILE[a.gravity]:"Düzenleyici kapalı"));
                 t.putString("mode","Menzil   ›");
             }
@@ -277,6 +277,16 @@ public final class Auxiliary extends SavedData {
         }
         a.input=(int)LongFEEnergySystem.add(w,ship.getId(),RATE[a.stage],false);
     }
+    private static final ResourceLocation LEDGE=MatrixStation.key("field_jump");
+    private static void assist(ServerPlayer p,double gravity){
+        var attr=p.getAttribute(Attributes.JUMP_STRENGTH);
+        if(attr==null)return;
+        double boost=SurfaceRules.jumpAssist(gravity);
+        var old=attr.getModifier(LEDGE);
+        if(old!=null&&Math.abs(old.amount()-boost)<.00001)return;
+        if(old!=null)attr.removeModifier(LEDGE);
+        if(boost>0)attr.addTransientModifier(new AttributeModifier(LEDGE,boost,AttributeModifier.Operation.ADD_VALUE));
+    }
     @SubscribeEvent public static void server(ServerTickEvent.Post event){
         var server=event.getServer();
         if(server.getTickCount()%5!=0)return;
@@ -294,7 +304,17 @@ public final class Auxiliary extends SavedData {
             var attr=p.getAttribute(Attributes.GRAVITY);
             if(attr==null)continue;
             var goal=targets.get(p);
-            if(goal!=null&&!p.isSpectator()&&!p.getAbilities().flying){
+            double factor=goal==null?Atmosphere.factor(p):goal/.08;
+            assist(p,p.isSpectator()||p.getAbilities().flying?1:factor);
+            if(goal==null){
+                // Multiply the native gravity, preserving third-party modifiers on field exit.
+                var old=attr.getModifier(MOD);
+                if(old!=null&&Math.abs(old.amount()-(factor-1))<.00001)continue;
+                if(old!=null)attr.removeModifier(MOD);
+                if(factor!=1)attr.addTransientModifier(new AttributeModifier(MOD,factor-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                continue;
+            }
+            if(!p.isSpectator()&&!p.getAbilities().flying){
                 if(attr.hasModifier(MOD)&&Math.abs(attr.getValue()-goal)<.00001)continue;
                 attr.removeModifier(MOD);
                 double old=attr.getValue();

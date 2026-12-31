@@ -38,6 +38,11 @@ public final class BridgeFeed {
             if(s.data!=null)BridgeRenderer.receive(s.page,s.data);
         });
     }
+    static void environment(ServerPlayer p){
+        var v=new CompoundTag();
+        Atmosphere.snapshot(p,v);
+        PacketDistributor.sendToPlayer(p,new Frame(-2,v));
+    }
     static void open(ServerPlayer p,int page){
         PacketDistributor.sendToPlayer(p,new Frame(page,new CompoundTag()));
     }

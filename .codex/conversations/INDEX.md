@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-31 — desktop — planet conditions .101](2026-12-31_desktop_planets.md) — Gravity, thermal exposure, gas, radiation and six field studies. Laptop sync remains paused.
+
 - [2026-12-31 — desktop — F1 helm .100](2026-12-31_desktop_helm.md) — Tanık control pages, original console link, flight checks and desktop installation.
 
 - [2026-12-31 — desktop — connected surfaces .99](2026-12-31_desktop_surfaces.md) — ship panels, glass, furniture, new material generator and in-game gallery.

@@ -165,7 +165,7 @@ Yeni gemilerde Y 110 katında her kasa 3 × 3 × 3 blok kaplar. Aşağıda merke
 | Arşiv örneği | 65.000 |
 | Yarık örneği | 100.000 |
 
-**Dış kalkan** inmiş geminin dış konumunu merkez alır. Bobinsiz 12, 20, 32 ve 48 blok yarıçap için sırasıyla 1.000, 3.500, 14.200 ve 46.000 FE/t harcar. Alandaki oyuncularda ateş, lav ve sıcak zemin hasarını önler, zehir etkisini temizler ve düşmanları dışarı iter. Gaz koruması şu an Minecraft zehir etkisiyle sınırlı. Bağımsız gezegen gazları ve sıcaklık ölçerleri henüz bağlı değil.
+**Dış kalkan** inmiş geminin dış konumunu merkez alır. Bobinsiz 12, 20, 32 ve 48 blok yarıçap için sırasıyla 1.000, 3.500, 14.200 ve 46.000 FE/t harcar. Alandaki oyuncularda ateş, lav ve sıcak zemin hasarını önler, zehir etkisini temizler ve düşmanları dışarı iter. Kalkan içindeyken [gezegen kaynaklı sıcaklık, gaz ve ışınım](Gezegen_Kosullari.md) kesilir. Giysindeki filtre harcanmaz. Biriken tozu arındırma kabininde temizle.
 
 **Yer çekimi düzenleyici** bobinsiz 500 FE/t harcar. 0,5 g, 1 g veya 1,5 g seç. Ayar güvertelerde ve etkin dış kalkanın içinde geçerlidir. Alan dışına çıktığında kendi çekim değerin geri gelir.
 

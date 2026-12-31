@@ -115,16 +115,16 @@ final class DeckLife {
             case "rinse_column","rinse_jet" -> {
                 var state=Expedition.state(p);
                 int dust=state.getInt("suitDust");
-                boolean poison=p.hasEffect(MobEffects.POISON);
+                boolean poison=p.hasEffect(MobEffects.POISON)||Atmosphere.load(state)>0;
                 var water=first(p,Items.WATER_BUCKET);
                 boolean ok=rinseReady(w,pos,kind);
-                lines(v,"Arındırma  /  Giysi","Yüzey kiri   %"+dust+"     Zehir   "+(poison?"Var":"Yok"),
-                    ok?"Yüzeyi yıkar ve zehir etkisini giderir.":"İki sütun ve iki püskürtücüyü kontrol et.",
+                lines(v,"Arındırma  /  Giysi","Kir %"+dust+" • Zehir %"+state.getInt("surfaceToxin")+" • Toz %"+state.getInt("surfaceFallout"),
+                    ok?"Toz ve zehri giderir. Doz korunur.":"İki sütun ve iki püskürtücüyü kontrol et.",
                     "Bir su kovası   ·   500 FE",ok&&(dust>0||poison)&&!water.isEmpty()?"Arındır":"");
                 if(!run)break;
                 if(!ok || (dust==0&&!poison) || water.isEmpty())return "Sistem hazır değil veya giysi temiz.";
                 if(!pay(w,500))return low;
-                water.shrink(1);give(p,new ItemStack(Items.BUCKET));state.putInt("suitDust",0);
+                water.shrink(1);give(p,new ItemStack(Items.BUCKET));Atmosphere.clear(state);
                 p.removeEffect(MobEffects.POISON);return "Giysi arındırıldı.";
             }
             case "bridge_brake" -> {

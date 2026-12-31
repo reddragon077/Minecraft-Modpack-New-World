@@ -112,6 +112,55 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         put(g,title,x+9,y+(h-8)/2,enabled?LIGHT:MUTED,w-14);
     }
     private String time(int t){return String.format(Locale.ROOT,"%02d:%02d",t/60,t%60);}
+    static net.minecraft.nbt.CompoundTag environment;
+    private boolean conditions;
+    private void gauge(GuiGraphics g,int y,String name,int value,int color){
+        put(g,name,32,y,LIGHT,119);
+        put(g,value+"%",169,y,value>=70?GOLD:color,54);
+        rect(g,32,y+13,181,3,0xff365262);
+        rect(g,32,y+13,Math.clamp(value,0,100)*181/100,3,color);
+    }
+    private void climate(GuiGraphics g,int x,int y){
+        var v=environment;
+        button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"environment",x,y);
+        if(v==null)return;
+        int site=v.getInt("site"),heat=v.getInt("thermal"),air=v.getInt("left");
+        String place=site==0?pick("Güvenli iklim","Normal climate"):SurfaceRules.WORLDS.get(site).name();
+        put(g,pick("ÇEVRE   /   ","ENVIRONMENT   /   ")+place+"   •   "+v.getInt("gravity")+"% g"+
+            (v.getBoolean("shield")?pick("   •   Kalkan etkin","   •   Shield on"):""),22,91,TEAL,375);
+        rect(g,20,110,205,169,0xff102732);
+        gauge(g,120,heat<0?pick("Soğuk","Cold"):pick("Isı","Heat"),Math.abs(heat),heat<0?0xff96ceff:GOLD);
+        gauge(g,144,pick("Zehir","Toxins"),v.getInt("toxin"),0xffa1e688);
+        gauge(g,168,pick("Işınım tozu","Fallout"),v.getInt("dust"),0xffff9768);
+        String filter=air==0?pick("Filtresiz","No filter"):(v.getBoolean("sealed")?pick("Tüp ","Tank "):pick("Karbon ","Carbon "))+air;
+        int gas=v.getInt("gas");
+        put(g,(tr?Atmosphere.gas(gas):switch(gas){case 1->"Spores";case 2->"Gas";case 3->"Steam";default->"Clear";})+"  /  "+filter,32,194,LIGHT,181);
+        put(g,(v.getBoolean("liner")?pick("Astar","Liner"):"—")+"   /   "+switch(v.getInt("anchor")){
+            case 1->pick("Çapa","Anchor");case 2->pick("Atalet kafesi","Frame");default->pick("Serbest","Free");},32,210,LIGHT,181);
+        put(g,pick("Gezegen ışınımı   ","Planetary flux   ")+v.getInt("flux")+" / 4",32,227,GOLD,181);
+        if(v.contains("dose")){
+            put(g,String.format(Locale.ROOT,pick("Ortam  %.3g Sv/h","Local  %.3g Sv/h"),v.getDouble("ambient")),32,243,LIGHT,181);
+            put(g,String.format(Locale.ROOT,pick("Kişisel  %.3g Sv","Personal  %.3g Sv"),v.getDouble("dose")),32,259,LIGHT,181);
+        }else put(g,pick("Ölçüm için doz ölçer tak.","Equip a dosimeter."),32,248,MUTED,181);
+        put(g,pick("YÜZEY REHBERİ","SURFACE GUIDE"),240,113,TEAL,270);
+        for(int k=1;k<SurfaceRules.WORLDS.size();k++){
+            var world=SurfaceRules.WORLDS.get(k);
+            int yy=128+(k-1)*23;
+            if(k==site)rect(g,235,yy-4,285,20,0xff164450);
+            put(g,world.name(),241,yy,k==site?TEAL:LIGHT,49);
+            put(g,k==5?"70–130%":world.gravity()+"%",292,yy,GOLD,49);
+            String risk=tr?world.hazard():switch(k){
+                case 1->"Heat and heavy gas";case 2->"Cold and steam";
+                case 3->"Spores and radiation";case 4->"High radiation";default->"Gravity waves and radiation";};
+            put(g,risk,345,yy,LIGHT,176);
+        }
+        String tip=tr?SurfaceRules.WORLDS.get(site).advice():switch(site){
+            case 1->"Stay above Y 68. Cool down in shade.";case 2->"Stay above Y 72 or use a sealed filter.";
+            case 3->"Open air clears spores. Cover lowers flux.";case 4->"Stay above Y 64 under cover.";
+            case 5->"Stay above Y 68. Equip an inertial frame.";default->"No planet hazards here.";};
+        put(g,tip,240,246,GOLD,280);
+        put(g,pick("Lab → Çevre • Curios   /   Toz için arındırma","Lab → Environment • Curios   /   Rinse fallout"),240,263,MUTED,280);
+    }
     private void voyage(GuiGraphics g,int x,int y){
         long now=System.nanoTime();
         if (now-requested>=1_000_000_000L) {
@@ -125,11 +174,13 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             button(g,26,132,212,26,pick("Sefere katıl","Join crew"),"basla",x,y);
             return;
         }
+        if(conditions){climate(g,x,y);return;}
         if(journal){drawJournal(g,x,y);return;}
         String here=minecraft.level.dimension().location().toString();
         int site=-1;
         for(int i=0;i<KEYS.length;i++) if(here.equals((i==4?"ikincievren:":"sefer:")+KEYS[i])) site=i;
         rect(g,24,88,224,187,0xff102732);
+        button(g,162,94,74,18,pick("Çevre","Climate"),"environment",x,y);
         put(g,pick("YAŞAM DESTEĞİ","LIFE SUPPORT"),36,100,TEAL,195);
         put(g,time(s.air())+" / "+time(s.capacity()),36,119,s.air()<60?GOLD:LIGHT,196);
         rect(g,36,134,200,4,0xff35505d);
@@ -233,10 +284,11 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             if(x>=501&&x<526&&y>=5&&y<29){onClose();return true;}
             if(TabletFrame.home(W,H,x,y)||(x>=225&&x<282&&y>=5&&y<29)){ TabletFrame.homeScreen(this);return true; }
             if(PlayerDiscoveries0650.selectHeader(this,x,y>=44&&y<46?46:y)){
-                actions.clear(); journal=false; requested=0; return true;
+                actions.clear(); journal=false; conditions=false; requested=0; return true;
             }
             if (tab==6) {
                 for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
+                    if(a.key().equals("environment")){conditions=!conditions;actions.clear();return true;}
                     if(a.key().equals("journal")){journal=!journal;actions.clear();return true;}
                     onClose();
                     if (minecraft.getConnection()!=null) minecraft.getConnection().sendCommand("sefer "+a.key());

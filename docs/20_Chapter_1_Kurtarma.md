@@ -33,7 +33,7 @@ Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli 
 | Köz hesabı | Sürücü, L2, kazım ve cihaz kontrollerinden sonra hasarlı seyir kartı | 30 dk | 3.000.000 |
 | Sentez | Elektronik, örüntü ve kazımdan sonra Fluix Crystal | 15 dk | 1.000.000 |
 
-Köz’e kadar gerekli araştırmalar toplam **98 dakika** sürer. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.
+Köz’e kadar gerekli araştırmalar toplam **98 dakika** sürer. İstersen ilk iniş için [karbon filtresi, ısıl astar ve çekim çapasını](Gezegen_Kosullari.md) toplam 10 dakikada ayrıca araştır. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.
 
 ## Köz hazırlığı
 

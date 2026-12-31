@@ -763,9 +763,50 @@ public final class ShipFinishes {
         }
         save(OLD+"ship_warning_panel",stripes(false));
     }
+    static void fieldKit() throws IOException {
+        String[] ids={"carbon_filter","thermal_liner","gravity_anchor","pressure_filter","dose_meter","inertial_frame"};
+        int[] edge={AQUA,0xff9362,0x90baff,0x73d4fe,0xffcd4d,0xcd98ff};
+        for(int i=0;i<ids.length;i++){
+            var b=blank(64);var g=pen(b);
+            int c=edge[i];
+            // Brushed casing, pin header and keyed insert.
+            fill(g,0x091421,34,17,188,222,45);
+            fill(g,0x91b1c8,40,23,176,208,37);
+            fill(g,0x2f4a61,45,31,166,195,29);
+            fill(g,INK,54,40,148,165,25);
+            line(g,c,9,83,31,173,31);
+            for(int j=0;j<5;j++)fill(g,0xf4ba65,78+22*j,214,12,22,3);
+            if(i==0||i==3){
+                for(int j=-1;j<=1;j+=2){
+                    int x=128+32*j;
+                    fill(g,c,x-24,67,48,109,18);
+                    for(int k=0;k<5;k++)line(g,0x19415a,9,x-21,84+18*k,x+21,84+18*k);
+                }
+                if(i==3){fill(g,0xd2edf7,79,96,98,50,16);line(g,INK,9,111,121,145,121);line(g,INK,9,128,104,128,138);}
+            }else if(i==1){
+                for(int x=84;x<=172;x+=44){
+                    var wave=new Path2D.Double();wave.moveTo(x,178);
+                    wave.curveTo(x+51,137,x-44,97,x+4,63);stroke(g,x<120?BLUE:c,17);g.draw(wave);
+                }
+            }else if(i==4){
+                g.setColor(new Color(c));g.fillOval(64,58,128,128);
+                g.setColor(new Color(INK));
+                for(int j=0;j<3;j++)g.fillArc(71,65,114,114,60+120*j,60);
+                g.setColor(new Color(c));g.fillOval(104,98,48,48);
+                g.setColor(new Color(INK));g.fillOval(114,108,28,28);
+            }else{
+                stroke(g,c,10);
+                for(int k=0;k<(i==2?2:3);k++){
+                    g.drawOval(69,95,118,54);g.rotate(i==2?PI/2:PI/3,128,122);
+                }
+                g.setColor(new Color(ICE));g.fillOval(114,108,28,28);
+            }
+            g.dispose();save("newworldcore/textures/item/"+ids[i],b);
+        }
+    }
     public static void main(String[] args)throws IOException{
         root=Path.of(args[0],"assets");
-        surfaces();decor();equipment();legacy();
+        surfaces();decor();equipment();legacy();fieldKit();
         System.out.println("Generated "+files+" ship maps. Seam checks passed for "+SKINS.length+" finishes.");
     }
 }

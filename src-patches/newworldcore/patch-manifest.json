@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.100.0-alpha-helm",
+  "version": "0.5.101.0-alpha-planets",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Connect surface gravity, gas, heat and radiation to the expedition, Curios equipment, shield, rinse and Tanik tablet.",
     "Use the F1 desk as a Tanik helm for the actual loaded ship console. Confirm flight and materialization on the server.",
     "Join adjacent ship panels, glazing and cladding on the client. Redraw the ship construction and interior materials.",
     "Add 36 interior modules D1-S6 with a second optional gallery and ship-linked lighting.",

@@ -37,6 +37,8 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     private int mx,my,detail;
     private String lastInput="";
     private static int recipe(String item){
+        var gear=FieldGear.input(item);
+        if(gear!=null)return RESEARCH.length+gear.ordinal();
         return switch(item){
             case "minecraft:charcoal","minecraft:copper_ingot" -> 0;
             case "minecraft:redstone" -> 2;
@@ -199,7 +201,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
                 case ARCHIVE -> archive(g,v);
             }
             String text=v.getString("status");
-            if(preview)text="Tarif önizlemesi • Girdi yuvasında "+RESEARCH[index]+" malzemesi var.";
+            if(preview)text="Tarif önizlemesi • Girdi yuvasında "+(index<RESEARCH.length?RESEARCH[index]:FieldGear.ALL[index-RESEARCH.length].label)+" malzemesi var.";
             if(text.isBlank())text=online?"Malzemeyi yuvaya koy. Kapatınca eşyalar çantana döner.":"İstasyon bağlantısını kontrol et.";
             txt(g,text,13,234,377,online?INK:GOLD);
         }finally{g.pose().popPose();}
@@ -224,16 +226,29 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
         txt(g,"Ad ve büyüler korunur.",220,209,164,SUB);
     }
     private void laboratory(GuiGraphics g,CompoundTag v,String item){
-        btn(g,"Temel",17,41,86,16,20,true,detail<6);
-        btn(g,"Sıçrama",109,41,86,16,26,true,detail>=6);
-        for(int i=detail<6?0:6;i<(detail<6?6:10);i++){
-            int a=detail<6?17+(i%3)*61:17+((i-6)%2)*91;
-            int b=detail<6?59+(i/3)*26:59+((i-6)/2)*26;
-            btn(g,RESEARCH[i],a,b,detail<6?58:87,22,20+i,true,detail==i);
+        boolean field=detail>=RESEARCH.length;
+        int start=field?RESEARCH.length:detail<6?0:6;
+        int count=start==6?4:6, cols=count/2;
+        btn(g,"Temel",17,41,58,16,20,true,start==0);
+        btn(g,"Sıçrama",78,41,58,16,26,true,start==6);
+        btn(g,"Çevre",139,41,58,16,50,true,field);
+        for(int j=0;j<count;j++){
+            int i=start+j;
+            int a=17+(j%cols)*(cols==3?61:91);
+            int b=59+(j/cols)*26;
+            btn(g,field?FieldGear.ALL[j].label:RESEARCH[i],a,b,cols==3?58:87,22,field?50+j:20+i,true,detail==i);
             if(v.getBoolean(Research.ALL.get(i).node()))box(g,a+4,b+3,4,2,MINT);
         }
+        if(field && menu.tray.output().isEmpty()){
+            var gear=FieldGear.ALL[detail-RESEARCH.length];
+            boolean known=v.getBoolean(gear.key);
+            txt(g,gear.material+"  ›  "+gear.label,220,178,164,tint);
+            txt(g,known?"Yenile • "+amount(gear.fe/10)+" FE":gear.minutes+" dk / "+amount(gear.fe*v.getInt("studyRate")/100)+" FE",220,193,164,INK);
+            txt(g,v.getString("active").equals(gear.key)?"Araştırma sürüyor":known?"Curios • "+gear.label:"Gerekli • "+gear.gate,220,209,164,known?MINT:SUB);
+            return;
+        }
         String extra=Research.advanced(item);
-        if(!extra.isEmpty() && recipe(item)==detail && !(extra.equals("stability") && v.getBoolean("stability"))){
+        if(menu.tray.output().isEmpty() && !extra.isEmpty() && recipe(item)==detail && !(extra.equals("stability") && v.getBoolean("stability"))){
             var study=Research.ALL.stream().filter(z->z.node().equals(extra)).findFirst().orElseThrow();
             txt(g,study.label(),220,179,164,tint);
             txt(g,v.getBoolean(extra)?"Tekrar üretim • "+amount(study.fe()/10)+" FE":study.seconds()/60+" dk • "+amount(study.fe()*v.getInt("studyRate")/100)+" FE",220,195,164,INK);
@@ -316,6 +331,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
                 if(id==40)detail=Math.max(0,recipe(StationMenu.key(menu.tray.input())));
                 else if(id==-2)onClose();
                 else if(id==-1)homeScreen(this);
+                else if(id>=50)detail=RESEARCH.length+id-50;
                 else if(id>=30)detail=id==30?0:Math.max(1,id-31);
                 else if(id>=20)detail=id-20;
                 else minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);

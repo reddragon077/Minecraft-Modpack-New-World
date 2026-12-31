@@ -292,6 +292,7 @@ public final class Expedition {
             return;
         }
         if (p.isCreative() && !home) return;
+        int extra=p.isCreative()?0:Atmosphere.tick(p,t,home);
         int air=t.getInt("air"), max=capacity(p);
         if (home) {
             if (t.getBoolean("away")) {
@@ -302,14 +303,15 @@ public final class Expedition {
             air=Math.min(max,air+(learned(p,"charge")?16:8));
         } else {
             t.putBoolean("away",true);
-            air=Math.max(0,Math.min(air,max)-1);
-            if (air==60 || air==15) say(p,"§e"+air+" saniye§r sonra otomatik dönüş. Sefer → Gemiye dön");
+            int before=air;
+            air=Math.max(0,Math.min(air,max)-1-extra);
+            if ((before>60 && air<=60) || (before>15 && air<=15)) say(p,"§e"+air+" saniye§r sonra otomatik dönüş. Sefer → Gemiye dön");
             if (air>0 && air<=60 && learned(p,"focus") && !p.hasEffect(MobEffects.NIGHT_VISION))
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,Math.max(240,air*20),0,false,false));
         }
         t.putInt("air",air);
         if (!home && air==0) {recall(p,t);return;}
-        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":" §7• Sefer → Gemiye dön")),true);
+        p.displayClientMessage(Component.literal((home?"§aDolum • ":air<=60?"§cSaha • ":"§bSaha • ")+clock(air)+" / "+clock(max)+(home?"":Atmosphere.index(p.serverLevel().dimension())==0?" §7• Sefer → Gemiye dön":Atmosphere.line(p,t,extra))),true);
     }
     private static final Map<ServerPlayer,Integer> polls=new WeakHashMap<>();
     static void sendStatus(ServerPlayer p) {
@@ -322,6 +324,7 @@ public final class Expedition {
         for(int i=0;i<ROUTES.size();i++) if(open(p,ROUTES.get(i))) mask|=1<<i;
         var status=new ExpeditionStatus(Math.clamp(tag.getInt("air"),0,max),max,mask,aboard(p),
                 "crew".equals(tag.getString("mode")),radius(p)==48,induction,tag.getInt("replay79")>0);
+        BridgeFeed.environment(p);
         PlayerFieldSurvey0504Bridge.sendResult(p,CrewSkills.journal(p));
         PlayerFieldSurvey0504Bridge.sendResult(p,status.encode());
     }

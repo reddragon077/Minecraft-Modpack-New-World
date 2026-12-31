@@ -1,5 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.101 • Gezegen koşulları
+
+- Yankı’da bir mantar köyü oluşturulurken CTOV silahçı şablonundaki SC Guns tezgâhı, boş eşya yuvaları için günlükte 11 adet `Item must not be minecraft:air` hatası verdi. .100 sürümündeki karşılaştırma testi de aynı sonucu verdi. İki testte de oyun açık kaldı. .82’deki tamirci dükkânı düzeltmesi bu tezgâhı kapsamıyor.
+- [Çevre donanımının](Gezegen_Kosullari.md) uzun sefer dengesi ve çok oyunculu kullanım henüz doğrulanmadı.
+
 ## 0.5.88 • Gemi atölyesi
 
 - Eski dünyalarda ve çok oyunculu kullanımda [iki makine](../structures/nw_lab/README.md) henüz sınanmadı. Üst ön parçaların üçü de aynı yöne bakmalı. Sonuçları panelden takip et. Görseldeki kol ve hazne hareketleri bu sürümde yok.

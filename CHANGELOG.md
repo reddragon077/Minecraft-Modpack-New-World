@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.101.0
+
+- [Gezegen koşulları](docs/Gezegen_Kosullari.md) geldi. Köz’de gaz vadilerde birikir, Kırağı’da buhar dalga dalga gelir. Arşiv’de örtü spor riskini artırır. Yarık’ta derinlik radyasyonu, Yankı’da zaman çekimi değiştirir.
+- **N → Sefer → Çevre** ile giysini kontrol et. Laboratuvarda altı araştırma açıldı. Dört Curios yuvasını kullanarak donanımını değiştir.
+- İnmiş geminin dış kalkanı sefer koşullarını keser. Arındırma su ve FE harcayarak zehri ve radyoaktif tozu temizler. Kişisel doz Mekanism’de kalır.
+
 ## 31 Aralık 2026 · 0.5.100.0
 
 - [Eğimli bankoya](docs/Gemi_Donanimi.md#köprü-konsolu) sağ tıklayarak Tanık üzerinden TARDIS kumandalarına ulaş. Orta parça ve iki kanat aynı gemiyi yönetir. Görünüm değiştirmek için boş elle Shift + sağ tıkla.

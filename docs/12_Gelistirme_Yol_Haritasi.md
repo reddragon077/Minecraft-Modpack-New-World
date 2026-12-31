@@ -4,6 +4,8 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [~] 31 Aralık • .101 [Gezegen koşulları](Gezegen_Kosullari.md). Kullanıcının isteğiyle seferlere değişken çekim, ısı, gaz, spor ve radyasyon eklendi. Altı araştırma, dört Curios yuvası, arındırma ve kalkan bağlandı. [Deneme kaydı](../.codex/conversations/2026-12-31_desktop_planets.md) beş ayrı yüzeyde alınan ölçümleri içeriyor. Doğal ilerlemeyle tam sefer ve uzun dönem denge testi açık.
+
 - [~] 31 Aralık • .100 [Köprü F1 kumandası](Gemi_Donanimi.md#köprü-konsolu). Dört Tanık sayfası orijinal konsol üzerinden çalışıyor. [Ayrı test kopyasında](../.codex/conversations/2026-12-31_desktop_helm.md) Yeryüzü sıçraması, WE tüketimi, gövdenin faz dışına çıkıp geri gelmesi ve süre dolunca veya hedef değişince onayın iptali kontrol edildi. F1 ile gezegenler arası gidiş dönüş henüz denenmedi. Asıl konsol gemide kalacak.
 
 - [x] 31 Aralık • .99 [Birleşen gemi yüzeyleri](Kopru_Dekor.md). [Masaüstü testinde](../.codex/conversations/2026-12-31_desktop_surfaces.md) 26 bloğun 68.096 yüz bağlantısı kontrol edildi. İki bölgenin sınırında blok sökülüp eklendiğinde kenarlar güncellendi. Her iki galeri ve mevcut 29 şema doğrulandı.
@@ -20,7 +22,7 @@ Son kayıt 31 Aralık 2026
 
 - [x] 31 Aralık • .94 [Tablet ve beş gemi sistemi](Gemi_Donanimi.md#sistemler). Yeni gemide beş kasa ve eski köprü terminali bulundu. Kazı el freniyle ve ayrı düğmeyle çalışıyor. Freni aynı tikte bırakıp çekmek bile kazıyı yeniden başlatmadı. Mining Shield açıkken ve kapalıyken test edildi. HUD’dan durdurma, kaynak paneli ve radar doğrulandı. İlk tarama %100, araştırmasız çıkarma bekliyor. Geçici tanınmış cevher verisi ile 7 ilmenit çıkarılıp AE ağına gönderildi. Kazı kapalı ve Mining Shield açıkken sayaç 140 tik boyunca değişmedi.
 - [x] Tabletin Genel bakış ve Yükseltmeler sayfaları, kalıcı tek parça, 8/8 bekleme ve araştırma geçişi denendi. Ark tüm FE matrisini besler. Araştırma tavanı 100.000 FE/t. İkinci kasa tavanı çoğaltmadı. WorldEdit kiti 21 şemaya çıktı.
-- [~] Dış koruma ve çekim. Ateş, zehir, düşman itme ve alan sınırı tek oyuncuda denendi. Gezegene özel sıcaklık ve gaz sistemleri ayrıca bağlanacak.
+- [~] Dış koruma ve çekim. Ateş, zehir, düşman itme ve alan sınırı tek oyuncuda denendi. Gezegen sıcaklığı ve gazı .101 ile kalkana bağlandı.
 
 - [x] 30 Aralık • [.89 test alanı](../structures/nw_deck/README.md). .89 ile mutfak, dört tepsili fidanlık, arındırma, revir, seyir arşivi, FE, Warp, motor ve köprü iki laboratuvar makinesine eklendi. Üç 5×5×5 oda geçici gemiye bağlandı. Dokuz yeni şema WorldEdit ile dört yönde yapıştırılıp geri alındı. Asıl gemi şablonu korunuyor.
 - [x] .90 ile üç küçük matris odası denemesi emekliye ayrıldı. Mevcut gemilerde orijinal odalar ve yükseltmeler korunuyor.

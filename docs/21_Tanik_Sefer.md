@@ -39,9 +39,11 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → 
 
 Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle.
 
+**N → Sefer → Çevre** ekranından [gezegen çekimini, tehlikeleri ve korunma yollarını](Gezegen_Kosullari.md) izle. Köz uçuşundan önce laboratuvarda karbon filtresi, ısıl astar ve çekim çapası hazırlayabilirsin.
+
 **Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.
 
-**Yüzeyde 8 dakika** ile başlarsın. Gemi dışında geçen her 20 sunucu tikinde bir saniye düşer. Son 60 ve 15 saniyede uyarı gelir. Çevrimdışıyken sayaç durur. Gemide her saniye 8 saniye geri kazanırsın. Menüden iniş için en az 60 saniyelik yük gerekir. Kapı önü engelliyse otomatik dönüş tekrar denenir. Ayrı Emergency panelinin 30 dakikalık kurtarma beklemesi kullanılmaz.
+**Yüzeyde 8 dakika** ile başlarsın. Gemi dışında her 20 sunucu tikinde en az bir saniyelik destek harcarsın. Yüksek ısı, soğuk, zehir veya ışınım tozu tüketimi hızlandırabilir. 60 ve 15 saniyelik destek kaldığında uyarı gelir. Çevrimdışıyken sayaç durur. Gemide her saniye 8 saniye geri kazanırsın. Menüden iniş için en az 60 saniyelik yük gerekir. Kapı önü engelliyse otomatik dönüş tekrar denenir. Ayrı Emergency panelinin 30 dakikalık kurtarma beklemesi kullanılmaz.
 
 ## Mürettebat becerileri
 

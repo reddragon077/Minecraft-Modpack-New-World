@@ -56,6 +56,37 @@ def machine(head):
     return gzip.compress(b"\x0a\0\0"+encode(obj)[1],mtime=0)
 
 
+GEAR = {
+    # socket, Turkish, English, use (TR/EN)
+    "carbon_filter": ("nw_air","Karbon filtresi","Carbon filter","Solunum • Köz gazı 60 sn, sporlar 120 sn","Breathing • 60 s of Ember gas or 120 s of spores"),
+    "thermal_liner": ("nw_climate","Isıl astar","Thermal liner","İklim • Sıcak ve soğuk yükünü dengeler","Climate • Stabilizes heat and cold"),
+    "gravity_anchor": ("nw_field","Çekim çapası","Gravity anchor","Saha • Normal çekimden sapmayı yarılar","Field • Halves the deviation from 1 g"),
+    "pressure_filter": ("nw_air","Basınçlı filtre","Pressure filter","Solunum • Gaz, buhar ve sporlar için 300 sn","Breathing • 300 s of gas, steam or spore filtration"),
+    "dose_meter": ("nw_sensor","Doz ölçer","Dosimeter","Sensör • N → Sefer → Çevre ile ölçüm yap","Sensor • N → Voyage → Environment for readings"),
+    "inertial_frame": ("nw_field","Atalet kafesi","Inertial frame","Saha • 1 g ve ışınım tozuna karşı yalıtım","Field • 1 g and fallout insulation"),
+}
+SOCKETS = {"nw_air":("Solunum","Breathing"),"nw_climate":("İklim","Climate"),
+           "nw_field":("Saha","Field"),"nw_sensor":("Sensör","Sensor")}
+
+def equipment(save,art,data):
+    save(data/"curios/entities/expedition.json",dict(entities=["minecraft:player"],slots=list(SOCKETS)))
+    for i,key in enumerate(SOCKETS):
+        items=[k for k,v in GEAR.items() if v[0]==key]
+        save(data/"curios/slots"/(key+".json"),dict(size=1,operation="SET",order=950+i,
+            icon="newworldcore:item/"+items[0],add_cosmetic=False,use_native_gui=True,render_toggle=False))
+        save(Path("data/curios/tags/item")/(key+".json"),dict(values=["newworldcore:"+k for k in items]))
+    for key in GEAR:
+        save(art/"models/item"/(key+".json"),dict(parent="minecraft:item/generated",textures=dict(layer0="newworldcore:item/"+key)))
+        save(data/"advancement/chapter1"/(key+".json"),dict(criteria=dict(verified=dict(trigger="minecraft:impossible"))))
+
+def labels(actual,i):
+    for k,v in SOCKETS.items():actual["curios.identifier."+k]=v[i]
+    for k,v in GEAR.items():
+        actual["item.newworldcore."+k]=v[1+i]
+        actual["item.newworldcore."+k+".hint"]=v[3+i]
+    actual["field.newworldcore.lab"]=("Laboratuvar → Çevre • %s","Laboratory → Environment • %s")[i]
+    actual["field.newworldcore.left"]=("Kalan filtre • %s / %s","Filter left • %s / %s")[i]
+
 def build(root):
     def save(path,value):
         target=root/path
@@ -64,6 +95,7 @@ def build(root):
         else:target.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     art=Path("assets/newworldcore")
     data=Path("data/newworldcore")
+    equipment(save,art,data)
     # Same base plate for every tier. The bridge renderer supplies removable equipment.
     save(art/"blockstates/matrix_bank.json",{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
     save(art/"models/block/matrix_bank.json",{"parent":"minecraft:block/cube_all",
@@ -82,6 +114,7 @@ def build(root):
     for i,loc in enumerate(["tr_tr","en_us"]):
         path=art/"lang"/(loc+".json")
         actual=json.loads((root/path).read_bytes())
+        labels(actual,i)
         actual.update({"block.newworldcore."+k:v[i] for k,v in fittings.items()})
         for k,tr,en in (("arc","Ark reaktörü","Arc reactor"),("shield","Kalkan jeneratörü","Shield generator"),
                         ("gravity","Yer çekimi düzenleyici","Gravity regulator"),("radar","Yapı radarı","Structure radar"),

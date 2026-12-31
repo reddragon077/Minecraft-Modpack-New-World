@@ -166,7 +166,10 @@ def audit(folder):
                 same=[out for out,entries in recipes.items() if out!=part and
                       any(t==kind and s==slots for _,t,s in entries)]
                 assert not same,(part,same)
-    assert len(parts)==156+len(fittings)+len(legacy) and parts-recipes.keys()==legacy, sorted(parts-recipes.keys())
+    from hardware import GEAR
+    lab_only={"newworldcore:"+k for k in GEAR}
+    assert len(lab_only)==6 and lab_only <= parts
+    assert len(parts)==156+len(fittings)+len(legacy)+len(lab_only) and parts-recipes.keys()==legacy|lab_only, sorted(parts-recipes.keys())
     for _,_,_,_, icon,_,_,_, reward in ROWS:
         it=full(icon.lstrip("!"))
         assert it in items,it
@@ -355,6 +358,33 @@ def check_tablet(core):
             for marker in (b"net/newworld/player/Tanik",b"tabs",b"upgrades",b"click"):
                 assert marker in data,(name,marker)
         # Check the shipped tablet, the server dispatch and both sides of each mapped control.
+        from hardware import GEAR,SOCKETS
+        def manifest(path):
+            return json.loads(jar.read(path+".json"))
+        badges=manifest("data/newworldcore/curios/entities/expedition")
+        assert badges==dict(entities=["minecraft:player"],slots=list(SOCKETS))
+        for slot in SOCKETS:
+            spec=manifest("data/newworldcore/curios/slots/"+slot)
+            assert spec["size"]==1 and not spec["add_cosmetic"]
+            tags=manifest("data/curios/tags/item/"+slot)["values"]
+            assert tags==["newworldcore:"+k for k,v in GEAR.items() if v[0]==slot]
+        gear=cls("player/FieldGear")
+        for key in GEAR:
+            assert key.encode() in gear
+            assert manifest("data/newworldcore/advancement/chapter1/"+key)["criteria"]["verified"]["trigger"]=="minecraft:impossible"
+            assert manifest("assets/newworldcore/models/item/"+key)["textures"]["layer0"]=="newworldcore:item/"+key
+            raw=jar.read("assets/newworldcore/textures/item/"+key+".png")
+            assert raw[16:24]==(64).to_bytes(4,"big")*2
+            for lang in ("tr_tr","en_us"):
+                words=manifest("assets/newworldcore/lang/"+lang)
+                assert words["item.newworldcore."+key] and words["item.newworldcore."+key+".hint"]
+        atmosphere=cls("player/Atmosphere")+cls("player/SurfaceRules")
+        for key in (b"sefer:koz",b"sefer:kiragi",b"sefer:arsiv",b"sefer:yarik",b"ikincievren:yanki",
+                    b"protectedAt",b"IRadiationManager",b"surfaceFallout",b"surfaceToxin",b"surfaceHeat"):
+            assert key in atmosphere,key
+        for unit in ("Auxiliary","Expedition","BridgeFeed","DeckLife","PlayerShipScreen"):
+            assert b"Atmosphere" in cls("player/"+unit)
+        print("Verified five planet profiles, four Curios sockets, six lab studies and their assets")
         helm=cls("player/Helm")
         panel=cls("player/HelmPanel")
         keys=cls("player/Helm$Key")

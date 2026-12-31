@@ -17,8 +17,12 @@ import static net.newworld.player.Expedition.*;
  * An instant repeat only prints an already studied material. */
 final class Research {
     private Research(){}
-    record Study(String node,String label,int seconds,int fe,String product,int count) {}
-    static final List<Study> ALL=List.of(
+    record Study(String node,String label,int seconds,int fe,String product,int count) {
+        String id(){return product.contains(":")?product:"kubejs:"+product;}
+    }
+    static final List<Study> ALL=catalogue();
+    private static List<Study> catalogue(){
+        var studies=new ArrayList<>(List.of(
         new Study("grid","Güç",120,25000,"grid_board",4),
         new Study("metals","Metalürji",180,50000,"metal_die",3),
         new Study("patterns","Örüntü",300,100000,"pattern_board",4),
@@ -28,7 +32,10 @@ final class Research {
         new Study("density","Yoğunlaştırma",480,250000,"phase_crystal",2),
         new Study("stability","Warp kararlılığı",900,1000000,"warp_lens",1),
         new Study("propulsion","Gezegensel motor",1200,2000000,"drive_key",1),
-        new Study("jump_calc","Köz hesabı",1800,3000000,"course_data",1));
+        new Study("jump_calc","Köz hesabı",1800,3000000,"course_data",1)));
+        for(var gear:FieldGear.ALL)studies.add(gear.study());
+        return List.copyOf(studies);
+    }
     private static Study find(String key){
         for(var s:ALL)if(s.node.equals(key))return s;
         return null;
@@ -37,7 +44,7 @@ final class Research {
         var t=state(p);
         if(!t.getString("study").isEmpty())return status(p);
         Study s=find(node);
-        if(s==null || entry(p,node)==null || !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("kubejs:"+s.product)))return "Araştırma verisi eksik.";
+        if(s==null || entry(p,node)==null || !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(s.id())))return "Araştırma verisi eksik.";
         if(!tray.output().isEmpty() || tray.input().isEmpty())return "Girdi ve çıktı yuvalarını kontrol et.";
         tray.input().shrink(1);
         t.putString("study",node);
@@ -75,11 +82,13 @@ final class Research {
         if(i+1<s.seconds)return;
         t.remove("study");t.remove("work");
         award(p,s.node);
-        give(p,"kubejs:"+s.product,s.count);
+        give(p,s.id(),s.count);
         ResearchStages.sync(p);
         p.sendSystemMessage(Component.literal("§aTanık • "+s.label+" tamamlandı. Ürün çantana aktarıldı."));
     }
     static String advanced(String id){
+        var gear=FieldGear.input(id);
+        if(gear!=null)return gear.key;
         return switch(id){
             case "powah:dielectric_casing" -> "density";
             case "kubejs:phase_crystal" -> "stability";
@@ -89,13 +98,15 @@ final class Research {
         };
     }
     static String study(ServerPlayer p,StationSlots tray,String node){
-        String need=switch(node){
+        var gear=FieldGear.from(node);
+        if(gear!=null&&!StationMenu.key(tray.input()).equals(gear.input))return "Uygun malzemeyi yerleştir.";
+        String need=gear!=null?gear.need:switch(node){
             case "density" -> "hotsteel";
             case "stability" -> "automation";
             case "propulsion" -> "stability";
             default -> "drive_install";
         };
-        if(!done(p,need))return switch(node){
+        if(!done(p,need))return gear!=null?"Önce "+gear.gate+" gerekli.":switch(node){
             case "density" -> "Önce Powah küresinde enerjilendirilmiş çelik üret.";
             case "stability" -> "Önce elektronik araştırmasını bitir.";
             case "propulsion" -> "Önce Warp kararlılığını araştır.";
@@ -111,7 +122,7 @@ final class Research {
         if(LongFEEnergySystem.consume(p.serverLevel(),ship.getId(),cost,reserve,true)!=cost ||
                 LongFEEnergySystem.consume(p.serverLevel(),ship.getId(),cost,reserve,false)!=cost)return cost+" FE gerekli.";
         tray.input().shrink(1);
-        tray.setItem(2,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("kubejs:"+s.product)),s.count));
+        tray.setItem(2,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(s.id())),s.count));
         return "Tekrar üretim • "+cost+" FE";
     }
     private static void locker(ServerPlayer p){

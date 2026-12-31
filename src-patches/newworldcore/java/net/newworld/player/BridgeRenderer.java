@@ -51,11 +51,12 @@ public final class BridgeRenderer implements BlockEntityRenderer<BridgeWall.Disp
         }
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){
-        feed=EMPTY;room=null;
+        feed=EMPTY;room=null;PlayerShipScreen.environment=null;
         var manager=Minecraft.getInstance().getTextureManager();
         PANELS.values().forEach(s->manager.release(s.id));PANELS.clear();
     }
     static void receive(int page,CompoundTag t){
+        if(page==-2){PlayerShipScreen.environment=t;return;}
         var mc=Minecraft.getInstance();
         if(page==0||page==3||page==4){
             if(mc.player!=null&&mc.screen==null)mc.setScreen(new PlayerShipScreen(page));

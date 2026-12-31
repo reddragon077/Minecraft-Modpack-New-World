@@ -4,7 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.100.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.101.0
+
+[Gezegen koşulları ve altı donanım](docs/Gezegen_Kosullari.md) · **N → Sefer → Çevre** ile çekimi, gazı ve ışınımı izle. Köz’e inmeden karbon filtresini hazırla.
 
 [Birleşen yüzeyler ve 54 gemi dekoru](docs/Kopru_Dekor.md) · [29 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 

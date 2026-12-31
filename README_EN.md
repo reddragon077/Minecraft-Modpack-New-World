@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.100.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.101.0
+
+[Planet conditions and six modules (Turkish guide)](docs/Gezegen_Kosullari.md) · Open **N → Voyage → Climate** to check gravity, gas and radiation. Research a carbon filter with a block of coal before landing on Köz.
 
 [Bridge helm](docs/Gemi_Donanimi.md#köprü-konsolu) · Right-click any F1 sloping console to fly, set coordinates, operate shields and access the ship systems. Leave the original TARDIS console loaded inside the ship. Sneak and right-click with an empty main hand to change the desk shape.
 

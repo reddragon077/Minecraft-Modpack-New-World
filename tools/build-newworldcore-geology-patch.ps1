@@ -148,7 +148,7 @@ try {
     if ((Get-FileHash -LiteralPath $SkillsJar -Algorithm SHA1).Hash -ne $skills[0].sha1) { throw 'Skills JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $SkillsJar).Path
     # Verify the equipment, tablet, recipe viewer and portal APIs used by this build.
-    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar','MultiBuilderTool-*.jar','ftb-quests-neoforge-*.jar','ftb-teams-neoforge-*.jar','architectury-*.jar')) {
+    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','curios-neoforge-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar','MultiBuilderTool-*.jar','ftb-quests-neoforge-*.jar','ftb-teams-neoforge-*.jar','architectury-*.jar')) {
         $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })
         if ($pin.Count -ne 1) { throw "Ambiguous interface pin $pattern" }
         $file = Join-Path (Split-Path $SkillsJar -Parent) $pin[0].fileName
@@ -194,6 +194,8 @@ try {
     & $javac --release 21 -encoding UTF-8 -classpath $smokeCompileClasspath -d $smokeRoot $smokeSources
     if ($LASTEXITCODE -ne 0) { throw "smoke-test javac failed with exit code $LASTEXITCODE" }
     $smokeClasspath = $smokeRoot + [IO.Path]::PathSeparator + $smokeCompileClasspath
+    & $java -classpath $smokeClasspath net.newworld.player.SurfaceRulesSmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "surface rules smoke test failed with exit code $LASTEXITCODE" }
     $configRoot = Join-Path $repoRoot 'config\newworldcore'
     & $java ("-Dnewworldcore.configDir={0}" -f $configRoot) -classpath $smokeClasspath PlayerAlerts0720SmokeTest
     if ($LASTEXITCODE -ne 0) { throw "ship alerts smoke test failed with exit code $LASTEXITCODE" }
