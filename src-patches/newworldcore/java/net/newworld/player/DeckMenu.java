@@ -79,6 +79,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final net.minecraft.world.level.block.entity.BlockEntity anchor;
     private final MatrixStation.Display station;
     private final MatrixBank bank;
+    private final Helm helm;
     private final ShipMachine.Hub hub;
     private final List<RoomStops.Stop> stops;
     private int page;
@@ -93,6 +94,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
+        helm=world!=null&&kind.equals("helm")?new Helm(user):null;
         hub=world!=null&&(kind.equals("aux")||kind.equals("mine"))?ShipMachine.find(world,pos):null;
         boolean machine=world!=null&&kind.equals("bank")&&pos!=null;
         station=machine&&MatrixStation.part(world.getBlockState(pos))?MatrixStation.find(world,pos):null;
@@ -109,6 +111,7 @@ public final class DeckMenu extends AbstractContainerMenu {
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
         return world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
+            && (!kind.equals("helm") || block.equals("newworldcore:decor_console")&&Expedition.aboard(user))
             && (!kind.equals("mine") || Expedition.aboard(user)&&(hub==null?block.equals("newworldcore:mining_terminal"):
                     hub.device()==ShipMachine.Device.MINING&&hub.complete(world)&&hub.contains(pos)))
             && (!kind.equals("aux") || hub!=null&&hub.complete(world)&&hub.contains(pos)&&Expedition.aboard(user))
@@ -128,7 +131,11 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
-        if(kind.equals("bank")){
+        if(kind.equals("helm")){
+            String result=helm.act(user,id,view);
+            if(result==null)return false;
+            if(user.containerMenu==this)respond(result);
+        }else if(kind.equals("bank")){
             if(id<80||id>=120||station!=null&&!station.complete(world))return false;
             respond(bank.insert(user,id-80,view));
         }else if(kind.equals("mine")){
@@ -174,7 +181,8 @@ public final class DeckMenu extends AbstractContainerMenu {
         refresh=world.getGameTime()+10;
         var v=new CompoundTag();
         v.putBoolean("demo",demo(user));
-        if(kind.equals("bank")){
+        if(kind.equals("helm"))helm.snapshot(user,v);
+        else if(kind.equals("bank")){
             if(bank!=null)bank.snapshot(user,v);
         }else if(kind.equals("mine")){
             Auxiliary.miningView(user,v);

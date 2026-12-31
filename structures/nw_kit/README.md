@@ -1,6 +1,6 @@
 # Gemi içi için 29 WorldEdit şeması
 
-New World 0.5.99.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.100.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
 
 ## İkinci dekor galerisi
 
@@ -13,7 +13,7 @@ Yaratıcı modda boş bir test alanında **güneye** bak. Galeri 35 blok genişl
 //paste -a
 ```
 
-Soldan sağa **Ayaz yaşam alanı, Yörünge köprüsü, Köz makine katı**. Ortadaki fare tuşu baktığın parçayı seçer. Boş elle sağ tık, seçenekli parçaların görünümünü değiştirir. Denemeden sonra son yapıştırmayı `//undo` ile geri alabilirsin.
+Soldan sağa **Ayaz yaşam alanı, Yörünge köprüsü, Köz makine katı**. Ortadaki fare tuşu baktığın parçayı seçer. Boş elle sağ tık, seçenekli parçaların görünümünü değiştirir. [F1 bankosunda](../../docs/Gemi_Donanimi.md#köprü-konsolu) sağ tık kumandayı açar. Şekil için ana el boşken Shift + sağ tıkla. Orijinal TARDIS konsolunu gemide ve yüklü tut. Denemeden sonra son yapıştırmayı `//undo` ile geri alabilirsin.
 
 ## Üç dekor seti
 

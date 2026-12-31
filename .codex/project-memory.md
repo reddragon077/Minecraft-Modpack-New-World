@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## F1 helm • 31 December 2026 • .100
+
+- [Checks](conversations/2026-12-31_desktop_helm.md) · [Player guide](../docs/Gemi_Donanimi.md#köprü-konsolu). F1 middle and wings open a Tanık panel. Shift + empty-hand use changes shape. No separate physical controls required. Keep the original DWM console in loaded ship space for the actual control storage, monitor and sonic slot. Do not remove or relocate it automatically. Existing brake, bridge screens and room builds stay in place. The user paused laptop sync.
+
 ## Connected surfaces • 31 December 2026 • .99
 
 - [Desktop checks](conversations/2026-12-31_desktop_surfaces.md) · [Gallery](../docs/Kopru_Dekor.md). A1/B1/C1 full panels, C2 partitions, D2 cladding, D3 half panels and the legacy ship and matrix panels join on the client. No saved state migration. The player places the rooms. Keep the existing layouts, saved worlds and native TANIK screens. Laptop sync is paused.

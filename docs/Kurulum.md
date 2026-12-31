@@ -2,11 +2,11 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.99.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.100.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
 Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle ComputerCraft, Advanced Peripherals, Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
 
-.98 sürümünden geçiyorsan oyun kapalıyken profilini yedekle ve yalnızca NewWorldCore JAR dosyasını yenile. [Birleşen yüzeyler](Kopru_Dekor.md) mevcut yapılarında otomatik görünür.
+.98 veya .99 sürümünden geçiyorsan oyun kapalıyken profilini yedekle ve yalnızca NewWorldCore JAR dosyasını yenile. [Birleşen yüzeyler](Kopru_Dekor.md) mevcut yapılarında otomatik görünür. [Köprü F1](Gemi_Donanimi.md#köprü-konsolu) doğrudan çalışır. Orijinal TARDIS konsolunu koru.
 
 [29 WorldEdit şeması](../structures/nw_kit/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
 

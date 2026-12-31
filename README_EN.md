@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.99.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.100.0
+
+[Bridge helm](docs/Gemi_Donanimi.md#köprü-konsolu) · Right-click any F1 sloping console to fly, set coordinates, operate shields and access the ship systems. Leave the original TARDIS console loaded inside the ship. Sneak and right-click with an empty main hand to change the desk shape.
 
 [Tanık instruments](docs/Gemi_Donanimi.md#tanık-panelleri) · Install navigation upgrades at the radar. Check the flight plan and individual jumps on the route computer.
 

@@ -155,6 +155,21 @@ public final class DeckBlocks {
         }
         return false;
     }
+    // Architectury dispatches DWM's sonic tool at HIGH. Claim only the F1 block first.
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void helm(PlayerInteractEvent.RightClickBlock e){
+        if(e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
+        var at=e.getPos();
+        var s=e.getLevel().getBlockState(at);
+        if(!(s.getBlock() instanceof InteriorKit.Piece piece)||piece.part!=InteriorKit.Part.CONSOLE)return;
+        if(e.getEntity().isShiftKeyDown()&&!e.getEntity().getMainHandItem().isEmpty())return;
+        e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+        if(e.getHand()!=InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
+                || p.isSpectator() || !p.mayBuild() || !p.canInteractWithBlock(at,1))return;
+        if(p.isShiftKeyDown())p.serverLevel().setBlockAndUpdate(at,s.cycle(InteriorKit.THREE));
+        else if(Expedition.aboard(p))DeckMenu.open(p,at,"helm");
+        else p.displayClientMessage(Component.translatable("wall.newworldcore.owner"),true);
+    }
     @SubscribeEvent(priority=EventPriority.HIGH)
     public static void use(PlayerInteractEvent.RightClickBlock e){
         if(e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;

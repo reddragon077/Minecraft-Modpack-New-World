@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## F1 helm in 0.5.100.0
+
+On a verified .99 profile, back up the worlds, schematics and two project JARs while the game is closed. Replace only NewWorldCore. Leave the original TARDIS console in a loaded part of the ship. Each existing F1 can operate it without replacing a block or pasting a schematic. The desk stores no copy of the screwdriver or destination.
+
 ## Connected ship surfaces in 0.5.99.0
 
 For a .98 test profile, close the game, back up saves, both project JARs and WorldEdit work, then replace only NewWorldCore. Keep the existing DoctorWhoMod and both galleries. No new loader, resource pack, world migration or schematic paste is required. For older profiles also review the intervening updates below.

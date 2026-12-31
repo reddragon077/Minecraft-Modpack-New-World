@@ -18,11 +18,15 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     private EditBox edit;
     private boolean filled;
     private MachinePanel machine;
+    private HelmPanel helm;
     private Button action,prev,next;
     private final Button[] row=new Button[4];
     public DeckScreen(DeckMenu menu,Inventory inv,Component title){
         super(menu,inv,title);
-        if(menu.kind.equals("bank")||menu.kind.equals("aux")||menu.kind.equals("mine")){
+        if(menu.kind.equals("helm")){
+            imageWidth=WIDTH;imageHeight=HEIGHT;
+            helm=new HelmPanel(this,menu,this::send);
+        }else if(menu.kind.equals("bank")||menu.kind.equals("aux")||menu.kind.equals("mine")){
             imageWidth=WIDTH;imageHeight=HEIGHT;
             machine=new MachinePanel(this,menu,this::send);
         }else{imageWidth=296;imageHeight=206;}
@@ -36,7 +40,7 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     }
     @Override protected void init(){
         super.init();
-        if(machine!=null)return;
+        if(machine!=null||helm!=null)return;
         add("×",258,9,25,b->onClose());
         if(menu.kind.equals("list")){
             for(int i=0;i<4;i++){
@@ -61,6 +65,7 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
         update();
     }
     @Override public boolean mouseClicked(double x,double y,int button){
+        if(helm!=null)return helm.click(x,y,button);
         if(machine!=null)return machine.click(x,y,button);
         if(button==0 && home(imageWidth,imageHeight,(int)x-leftPos,(int)y-topPos)){
             homeScreen(this);return true;
@@ -111,9 +116,9 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     }
 
     @Override public void render(GuiGraphics g,int x,int y,float dt){
-        if(machine==null){super.render(g,x,y,dt);return;}
+        if(machine==null&&helm==null){super.render(g,x,y,dt);return;}
         renderBlurredBackground(dt);
         g.fill(0,0,width,height,0x95020910);
-        machine.render(g,x,y);
+        if(helm!=null)helm.render(g,x,y);else machine.render(g,x,y);
     }
 }

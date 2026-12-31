@@ -230,8 +230,16 @@ final class InteriorKit {
             if((part==Part.CONSOLE||part==Part.COUNTER)&&v!=0)s=s.setValue(part.style,3-v);
             return s.setValue(FRONT,dir);
         }
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,List<Component> lines,TooltipFlag flag){
+            super.appendHoverText(stack,ctx,lines,flag);
+            if(part==Part.CONSOLE){
+                lines.add(Component.translatable("decor.newworldcore.helm").withStyle(net.minecraft.ChatFormatting.AQUA));
+                lines.add(Component.translatable("decor.newworldcore.shape").withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+        }
         @Override protected InteractionResult useWithoutItem(BlockState s,Level level,BlockPos pos,Player p,BlockHitResult hit){
             if(!p.getMainHandItem().isEmpty()||!p.mayBuild()||p.isSpectator())return InteractionResult.PASS;
+            if(part==Part.CONSOLE)return InteractionResult.PASS;
             if(part==Part.BRAKE){
                 if(p instanceof ServerPlayer sp&&sp.canInteractWithBlock(pos,1)){
                     if(DeckBlocks.demo(sp)||Expedition.aboard(sp))DeckMenu.open(sp,pos,"bridge_brake");

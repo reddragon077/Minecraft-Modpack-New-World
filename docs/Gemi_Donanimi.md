@@ -2,6 +2,33 @@
 
 [29 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Birleşen yüzeyler ve 54 dekor parçası](Kopru_Dekor.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
+## Köprü konsolu
+
+JEI’de **Köprü F1** diye ara. Kendi geminde eğimli bankonun orta parçasına veya iki kanadından birine **sağ tıkla**. Tek bir parça yeterli. Görünümü değiştirmek için ana elin boşken **Shift + sağ tıkla**. Bankoya bitişik blok yerleştirirken bloğu eline alıp Shift tuşunu basılı tut.
+
+**Orijinal TARDIS konsolunu gemide tut.** Monitör ve sonik tornavida yuvası o konsolda kalır. Yeni banko geminin mevcut kumandalarına bağlanır. Köprü tasarımında fiziksel konsolu bir servis bölmesiyle gözden saklayabilirsin. Aynı yüklü bölgede, örneğin köprünün hemen altındaki katta kalması iyi olur. Konsolu taşıma veya sökme işlemi otomatik yapılmaz. Bağlantı kesilirse konsolu kontrol et ve bankoyu yeniden aç.
+
+| Uçuş | Koordinatlar |
+| --- | --- |
+| [![Yüzeydeki gemi ve sıçrama maliyeti](gorseller/tanik/ucus.png)](gorseller/tanik/ucus.png) | [![Üç eksen, adım, yön ve dikey tarama](gorseller/tanik/koordinatlar.png)](gorseller/tanik/koordinatlar.png) |
+| **Kalkanlar** | **Sistemler** |
+| [![Ana kalkan ve altı koruma](gorseller/tanik/kalkanlar.png)](gorseller/tanik/kalkanlar.png) | [![Monitör ve sonik tornavida yuvası](gorseller/tanik/sistemler.png)](gorseller/tanik/sistemler.png) |
+
+### Kısa uçuş
+
+1. Gemi turunu bitir. **Koordinatlar → Mevcut konum** ile başla. Adımı **×10** yapıp **X +** ile yakındaki bir noktayı hedefle. Dikey tarama güvenli iniş için yüksekliği değiştirebilir.
+2. **Uçuş** sayfasında hedefi, motor menzilini ve WE deposunu kontrol et. El frenini bırakınca otomatik kazı durur.
+3. **Sıçramayı incele** ile [onay ekranını](gorseller/tanik/onay.png) aç. **Sıçramayı başlat** komutunu vermeden uçuş başlamaz. Hedef veya iniş ayarları değişirse ya da 15 saniyelik onay süresi geçerse yeniden kontrol et.
+4. **Faz dışına çık** dış gövdeyi bulunduğu yerden gizler. **Gövdeyi geri getir** ile aynı konumda yeniden belirmesini isteyebilirsin. Bu iki işlem de ayrı onay ister. Gövde geri geldiğinde hedef mevcut konuma döner. Uçuş öncesinde hedefini tekrar kontrol et.
+
+### Diğer kumandalar
+
+- **Uçuş** sayfasından kapıyı ve dış ışığı yönet. Gezegen değişimi için gereken araştırma, çip, sürücü ve enerji koşulları geçerlidir.
+- **Koordinatlar** sayfasında araştırmaya açık boyutlar arasında ilerle. Önceki konuma dönebilir veya rastgele bir hedef seçebilirsin. Bu ayarlar yalnızca hedefi değiştirir.
+- **Kalkanlar** sayfasında ana kalkanı çalıştırarak altı korumayı ayrı ayrı aç. TARDIS madencilik kalkanı otomatik kazıyı başlatmaz.
+- **Sistemler** sayfasından orijinal monitörü açabilir, fiziksel ekranın iki sayfasını değiştirebilir ve yakıt toplamayı yönetebilirsin. Sonik tornavidayı elinde tutup **Yuvaya tak** seçeneğini kullan. **Geri al** aynı yuvadaki aleti geri verir.
+- **Seyir terminali** mevcut navigasyonu açar. Elinde dolu harita varsa TARDIS haritadaki konumu veya işaretleri okur. Normal seyir için haritayı iki elinden de kaldır.
+
 ## Tanık panelleri
 
 **.96** · Köprü terminalleri, gemi özeti ve aşağıdaki sistem kasaları Tanık ana ekranının 540 × 300 birimlik çerçevesinde açılır. Sağ kenardaki küçük kare Tanık ana sayfasına döner. Sağ üstteki çarpı ekranı kapatır.
@@ -191,7 +218,7 @@ Grafit taşıyıcıların üstünde açık renk seramik kapaklar kullan. Sarı m
 | [Numune tarayıcı](gorseller/donanim/05-numune.png) | 3 × 2 × 2 | Önde çekmece, tarama başlığı ve ekran. Mevcut araştırmaları ve FE kurallarını kullanır. Oyundaki ilk model sabit. |
 | [Donanım tezgâhı](gorseller/donanim/06-donanim.png) | 3 × 2 × 2 | Aleti ve kartı tak. Güç, ME ve sentez olmak üzere üç yükseltme var. Oyundaki ilk model sabit. |
 | [Seyir arşivi](gorseller/donanim/07-arsiv.png) | 4 × 1 × 3 | Harita tablası, üstünde rota izdüşümü, yanda kayıt rafı. Seyir çipini ve araştırma numunesini farklı simgelerle göster. |
-| [Köprü](gorseller/donanim/12-kopru.png) | 5 × 1 × 2 | Radar, seyir ve kazı ekranlarını tek bankoda birleştir. El frenini diğer kontrollerden fiziksel olarak ayır. |
+| [Köprü](gorseller/donanim/12-kopru.png) | 5 × 1 × 2 | Radar, seyir ve kazı ekranlarını tek bankoda birleştir. Bu eski şema ayrı el freni içerir. F1 bankosunda fren panelin içindedir. |
 
 ## Konsept çizimleri
 

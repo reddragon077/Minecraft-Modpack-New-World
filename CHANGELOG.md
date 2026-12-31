@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.100.0
+
+- [Eğimli bankoya](docs/Gemi_Donanimi.md#köprü-konsolu) sağ tıklayarak Tanık üzerinden TARDIS kumandalarına ulaş. Orta parça ve iki kanat aynı gemiyi yönetir. Görünüm değiştirmek için boş elle Shift + sağ tıkla.
+- Sıçrama ve gövdenin faz geçişi ayrı onay ister. Orijinal konsol gemide yüklü kalmalı. Şema ve oyuncu yerleşimleri değişmedi.
+
 ## 31 Aralık 2026 · 0.5.99.0
 
 - [Birleşen gemi yüzeyleri](docs/Kopru_Dekor.md) ile duvar, tavan ve zeminin dış hatları yerleştirdiğin blokların şeklini izliyor. Köz B1 panelleri artık bakır kenarlı tek bir yüzey oluşturuyor.

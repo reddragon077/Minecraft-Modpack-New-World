@@ -1,18 +1,20 @@
 # New World current handoff
 
-Updated 2026-12-31 • REDDRAGON07 • main • Connected ship surfaces .99
+Updated 2026-12-31 • REDDRAGON07 • main • F1 bridge helm .100
 
 ## Desktop player check
+
+[.100 checks](conversations/2026-12-31_desktop_helm.md) · [F1 operation](../docs/Gemi_Donanimi.md#köprü-konsolu). Use **Köprü F1** in the owner’s ship. Right-click a wing or the centre to open the helm. Sneak with an empty main hand to change its shape. Keep the original console in a loaded part of the ship. The desk forwards native actions, including the monitor and sonic screwdriver, to that block. No physical changes to any existing ship. Please leave the bridge layout to the player. Laptop sync is paused at their request.
 
 [.99 checks](conversations/2026-12-31_desktop_surfaces.md) · Existing builds automatically use the new finishes. No extra resource pack or paste. To try it out, place a 3 × 3 A1 wall, remove the top right corner and add it back. Inspect C2 from both sides. Different D2 styles and opposite D3 halves stay separate. Preserve the player’s layouts.
 
 [.96 tests](conversations/2026-12-31_desktop_instruments.md) · [Panels in game](../docs/Gemi_Donanimi.md#tanık-panelleri) · [Decor gallery](../docs/Kopru_Dekor.md) · [29 schematics](../structures/nw_kit/README.md)
 
-[.98 tests](conversations/2026-12-31_desktop_outfit.md) · 36 additional pieces, 54 total. In a disposable creative copy face south and leave 35 wide × 10 deep × 8 high, first row 3 ahead and last row 12 ahead. The floor replaces the layer below your feet. Use `//schem load nw_dekor2` then `//paste -a`. Left to right, inspect Ayaz, Yörünge and Köz. Empty-hand right click cycles available styles. Do not paste into the player's build.
+[.98 tests](conversations/2026-12-31_desktop_outfit.md) · 36 additional pieces, 54 total. In a disposable creative copy face south and leave 35 wide × 10 deep × 8 high, first row 3 ahead and last row 12 ahead. The floor replaces the layer below your feet. Use `//schem load nw_dekor2` then `//paste -a`. Left to right, inspect Ayaz, Yörünge and Köz. Empty-hand right click cycles available styles. For F1 hold Shift as well. Do not paste into the player's build.
 
 [.97 tests](conversations/2026-12-31_desktop_decor.md) · Three sets are in the desktop profile. In an empty creative test copy face south, allow 29 wide × 7 deep × 7 high, floor one below the feet and rows 3–9 ahead. Use `//schem load nw_dekor` then `//paste -a`. All 18 pieces are independent. The player will lay out the kitchen and infirmary with Ayaz, machine deck with Köz and bridge with Yörünge. Do not overwrite an existing ship.
 
-On desktop use the existing .95 test world with .99 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
+On desktop use the existing .95 test world with .100 installed. The world name is unchanged. Check the near wall sweep and open the radar's **Yükseltmeler** page for navigation upgrades. Check **Uçuş planı** and **Sıçrama dizisi** on the CPU. Ark unlocks by research. Shield and gravity each take up to three permanent Warp efficiency coils, saving 10% of base consumption per coil. Treat these numbers as initial tuning. Leave bridge placement to the player. Keep laptop sync paused.
 
 Open **New World - Köprü Ekranları .95 [TEST]** on desktop. Empty-hand right-click anywhere on the three walls for the overview, navigation and mining pages. To see all three in a frame, face south with 21 × 3 × 8 clear, first occupied row three blocks ahead, then `//schem load nw_bridge_demo` and `//paste -a`. The six new layouts are optional. No player interior was opened or redesigned. Laptop sync remains paused.
 
@@ -36,10 +38,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.99.0-alpha-surfaces.jar` (8904723 bytes) SHA-256 `a72a04ec407c0314c4cd39e4deb5af96e39d6215c0c02f4c9e09e9116573d301`
+- `NewWorldCore-1.21.1-NeoForge-0.5.100.0-alpha-helm.jar` (8924639 bytes) SHA-256 `868adc7bf41c22df230cd686f735653895ee23bac250359c34b06f6d9fc86427`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Verified on desktop with `tools/test-newworld-instance.ps1` including launcher checks. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 29 layout hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-finish99-20261231-161341` contains 12 saves, 31 schematics and both custom JARs from the .98 profile. Only NewWorldCore changed. The other 5,404 files matched the backup. No personal save opened. See [the original .95 migration](conversations/2026-12-31_desktop_bridge.md) for CC removal.
+Verified on desktop with `tools/test-newworld-instance.ps1` including launcher checks. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 29 layout hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-helm100-20261231-195646` contains 12 saves, 31 schematics and both custom JARs from the .99 profile. Only NewWorldCore changed. The other 5,404 files matched the backup. No personal save opened. See [the original .95 migration](conversations/2026-12-31_desktop_bridge.md) for CC removal.
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

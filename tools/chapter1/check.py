@@ -354,6 +354,32 @@ def check_tablet(core):
             data=cls("player/"+name)
             for marker in (b"net/newworld/player/Tanik",b"tabs",b"upgrades",b"click"):
                 assert marker in data,(name,marker)
+        # Check the shipped tablet, the server dispatch and both sides of each mapped control.
+        helm=cls("player/Helm")
+        panel=cls("player/HelmPanel")
+        keys=cls("player/Helm$Key")
+        assert b"HelmPanel" in cls("player/DeckScreen") and b"Helm" in cls("player/DeckMenu")
+        assert b"decor_console" in cls("player/DeckMenu")
+        for marker in (b"Tanik",b"tabs",b"confirmation",b"click"):
+            assert marker in panel,marker
+        for marker in (b"useControl",b"estimateCost",b"hasChunkAt",b"getConsoleTiles",b"getOwner",b"expired"):
+            assert marker in helm,marker
+        for forbidden in (b"setDestinationPosition",b"setDestinationDimension",b"setHandbrakeLockState",b"teleportTo"):
+            assert forbidden not in helm,forbidden
+        roles=("MONITOR TELEPATHIC_INTERFACE SONIC_SCREWDRIVER_SLOT MATERIALIZATION MONITOR_PAGE_PREV "
+               "MONITOR_PAGE_NEXT DIM_PREV DIM_NEXT RESET_TO_PREV RESET_TO_CURR SHIELDS_OXYGEN "
+               "SHIELDS_FIRE_PROOF SHIELDS_MEDICAL SHIELDS_MINING SHIELDS_GRAVITATION SHIELDS_SPECIAL "
+               "XSET YSET ZSET XYZSTEP SHIELDS DOORS LIGHT VERTICAL_SCANNING RANDOMIZER FACING STARTER "
+               "HANDBRAKE FUEL_HARVESTING").split()
+        for role in roles:
+            name=role.encode()
+            assert b"\x01"+len(name).to_bytes(2,"big")+name in keys,role
+        controls=("Brake Fly Hull Doors Lamp Fuel Monitor Nav Sonic PageBack PageNext XDown XUp YDown YUp "
+                     "ZDown ZUp Smaller Larger Left Right Above Below Prev Next Here Last Random Shield Oxygen "
+                     "Heat Med Mine Gravity Special").split()
+        for name in controls:
+            assert name.encode() in panel and name.encode() in keys,name
+        print(f"F1 helm wiring checked for {len(roles)} console roles and {len(controls)} controls")
         assert b"MachinePanel" in cls("player/DeckScreen")
         assert b"changeMining" in cls("player/DeckMenu")
         for marker in (b"TabletFrame",b"fit",b"local",b"frame",b"homeScreen"):

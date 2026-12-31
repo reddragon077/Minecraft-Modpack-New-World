@@ -31,7 +31,7 @@ Yaratıcı test kopyasında güneye bak. İki yana 17’şer blok, önünde 3. s
 //paste -a
 ```
 
-**Boş elle sağ tık** aynı bloğun seçenekleri arasında geçer. Örneğin bir E1 sütununu üst köşeye dönüştürebilirsin. Aynı parçayı bitişiğine koyarken seçilen biçimi kopyalarsın. Shift ile varsayılan biçimden başla. S1 ve S2 her zaman otomatik modda yerleşir. Son yapıştırmayı geri almak için `//undo` kullan.
+**Boş elle sağ tık** aynı bloğun seçenekleri arasında geçer. F1 bankosunda şekli değiştirmek için ayrıca Shift tuşunu basılı tut. Örneğin bir E1 sütununu üst köşeye dönüştürebilirsin. Aynı parçayı bitişiğine koyarken seçilen biçimi kopyalarsın. Shift ile varsayılan biçimden başla. S1 ve S2 her zaman otomatik modda yerleşir. Son yapıştırmayı geri almak için `//undo` kullan.
 
 ## D · Gövde
 
@@ -63,7 +63,7 @@ Yaratıcı test kopyasında güneye bak. İki yana 17’şer blok, önünde 3. s
 
 | Kod | Parça | Kullanım | Tarif çıktısı |
 |---|---|---|---:|
-| F1 | Eğimli banko | Orta bölüm ile sağ ve sol kanatları birleştir. Ekranları dekoratiftir. | 3 |
+| F1 | Eğimli banko | Sağ tıkla [köprü konsolunu](Gemi_Donanimi.md#köprü-konsolu) aç. Ana el boşken Shift + sağ tıkla orta bölüm ve iki kanat arasında geçiş yap. | 3 |
 | F2 | Terminal ayağı | Üzerine bir terminal yerleştir. Ayak sinyal iletmez. | 4 |
 | F3 | Fren muhafazası | Üretimde el freni kullanır. Gemide boş elle sağ tıklayarak mevcut fren panelini aç. | 1 |
 | F4 | Ekran çerçevesi | Çerçeveyi ekranın önündeki dış sıraya yerleştir. Dört kenar ve dört köşe seçeneği var. | 12 |

@@ -108,14 +108,19 @@ public final class PlayerNavigation0690 {
     }
 
     private static String estimateLoadedHop(Object manager, String id, Object fromDim, Object toDim, Object from, Object to) {
+        int cost=estimateCost(id,fromDim,toDim,from,to);
+        return cost>0 ? cost+" WE / NEXT HOP" : "NOT AVAILABLE";
+    }
+
+    static int estimateCost(String id,Object fromDim,Object toDim,Object from,Object to) {
         try {
             String gate = "net.drgmes.dwm.newworld.EngineTravelGate";
             int distance = Objects.equals(fromDim, toDim) ? ((Number) stat(gate, "distance", from, to)).intValue() : 0;
             int[] modules = (int[]) stat(gate, "engineModules", id);
             int efficiency = ((Number) stat(gate, "module", modules, 1)).intValue();
             int cost = ((Number) stat("net.drgmes.dwm.newworld.EngineTravelBalance", "warpCost", distance, efficiency, fromDim, toDim)).intValue();
-            return cost > 0 ? cost + " WE / NEXT HOP" : "NOT AVAILABLE";
-        } catch (Exception failure) { return "NOT AVAILABLE"; }
+            return cost;
+        } catch (Exception failure) { return 0; }
     }
 
     public static String targetDistance(String shipDim, String targetDim, int x, int y, int z, int tx, int ty, int tz) {

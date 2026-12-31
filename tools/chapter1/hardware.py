@@ -88,6 +88,8 @@ def build(root):
                         ("mining","Madencilik","Mining"),("base","Sistem tabanı","System base"),("shell","Sistem kasası","System housing")):
             actual["block.newworldcore.system_"+k]=(tr,en)[i]
         actual.update({"block.newworldcore."+k:v[i] for k,v in {**PANELS,**DECOR}.items()})
+        actual["decor.newworldcore.helm"]=("Sağ tık • Köprü konsolu. TARDIS konsolunu gemide tut.","Right-click for helm. Keep the TARDIS console aboard.")[i]
+        actual["decor.newworldcore.shape"]=("Boş elle Shift + sağ tık • Banko şeklini değiştir.","Sneak and right-click empty-handed to change the shape.")[i]
         actual["decor.newworldcore.auto"]=("Gemiye bağlı","Following ship")[i]
         actual["decor.newworldcore.fixed"]=("Sabit görünüm %s","Fixed display %s")[i]
         actual["wall.newworldcore.assemble"]=("Alt ortadaki paneli ekran camıyla çevrele. En küçük ölçü 3 × 2.","Put a panel at the bottom centre and fill with display glass. Minimum 3 × 2.")[i]
