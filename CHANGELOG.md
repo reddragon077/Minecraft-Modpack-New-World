@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.98.0
+
+- [36 yeni dekor](docs/Kopru_Dekor.md) ile gemi için toplam 54 parça seçebilirsin. Gömme ışıklar ve kablo tavaları komşularına bağlanır. Kapı kasası, ekran çerçevesi, boru ve diğer seçenekli parçalar boş elle sağ tıklayınca biçim değiştirir.
+- Akıllı ışık gemi durumunu, holografik tavan dış gezegeni izler. İstersen görünümü sabitle. Gemi plakasına yerleştirmeden önce örste ad verebilirsin.
+- [nw_dekor2](structures/nw_kit/README.md#ikinci-dekor-galerisi) ile yaşam alanını, köprüyü ve makine katını yan yana deneyebilirsin. Yerleşimi sen belirlersin.
+
 ## 31 Aralık 2026 · 0.5.97.0
 
 - [Ayaz, Köz ve Yörünge](docs/Kopru_Dekor.md) ile 18 ayrı yapı parçası eklendi. JEI’de setin adıyla veya çizimdeki A1–C6 koduyla ara. Tarifler gemi donanımıyla aynı araştırmada açılır.

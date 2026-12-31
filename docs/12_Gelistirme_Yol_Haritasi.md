@@ -4,6 +4,9 @@ Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
 
+- [x] 31 Aralık • .98 [Gemi içi dekor D1–S6](Kopru_Dekor.md). [Masaüstü testinde](../.codex/conversations/2026-12-31_desktop_outfit.md) 36 yeni blok ve tarif, toplam 54 parça için 648 yerleştirme denemesi ve 750 blok durumu doğrulandı. WorldEdit ikinci galeride 1.003 blok yerleştirdi. Otomatik bağlantı, redstone feneri ve elle görünüm değişimi çalıştı.
+- [~] S1 ve S2 için otomatik moda dönüş sınandı. Yolculuk sırasında alarm önceliği, varışta gezegen değişimi, F3 ile el freni ve özel plaka adının yeniden yüklenmesi oyun içinde ayrıca denenecek.
+
 - [x] 31 Aralık • .97 [Üç dekor seti](Kopru_Dekor.md). Mutfak ve revir için Ayaz, makine katı için Köz, köprü için Yörünge. [Deneme kopyasında](../.codex/conversations/2026-12-31_desktop_decor.md) 18 tarif, 122 yön ve yerleşim durumu, kazma ile blok düşürme ve 636 blokluk WorldEdit örneği doğrulandı. Katların düzeni oyuncuda.
 - [x] 31 Aralık • .96 [Tanık panel testi](../.codex/conversations/2026-12-31_desktop_instruments.md). Radar, seyir, rota, kazı, kaynaklar, ark, kalkan, yer çekimi ve üç matris açıldı. Radar ve kazı menzili artıp geri döndü. Seyir duvarındaki tarama çizgisi 39 yakın ve çapraz karede göründü. Kalkan ve yer çekimi bobinleri yeniden girişte korundu.
 - [~] Oyuncu ölçeğinde son görünüm, hayatta kalma modunda parça maliyetleri ve uzun rota testi bekliyor. Mevcut gemi şablonu korunacak.

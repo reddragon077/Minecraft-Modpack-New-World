@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-31 — desktop — extended ship kit .98](2026-12-31_desktop_outfit.md) — 36 new fittings, 54 overall, second gallery, test results and desktop install.
+
 - [2026-12-31 — desktop — ship interiors .97](2026-12-31_desktop_decor.md) — Ayaz, Köz, Yörünge, 18 fittings, 28th layout and in-game gallery.
 
 - [2026-12-31 — desktop — Tanık instruments .96](2026-12-31_desktop_instruments.md) — Shared tablet, radar upgrades, two CPU pages, near sweep verification, permanent efficiency coils and optional decoration concepts.

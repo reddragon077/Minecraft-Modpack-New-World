@@ -3,6 +3,7 @@ import json
 from math import sqrt, sin
 from pathlib import Path
 from deck import Plan
+import outfit
 from finishes import Surface, grade, pattern
 
 # Keep the drawing codes searchable in either locale. One bulk recipe per fitting.
@@ -40,6 +41,9 @@ METAL = dict(pearl=(225,222,216),chalk=(183,190,194),steel=(91,96,108),iron=(94,
              forge=(66,60,58),copper=(185,96,48),titanium=(158,161,178),navy=(51,54,83),
              inset=(24,26,39),night=(34,35,58))
 LIGHT = dict(ice=(49,238,244),amber=(255,161,44),uv=(152,116,255),milk=(255,235,207))
+LIGHT.update(outfit.LED)
+NAMES.update(outfit.NAMES)
+MATERIALS.update(outfit.MATERIALS)
 PREFIX = "newworldcore:block/decor/"
 
 def finish(name):
@@ -51,6 +55,8 @@ def finish(name):
     if name=="chevrons":
         return Surface(64,lambda x,y:(255,247,223,255) if abs(x-31.5)<14 and
                        int(y-abs(x-31.5)*.68) in (*range(16,22),*range(30,36)) else (0,0,0,0))
+    special=outfit.texture(name)
+    if special is not None:return special
     base=name.split("_")[0]
     c=METAL[base]
     def pixel(x,y):
@@ -102,7 +108,7 @@ class Model:
         if turn:
             axis,angle,*pivot=turn
             elem["rotation"]=dict(axis=axis,angle=angle,origin=pivot)
-        if mat in LIGHT or mat=="chevrons":
+        if mat in LIGHT or mat in ("chevrons","diag","keys","alarm_on") or mat.startswith(("orbit","gem","direction")):
             elem.update(shade=False,neoforge_data=dict(block_light=15,sky_light=15,ambient_occlusion=False))
         for direction in only:
             tex=(faces or {}).get(direction,mat)
@@ -267,19 +273,23 @@ def variants(key):
     return states
 
 def build_decor(save,art,data):
-    materials=set()
-    for k,(_,_,rows,count) in PARTS.items():
+    materials=outfit.save_models(save,art,Model)
+    for k,(_,_,rows,count,*_) in {**PARTS,**outfit.PARTS}.items():
         name="decor_"+k
-        states=variants(k)
-        for model in sorted({v["model"] for v in states.values()}):
-            key=model.split("decor_")[1]
-            obj=geometry(key)
-            materials.update(obj.used)
-            save(art/"models/block"/("decor_"+key+".json"),obj.build(k in TINT))
-        save(art/"blockstates"/(name+".json"),dict(variants=states))
-        save(art/"models/item"/(name+".json"),dict(parent="newworldcore:block/"+name))
+        if k in PARTS:
+            states=variants(k)
+            for model in sorted({v["model"] for v in states.values()}):
+                key=model.split("decor_")[1]
+                obj=geometry(key)
+                materials.update(obj.used)
+                save(art/"models/block"/("decor_"+key+".json"),obj.build(k in TINT))
+            save(art/"blockstates"/(name+".json"),dict(variants=states))
+            save(art/"models/item"/(name+".json"),dict(parent="newworldcore:block/"+name))
+        conditions=[dict(condition="minecraft:survives_explosion")]
+        if k in outfit.DOUBLE:
+            conditions.append(dict(condition="minecraft:block_state_property",block="newworldcore:"+name,properties=dict(half="lower")))
         save(data/"loot_table/blocks"/(name+".json"),dict(type="minecraft:block",pools=[
-            dict(rolls=1,conditions=[dict(condition="minecraft:survives_explosion")],
+            dict(rolls=1,conditions=conditions,
                  entries=[dict(type="minecraft:item",name="newworldcore:"+name)])]))
         ingredients={a:dict(item=("newworldcore"+v if v.startswith(":") else "minecraft:"+v))
                      for a,v in MATERIALS.items() if a in "".join(rows)}
@@ -363,7 +373,7 @@ def verify(jar,tag):
     root=Path(__file__).resolve().parents[2]
     assert (root/"structures/nw_kit/nw_dekor.schem").read_bytes()==g.schem()
     assert sum(len(variants(k)) for k in PARTS)==122
-    assert {k for k,_ in g.cells.values() if k.startswith("newworldcore:")}=={"newworldcore:"+k for k in NAMES}
+    assert {k for k,_ in g.cells.values() if k.startswith("newworldcore:")}=={"newworldcore:decor_"+k for k in PARTS}
     for k,props in g.cells.values():
         if not k.startswith("newworldcore:"):continue
         assert props in [dict(pair.split("=") for pair in s.split(",") if pair)
@@ -385,4 +395,5 @@ def verify(jar,tag):
         lang=json.loads(jar.read(art.as_posix()+"/lang/"+loc+".json"))
         for key,title in NAMES.items():
             assert "newworldcore:"+key in tag and lang["block.newworldcore."+key]==title[i]
-    print("Verified 18 ship fittings, recipes, pickaxe loot, models, localized labels and gallery states")
+    outfit.verify(jar,root)
+    print("Verified 54 ship fittings, recipes, pickaxe loot, models, localized labels and gallery states")

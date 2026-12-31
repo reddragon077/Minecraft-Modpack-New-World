@@ -50,6 +50,7 @@ final class ShipDecor {
     }
 
     static void register(RegisterEvent event) {
+        InteriorKit.register(event);
         for (Part part : Part.values()) {
             var id = MatrixStation.key(part.key);
             event.register(Registries.BLOCK, id, part::make);
@@ -58,6 +59,7 @@ final class ShipDecor {
     }
 
     static void creative(BuildCreativeModeTabContentsEvent event) {
+        InteriorKit.creative(event);
         if (event.getTabKey().location().equals(net.minecraft.resources.ResourceLocation.withDefaultNamespace("building_blocks")))
             for (Part part : Part.values()) event.accept(BuiltInRegistries.ITEM.get(MatrixStation.key(part.key)));
     }
@@ -104,9 +106,12 @@ final class ShipDecor {
     }
 
     private static VoxelShape transform(BlockState s, Part part) {
+        return transform(s,outline(part,s));
+    }
+    static VoxelShape transform(BlockState s,VoxelShape source) {
         var result = Shapes.empty();
         boolean flip = s.hasProperty(HALF) && s.getValue(HALF)==Half.TOP;
-        for (var box : outline(part, s).toAabbs()) {
+        for (var box : source.toAabbs()) {
             double a=box.minX, b=box.minZ, c=box.maxX, d=box.maxZ;
             for (Direction dir=Direction.NORTH; dir!=s.getValue(FRONT); dir=dir.getClockWise()) {
                 double oldA=a, oldC=c;

@@ -29,6 +29,26 @@ public final class BridgeRenderer implements BlockEntityRenderer<BridgeWall.Disp
     private static Object room;
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
         e.registerBlockEntityRenderer(BridgeWall.display,ctx->new BridgeRenderer());
+        e.registerBlockEntityRenderer(InteriorKit.plateType,ctx->new PlateText());
+    }
+    private static final class PlateText implements BlockEntityRenderer<InteriorKit.Plate> {
+        @Override public int getViewDistance(){return 24;}
+        @Override public void render(InteriorKit.Plate plate,float dt,PoseStack ps,MultiBufferSource out,int light,int overlay){
+            var font=Minecraft.getInstance().font;
+            var name=plate.name;
+            float width=font.width(name);
+            float factor=min(.021f,.76f/max(1,width));
+            ps.pushPose();
+            ps.translate(.5,.5,.5);
+            ps.mulPose(Axis.YP.rotationDegrees(switch(plate.getBlockState().getValue(DeckBlocks.FRONT)){
+                case NORTH->180;case EAST->90;case WEST->-90;default->0;
+            }));
+            ps.translate(0,0,-.403);
+            ps.scale(factor,-factor,factor);
+            font.drawInBatch(name,-width/2,-4,0xff171b29,false,ps.last().pose(),out,
+                net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,light);
+            ps.popPose();
+        }
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){
         feed=EMPTY;room=null;

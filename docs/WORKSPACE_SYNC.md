@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Extended ship kit in 0.5.98.0
+
+With Minecraft closed, back up the saves, both custom JARs and the WorldEdit folder. From .97 replace NewWorldCore and add `structures/nw_kit/nw_dekor2.schem` under `config/worldedit/schematics`. Verify the 29 public layout hashes and both custom JARs against the checkout. Keep the original gallery and all player files. The new gallery is opt-in.
+
 ## Interior fittings in 0.5.97.0
 
 From a verified .96 installation with Minecraft closed, back up saves, both custom JARs and the WorldEdit folder. Replace only NewWorldCore, then install `structures/nw_kit/nw_dekor.schem` under `config/worldedit/schematics`. Check all 28 public layouts and both JAR hashes. Preserve personal files. The sample is optional and requires no world migration.

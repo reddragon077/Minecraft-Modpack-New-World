@@ -1,5 +1,9 @@
 # Chapter 1 development
 
+## Ship kit (.98)
+
+`decor.py` generates A1–C6 and calls `outfit.py` for D1–S6. Match the style counts and placement properties in `InteriorKit.java`. `ShipLights.java` groups loaded lights per interior. `shipkit.py --write` exports both opt-in galleries. Run `check.py --core <jar> --export <audit-folder>` for the recipe locks, generated block states, textures, axis-aligned face overlaps, paired furniture and gallery connections. Check new shapes in a disposable WorldEdit paste.
+
 ## Native bridge displays (.95)
 
 The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the instruments and `decor.py` for the 18 fittings, material textures and recipes. Keep the block IDs aligned with `ShipDecor.java` and the grid unlocks in `ResearchStages.java`. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.

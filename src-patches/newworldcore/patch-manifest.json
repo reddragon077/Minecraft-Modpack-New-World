@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.97.0-alpha-decor",
+  "version": "0.5.98.0-alpha-outfit",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Add 36 interior modules D1-S6 with a second optional gallery and ship-linked lighting.",
     "Add 18 rotatable and craftable Ayaz, Köz and Yörünge ship fittings. No change to existing interiors.",
     "Share the Tanik 540x300 tablet across bridge and machine pages. Manage navigation upgrades from radar, expose service stages and use depth-tested wall instruments.",
     "Render ship, navigation and excavation on native modular walls. Retire peripheral integration and preserve stock display footprints.",

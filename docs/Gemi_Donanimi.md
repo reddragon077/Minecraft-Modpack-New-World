@@ -1,6 +1,6 @@
 # Gemi donanımı · Donanım Güvertesi
 
-[28 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+[29 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [54 dekor parçası](Kopru_Dekor.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
 ## Tanık panelleri
 

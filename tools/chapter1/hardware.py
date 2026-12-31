@@ -92,6 +92,8 @@ def build(root):
                         ("mining","Madencilik","Mining"),("base","Sistem tabanı","System base"),("shell","Sistem kasası","System housing")):
             actual["block.newworldcore.system_"+k]=(tr,en)[i]
         actual.update({"block.newworldcore."+k:v[i] for k,v in {**PANELS,**DECOR}.items()})
+        actual["decor.newworldcore.auto"]=("Gemiye bağlı","Following ship")[i]
+        actual["decor.newworldcore.fixed"]=("Sabit görünüm %s","Fixed display %s")[i]
         actual["wall.newworldcore.assemble"]=("Alt ortadaki paneli ekran camıyla çevrele. En küçük ölçü 3 × 2.","Put a panel at the bottom centre and fill with display glass. Minimum 3 × 2.")[i]
         actual["wall.newworldcore.owner"]=("Panel kendi geminde çalışır.","Use this panel aboard your own ship.")[i]
         save(path,actual)
@@ -118,6 +120,7 @@ def build(root):
         if "newworldcore:"+name not in mining["values"]:
             mining["values"].append("newworldcore:"+name)
     save(tag,mining)
+    save(Path("data/minecraft/tags/block/climbable.json"),dict(replace=False,values=["newworldcore:decor_ladder"]))
     for key,plan in deck.plans().items():
         save(data/"structure/deck"/(key+".nbt"),plan.nbt())
     for head in ("sample_scanner","refit_arm"):

@@ -154,7 +154,7 @@ def audit(folder):
     from wall import PANELS
     fittings.update("newworldcore:"+k for k in PANELS)
     from decor import NAMES as DECOR
-    assert len(DECOR)==18
+    assert len(DECOR)==54
     for name in DECOR:
         item="newworldcore:"+name
         assert len(recipes[item])==1 and recipes[item][0][:2]==("newworldcore:chapter1/newworldcore/"+name,"crafting"),item

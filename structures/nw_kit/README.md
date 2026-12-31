@@ -1,6 +1,19 @@
-# Gemi içi için 28 WorldEdit şeması
+# Gemi içi için 29 WorldEdit şeması
 
-New World 0.5.97.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.98.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+
+## İkinci dekor galerisi
+
+[36 yeni parça ve yerleştirme rehberi](../../docs/Kopru_Dekor.md) · [nw_dekor2.schem](nw_dekor2.schem)
+
+Yaratıcı modda boş bir test alanında **güneye** bak. Galeri 35 blok genişliğinde, 10 blok derinliğinde ve zeminle birlikte 8 blok yüksekliğinde. Ayaklarının bir blok altından başlar, iki yana 17’şer blok uzanır. İlk sıra üç, son sıra on iki blok ileride. `-a` havayı atlar. Şemadaki dolu bloklar zemini ve mevcut yapıları değiştirebilir.
+
+```text
+//schem load nw_dekor2
+//paste -a
+```
+
+Soldan sağa **Ayaz yaşam alanı, Yörünge köprüsü, Köz makine katı**. Ortadaki fare tuşu baktığın parçayı seçer. Boş elle sağ tık, seçenekli parçaların görünümünü değiştirir. Denemeden sonra son yapıştırmayı `//undo` ile geri alabilirsin.
 
 ## Üç dekor seti
 

@@ -1,10 +1,103 @@
-# Gemi dekoru · Ayaz, Köz ve Yörünge
+# Gemi dekoru · 54 parça
 
-[Gemi donanımı](Gemi_Donanimi.md) · [WorldEdit rehberi](../structures/nw_kit/README.md) · [Örnek şema](../structures/nw_kit/nw_dekor.schem)
+[Gemi donanımı](Gemi_Donanimi.md) · [WorldEdit rehberi](../structures/nw_kit/README.md) · [Yeni galeri](../structures/nw_kit/nw_dekor2.schem) · [İlk üç set](#ilk-üç-set)
 
-**0.5.97.0** sürümünde üç setin 18 parçasını aynı gemide kullanabilirsin. Yaratıcı envanterde Yapı Blokları sekmesine bak. JEI’de set adını veya parça kodunu ara, örneğin `Ayaz A4`. Hayatta kalmada üretim tarifleri **Güç** araştırmasına bağlı. Bir kazmayla söküp yerini değiştirebilirsin. Şeritler ve lambalar ek enerji harcamaz.
+**0.5.98.0** ile 36 yeni parçayı Ayaz, Yörünge ve Köz setleriyle birlikte kullanabilirsin. Hepsi yaratıcı envanterde **Yapı Blokları** sekmesinde. JEI’de adını veya kodunu ara. Örneğin `Köprü F4` ekran çerçevesini bulur. Hayatta kalmada tarifler **Güç** araştırmasıyla açılır. Blokları kazmayla geri al.
 
-## Üçünü yan yana dene
+## İkinci galeri
+
+[![Oyun içinde soldan sağa yaşam alanı, köprü ve makine katı](gorseller/dekor/galeri-2.png)](gorseller/dekor/galeri-2.png)
+
+Yaratıcı test kopyasında güneye bak. İki yana 17’şer blok, önünde 3. sıradan 12. sıraya kadar boşluk bırak. Galeri **35 genişlik × 10 derinlik × 8 yükseklik** kaplar. Zemin ayaklarının bir blok altında başlar. `-a` yalnızca havayı atlar. Dolu bloklar mevcut yapının üzerine yazabilir.
+
+```text
+//schem load nw_dekor2
+//paste -a
+```
+
+**Boş elle sağ tık** aynı bloğun seçenekleri arasında geçer. Örneğin bir E1 sütununu üst köşeye dönüştürebilirsin. Aynı parçayı bitişiğine koyarken seçilen biçimi kopyalarsın. Shift ile varsayılan biçimden başla. S1 ve S2 her zaman otomatik modda yerleşir. Son yapıştırmayı geri almak için `//undo` kullan.
+
+## D · Gövde
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| D1 | Pahlı köşe | İç ve dış köşe arasında geçiş yap. | 6 |
+| D2 | İnce kaplama | Yere, duvara veya tavana tak. Üç kaplaması var. | 12 |
+| D3 | Yarım panel | Üç kaplama seçeneği var. Alt veya üst yarıya yerleştir. | 6 |
+| D4 | Eğimli cam | Camın eğimini ters çevirmek için tavana alttan tıkla. | 4 |
+| D5 | Tavan omurgası | Beyaz ışık ya da bakır kelepçeli turkuaz ışık seç. | 6 |
+| D6 | Geçiş çıtası | Açık ve koyu duvarların birleşimini kapat. | 12 |
+
+## E · Geçit
+
+[![Ayaz kapı kasası, yön işareti ve eşik](gorseller/dekor/gecit.png)](gorseller/dekor/gecit.png)
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| E1 | Kapı kasası | İki dikme kur. Üste sağ ve sol köşeleri, aralarına yatay kirişi koy. | 12 |
+| E2 | Yön levhası | Üç kat işareti için sağ veya sol ok seç. | 6 |
+| E3 | Gömme ışık hattı | Yan yana diz. Köşe, T ve kavşakları kendi oluşturur. İki renk seçebilirsin. | 8 |
+| E4 | Uyarı feneri | Redstone sinyali gelince kırmızı ışığı yanar. | 4 |
+| E5 | Basınç eşiği | Kapı önünde zeminle aynı hizada bir uyarı şeridi oluşturur. | 6 |
+| E6 | Seyir hatırası | Duvar için altı gezegen görünümü var. | 4 |
+
+## F · Köprü
+
+[![Yörünge köprüsünde çerçeve ve kumanda bankosu](gorseller/dekor/kopru.png)](gorseller/dekor/kopru.png)
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| F1 | Eğimli banko | Orta bölüm ile sağ ve sol kanatları birleştir. Ekranları dekoratiftir. | 3 |
+| F2 | Terminal ayağı | Üzerine bir terminal yerleştir. Ayak sinyal iletmez. | 4 |
+| F3 | Fren muhafazası | Üretimde el freni kullanır. Gemide boş elle sağ tıklayarak mevcut fren panelini aç. | 1 |
+| F4 | Ekran çerçevesi | Çerçeveyi ekranın önündeki dış sıraya yerleştir. Dört kenar ve dört köşe seçeneği var. | 12 |
+| F5 | Kaptan koltuğu | İki blok yükseklik bırak. Koltuk dekoratiftir, oturma işlevi yok. | 1 |
+| F6 | Tanık yuvası | Duvara monte edilen dekoratif yuva. | 1 |
+
+## G · Makine
+
+[![Köz makine katında tavalar, boru ve vana](gorseller/dekor/servis.png)](gorseller/dekor/servis.png)
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| G1 | Kablo tavası | Yan yana yerleştir. Komşu tavalara bağlanır. Enerji veya veri iletmez. | 8 |
+| G2 | Flanşlı boru | Düz hat, dirsek, dikey boru, vana, yükselen dirsek ve tapa seç. Akışkan taşımaz. | 6 |
+| G3 | Bakım kapağı | Zeminle aynı hizada sabit bir panel. Açılan kapak için S5 kullan. | 4 |
+| G4 | Hava menfezi | Yatay kanatları olan duvar ızgarası. | 6 |
+| G5 | Gözlem karosu | Alttaki tesisatı görmek için zemine yerleştir. | 6 |
+| G6 | Servis merdiveni | Duvara dizip tırman. Köz B3 basamağıyla birlikte kullanılabilir. | 8 |
+
+## H · Yaşam
+
+[![Ayaz mutfak ve revir duvarında numune rafları](gorseller/dekor/numune.png)](gorseller/dekor/numune.png)
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| H1 | Hazırlık tezgâhı | Düz tezgâhı sağ ve sol bitişlerle tamamla. | 4 |
+| H2 | Asma dolap | Alt aydınlatması çalışır. Eşya depolamaz. | 3 |
+| H3 | Numune rafı | Fide ve deney tüpleri arasında geçiş yap. | 4 |
+| H4 | Mahremiyet paneli | İki blok yüksekliğinde, üstü buzlu cam bölme. | 3 |
+| H5 | Arındırma süzgeci | Arındırma kabininin zeminine yerleştir. Su çekmez. | 6 |
+| H6 | Filtre kartuşu | Duvara takılan ikili kartuş. Hava temizleme işlevi yok. | 3 |
+
+## S · Gemi
+
+[![Köprünün holografik tavanında seçili gezegenler](gorseller/dekor/tavan.png)](gorseller/dekor/tavan.png)
+
+S1 ve S2 her saniye gemi durumunu kontrol eder. Rengi veya gezegeni sabitlemek için boş elle sağ tıkla. Son görünümden bir kez daha ilerleyince **Gemiye bağlı** moduna dönersin. Galerinin tavanında karşılaştırma için farklı gezegenler sabitlendi.
+
+| Kod | Parça | Kullanım | Tarif çıktısı |
+|---|---|---|---:|
+| S1 | Akıllı aydınlatma | Normalde turkuaz, yolculukta mor, arızada veya kritik FE ya da WE düzeyinde kırmızı yanar. | 6 |
+| S2 | Holografik tavan | Dış gezegeni gösterir. Altı görünüm arasından seçim de yapabilirsin. | 4 |
+| S3 | Gezegen kupası | Vitrinindeki kristal için altı renkten birini seç. Keşif kaydını değiştirmez. | 2 |
+| S4 | Hasarlı panel | Kırık kaplama veya açıkta kalan kabloları seç. Gemiye hasar vermez. | 4 |
+| S5 | Gizli servis kapağı | Boş elle sağ tıklayıp kapağı aç veya kapat. Kapatmak için çerçeveyi hedefle. | 2 |
+| S6 | Gemi kimlik plakası | Yerleştirmeden önce örste ad ver. En çok 24 karakter gösterir. Üç kaplama seçeneği var. Sökünce özel ad sıfırlanır. | 4 |
+
+## İlk üç set
+
+[Ayaz, Köz ve Yörünge örnek şeması](../structures/nw_kit/nw_dekor.schem) · 18 parça
 
 Yaratıcı bir test kopyasında güneye bak. Önünde 3–9 blok arasında sağa ve sola 14’er blok yer bırak. Örnek 29 × 7 × 7 blok kaplar. Şemadaki zemin, ayaklarının altındaki blokla aynı hizaya gelir. `-a` havayı atlar, dolu bloklar mevcut yapının üzerine yazabilir.
 
