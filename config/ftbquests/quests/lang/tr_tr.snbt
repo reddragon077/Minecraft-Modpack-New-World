@@ -89,30 +89,30 @@
 	quest.1CA17462817660D7.title: "Başlık değişimi"
 	quest.1CA17462817660D7.quest_subtitle: "Yan görev • Sapın içindeki kılcal kanallar yeniden parlıyor."
 	quest.1CA17462817660D7.quest_desc: [ "Laboratuvarda Girdi’ye sefer aletini, Kart’a bir güç devresi koy. Yükselt’e basıp Ürün’ü al. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
-	quest.1ED74ADFDB0BA002.title: "Köprü bilgisayarı"
-	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • Bir ekran, gemi verisini yerinde okumayı kolaylaştırır."
-	quest.1ED74ADFDB0BA002.quest_desc: [ "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin." ]
+	quest.1ED74ADFDB0BA002.title: "Işığı yakala"
+	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • İlk üç ekran gemide hazır. Yeni bir duvar için ekran camı üret."
+	quest.1ED74ADFDB0BA002.quest_desc: [ "Camları yan yana diz. Alt sıranın ortasını tek bir kontrol paneline ayır. Ekranı 3 × 2 boyutundan 11 × 8 boyutuna kadar genişletebilirsin. Genişlik tek sayı olmalı." ]
 	quest.12FDE0BABE81277A.title: "Saha notları • L2"
 	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
 	quest.12FDE0BABE81277A.quest_desc: [ "Radarda aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Seyir arşivinde Kayıtlar’dan aynı hedefi seç. Girdi’ye kâğıt koy. Analiz et’e bas. 2.000 FE gerekir." ]
-	quest.1D07E15D5063B861.title: "İkinci ekran"
+	quest.1D07E15D5063B861.title: "Kalp atışı"
 	quest.1D07E15D5063B861.quest_subtitle: "Yan görev • Tanık • İsteğe bağlı deney"
-	quest.1D07E15D5063B861.quest_desc: [ "Bir normal monitör kur ve bilgisayarın sağ yanına yerleştir. Bilgisayarda monitor right hello yaz. Ekranın ilk selamını sakla." ]
+	quest.1D07E15D5063B861.quest_desc: [ "Bir yedek gemi durum paneli üret. Alt orta yuvaya tak ve yanlarını eşit sayıda camla doldur. Üstüne tam bir sıra daha ekle. FE, WE ve motor durumunu karşılaştır." ]
 	quest.147B56C5FFBBD1AC.title: "Isıya dayanıklı harç"
 	quest.147B56C5FFBBD1AC.quest_subtitle: "Bir adet edin"
 	quest.147B56C5FFBBD1AC.quest_desc: [ "Kıyıdan kil ve kum topla. Beş kil topuyla dört kumu dama düzeninde birleştir. Seri üretim için birkaç parti hazırla." ]
-	quest.19265429DF96EFB6.title: "Makinenin sesi"
+	quest.19265429DF96EFB6.title: "Seyir hattı"
 	quest.19265429DF96EFB6.quest_subtitle: "Yan görev • Bir adet edin"
-	quest.19265429DF96EFB6.quest_desc: [ "Kablolu modem yap. Birini bilgisayara, diğerini uzaktaki envantere tak. Envanter tarafındaki modemi etkinleştir." ]
+	quest.19265429DF96EFB6.quest_desc: [ "Bir seyir paneli üret. Keşiflerden bir hedef seçince yönünü duvarda izle. Terminale yüklü adımın WE maliyeti gösterilir." ]
 	quest.1B5DDF8D8AFFD0C5.title: "Derin analiz • L3"
 	quest.1B5DDF8D8AFFD0C5.quest_subtitle: "Ametist, işaretin son yankısını ayırdı."
 	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Kayıtlar’da aynı L2 yapısını seç. Kâğıdın yerine ametist parçası koyup Analiz et’e bas. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
 	quest.130D953E454C42E8.title: "Su buharı kesilene kadar"
 	quest.130D953E454C42E8.quest_subtitle: "Tek yığında 8 adet"
 	quest.130D953E454C42E8.quest_desc: [ "Harçları fırınla. Tuğlaları hemen blok yapma. Kontrolcü, tahliye ve tank için tekli tuğla gerekiyor." ]
-	quest.1B595593AF81B891.title: "Veri yolu"
+	quest.1B595593AF81B891.title: "Gece vardiyası"
 	quest.1B595593AF81B891.quest_subtitle: "Yan görev • Tek yığında 2 adet"
-	quest.1B595593AF81B891.quest_desc: [ "İki modem arasına ağ kablosu döşe. Bilgisayardaki peripherals komutuyla bağlı cihazları gör." ]
+	quest.1B595593AF81B891.quest_desc: [ "İki şerit aydınlatma bloğu edin. Işığı uzatmak için ilk parçanın yan yüzüne ikinciyi yerleştir." ]
 	quest.164E95CFCBDA1219.title: "Ergitme gözü"
 	quest.164E95CFCBDA1219.quest_subtitle: "Tanık • Ergitme gözü"
 	quest.164E95CFCBDA1219.quest_desc: [ "Bakım parçalarından birini sekiz ateş tuğlasıyla çevrele. Bu sayede ilk kontrolcü için külçe gerekmez." ]
@@ -122,9 +122,9 @@
 	quest.18583F66BDED232B.title: "Sıcak taban"
 	quest.18583F66BDED232B.quest_subtitle: "Tanık • Sıcak taban"
 	quest.18583F66BDED232B.quest_desc: [ "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Boş kovayı yüzeyde lavla doldur." ]
-	quest.1AEB0B39745138A1.title: "Sesli uyarı"
+	quest.1AEB0B39745138A1.title: "Kazı vardiyası"
 	quest.1AEB0B39745138A1.quest_subtitle: "Yan görev • Bir adet edin"
-	quest.1AEB0B39745138A1.quest_desc: [ "Hoparlör üret ve bilgisayara bağla. Ekranda görülen düşük stok için kısa bir sesli uyarı tasarla." ]
+	quest.1AEB0B39745138A1.quest_desc: [ "Kazı paneli üret. El frenini çek, madencilik terminalinden kazıyı başlat. Ekrandaki sayılar bu sahada çıkarılan blokları gösterir. Freni bıraktığında kazı durur." ]
 	quest.19322F2FE96CE0DB.title: "Tahliye"
 	quest.19322F2FE96CE0DB.quest_subtitle: "Tanık • Tahliye"
 	quest.19322F2FE96CE0DB.quest_desc: [ "Siyah tahliyeyi hazırla. Bobin, kontrolcü ve diğer parçalar kurulum için çantanda kalsın." ]
@@ -718,7 +718,7 @@
 	chapter.18541DEFF019D830.title: "Oritech"
 	chapter.1A56148C54389D5E.title: "Immersive Engineering"
 	chapter.1A98439E19945FE2.title: "PneumaticCraft"
-	chapter.10ED11A16B439836.title: "CC: Tweaked"
+	chapter.10ED11A16B439836.title: "Köprü ekranları"
 	chapter.17FB26A09DC82B2C.title: "Powah"
 	chapter.17D7F9CA47FEA3AA.title: "Packaged • Üretim"
 	chapter.1E3148DF218C1214.title: "Industrial Foregoing"

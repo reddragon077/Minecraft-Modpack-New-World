@@ -1,10 +1,25 @@
 # Gemi donanımı · Donanım Güvertesi
 
-[21 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+[27 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
-## Köprü ekranları · Taslak 01
+## Köprü ekranları
 
-[Tam boy görseller ve yerel galeri](gorseller/kopru/) · [Üretim komutları](gorseller/kopru/Gorsel-Komutlari.md) · [Mevcut .94 monitörü](#köprü-monitörü)
+![WorldEdit ile tek parça kurulmuş ışıklı deneme duvarı](gorseller/kopru/oyun-walls.png)
+
+**.95 oyun içi denemesi.** Örnek duvarı kendi geminde boş bir alanda denemek için [yerleşim kılavuzunu](../structures/nw_kit/README.md#köprü-ekranları) aç. Yeni gemide üç canlı ekran eski duvarlarında gelir. Çerçeve ve eğimli parçalar isteğe bağlıdır. Bu karedeki kamp, yön ve mesafe kontrolü için test kaydına eklenmiş örnek hedeftir.
+
+| Gemi durumu · 7 × 6 | Navigasyon · 5 × 4 | Madencilik · 5 × 4 |
+|---|---|---|
+| [![Gemi](gorseller/kopru/oyun-main.png)](gorseller/kopru/oyun-main.png) | [![Seyir](gorseller/kopru/oyun-nav.png)](gorseller/kopru/oyun-nav.png) | [![Kazı](gorseller/kopru/oyun-mine.png)](gorseller/kopru/oyun-mine.png) |
+| FE, WE, motor, fren, rezerv ve anlık ark üretimi | Hedef yönü, uzaklık, keşif sayısı ve yüklü adımın maliyeti | Tarama, kazı, fren, AE2 tamponu ve ilk üç çıktı |
+
+Boş elle ekranın herhangi bir karosuna sağ tıkla. Tablet sırasıyla **Özet**, **Seyir** veya **Madencilik** sekmesine açılır. Ark satırındaki FE/t değeri o anda matrise giren güçtür. Depo dolduğunda azalır. Seyir halkası yönü gösterir. Mesafe için blok sayısını oku. Yüklü durak yoksa maliyet boş kalır.
+
+Kendi ekranını yapmak için en alt sıranın ortasına tek panel koy. Diğer kareleri **Ekran camı** ile doldur. Genişlik 3, 5, 7, 9 veya 11 blok, yükseklik 2–8 blok olabilir. Çizimin oranı korunur. Geminin sahibi 48 blok içindeyken ekranlar ortak veriyi alır. [Bağlantı kesildiğinde](gorseller/kopru/oyun-off.png) kayıtlı değerler gizlenir.
+
+## Taslak 01
+
+[Tam boy görseller ve yerel galeri](gorseller/kopru/) · [Üretim komutları](gorseller/kopru/Gorsel-Komutlari.md)
 
 Bu üç çizim, NewWorldCore ekranları için örnek verilerle hazırlandı. Galeriyi bilgisayarında açmak için klasördeki görsellerle birlikte `Galeri.html` dosyasını indir. Gemide navigasyon ile madencilik karşı duvarlarda. Ortadaki panel köprünün ana duvarında.
 
@@ -99,11 +114,7 @@ Yeni gemilerde Y 110 katında her kasa 3 × 3 × 3 blok kaplar. Aşağıda merke
 
 ### Köprü monitörü
 
-**ENGINE DISPLAY LINK MISSING** yazısı, köprü bilgisayarının motor verisini alamadığını gösterir. .91.1 kurulduktan sonra aynı dünyaya gir ve gemide yaklaşık 10 saniye bekle. Monitörde gemi kimliğinin yanında **ÇEVRİMİÇİ** veya **ONLINE** görünmeli. FE, Warp ve motor değerleri yenilenir. Takılı parçaların korunur.
-
-WorldEdit ile güverteyi düzenlerken motor kontrolcüsünü (−5, 112, −20), veri bağlantısını sağlayan `newworldmatrix:engine_room_display` bloğunu (−10, 113, −14) ve ona kuzeye doğru bakan kablolu modemi (−10, 113, −13) koru. .91.0 onarımı yalnızca eksik bağlantı bloğunu orijinal kablo hattında geri koyar. Yerine başka bir blok koyduysan üzerine yazmaz. Gemiyi yeniden kurmana gerek yok.
-
-[![Onarılan .91 test gemisinin köprü ekranı](gorseller/donanim/matris-telemetri.png)](gorseller/donanim/matris-telemetri.png)
+Güncellemeden önce eski profili ve dünyayı yedekle. .95 ilk yüklemede standart konumlardaki gelişmiş monitörleri dönüştürür. Taşınmış ekranlar, eski modların blokları ve eşya yuvaları için bu güvence yok. Kendi düzenin varsa kopyada dene, gerekirse panel şemalarını kullan. Alt güvertedeki matrisleri, kontrolcüleri, enerji hatlarını ve kazı tamponunu yerinde bırak. Ekranlar için modem gerekmez.
 
 ### Önceki düzen · .91
 

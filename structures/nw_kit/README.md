@@ -1,6 +1,30 @@
-# Gemi içi için 21 WorldEdit şeması
+# Gemi içi için 27 WorldEdit şeması
 
-New World 0.5.94.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.95.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+
+## Köprü ekranları
+
+[Oyun içi örnekler ve ekran kullanımı](../../docs/Gemi_Donanimi.md#köprü-ekranları)
+
+Gemi içinde yaratıcı bir kopyada güneye bak. Önünde 4 blok, her iki yanında 10 blok ve ayaklarından itibaren 8 blok yüksekliğinde boşluk bırak. İki komutu sırayla kullan.
+
+```text
+//schem load nw_bridge_demo
+//paste -a
+```
+
+**Önce boş alanda dene.** `-a` şemadaki havayı atlar. Şemadaki dolu bloklar mevcut makinelerin üzerine yazabilir. Son yapıştırmayı geri almak için `//undo` kullan.
+
+| Şema | Genişlik × derinlik × yükseklik | Kullanım |
+|---|---|---|
+| `nw_bridge_demo` | 21×3×8 | Üç ekran, ışıklı çerçeve, güverte merdiveni ve eğimli destekler |
+| `nw_walls` | 19×1×6 | Solda kazı, ortada gemi durumu, sağda seyir |
+| `nw_wall_ship` | 7×1×6 | Gemi durumu |
+| `nw_wall_nav` | 5×1×4 | Navigasyon |
+| `nw_wall_mine` | 5×1×4 | Madencilik |
+| `nw_lights` | 7×1×1 | Yatay şerit ışık |
+
+İlk sıra iki blok ileride başlar. Şerit ışığı uzatmak için yan yüzüne yenisini ekle. Eğimin ince kenarı sana bakar. Tavana alttan yerleştirerek ters çevir. Ekran camlarını değiştirirken alttaki orta paneli yerinde bırak. Geminin dışında canlı bağlantı kurulmaz.
 
 ## İlk yerleşim
 

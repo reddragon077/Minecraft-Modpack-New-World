@@ -66,16 +66,6 @@ foreach ($custom in $customMods) {
     Add-Line $builder ('| `{0}` | {1} MiB | `{2}` | {3} |' -f (Escape-MarkdownCell $custom.fileName), $sizeMiB, $custom.sha256, $doc)
 }
 Add-Line $builder
-Add-Line $builder '## CurseForge dışından sabitlenen modlar'
-Add-Line $builder
-Add-Line $builder 'Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sürümü indirip SHA-512 ile doğrular; paket oluşturucu bunları overrides/mods içine ekler.'
-Add-Line $builder
-Add-Line $builder '| Ad | Dosya | Kaynak | Sürüm kimliği |'
-Add-Line $builder '|---|---|---|---|'
-foreach ($external in $externalMods) {
-    Add-Line $builder ('| {0} | `{1}` | [{2}](https://modrinth.com/mod/{3}/version/{4}) | `{4}` |' -f (Escape-MarkdownCell $external.name), (Escape-MarkdownCell $external.fileName), $external.source, $external.projectId, $external.versionId)
-}
-Add-Line $builder
 Add-Line $builder '## Durum açıklaması'
 Add-Line $builder
 Add-Line $builder '- **Etkin:** CurseForge manifestine dahil edilir ve normal kurulumda yüklenir.'
@@ -112,7 +102,7 @@ Add-Line $builder 'Paketin makineye uygulanması ve iki bilgisayarlı çalışma
 
 [IO.File]::WriteAllText(
     $outputPath,
-    ($builder.ToString().TrimEnd("`r", "`n") + "`n"),
+    ($builder.ToString().Replace("`r`n","`n").TrimEnd("`r", "`n") + "`n"),
     [Text.UTF8Encoding]::new($false)
 )
 Write-Host "Mod listesi güncellendi: $outputPath"

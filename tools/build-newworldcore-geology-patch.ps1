@@ -91,8 +91,6 @@ try {
         }
         $miningTag = 'data/minecraft/tags/block/mineable/pickaxe.json'
         Write-Utf8 (Join-Path $payloadRoot $miningTag) (Read-ZipText $baselineZip $miningTag)
-        $dashboard = 'data/computercraft/lua/rom/programs/newworld.lua'
-        Write-Utf8 (Join-Path $payloadRoot $dashboard) (Read-ZipText $baselineZip $dashboard)
         & python -B -X utf8 (Join-Path $PSScriptRoot 'chapter1/hardware.py') $payloadRoot
         if ($LASTEXITCODE -ne 0) { throw 'Hardware model generation failed.' }
         $depositIndex = @(Read-ZipText $baselineZip 'data/newworldcore/geology/deposits/index.txt' -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
@@ -119,6 +117,8 @@ try {
         $newVersionLine = 'version = "{0}"' -f $manifest.version
         if (-not $modsToml.Contains($oldVersionLine)) { throw 'Baseline mod version line was not found in neoforge.mods.toml.' }
         $modsToml = $modsToml.Replace($oldVersionLine, $newVersionLine)
+        $modsToml = $modsToml -replace '(?ms)^\[\[dependencies\.newworldcore\]\]\s*modId = "computercraft".*?(?=^\[\[)', ''
+        if ($modsToml.Contains('computercraft')) { throw 'Unexpected peripheral dependency' }
         $modsToml += "`n[[mixins]]`n" + 'config = "newworldcore.mixins.json"'
         Write-Utf8 (Join-Path $payloadRoot 'META-INF\neoforge.mods.toml') $modsToml
         Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $payloadRoot 'META-INF\newworld-geology-patch.json') -Force
@@ -182,6 +182,8 @@ try {
     & $jarTool --update --file $output -C $payloadRoot .
     if ($LASTEXITCODE -ne 0) { throw "jar update failed with exit code $LASTEXITCODE" }
 
+    & python -B -X utf8 (Join-Path $PSScriptRoot 'chapter1/bridge.py') $output
+    if ($LASTEXITCODE -ne 0) { throw 'Bridge archive audit failed.' }
     $smokeSources = @(Get-ChildItem -LiteralPath (Join-Path $patchRoot 'tools') -Filter '*SmokeTest.java' -File | Select-Object -ExpandProperty FullName)
     if ($smokeSources.Count -eq 0) { throw 'No NewWorldCore smoke tests were found.' }
     $smokeRoot = Join-Path $workRoot 'smoke-classes'

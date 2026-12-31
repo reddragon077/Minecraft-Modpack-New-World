@@ -1,5 +1,23 @@
 # Chapter 1 development
 
+## Native bridge displays (.95)
+
+The core build consumes its usual verified baseline. `hardware.py` calls `wall.py` for the models. `bridge.py` strips peripheral classes and Lua after the ASM pass. Regenerate and check the furniture with `python -B -X utf8 tools/chapter1/shipkit.py --write`. Keep the old FTB task IDs when editing the display quests.
+
+To rebuild the second fork in an empty work folder, use Java 21 and a classpath containing the built core, Minecraft and its runtime libraries. Keep `Doctor-5.8.21.jar` as the verified Voyage baseline, with the SHA-256 in `bridge.py`. From the repository root, use the following commands with local working paths.
+
+```powershell
+python -B tools/chapter1/bridge.py $voyage "$work/old.nbt"
+javac -proc:none -encoding UTF-8 -cp $cp -d $work tools/chapter1/BridgeTemplate.java tools/chapter1/BridgeMigrationTest.java
+java -cp "$work;$cp" BridgeMigrationTest
+java -cp "$work;$cp" BridgeTemplate "$work/old.nbt" "$work/new.nbt"
+python -B tools/chapter1/bridge.py $voyage "$work/Doctor-Bridge.jar" "$work/new.nbt"
+```
+
+Check for three anchors and 79 tiles, then load a fresh template and a disposable stock .94 ship. Test all three tablet targets, offline state, brake release, schematic placement and a second login. Never test the migration on the only copy of a player save.
+
+## Previous equipment
+
 Tanık tablet graphics are original. Run `./tools/chapter1/tablet-sprite.ps1` to regenerate the 16 px item from the project root. Check the assembled core with `python -B tools/chapter1/check.py --core path/to/NewWorldCore.jar`. Keep the KubeJS item, recipe and tooltip together. For station changes verify input, card and output transfer, closure and cancellation against a copy of an existing world. Use a visited, surveyed structure without a favourite flag for the archive. Preserve the 600 FTB IDs.
 
 The .88 core build also needs Python 3.12 to stage the five lab blocks, models, names, drops, pickaxe tag and two structure templates. Run `python -B -X utf8 tools/chapter1/hardware.py --worldedit` after a layout change. Commit the two machine-only schematics in [structures/nw_lab](../../structures/nw_lab/README.md). The packaging script copies them into the WorldEdit schematic folder. Check both origins in the installed WorldEdit reader. Validate all rotations, menu invalidation after removal, the single console, tool components and archive prerequisites on a disposable client.

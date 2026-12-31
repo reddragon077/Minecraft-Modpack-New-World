@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "İkinci ekran"
+      "text": "Kalp atışı"
     },
     "description": {
-      "text": "Bir normal monitör kur ve bilgisayarın sağ yanına yerleştir. Bilgisayarda monitor right hello yaz. Ekranın ilk selamını sakla."
+      "text": "Bir yedek gemi durum paneli üret. Alt orta yuvaya tak ve yanlarını eşit sayıda camla doldur. Üstüne tam bir sıra daha ekle. FE, WE ve motor durumunu karşılaştır."
     },
     "icon": {
-      "id": "computercraft:monitor_normal"
+      "id": "newworldcore:wall_ship"
     },
     "frame": "task",
     "announce_to_chat": false,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "computercraft:monitor_normal"
+            "items": "newworldcore:wall_ship"
           }
         ]
       }

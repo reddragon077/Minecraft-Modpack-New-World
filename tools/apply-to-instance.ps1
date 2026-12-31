@@ -15,6 +15,26 @@ if (-not (Test-Path -LiteralPath (Join-Path $instanceRootResolved 'minecraftinst
     throw "The target is not a CurseForge instance: $instanceRootResolved"
 }
 
+if (Get-Process java,javaw -ErrorAction SilentlyContinue) { throw 'Close Minecraft before applying New World.' }
+$mods = Join-Path $instanceRootResolved 'mods'
+if (Test-Path -LiteralPath $mods) {
+    $legacy = @(Get-ChildItem -LiteralPath $mods -File | Where-Object Name -Match '^(cc-tweaked|AdvancedPeripherals)-.*\.jar$')
+    if ($legacy.Count) {
+        $archive = Join-Path $instanceRootResolved ('backups\bridge\pre-95-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+        New-Item -ItemType Directory -Path $archive | Out-Null
+        $saves = Join-Path $instanceRootResolved 'saves'
+        if (Test-Path -LiteralPath $saves) {
+            Copy-Item -LiteralPath $saves -Destination $archive -Recurse
+            foreach ($save in Get-ChildItem -LiteralPath $saves -File -Recurse -Force) {
+                $copy = Join-Path $archive $save.FullName.Substring($instanceRootResolved.Length+1)
+                if ((Get-FileHash -LiteralPath $save.FullName).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) { throw 'Save backup did not verify.' }
+            }
+        }
+        foreach ($file in $legacy) { Move-Item -LiteralPath $file.FullName -Destination $archive }
+        Write-Host "Backed up saves and retired bridge mods in $archive"
+    }
+}
+
 # Only retire the exact two-quest development fixture, never an edited player chapter.
 $fixture = Join-Path $instanceRootResolved 'config\ftbquests\quests\chapters\1111.snbt'
 if (Test-Path -LiteralPath $fixture) {
@@ -74,6 +94,6 @@ foreach ($repositoryMod in $repositoryMods.Values) {
 }
 
 & (Join-Path $PSScriptRoot 'restore-external-mods.ps1') -ModsDirectory $modsDestination
-Write-Host "Shared files, custom mods and pinned external mods applied to $instanceRootResolved"
+Write-Host "Shared files and custom mods applied to $instanceRootResolved"
 Write-Host 'CurseForge-managed addons remain pinned by manifest.json.'
 

@@ -57,7 +57,8 @@ def fixtures():
     fe,engine,warp=(matrix(k) for k in ("fe","engine","warp"))
     # compose moves the clipboard origin two blocks outside the equipment.
     systems={kind:system(kind) for kind in ("arc","shield","gravity","radar","mining")}
-    return dict(**systems,systems=compose(*systems.values(),gap=1),mx_fe=compose(fe),mx_motor=compose(engine),mx_warp=compose(warp),
+    from wall import designs
+    return dict(**designs(),**systems,systems=compose(*systems.values(),gap=1),mx_fe=compose(fe),mx_motor=compose(engine),mx_warp=compose(warp),
                 mx_set=compose(fe,engine,warp,gap=1),
                 food=compose(p["galley"],p["nursery"],gap=1),
                 care=compose(p["wash"],p["infirmary"],gap=1),

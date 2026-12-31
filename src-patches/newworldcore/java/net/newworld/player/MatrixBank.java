@@ -133,7 +133,7 @@ public enum MatrixBank {
         }
         return expected.isEmpty()&&oldMin.equals(be.scanMin())&&oldMax.equals(be.scanMax());
     }
-    /** Replace only the lower corridor trim. Keep the nine lift blocks, the reactor and CC cable run intact. */
+    /** Replace only the lower corridor trim. Keep the nine lift blocks, the reactor and service shaft intact. */
     private static void engineeringDeck(ServerLevel w,BlockState floor){
         var light=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("newworldmatrix:ship_light_panel")).defaultBlockState();
         var grate=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("newworldshipdecor:ship_floor_grate_normal")).defaultBlockState();
@@ -165,48 +165,9 @@ public enum MatrixBank {
         }
     }
 
-    // The template's CC wired modem faces the engine-room display on the old south wall.
-    // The peripheral lives on that display, not on the controller or the casing.
+    // Keep the lower deck instrument in existing layouts. Bridge telemetry is wireless.
     private static final BlockPos DISPLAY=new BlockPos(-10,113,-14);
-    private static final BlockPos MODEM=DISPLAY.south();
-    private static final String LINK_CHECKED="newworldcore:bridge_display_911";
     private static final String SCREEN="newworldmatrix:engine_room_display";
-
-    /** Migrate the .91.0 missing endpoint once. Never rebuild a removed cable or displace player blocks. */
-    static void checkBridgeLink(ServerLevel w,String ship){
-        if(!w.hasChunkAt(ENGINE.port)||!w.hasChunkAt(MODEM))return;
-        if(!(w.getBlockEntity(ENGINE.port) instanceof RoomControllerBlockEntity be)
-                ||!be.isIntegrated()||!ship.equals(be.tardisId())||of(be)!=ENGINE
-                ||be.getPersistentData().getBoolean(LINK_CHECKED))return;
-        var old=w.getBlockState(DISPLAY);
-        if(old.isAir()){
-            var wire=w.getBlockState(MODEM);
-            var cable=w.getBlockEntity(MODEM);
-            if(cable==null||!key(wire).equals("computercraft:cable")
-                    ||!key(w.getBlockState(MODEM.south())).equals("computercraft:cable"))return;
-            var tag=cable.saveWithoutMetadata(w.registryAccess());
-            if(!"newworld_ship".equals(tag.getString("PeripheralType"))||tag.getInt("PeripheralId")!=3)return;
-            var prop=wire.getBlock().getStateDefinition().getProperty("modem");
-            if(prop==null||!restoreDisplay(w,wire,prop))return;
-            System.getLogger("NewWorld").log(System.Logger.Level.INFO,"Restored .91 bridge engine telemetry endpoint");
-        }else if(!SCREEN.equals(key(old)))return;
-        be.getPersistentData().putBoolean(LINK_CHECKED,true);
-        be.setChanged();
-    }
-
-    private static <T extends Comparable<T>> boolean restoreDisplay(ServerLevel w,BlockState wire,Property<T> modem){
-        String mode=modem.getName(wire.getValue(modem));
-        if(!Set.of("north_off","north_on","north_off_peripheral","north_on_peripheral").contains(mode))return false;
-        var shared=modem.getValue(mode.endsWith("_peripheral")?mode:mode+"_peripheral");
-        if(shared.isEmpty())return false;
-        var display=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(SCREEN));
-        if(display==Blocks.AIR||!w.setBlock(DISPLAY,display.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
-        // Preserve the existing cable BE, peripheral ID and network. Ask CC to re-query the neighbor.
-        var on=wire.setValue(modem,shared.get());
-        if(on!=wire)w.setBlock(MODEM,on,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
-        w.neighborChanged(MODEM,display,DISPLAY);
-        return true;
-    }
 
     // Fresh ships only. Preflight all three before touching one.
     static void commission(ServerLevel w){
@@ -230,7 +191,6 @@ public enum MatrixBank {
             for(int i=0;i<m.bays.length;i++)if(m.bays[i].start>0)
                 w.setBlock(m.slots[i][0],plate.setValue(MK,1),Block.UPDATE_CLIENTS);
             if(!be.integrate())throw new IllegalStateException("Invalid bridge assembly "+m);
-            if(m==ENGINE)checkBridgeLink(w,be.tardisId());
         }
         // The forward instrument bays overlap walls removed by the old room conversion.
         ShipMachine.commission(w);

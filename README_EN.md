@@ -4,9 +4,11 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.94.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.95.0
 
-[21 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
+[Live bridge displays](docs/Gemi_Donanimi.md#köprü-ekranları) · Right-click a screen to open the ship tablet. Try the `nw_bridge_demo` layout in a creative copy. Back up your world before updating. Stock screens convert in place. Other ComputerCraft and Advanced Peripherals blocks and items can disappear.
+
+[27 WorldEdit layouts (Turkish)](structures/nw_kit/README.md) · [Room travel](structures/nw_deck/README.md) · [Equipment gallery](docs/Gemi_Donanimi.md)
 
 Take the bridge lift down two floors on a new ship. The [matrix tablet](docs/Gemi_Donanimi.md#tablet) shows live stats and a separate upgrades tab for permanent parts. The fuel-free arc reactor supplies the ship and connected machines, up to 100,000 FE/t. Engage the handbrake and start excavation from either mining panel. Releasing the brake stops excavation. Shields operate independently. Existing ships keep their layout.
 
@@ -118,13 +120,13 @@ Start with a separate CurseForge profile and a fresh **single-player Survival** 
 
 **If you have a CurseForge pack ZIP**, import it directly through **Minecraft → Import**. A pack ZIP has `manifest.json` and `overrides/` at its root. Leave the optional Reliable EMI integration disabled. JEI is the main recipe viewer.
 
-**If you’re starting from GitHub**, [download the source ZIP](https://github.com/reddragon077/Minecraft-Modpack-New-World/archive/refs/heads/main.zip) and extract it. On Windows, close Minecraft and other Java applications. Open PowerShell 7 in the folder containing `manifest.json` and `tools`, then run the [packaging script](tools/build-curseforge-package.ps1).
+**If you’re starting from GitHub**, [download the source ZIP](https://github.com/reddragon077/Minecraft-Modpack-New-World/archive/refs/heads/main.zip) and extract it. On Windows, open PowerShell 7 in the folder containing `manifest.json` and `tools`, then run the [packaging script](tools/build-curseforge-package.ps1).
 
 ```powershell
 pwsh -NoProfile -File .\tools\build-curseforge-package.ps1
 ```
 
-The script downloads and verifies CC: Tweaked. Import the resulting **`dist\New-World-development.zip`** into CurseForge without extracting it. Check the profile for Minecraft **1.21.1** and NeoForge **21.1.268**. Set the game language to **Türkçe** to match the screenshots.
+Both project builds and all 27 public schematics are included. Import the resulting **`dist\New-World-development.zip`** into CurseForge without extracting it. Check the profile for Minecraft **1.21.1** and NeoForge **21.1.268**. Set the game language to **Türkçe** to match the screenshots.
 
 ## Feedback
 

@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.95.0
+
+- [Köprüde üç canlı ekran](docs/Gemi_Donanimi.md#köprü-ekranları) var. Boş elle sağ tıklayarak ilgili tablet sayfasını aç.
+- Şerit ışık, eğimli destek, güverte merdiveni ve altı [yeni şema](structures/nw_kit/README.md) eklendi. Beş yan görev yeni parçalara uyarlandı.
+- ComputerCraft ve Advanced Peripherals kaldırıldı. Eski profilini ve dünyanı yedekle. Standart duvar ekranları dönüşür. Özel yerleşim ve eşyalarda kayıp olabilir.
+
 ## 31 Aralık 2026 · 0.5.94.0
 
 - Matrislere sağ tıklayınca durum ve kapasite açılır. Kalıcı parçaları Yükseltmeler sayfasında seçip onayla.

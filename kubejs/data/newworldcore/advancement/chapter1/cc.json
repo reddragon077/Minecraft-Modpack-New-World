@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "Köprü bilgisayarı"
+      "text": "Işığı yakala"
     },
     "description": {
-      "text": "ComputerCraft bilgisayarını bir güç devresiyle kur. Gemi bilgisayarının bağlantı bloğunu deneyebilir, yükseltirken normal bilgisayarı kullanarak kimliğini koruyabilirsin."
+      "text": "Camları yan yana diz. Alt sıranın ortasını tek bir kontrol paneline ayır. Ekranı 3 × 2 boyutundan 11 × 8 boyutuna kadar genişletebilirsin. Genişlik tek sayı olmalı."
     },
     "icon": {
-      "id": "computercraft:computer_normal"
+      "id": "newworldcore:wall_glass"
     },
     "frame": "task",
     "announce_to_chat": false,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "computercraft:computer_normal"
+            "items": "newworldcore:wall_glass"
           }
         ]
       }

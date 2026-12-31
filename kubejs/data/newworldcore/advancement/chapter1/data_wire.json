@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "Veri yolu"
+      "text": "Gece vardiyası"
     },
     "description": {
-      "text": "İki modem arasına ağ kablosu döşe. Bilgisayardaki peripherals komutuyla bağlı cihazları gör."
+      "text": "İki şerit aydınlatma bloğu edin. Işığı uzatmak için ilk parçanın yan yüzüne ikinciyi yerleştir."
     },
     "icon": {
-      "id": "computercraft:cable"
+      "id": "newworldcore:strip_light"
     },
     "frame": "task",
     "announce_to_chat": false,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "computercraft:cable",
+            "items": "newworldcore:strip_light",
             "count": {
               "min": 2
             }

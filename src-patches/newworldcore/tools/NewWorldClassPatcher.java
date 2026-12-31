@@ -163,6 +163,7 @@ public final class NewWorldClassPatcher {
         Set<String> classNames = new HashSet<>(TARGETS.keySet());
         classNames.add(MINING_PHASE); classNames.add(MINING_DATA); classNames.add(MINING_STATE);
         classNames.add(FE_DATA_OWNER);
+        classNames.add("net/newworld/core/NewWorldCore");
         classNames.add(TARGET_FIX_OWNER);
         classNames.add(ROUTE_OWNER);
         classNames.add("net/newworld/navigation/Navigation0473HopAutopilot");
@@ -337,6 +338,21 @@ public final class NewWorldClassPatcher {
             replacements++;
         }
         int expected = classTargets.size();
+        if(className.equals("net/newworld/core/NewWorldCore")){
+            expected++;
+            for(MethodNode m:node.methods)for(var n:m.instructions.toArray()){
+                if(!(n instanceof org.objectweb.asm.tree.TypeInsnNode t)||n.getOpcode()!=Opcodes.NEW||
+                        !t.desc.equals("net/newworld/core/ShipDisplayCapabilityRegistrar"))continue;
+                var start=n.getPrevious();
+                var end=n.getNext().getNext().getNext();
+                if(!(start instanceof VarInsnNode v)||v.var!=1||v.getOpcode()!=Opcodes.ALOAD
+                        ||n.getNext().getOpcode()!=Opcodes.DUP||n.getNext().getNext().getOpcode()!=Opcodes.INVOKESPECIAL
+                        ||!(end instanceof MethodInsnNode call)||!call.name.equals("addListener"))
+                    throw new IllegalStateException("Unexpected peripheral registration");
+                for(var cur=start;cur!=end;){var next=cur.getNext();m.instructions.remove(cur);cur=next;}
+                m.instructions.remove(end);replacements++;
+            }
+        }
         if(className.startsWith("net/newworld/mining/")){
             String name=className.substring(className.lastIndexOf('/')+1);
             if(MINING_SWITCH.containsKey(name)){
@@ -466,7 +482,7 @@ public final class NewWorldClassPatcher {
     private static final Map<String,Integer> MINING_SWITCH=Map.of(
         "MiningRuntime",1,"MiningPhaseRuntime",1,"MiningRoutingRuntime",1,"ReplicationFeedRuntime",1,
         "MiningGuiBootstrap$ModuleStatusContainer",3,"MiningGuiBootstrap",0,"MiningModuleScreen",0,
-        "MiningRuntimeBootstrap",0,"MiningTerminalPeripheral",3);
+        "MiningRuntimeBootstrap",0);
     private static String miningLabel(String s){
         return s.replace("Handbrake + Mining Shield","Handbrake + excavator switch").replace("MINING SHIELD BEKLENIYOR","KAZI KAPALI").replace("MINING SHIELD","KAZI")
                 .replace("Mining Shield","Kazı").replace("miningShield","miningEnabled")

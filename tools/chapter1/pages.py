@@ -24,7 +24,7 @@ PAGES = [
     ("26_oritech", "tech", "Oritech", "core motor_o core_o oretech electrum_o alloy_e"),
     ("27_aux", "tech", "Immersive Engineering", "coke_brick coke workshop hammer steel_plate cut_ie coil_ie conn_ie"),
     ("27_air", "tech", "PneumaticCraft", "air pressure_wall,tube gauge valve access_air pcb"),
-    ("27_cc", "tech", "CC: Tweaked", "cc monitor,modem data_wire speaker"),
+    ("27_cc", "tech", "Köprü ekranları", "cc monitor,modem data_wire speaker"),
     ("27_orb", "tech", "Powah", "power paste casing_p,wire_p orb rod hotsteel density"),
     ("28_packaged", "tech", "Packaged • Üretim", "pack_comp encoder packager unpack extended fusion,extreme"),
     ("29_foregoing", "tech", "Industrial Foregoing", "if_extract if_latex if_plastic"),

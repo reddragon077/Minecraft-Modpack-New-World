@@ -2,11 +2,11 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.94.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.95.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
-Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
+Bu sürümün ilk bölümü tek oyunculu bir dünyada deneniyor. Kurulumu ayrı bir CurseForge profilinde yap. Güncelleme yapıyorsan dünyalarını ve eski profilini önce yedekle. Özellikle ComputerCraft, Advanced Peripherals, Create veya ProjectE kullanılan eski kayıtların tek kopyasını yeni sürümde açma.
 
-[21 WorldEdit şeması](../structures/nw_kit/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
+[27 WorldEdit şeması](../structures/nw_kit/README.md) paketle gelir. Kendiliğinden yerleştirilmez. Özel dünyanda denemeden önce bir test kopyası aç.
 
 ## Elinde hazır mod paketi varsa
 
@@ -22,8 +22,8 @@ Doğru arşivin en üstünde `manifest.json` ve `overrides/` bulunur. En üstte 
 GitHub'ın **Code → Download ZIP** seçeneği proje dosyalarını indirir. Mevcut paketleme aracı bu dosyalardan CurseForge'un okuyacağı arşivi oluşturur.
 
 1. [Kaynak ZIP'ini indir](https://github.com/reddragon077/Minecraft-Modpack-New-World/archive/refs/heads/main.zip) ve boş bir klasöre çıkar. Bu bağlantı güncel `main` dalını izler.
-2. Minecraft'ı ve çalışan diğer Java uygulamalarını kapat. Paketleme aracı Java çalışırken harici modu indirmeyi durdurur.
-3. Windows'ta `manifest.json` ile `tools` klasörünün yan yana olduğu dizinde **PowerShell 7** aç. İnternet bağlantısıyla şu komutu çalıştır.
+2. Kaynak klasöründe iki proje JAR dosyasının bulunduğunu kontrol et. Paketlemeyi yerel dosyalardan yapabilirsin.
+3. Windows'ta `manifest.json` ile `tools` klasörünün yan yana olduğu dizinde **PowerShell 7** aç. Şu komutu çalıştır.
 
 ```powershell
 pwsh -NoProfile -File .\tools\build-curseforge-package.ps1
@@ -31,7 +31,7 @@ pwsh -NoProfile -File .\tools\build-curseforge-package.ps1
 
 4. Oluşan **`dist\New-World-development.zip`** dosyasını yukarıdaki adımlarla CurseForge'a aktar. Bu arşivi tekrar açma.
 
-Araç CC: Tweaked'i Modrinth'ten indirip sürümünü, boyutunu ve SHA-512 değerini denetler. NewWorldCore ve DoctorWhoMod dosyalarını projeden alır. CurseForge kalan modları içe aktarma sırasında indirir. [Sürüm listesi](../pack-lock.json) ve [paketleme betiği](../tools/build-curseforge-package.ps1) herkese açık.
+Paketleme aracı NewWorldCore ve DoctorWhoMod dosyalarını projeden alır. CurseForge kalan modları içe aktarma sırasında indirir. [Sürüm listesi](../pack-lock.json) ve [paketleme betiği](../tools/build-curseforge-package.ps1) herkese açık.
 
 ## İlk açılışta takılırsan
 

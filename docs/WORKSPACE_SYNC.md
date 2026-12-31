@@ -5,7 +5,11 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
-## Workshop update to 0.5.84.0
+## Native displays in 0.5.95.0
+
+Keep the desktop as development host. The player paused laptop sync. Follow [the current handoff](../.codex/HANDOFF.md) before using an older note. For a .94 profile, back up the saves, schematics, settings, two forks and two retired mods with the game closed. Apply both new forks and the changed files together. Preserve personal schematics. Check the 27 public schematics and run `tools/test-newworld-instance.ps1`. The launcher catalogue can lag behind the file checks until CurseForge refreshes.
+
+## Historical workshop update to 0.5.84.0
 
 REDDRAGON07 is the active test endpoint. Keep the laptop untouched until requested. With the game closed, back up the saves and changed files, archive the .83 core outside mods and use the core pinned in pack-lock.json. Apply the changed KubeJS files, FTB book and config/emi.css together. Merge only the viewer settings from that CSS into a personalized file. Preserve options and maps. The ARS charge applies on the server and the display mixin on the client. Both endpoints need the same core. Check tools/test-newworld-instance.ps1 after the first launch. No third-party pins changed.
 
@@ -44,7 +48,7 @@ Use `desktop.json` on the desktop. Expected result is NeoForge 21.1.268, 319 man
 - `mods/NewWorldCore-*.jar` and `mods/DoctorWhoMod-*.jar`: the two project-owned fork builds.
 - `machines/`: non-secret connection records for each development computer.
 
-Third-party mod, resource-pack, and shader-pack binaries are not committed. CurseForge resolves its pinned versions from `manifest.json`. `pack-lock.json.externalMods` separately pins CC: Tweaked from the author's Modrinth channel with a version ID, URL, size and SHA-512; it must never become a fabricated CurseForge `projectID: -1` record. `tools/restore-external-mods.ps1 -ModsDirectory <mods path>` installs that exact pin. The package builder includes its verified JAR in `overrides/mods`; the instance apply tool also restores it. Existing mismatched/stale JARs must be backed up before replacement.
+CurseForge resolves third-party files from `manifest.json`. Only the two project forks are in Git. Since .95, `externalMods` is empty and the packaging script needs no external download. Preserve an offline backup of the old profile and saves before removing CC and Advanced Peripherals. Do not restore these from stale launcher entries. The standard .94 monitor locations migrate on world load. Custom builds and inventory items from both removed mods can disappear.
 
 The 30 November 2026 maintenance baseline is NeoForge 21.1.268, 271 CurseForge mod entries (one disabled), eight resource/shader entries, one Modrinth mod and two custom forks. Keep Sodium 0.8.12 and Forgified Fabric API 0.116.14 for the pending world-level Portal check; do not use Update all to overwrite those holds. See `docs/maintenance/2026-11-30-mod-updates.md`.
 

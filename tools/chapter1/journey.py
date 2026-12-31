@@ -46,7 +46,7 @@ BRANCHES = [
     ("extreme","extended sample_yanki","packagedavaritia:extreme_crafter","Dokuz sıra","Re:Avaritia üretimini dokuz sıralı bir hatta taşı. Bu uzun vadeli proje evren geçişini kilitlemez."),
     ("hammer","workshop","immersiveengineering:hammer","Bir ses daha","Mühendis çekicini hazırla. Sakladığın demirden bir levha döv. Olukları, gemideki ilk onarım izlerine benziyor."),
     ("pressure_wall","air","pneumaticcraft:pressure_chamber_wall","Sızdırmaz","Sekiz güçlendirilmiş tuğlayı halka şeklinde diz. Bu duvarlar bir basınç odasının başlangıcı. Kompresörü bağlamadan önce valf ve cam için yer ayır."),
-    ("monitor","cc","computercraft:monitor_normal","İkinci ekran","Bir normal monitör kur ve bilgisayarın sağ yanına yerleştir. Bilgisayarda monitor right hello yaz. Ekranın ilk selamını sakla."),
+    ("monitor","cc","newworldcore:wall_ship","Kalp atışı","Bir yedek gemi durum paneli üret. Alt orta yuvaya tak ve yanlarını eşit sayıda camla doldur. Üstüne tam bir sıra daha ekle. FE, WE ve motor durumunu karşılaştır."),
     ("rod","orb","powah:energizing_rod_starter","Kıvılcım","Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle."),
     ("imbuement","source_gem","ars_nouveau:imbuement_chamber","Mor kristaller","Archwood kalasları ve iki altınla bir Imbuement Chamber kur. İçine ametist koy ve ilk Source Gem kristalini gözle."),
     ("scroll","spell","irons_spellbooks:scroll_forge","Kayıp satır","Cilalı derin kayrak ve ağlayan obsidiyenle Scroll Forge yap. Yola çıkmadan önce bir kâğıt ve mürekkep ayır."),

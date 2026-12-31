@@ -8,14 +8,14 @@
 |---|---:|
 | Minecraft | `1.21.1` |
 | Mod yükleyici | `neoforge-21.1.268` |
-| CurseForge mod girdisi | 308 |
+| CurseForge mod girdisi | 307 |
 | Resource pack | 5 |
 | Shader pack | 4 |
-| CurseForge toplamı | 317 |
-| Etkin / devre dışı | 316 / 1 |
+| CurseForge toplamı | 316 |
+| Etkin / devre dışı | 315 / 1 |
 | Projeye özel fork JAR'ı | 2 |
-| Modrinth mod girdisi | 1 |
-| Toplam paket girdisi | 320 |
+| Modrinth mod girdisi | 0 |
+| Toplam paket girdisi | 318 |
 
 ## Projeye özel fork JAR dosyaları
 
@@ -23,16 +23,8 @@ Bu iki dosya CurseForge üzerinden indirilemez; New World için değiştirilmiş
 
 | Dosya | Boyut | SHA-256 | Belge |
 |---|---:|---|---|
-| `NewWorldCore-1.21.1-NeoForge-0.5.94.0-alpha-auxiliary.jar` | 4,11 MiB | `96330efbb8a88874e02d26bf2dc17aa30a6e904981c0e8af5aa309546e18f16d` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
-| `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` | 4,56 MiB | `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
-
-## CurseForge dışından sabitlenen modlar
-
-Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sürümü indirip SHA-512 ile doğrular; paket oluşturucu bunları overrides/mods içine ekler.
-
-| Ad | Dosya | Kaynak | Sürüm kimliği |
-|---|---|---|---|
-| CC: Tweaked | `cc-tweaked-1.21.1-forge-1.122.0.jar` | [modrinth](https://modrinth.com/mod/gu7yAYhd/version/2jhB1Ii4) | `2jhB1Ii4` |
+| `NewWorldCore-1.21.1-NeoForge-0.5.95.0-alpha-bridge.jar` | 4,08 MiB | `fac16615a0402ae5e5d4b62482b38b94778e4c4a9e1462714363a6550f3b88a7` | [Alpha test rehberi](New_World_Room_Controller_Alpha_Test_Rehberi.md) |
+| `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` | 4,55 MiB | `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048` | [JAR analizi](New_World_DoctorWhoMod_JAR_Analizi.md) |
 
 ## Durum açıklaması
 
@@ -40,12 +32,11 @@ Bu dosyalar Git deposunda tutulmaz. `tools/restore-external-mods.ps1` kesin sür
 - **Devre dışı:** Lock dosyasında izlenir fakat manifest kurulumu sırasında etkin olarak yüklenmez.
 - Üçüncü taraf JAR/ZIP dosyaları Git deposuna eklenmez; kesin CurseForge proje ve dosya kimlikleri aşağıdaki tablolarda bulunur.
 
-## Modlar (308)
+## Modlar (307)
 
 | Ad | Dosya | CurseForge Project ID | File ID | Durum |
 |---|---|---:|---:|---|
 | (Sodium) Chloride | `chloride-NEOFORGE-mc1.21.1-v1.8.1.jar` | 931925 | 8462029 | Etkin |
-| Advanced Peripherals | `AdvancedPeripherals-1.21.1-0.7.62b.jar` | 431725 | 8228816 | Etkin |
 | AdvancedAE | `AdvancedAE-1.6.12-1.21.1.jar` | 1084104 | 8564177 | Etkin |
 | AE All Pattern \| AE 全样板 | `aeallpattern-1.21.1-neoforge-0.2.8.jar` | 1680054 | 9352704 | Etkin |
 | AE2 Crafting Core | `ae2-crafting-core-1.0.4-neoforge-1.21.1.jar` | 1891504 | 10644648 | Etkin |

@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "Makinenin sesi"
+      "text": "Seyir hattı"
     },
     "description": {
-      "text": "Kablolu modem yap. Birini bilgisayara, diğerini uzaktaki envantere tak. Envanter tarafındaki modemi etkinleştir."
+      "text": "Bir seyir paneli üret. Keşiflerden bir hedef seçince yönünü duvarda izle. Terminale yüklü adımın WE maliyeti gösterilir."
     },
     "icon": {
-      "id": "computercraft:wired_modem"
+      "id": "newworldcore:wall_nav"
     },
     "frame": "task",
     "announce_to_chat": false,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "computercraft:wired_modem"
+            "items": "newworldcore:wall_nav"
           }
         ]
       }

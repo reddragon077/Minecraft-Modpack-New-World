@@ -91,6 +91,7 @@ public final class DeckBlocks {
         MatrixBank.register(e);
         MatrixStation.register(e);
         ShipMachine.register(e);
+        BridgeWall.register(e);
         for(String name:PARTS){
             var id=ResourceLocation.fromNamespaceAndPath("newworldcore",name);
             e.register(Registries.BLOCK,id,()->{
@@ -103,7 +104,7 @@ public final class DeckBlocks {
     }
     @SubscribeEvent public static void creative(BuildCreativeModeTabContentsEvent e){
         if(e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("functional_blocks")))
-            for(String name:PARTS) {
+            for(String name:java.util.stream.Stream.concat(PARTS.stream(),BridgeWall.PARTS.stream()).toList()) {
                 // Read the three .89 demo instruments in existing saves only.
                 if(name.equals("power_gauge") || name.equals("warp_lens_unit") || name.equals("drive_rotor")) continue;
                 e.accept(BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("newworldcore",name)).asItem());
@@ -157,7 +158,7 @@ public final class DeckBlocks {
         if(e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
         var at=e.getPos();
         var s=e.getLevel().getBlockState(at);
-        if(ShipMachine.interact(e,s))return;
+        if(BridgeWall.interact(e,s)||ShipMachine.interact(e,s))return;
         if(e.getHand()!=InteractionHand.MAIN_HAND){
             if(MatrixStation.part(s)||s.getBlock() instanceof MatrixBank.Part){
                 e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);

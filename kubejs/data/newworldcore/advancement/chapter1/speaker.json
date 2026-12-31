@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "Sesli uyarı"
+      "text": "Kazı vardiyası"
     },
     "description": {
-      "text": "Hoparlör üret ve bilgisayara bağla. Ekranda görülen düşük stok için kısa bir sesli uyarı tasarla."
+      "text": "Kazı paneli üret. El frenini çek, madencilik terminalinden kazıyı başlat. Ekrandaki sayılar bu sahada çıkarılan blokları gösterir. Freni bıraktığında kazı durur."
     },
     "icon": {
-      "id": "computercraft:speaker"
+      "id": "newworldcore:wall_mine"
     },
     "frame": "task",
     "announce_to_chat": false,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "computercraft:speaker"
+            "items": "newworldcore:wall_mine"
           }
         ]
       }

@@ -60,7 +60,6 @@ public final class ChapterOne {
             String ship=link.ship().id();
             var level=p.serverLevel();
             if (!done(p,"aboard") || p.tickCount%200==0) bindBridge(level,ship,false);
-            if (p.tickCount==40 || p.tickCount%200==0) MatrixBank.checkBridgeLink(level,ship);
             MatrixBank.unlock(p,ship);
             award(p,"aboard");
             StarterPower.poll(p,ship);

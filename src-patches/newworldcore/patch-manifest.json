@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.94.0-alpha-auxiliary",
+  "version": "0.5.95.0-alpha-bridge",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Render ship, navigation and excavation on native modular walls. Retire peripheral integration and preserve stock display footprints.",
     "Move permanent installation into the tablet. Add five assemblies, a shared ship FE source limited to 100,000 FE/t and a separate exterior field. Use the excavator switch and handbrake for mining, routing and replication.",
     "Physical one-way matrix modules. Reuse eight sockets per FE and Warp family across research-gated stages.",
     "Rotatable WorldEdit matrix stations share the ship's original controllers, upgrades and bridge telemetry.",

@@ -62,15 +62,18 @@ ServerEvents.recipes(event => {
   gate('ae2:controller','ae2:smooth_sky_stone_block',eng,fluix,'mekanism:steel_casing',auto)
   gate('industrialforegoing:machine_frame_pity','#minecraft:logs',chip,iron,'minecraft:redstone_block',auto)
   gate('oritech:assembler_block',copper,'oritech:adamant_ingot','oritech:motor','oritech:machine_plating_block',auto)
-  // Keep starter generators accessible. Computers require the first lab circuit.
+  // Keep starter generators accessible. Wall panels use the first lab circuit.
   gate('powah:energizing_orb',glass,'powah:dielectric_casing','powah:dielectric_rod_horizontal',red,board)
   gate('pneumaticcraft:air_compressor','#pneumaticcraft:reinforced_stone_bricks',furnace,'pneumaticcraft:pressure_tube',k+'sample_koz',board)
   gate('immersiveengineering:workbench','#immersiveengineering:treated_wood_slab',iron,'immersiveengineering:treated_fence',k+'sample_koz',board)
-  // Replace only direct construction. CC's upgrade preserves the old computer's identity.
-  event.remove({id:'computercraft:computer_normal'})
-  event.remove({id:'computercraft:computer_advanced'})
-  machine('computercraft:computer_normal','minecraft:stone',red,copper,'minecraft:glass_pane',board)
-  machine('computercraft:computer_advanced',gold,chip,copper,'minecraft:glass_pane',board)
+  // Rebuild only if moving the bridge. The first three displays are fitted at commissioning.
+  shape(n+'wall_glass', ['GGG','CRC','GGG'], {G:'minecraft:glass_pane',C:copper,R:red}, 8)
+  shape(n+'strip_light', ['GGG','TRT','GGG'], {G:'minecraft:glass_pane',T:'minecraft:torch',R:red}, 6)
+  shape(n+'deck_stairs', ['I  ','IB ','III'], {I:iron,B:'minecraft:black_dye'}, 8)
+  shape(n+'deck_slope', ['  I',' II','IIB'], {I:iron,B:'minecraft:black_dye'}, 8)
+  machine(n+'wall_ship',iron,red,copper,n+'wall_glass',board)
+  machine(n+'wall_nav',copper,'minecraft:compass',iron,n+'wall_glass',board)
+  machine(n+'wall_mine',iron,piston,red,n+'wall_glass',board)
   // The mining branch precedes substitute end-game miners.
   // Mekanism uses its own shaped serializer for this recipe.
   event.remove({id:'mekanism:digital_miner'})

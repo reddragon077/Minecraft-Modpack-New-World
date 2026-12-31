@@ -1,14 +1,16 @@
 # New World current handoff
 
-Updated 2026-12-31 • REDDRAGON07 • main • Ship systems .94
+Updated 2026-12-31 • REDDRAGON07 • main • Native bridge .95
 
-## Bridge display design
+## Desktop player check
 
-[Three concepts](../docs/Gemi_Donanimi.md#köprü-ekranları--taslak-01) · [Transition notes](conversations/2026-12-31_desktop_displays.md). Preview only. The active .94 build and both profiles are unchanged. Laptop sync is paused. Next, render the ship data in native panels and verify a CC-free pack in isolation before touching player layouts.
+[Implementation and tests](conversations/2026-12-31_desktop_bridge.md) · [In-game gallery](../docs/Gemi_Donanimi.md#köprü-ekranları) · [27 schematics](../structures/nw_kit/README.md)
 
-## Current desktop check
+Open **New World - Köprü Ekranları .95 [TEST]** on desktop. First entry creates the player's ship. Empty-hand right-click anywhere on the three walls for the overview, navigation and mining pages. To see all three in a frame, face south with 21 × 3 × 8 clear, first occupied row three blocks ahead, then `//schem load nw_bridge_demo` and `//paste -a`. The six new layouts are optional. No player interior was opened or redesigned. Laptop sync remains paused.
 
-[Deployment and verification](conversations/2026-12-31_desktop_auxiliary.md) · [Tablet](../docs/Gemi_Donanimi.md#tablet) · [21 schematics](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)
+CC and Advanced Peripherals have been retired. The legacy loader only converts matching advanced monitor tiles in the stock positions inside the ship. Use copies for old worlds. Other retired blocks and items may disappear. Keep the original backup and the matching .94 profile. Do not refresh the lock from launcher entries while a scan is pending.
+
+## Existing machinery
 
 On a landed ship, open the casing, select Yükseltmeler, choose an empty slot and press Kalıcı işle. A full FE or Warp row opens for the next tier when its study is unlocked. Eight sockets per row through MK8. Existing mixed tiers, engine counts and both drives remain. Keep controllers, tier markers, mining hardware and buffer.
 
@@ -16,7 +18,7 @@ The bridge and the new miner both open the same switch. Release of the handbrake
 
 The player confirmed the .91.1 bridge fix. Use a creative test copy of a .91 ship for manual placement. Face south on an empty deck and run `//schem load nw_mx_set` followed by `//paste -a`. Seven new selections start two blocks away. The previous eight retain their offsets. The four floor grates in nw_wash and nw_care replace flooring.
 
-Keep the three actual lower-deck machines intact, including the controller, shell, display at (−10,113,−14), modem at (−10,113,−13) and cabling. Stations share existing ship upgrades. Outside a ship they are for planning. The player will design the bridge. Check their finished layout on a copy before changing the starter template.
+Keep the three actual lower-deck machines intact, including the controller, shell and energy connections. Wall telemetry is supplied by the ship itself. Stations share existing ship upgrades. Outside a ship they are for planning. The player will design the bridge. Check their finished layout on a copy before changing the starter template.
 
 ## Previous test worlds
 
@@ -26,10 +28,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.94.0-alpha-auxiliary.jar` (4314628 bytes) SHA-256 `96330efbb8a88874e02d26bf2dc17aa30a6e904981c0e8af5aa309546e18f16d`
-- `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
+- `NewWorldCore-1.21.1-NeoForge-0.5.95.0-alpha-bridge.jar` (4283024 bytes) SHA-256 `fac16615a0402ae5e5d4b62482b38b94778e4c4a9e1462714363a6550f3b88a7`
+- `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Desktop verified with `-PendingCurseForgeScan` for NeoForge 21.1.268, 317 pinned add-ons and 310 active JARs. Ten worlds, 17 schematics, both project JARs and affected files backed up at `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auxiliary-20261231-084237`. Verified 5,160 hashes. Installed .94, 11 support files, six new schematics and the separate blank creative `New World - Gemi Sistemleri .94 [TEST]` in `NW-Gemi-Sistemleri-94-TEST`. First join commissions the player's own ship. No personal world was opened. Catalogue refresh remains separate.
+Verified on desktop with `tools/test-newworld-instance.ps1 -PendingCurseForgeScan`. NeoForge 21.1.268, 316 add-ons, 308 active JARs, 27 public schematic hashes. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-bridge95-20261231-130847` contains 11 saves, schematics and affected files. Separate .95 test seed installed. No personal save opened. The [previous .94 check](conversations/2026-12-31_desktop_auxiliary.md) remains historical.
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

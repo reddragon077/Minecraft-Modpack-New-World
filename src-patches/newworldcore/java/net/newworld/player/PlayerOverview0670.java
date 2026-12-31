@@ -16,6 +16,8 @@ public final class PlayerOverview0670 {
     private static final int MAX_BYTES = 4096;
     private static final Map<Object, ServerView> SERVER = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Object, ServerView> BACKGROUND = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Object, ServerView> WALLS = Collections.synchronizedMap(new WeakHashMap<>());
+    static Snapshot wall(Object player) throws Exception { return inspect(player, WALLS).snapshot(); }
     private static final Map<Object, Long> REQUESTS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Object, ClientView> VIEWS = Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile Snapshot client;

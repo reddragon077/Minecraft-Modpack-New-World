@@ -18,7 +18,7 @@ def crew_pages(items=None):
     assert list(PAGES)==order[1:]
     for file,key in [("pack-lock.json","addons"),("manifest.json","files")]:
         projects={a["projectID"] for a in json.loads((ROOT/file).read_bytes())[key]}
-        assert 1397003 not in projects
+        assert not {1397003,431725} & projects
     for page in order:
         data=lambda key:load("categories/"+page+"/"+key)
         skills=data("skills")
@@ -151,6 +151,8 @@ def audit(folder):
     import deck
     legacy={"newworldcore:"+k for k in deck.LEGACY}
     fittings.update("newworldcore:"+k for k in deck.NAMES if k not in deck.LEGACY)
+    from wall import PANELS
+    fittings.update("newworldcore:"+k for k in PANELS)
     assert fittings <= parts
     for part in sorted(fittings):
         for _,kind,slots in recipes[part]:
@@ -174,7 +176,7 @@ def audit(folder):
         for rid,kind,ingredients in entries:
             if rid.startswith("newworldcore:"):
                 assert output in items and not set(ingredients)-items-{"_"},(rid,ingredients)
-    assert not [i for i in items if i.split(":")[0] in {"projecte","projectexpansion","projectextended","appliede"}]
+    assert not [i for i in items if i.split(":")[0] in {"projecte","projectexpansion","projectextended","appliede","computercraft","advancedperipherals"}]
     assert not [(out,rid) for out,entries in recipes.items() for rid,t,_ in entries
                 if t in ("smelting","blasting") and "ingot" in out], "vanilla ingot bypass"
     # Validate the exact recipe identifiers consumed by AStages. KubeJS
@@ -241,7 +243,7 @@ def audit(folder):
     assert "molecularmanipulator:event_horizon_singularity_hub" in items
     print(f"{sum(map(len,gates.values()))} custom crafting locks resolved against the registered recipes")
     cards={
-        "grid_board":"mekanism:metallurgic_infuser mekanism:steel_casing oritech:machine_core_1 oritech:machine_core_2 oritech:machine_core_3 powah:energizing_orb pneumaticcraft:air_compressor immersiveengineering:workbench computercraft:computer_normal computercraft:computer_advanced",
+        "grid_board":"mekanism:metallurgic_infuser mekanism:steel_casing oritech:machine_core_1 oritech:machine_core_2 oritech:machine_core_3 powah:energizing_orb pneumaticcraft:air_compressor immersiveengineering:workbench newworldcore:wall_ship newworldcore:wall_mine newworldcore:wall_nav",
         "network_board":"ae2:drive ae2:terminal ae2:inscriber",
         "pattern_board":"replication:disintegrator replication:identification_chamber replication:replication_terminal newworldcore:mining_module",
         "automation_board":"industrialforegoing:machine_frame_pity oritech:assembler_block ae2:controller celestech:stellar_fabricator replication:replicator_motor oritech:machine_core_4 oritech:machine_core_5 ae2:crafting_unit ae2:molecular_assembler ae2:wireless_access_point",
@@ -251,13 +253,10 @@ def audit(folder):
     for card, outputs in cards.items():
         assert "kubejs:"+card in items and not recipes.get("kubejs:"+card)
         for out in outputs.split():
-            count=2 if out in {"oritech:machine_core_2","oritech:machine_core_3","computercraft:computer_advanced"} else 1
+            count=2 if out in {"oritech:machine_core_2","oritech:machine_core_3"} else 1
             assert len(recipes[out])==count,(out,recipes[out])
             for rid,kind,slots in recipes[out]:
-                if rid=="computercraft:computer_advanced_upgrade":
-                    assert "computercraft:computer_normal" in slots
-                else:
-                    assert "kubejs:"+card in slots,(out,recipes[out])
+                assert "kubejs:"+card in slots,(out,recipes[out])
                 if out.startswith("oritech:machine_core_") and out[-1]!="1":
                     assert out[:-1]+str(int(out[-1])-1) in slots
     # Only grant genuine field materials, ship supplies and tested machine steps.
@@ -278,6 +277,8 @@ def audit(folder):
                 for rid,t,ingredients in entries:
                     inputs=set(ingredients)-{"_"}
                     if inputs and inputs<=got and (rid.startswith("newworldcore:") or
+                         (rid=="quark:tweaks/crafting/utility/misc/charcoal_to_black_dye" and t=="crafting"
+                          and output=="minecraft:black_dye" and inputs=={"minecraft:charcoal"}) or
                          t=="crafting" and rid.split(":")[0] in {"powah","minecraft","ae2","replication","mekanism",
                          "oritech","productivemetalworks","immersiveengineering","matc","pneumaticcraft","celestech"}):
                         got.add(output)
@@ -362,6 +363,16 @@ def check_tablet(core):
             assert json.loads(jar.read("assets/newworldcore/models/block/"+key+".json"))==deck.model(key)
         import industrial
         industrial.verify(jar, {**NAMES, **deck.NAMES}.keys()-deck.LEGACY)
+        from wall import PANELS,build_panels
+        assert not any(path.startswith("data/computercraft/") for path in jar.namelist())
+        def verify_panel(path,expected):
+            assert json.loads(jar.read(path.as_posix()))==expected,path
+        build_panels(verify_panel,Path("assets/newworldcore"),Path("data/newworldcore"))
+        for name in PANELS:
+            assert "newworldcore:"+name in tag["values"]
+            assert "block.newworldcore."+name in json.loads(jar.read("assets/newworldcore/lang/tr_tr.json"))
+        assert len(json.loads(jar.read("assets/newworldcore/blockstates/deck_stairs.json"))["variants"])==40
+        assert len(json.loads(jar.read("assets/newworldcore/blockstates/deck_slope.json"))["variants"])==8
         assert len(deck.plans())==6
         for key in ("fe","warp","engine"):
             assert "data/newworldcore/structure/deck/"+key+".nbt" not in jar.namelist()

@@ -20,4 +20,4 @@ preferredOres = ["immersiveengineering", "minecraft"]
 [compat]
 	theoneprobe = true
 	create = true
-	computercraft = true
+	computercraft = false

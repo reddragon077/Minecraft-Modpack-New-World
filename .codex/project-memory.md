@@ -2,11 +2,12 @@
 
 Last synchronized 2026-12-31
 
-## Bridge display design • 31 December 2026
+## Native bridge • 31 December 2026 • .95
 
-- [Design and transition scope](conversations/2026-12-31_desktop_displays.md). User wants to replace CC with three ship-owned displays. Keep .94 wiring and its dependencies together until the replacement can run on fresh and preserved layouts. Laptop sync remains paused.
+- [Desktop release and tests](conversations/2026-12-31_desktop_bridge.md) · [In-game views](../docs/Gemi_Donanimi.md#köprü-ekranları). Both forks changed. Three native displays reuse the ship feed, open the tablet and survive relog. Stock CC monitor positions migrate before chunk decoding. Back up before loading any existing world. The retired mods and their wiring are no longer required.
+- The player will design the new bridge. Use the separate .95 creative world and 27 schematics. `nw_bridge_demo` combines screens, strip lighting, deck stairs and sloped braces. Keep original machines, energy links, lower-deck controls and player builds intact. Laptop sync is paused.
 
-## Current desktop state • Systems .94 • 31 December 2026
+## Previous desktop state • Systems .94 • 31 December 2026
 
 - [Tablet and machines](../docs/Gemi_Donanimi.md#tablet) · [Desktop record](conversations/2026-12-31_desktop_auxiliary.md). Installation is permanent via an explicit tablet slot and confirm. Keep the hidden tier markers, eight FE and Warp sockets per family, three motor rows of five, two one-off drives and all CC wiring. WorldEdit copies share the ship state.
 - The arc feeds the common FE matrix, including mod loads. Only one active reactor per ship, research from 2,000 to 100,000 FE/t. External sources may supplement it. Reserve and node limits still apply.

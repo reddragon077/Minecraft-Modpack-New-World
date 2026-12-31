@@ -24,7 +24,7 @@ if ($lock.modLoader -ne $profile.baseModLoader.name -or $lock.modLoader -ne $man
     $issues.Add("Expected loader $($lock.modLoader), found $($profile.baseModLoader.name)")
 }
 $ids = @{}
-# CurseForge sometimes indexes the two local forks and the Modrinth pin.
+# CurseForge sometimes indexes the two local forks and optional local files.
 # Only exact file names are exempt. The content and complete active set are verified below.
 $localNames = @($lock.customMods.fileName) + @($lock.externalMods.fileName)
 foreach ($a in $profile.installedAddons) {

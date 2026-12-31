@@ -4,11 +4,13 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.94.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.95.0
 
-[21 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+[27 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 
-Köprü asansörüyle iki kat in. [Güç, Warp ve motor matrislerinde](docs/Gemi_Donanimi.md#tablet) **Genel bakış** durumunu gösterir. Kalıcı parçaları **Yükseltmeler** sekmesinden tak. Ark reaktörü gemiyle birlikte bağlı makineleri de besler. Kazı için el frenini çek ve terminalden **Kazıyı başlat** düğmesine bas. Kalkanı bağımsız kullanabilirsin. Eski gemilerin yerleşimi korunur.
+[Köprü ekranlarını gör](docs/Gemi_Donanimi.md#köprü-ekranları) · Gemi durumuna, seyre veya kazıya göz at. Ayrıntılar için ekran camına sağ tıkla. Yeni bir yerleşimi denemek için test kopyasında `nw_bridge_demo` şemasını kullan.
+
+Köprü asansörüyle iki kat in. [Güç, Warp ve motor matrislerinde](docs/Gemi_Donanimi.md#tablet) **Genel bakış** durumunu gösterir. Kalıcı parçaları **Yükseltmeler** sekmesinden tak. Ark reaktörü gemiyle birlikte bağlı makineleri de besler. Kazı için el frenini çek ve terminalden **Kazıyı başlat** düğmesine bas. Kalkanı bağımsız kullanabilirsin. Güncellemeden önce eski dünyanı yedekle. Standart ekranlar yerinde dönüşür. ComputerCraft ve Advanced Peripherals eşyaları kaybolabilir.
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
 
@@ -88,6 +90,6 @@ Bu **tek oyunculu alpha** için yeni bir hayatta kalma dünyası öneriyoruz. Es
 
 [Güncel yol haritası](docs/12_Gelistirme_Yol_Haritasi.md) · [Belge haritası](docs/README.md) · [Sistemler ve proje yapısı](docs/Teknik_Ozet.md)
 
-Bu sürümde 310 etkin mod dosyası var. CurseForge eklentileri [manifest.json](manifest.json), kesin sürümler ve dosya özetleri [pack-lock.json](pack-lock.json) içinde. Ayarlar [config/newworldcore](config/newworldcore) altında.
+Bu sürümde 308 etkin mod dosyası var. CurseForge eklentileri [manifest.json](manifest.json), kesin sürümler ve dosya özetleri [pack-lock.json](pack-lock.json) içinde. Ayarlar [config/newworldcore](config/newworldcore) altında.
 
 </details>

@@ -24,8 +24,12 @@ public final class PlayerMining0701SmokeTest {
         } finally { Files.deleteIfExists(config); Files.deleteIfExists(root); }
     }
     static void auditSwitch() throws Exception {
+        check(PlayerMining0701SmokeTest.class.getResource("/net/newworld/mining/MiningTerminalPeripheral.class")==null,
+                "Retired mining peripheral still installed");
+        check(PlayerMining0701SmokeTest.class.getResource("/net/newworld/player/BridgeFeed.class")!=null,
+                "Missing ship display feed");
         for(String name:List.of("MiningRuntime","MiningPhaseRuntime","MiningRoutingRuntime","ReplicationFeedRuntime",
-                "MiningGuiBootstrap$ModuleStatusContainer","MiningTerminalPeripheral")){
+                "MiningGuiBootstrap$ModuleStatusContainer")){
             try(var in=PlayerMining0701SmokeTest.class.getResourceAsStream("/net/newworld/mining/"+name+".class")){
                 String pool=new String(in.readAllBytes(),java.nio.charset.StandardCharsets.ISO_8859_1);
                 check(!pool.contains("isShieldsMiningEnabled")&&!pool.contains("setShieldsMiningState"),"Shield dependency in "+name);

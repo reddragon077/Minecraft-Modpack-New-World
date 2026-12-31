@@ -27,7 +27,9 @@ try {
             # Build the schematic folder from the public list below, never a local bridge draft.
             $targetConfig = Join-Path $overrides 'config'
             New-Item -ItemType Directory -Path $targetConfig -Force | Out-Null
-            Get-ChildItem -LiteralPath $source -Force | Where-Object { $_.Name -ne 'worldedit' } |
+            Get-ChildItem -LiteralPath $source -Force | Where-Object {
+                $_.Name -notin @('worldedit','Advancedperipherals','computercraft-client.toml','computercraft-server.toml')
+            } |
                 Copy-Item -Destination $targetConfig -Recurse -Force
             $worldEdit = Join-Path $source 'worldedit'
             if (Test-Path -LiteralPath $worldEdit) {
@@ -39,7 +41,7 @@ try {
         }
     }
 
-    # Package eight original fittings, seven modular layouts and six system schematics. Keep personal layouts and saves out.
+    # Package the 27 public ship schematics. Keep personal layouts and saves out.
     $schematicRoot = Join-Path $overrides 'config/worldedit/schematics'
     New-Item -ItemType Directory -Path $schematicRoot -Force | Out-Null
     foreach ($name in @('nw_sample_scanner.schem','nw_refit_arm.schem')) {
@@ -50,7 +52,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $repoRoot "structures/nw_deck/nw_$id.schem") -Destination $schematicRoot
     }
 
-    foreach ($id in @('mx_fe','mx_motor','mx_warp','mx_set','arc','shield','gravity','radar','mining','systems','food','care','lab')) {
+    foreach ($id in @('mx_fe','mx_motor','mx_warp','mx_set','arc','shield','gravity','radar','mining','systems','wall_ship','wall_nav','wall_mine','walls','lights','bridge_demo','food','care','lab')) {
         Copy-Item -LiteralPath (Join-Path $repoRoot "structures/nw_kit/nw_$id.schem") -Destination $schematicRoot
     }
 
@@ -65,8 +67,7 @@ try {
         }
         Copy-Item -LiteralPath $matches[0].FullName -Destination $overrideMods
     }
-    # CC: Tweaked is published on Modrinth, so it cannot be represented by a
-    # fabricated CurseForge project/file pair. Include the verified pin instead.
+    # The bridge has no external pin. Only explicitly locked external mods may be packaged.
     if ($ExternalModsDirectory) {
         # Verify a local cache for offline builds. Only copy explicit external pins.
         $external = (Get-Content -LiteralPath (Join-Path $repoRoot 'pack-lock.json') -Raw | ConvertFrom-Json).externalMods

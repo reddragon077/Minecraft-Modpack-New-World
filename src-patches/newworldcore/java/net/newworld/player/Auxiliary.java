@@ -75,6 +75,7 @@ public final class Auxiliary extends SavedData {
     public static boolean feeds(ServerLevel w){
         return "dwm".equals(w.dimension().location().getNamespace())&&get(w).reactor;
     }
+    static int generation(ServerLevel w){var a=get(w);return a.reactor?a.input:-1;}
     static String output(ServerLevel w){
         var a=get(w);
         return a.reactor?fmt(a.input)+" / "+fmt(RATE[a.stage])+" FE/t":"Devre dışı";

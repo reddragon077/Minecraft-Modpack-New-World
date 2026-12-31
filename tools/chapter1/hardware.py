@@ -78,6 +78,8 @@ def build(root):
     save(art/"textures/entity/matrix_metals.png",matrix_metals())
     for name in industrial.TERMINALS:
         save(art/"models/block"/(name+".json"), industrial.terminal(name))
+    from wall import PANELS,build_panels
+    build_panels(save,art,data)
     fittings={**NAMES,**deck.NAMES}
     for i,loc in enumerate(["tr_tr","en_us"]):
         path=art/"lang"/(loc+".json")
@@ -87,6 +89,9 @@ def build(root):
                         ("gravity","Yer çekimi düzenleyici","Gravity regulator"),("radar","Yapı radarı","Structure radar"),
                         ("mining","Madencilik","Mining"),("base","Sistem tabanı","System base"),("shell","Sistem kasası","System housing")):
             actual["block.newworldcore.system_"+k]=(tr,en)[i]
+        actual.update({"block.newworldcore."+k:v[i] for k,v in PANELS.items()})
+        actual["wall.newworldcore.assemble"]=("Alt ortadaki paneli ekran camıyla çevrele. En küçük ölçü 3 × 2.","Put a panel at the bottom centre and fill with display glass. Minimum 3 × 2.")[i]
+        actual["wall.newworldcore.owner"]=("Panel kendi geminde çalışır.","Use this panel aboard your own ship.")[i]
         save(path,actual)
     for key in fittings:
         name="newworldcore:block/"+key
@@ -107,7 +112,7 @@ def build(root):
                  entries=[dict(type="minecraft:item",name="newworldcore:"+key)])]))
     tag=Path("data/minecraft/tags/block/mineable/pickaxe.json")
     mining=json.loads((root/tag).read_bytes())
-    for name in fittings:
+    for name in (*fittings,*PANELS):
         if "newworldcore:"+name not in mining["values"]:
             mining["values"].append("newworldcore:"+name)
     save(tag,mining)
@@ -115,34 +120,6 @@ def build(root):
         save(data/"structure/deck"/(key+".nbt"),plan.nbt())
     for head in ("sample_scanner","refit_arm"):
         save(data/"structure/lab"/(head+".nbt"),machine(head))
-
-
-def fit_dashboard(root):
-    """Keep whole telemetry values visible on the bridge in both locales."""
-    path=root/"data/computercraft/lua/rom/programs/newworld.lua"
-    code=path.read_text("utf8")
-    start=code.index("local function pair(")
-    end=code.index("\nend",start)
-    code=code[:start]+"""local compactLabels = {
-    ["GEMI ENERJISI"]="ENERJI", ["ACIL KAPASITOR"]="REZERV", ["WARP ENERJISI"]="WARP",
-    ["SHIP ENERGY"]="POWER", ["EMERGENCY CAPACITOR"]="RESERVE", ["WARP ENERGY"]="WARP",
-    ["SEYAHAT SINIFI"]="SINIF", ["TRAVEL CLASS"]="CLASS", ["MOTOR DURUMU"]="MOTOR",
-    ["ENGINE STATUS"]="ENGINE", ["MATRIS DURUMU"]="MATRIS", ["MATRIX STATUS"]="MATRIX",
-    ["TAHMINI MALIYET"]="MALIYET", ["TAHMINI BEKLEME"]="BEKLEME"
-}
-local function pair(x1, x2, y, label, value, valueColor)
-    local left, right = x1 + 2, x2 - 2
-    local width = math.max(1, right - left + 1)
-    local name, reading = localizeText(label), localizeText(value)
-    if #name + #reading + 1 > width then
-        name = compactLabels[name] or name
-    end
-    if #name + #reading + 1 > width then
-        reading = reading:gsub(" / ", "/")
-    end
-    writeAt(left, y, name, colors.lightGray, colors.black, math.max(0, width - #reading - 1))
-    rightText(right, y, reading, valueColor or colors.white, colors.black, width)"""+code[end:]
-    path.write_text(code,encoding="utf8",newline="\n")
 
 
 if __name__=="__main__":
@@ -153,4 +130,3 @@ if __name__=="__main__":
             (out/("nw_"+head+".schem")).write_bytes(schematic(head))
     else:
         build(Path(sys.argv[1]))
-        fit_dashboard(Path(sys.argv[1]))
