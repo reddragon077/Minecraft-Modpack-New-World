@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.105.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.106.0
 
 [Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) · Sefer ocağında bir öğün seç, yemeden önce besin etkilerini gör. Geminin dört etkin tepsisinde 13 üründen dilediğini yetiştir.
 
@@ -42,7 +42,7 @@ Envanterdeki **FTB Quests** simgesinden **Gemi Tanıtımı** sayfasına gir. Kö
 
 Kitapta **33 sayfaya yayılan 231 görev** var. Bunların 90’ı yan görev. İlk turdan sonra **Hayatta Kalma** ve **Overworld** ile devam et. Gezegenler, teknoloji ve büyü sayfaları sen ilerledikçe açılır.
 
-**Tarifi nerede bulacağım?** Görev ayrıntısında **Görevler** sütunundaki eşya simgesine tıkla. JEI o aşamada açtığın tarifleri gösterir.
+**Tarifi nerede bulacağım?** Görev ayrıntısında **Görevler** sütunundaki eşya simgesine tıkla. JEI o aşamada açtığın tarifleri gösterir. Ürünün üzerindeyken **R**, istasyon veya malzeme üzerindeyken **U** tuşuna bas. [Gemi istasyonlarının tarif kartları](docs/Gemi_Mutfagi.md#jei) süreyi, enerji tüketimini ve koşulları gösterir.
 
 | 1 · Ellerim biliyor | 2 · JEI’de çalışma masası |
 |:---:|:---:|

@@ -183,6 +183,19 @@ def audit(folder):
             assert full(material) in items,(name,material)
     crops=re.findall(r'new Crop\("([^"]+)","([^"]+)"',(java/"Hydroponics.java").read_text("utf8"))
     assert len(crops)==13 and all(full(i) in items for crop in crops for i in crop)
+    # Resolve every catalyst against the actual profile. A missing optional item must not
+    # silently turn a station into an empty JEI tab.
+    stations=(java/"StationJei.java").read_text("utf8").split("final RecipeType<Page>",1)[0]
+    groups=re.findall(r'\b[A-Z]+\("([a-z_]+)","[^"]+",0x[0-9a-f]+,([^)]*)\)',stations)
+    assert len(groups)==len({key for key,_ in groups})==9,groups
+    catalysts={key:[s if ":" in s else "newworldcore:"+s for s in re.findall(r'"([^"]+)"',parts)]
+               for key,parts in groups}
+    for key,blocks in catalysts.items():
+        assert blocks and set(blocks)<=items, (key,set(blocks)-items)
+    for tool in ("pickaxe","axe","sword","shovel"):
+        assert all(f"kubejs:expedition_{tool}_{tier}" in items for tier in range(1,5))
+    assert all(f"kubejs:infinity_{n}" in items for n in range(1,6))
+    print(f"JEI: {len(groups)} station categories and {sum(map(len,catalysts.values()))} catalyst links checked against item registry")
     print(f"Galley: {len(required)} live recipes, {len(own)} ship preparations, {len(crops)} seed/produce pairs verified")
     lab_only={"newworldcore:"+k for k in GEAR}
     assert len(lab_only)==6 and lab_only <= parts
@@ -500,7 +513,13 @@ def check_tablet(core):
         station=cls("player/StationScreen")
         for marker in (b"addSidebarScreenBlacklist", b"net.newworld.core.RoomControllerScreen", b"recipeBounds"):
             assert marker in station,marker
-        assert b"addGuiContainerHandler" in cls("player/TabletJei")
+        jei=cls("player/TabletJei")
+        for hook in (b"addGuiContainerHandler",b"addRecipeCategories",b"addRecipeCatalysts",b"addRecipes"):
+            assert hook in jei,hook
+        for name in ("StationJei","StationJei$Station","StationPages"):
+            assert cls("player/"+name)
+        assert b"addItemStacks" in cls("player/StationJei")
+        assert b"bill" in cls("player/StationPages")
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
         assert b"collected" in cls("mixin/CastingTableMixin")
         assert b"production_controller" not in cls("player/Research")

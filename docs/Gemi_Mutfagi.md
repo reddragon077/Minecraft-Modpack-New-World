@@ -2,6 +2,31 @@
 
 **Güç** araştırmasından sonra JEI'de **Sefer ocağı**, **Su arıtma evyesi**, **Hidroponik tepsi** ve **Fidanlık ışığı** tariflerini bulabilirsin. Geminde bu bloklar zaten varsa doğrudan sağ tıkla. Hazır yerleşim için bir test kopyasında [nw_food şemasını](../structures/nw_kit/README.md) kullan. Güncelleme kendi gemine oda eklemez.
 
+## JEI
+
+**Köprü Sandviçi** üzerinde **R** tuşuna bas. Soldaki ocak simgesi hangi cihazı kullanacağını gösterir. Kartın üst kısmında mutfak sekmesini, alt kısmında enerji tüketimini, süreyi ve varsa ön koşulu görürsün. Tarifin malzemelerinden birinin üzerinde **R** ile o malzemenin yapılışına geçebilirsin.
+
+**U** ile bir istasyonun işlemlerini veya malzemenin kullanım alanlarını aç. Örneğin **Fidanlık ışığı** üzerinden hidroponik ürünlere, mısır üzerinden hem ekim hem mutfak işlemlerine ulaşabilirsin. Birden çok sekme varsa üstteki makine simgesini seç. Tuşları değiştirdiysen JEI ayarındaki tarif ve kullanım tuşları geçerlidir.
+
+| İstasyon | İşlem sayısı | Kartta ne göreceksin? |
+|---|---:|---|
+| Sefer ocağı | 143 | Kumanya, ocak, tencere, hazırlık ve kesim. Alternatifler aynı yuvada döner. Bıçağın dayanıklılık kaybı ve yan ürün şansı simgenin üzerinde görünür. |
+| Hidroponik tarım | 13 | Ürün ve geri alınan ekimlik. Havuç gibi kendi ekilen ürünlerde sağdaki iki adetten biri sonraki ekim içindir. |
+| Su arıtma evyesi | 2 | Matara dolumu ve su şişesi. Evye önce takılı veya eldeki eksik matarayı doldurur. |
+| Saha laboratuvarı | 16 | Numune, ilk araştırma süresi ve temel FE maliyeti. Anında tekrar üretim mümkünse fiyatı alttadır. |
+| Donanım tezgâhı | 12 | Dört sefer aleti için üçer kademe. Önceki alet ve kart gerekir. |
+| Seyir arşivi | 7 | L2, L3 ve beş gezegene rota açma. Çipin kullanımı ile uçuş ayrı işlemlerdir. |
+| WE beslemesi | 6 | Beş katalizörün sağladığı üretim hakkı ve 10 WE yedek dönüşümü. FE maliyeti matrisin birim fiyatına bağlıdır. |
+| Revir ve arındırma | 2 | Bal şişesiyle tedavi ve suyla giysi temizliği. Alınmış radyasyon dozu yıkamayla silinmez. |
+
+JEI tarifleri incelemek içindir. Araştırma, konum, enerji ve çanta kontrolünü işlemi yapacağın istasyon yürütür. Araştırma kartlarında beceri indirimi öncesindeki maliyet yazılıdır. Güncel tutarı istasyon panelinde görebilirsin. **Faz kristali** özel bir durumdur. Warp kararlılığı açılana kadar laboratuvarda mercek araştırmasını başlatır. Sonraki kristaller WE üretim hakkı sağlar.
+
+Mutfak ve tepsi panelinde de ürünün veya malzemenin **simgesinin** üstündeyken R ve U kullanabilirsin. Soldaki satıra tıklayarak seçimini değiştirebilirsin.
+
+| Sefer ocağı | Hidroponik tarım | Saha laboratuvarı |
+|---|---|---|
+| [![Köprü Sandviçi için malzemeler ve enerji](gorseller/tanik/jei-ocak.png)](gorseller/tanik/jei-ocak.png) | [![Mısır ekimi, hasat süresi ve ışık konumu](gorseller/tanik/jei-tarim.png)](gorseller/tanik/jei-tarim.png) | [![Köz hesabının ilk araştırma ve tekrar maliyeti](gorseller/tanik/jei-arastirma.png)](gorseller/tanik/jei-arastirma.png) |
+
 ## İlk öğün
 
 Çantana bir ekmek, bir pişmiş somon ve bir havuç al. Sefer ocağına sağ tıkla. **Kumanya → Köprü Sandviçi → Hazırla** ile 450 FE karşılığında bir sandviç yap. Çiğ somonu önce **Ocak** sekmesinde pişirebilirsin. Enerji gemiden gelir. Acil durum rezervi korunur.
@@ -22,7 +47,7 @@ Gemide asansörün dışında dur. Tokken, eksik bir gruba en az 10 puan sağlay
 | Hazırlık | 39 tarif. Ekmek, sandviç, salata, hamur ve tatlılar | 150 FE |
 | Kesim | 33 tarif. Lahana, pirinç, et, hamur ve diğer malzemeler | 100 FE ve bıçağın bir dayanıklılığı |
 
-Malzemeleri ana envanterine veya hızlı erişim çubuğuna koy. Yanındaki dolaplar depolama içindir. Eksik malzemeler kırmızı görünür. Adı kısaltılan malzemenin üstüne gel. Tencere porsiyonunun kabını da yanında getir. Süt kovası gibi girdilerin boş kaplarını geri alırsın. JEI'de bir gemi ürününün bilgi sayfasında malzeme listesini bulabilirsin. Normal Farmer's Delight araçları da kullanılabilir.
+Malzemeleri ana envanterine veya hızlı erişim çubuğuna koy. Yanındaki dolaplar depolama içindir. Eksik malzemeler kırmızı görünür. Adı kısaltılan malzemenin üstüne gel. Tencere porsiyonunun kabını da yanında getir. Süt kovası gibi girdilerin boş kaplarını geri alırsın. Ürünün üzerindeyken **R** tuşuna basıp **Sefer ocağı** sekmesini seçebilirsin. Normal Farmer's Delight araçları da kullanılabilir.
 
 | Kumanya | Malzemeler | Ön koşul | FE |
 |---|---|---|---:|

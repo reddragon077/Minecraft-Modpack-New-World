@@ -19,6 +19,33 @@ final class Research {
     private Research(){}
     record Study(String node,String label,int seconds,int fe,String product,int count) {
         String id(){return product.contains(":")?product:"kubejs:"+product;}
+        int repeatFe(){
+            return switch(node){
+                case "grid" -> 1000;
+                case "metals","patterns" -> 3000;
+                case "network" -> 5000;
+                case "automation" -> 8000;
+                case "synthesis" -> 10000;
+                default -> fe/10;
+            };
+        }
+        List<String> inputs(){
+            var gear=FieldGear.from(node);
+            if(gear!=null)return List.of(gear.input);
+            return switch(node){
+                case "grid" -> List.of("minecraft:charcoal","minecraft:copper_ingot");
+                case "metals" -> ProductionChamber.PRODUCTS.keySet().stream().sorted().toList();
+                case "patterns" -> List.of("minecraft:redstone");
+                case "network" -> List.of("powah:steel_energized");
+                case "automation" -> List.of("ae2:logic_processor");
+                case "synthesis" -> List.of("ae2:fluix_crystal");
+                case "density" -> List.of("powah:dielectric_casing");
+                case "stability" -> List.of("kubejs:phase_crystal");
+                case "propulsion" -> List.of("kubejs:warp_lens");
+                case "jump_calc" -> List.of("kubejs:damaged_nav");
+                default -> throw new IllegalStateException(node);
+            };
+        }
     }
     static final List<Study> ALL=catalogue();
     private static List<Study> catalogue(){
@@ -36,7 +63,12 @@ final class Research {
         for(var gear:FieldGear.ALL)studies.add(gear.study());
         return List.copyOf(studies);
     }
-    private static Study find(String key){
+    private static final Map<String,Integer> BY_INPUT=new HashMap<>();
+    static {
+        for(int i=0;i<ALL.size();i++)for(String id:ALL.get(i).inputs())BY_INPUT.put(id,i);
+    }
+    static int indexOfInput(String id){return BY_INPUT.getOrDefault(id,-1);}
+    static Study find(String key){
         for(var s:ALL)if(s.node.equals(key))return s;
         return null;
     }
@@ -87,15 +119,8 @@ final class Research {
         p.sendSystemMessage(Component.literal("§aTanık • "+s.label+" tamamlandı. Ürün çantana aktarıldı."));
     }
     static String advanced(String id){
-        var gear=FieldGear.input(id);
-        if(gear!=null)return gear.key;
-        return switch(id){
-            case "powah:dielectric_casing" -> "density";
-            case "kubejs:phase_crystal" -> "stability";
-            case "kubejs:warp_lens" -> "propulsion";
-            case "kubejs:damaged_nav" -> "jump_calc";
-            default -> "";
-        };
+        int i=indexOfInput(id);
+        return i>=StationMenu.NODES.length?ALL.get(i).node:"";
     }
     static String study(ServerPlayer p,StationSlots tray,String node){
         var gear=FieldGear.from(node);
@@ -118,7 +143,7 @@ final class Research {
         Study s=find(node);
         var ship=owner(p);
         if(ship==null || !tray.output().isEmpty())return "Ürün yuvasını boşalt.";
-        long cost=s.fe/10, reserve=ShipRoomRegistry.feEmergencyReserve(ship.getId());
+        long cost=s.repeatFe(), reserve=ShipRoomRegistry.feEmergencyReserve(ship.getId());
         if(LongFEEnergySystem.consume(p.serverLevel(),ship.getId(),cost,reserve,true)!=cost ||
                 LongFEEnergySystem.consume(p.serverLevel(),ship.getId(),cost,reserve,false)!=cost)return cost+" FE gerekli.";
         tray.input().shrink(1);

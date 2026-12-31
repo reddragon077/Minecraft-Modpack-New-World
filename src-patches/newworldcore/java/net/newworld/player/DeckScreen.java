@@ -20,6 +20,9 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
     private MachinePanel machine;
     private HelmPanel helm;
     private GalleyPanel galley;
+    GalleyPanel.Icon galleyIcon(double mx,double my){
+        return galley==null?null:galley.iconAt(mx,my);
+    }
     private Button action,prev,next;
     private final Button[] row=new Button[4];
     public DeckScreen(DeckMenu menu,Inventory inv,Component title){

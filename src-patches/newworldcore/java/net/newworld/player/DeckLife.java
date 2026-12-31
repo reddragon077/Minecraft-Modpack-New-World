@@ -15,6 +15,7 @@ import static net.newworld.player.DeckBlocks.*;
 
 final class DeckLife {
     private DeckLife(){}
+    static final int WATER_FE=100, HEAL_FE=800, RINSE_FE=500;
     static boolean pay(ServerLevel w,long amount){
         var ship=TardisStateManager.get(w).orElse(null);
         if(ship==null)return w==w.getServer().overworld() && DEMO.equals(w.getServer().getWorldData().getLevelName())
@@ -64,10 +65,10 @@ final class DeckLife {
                 }
                 var water=first(p,Items.WATER_BUCKET);var flask=first(p,Items.GLASS_BOTTLE);
                 lines(v,"Mutfak  /  Su filtresi","Bir su kovası ve bir cam şişe gerekir.",
-                    "Çıktı   ·   Su şişesi ve boş kova","Filtreleme   ·   100 FE",water.isEmpty()||flask.isEmpty()?"":"Şişeyi doldur");
+                    "Çıktı   ·   Su şişesi ve boş kova","Filtreleme   ·   "+WATER_FE+" FE",water.isEmpty()||flask.isEmpty()?"":"Şişeyi doldur");
                 if(water.isEmpty() || flask.isEmpty())return "Su veya şişe eksik.";
                 if(!run)break;
-                if(!pay(w,100))return low;
+                if(!pay(w,WATER_FE))return low;
                 water.shrink(1);flask.shrink(1);give(p,new ItemStack(Items.BUCKET));
                 give(p,PotionContents.createItemStack(Items.POTION,Potions.WATER));return "Temiz su hazır.";
             }
@@ -78,10 +79,10 @@ final class DeckLife {
                 boolean hurt=p.getHealth()<p.getMaxHealth();
                 lines(v,"Revir  /  Doku onarımı","Sağlık   "+p.getHealth()+" / "+p.getMaxHealth()+"     Zırh   "+p.getArmorValue(),
                     !ok?"Koltuğun iki blok üstüne tedavi kolu tak.":hurt?"Doku hasarı var.":"Yaşam bulguları normal.",
-                    "Bir bal şişesi ve 800 FE   ·   +4 sağlık",ok&&hurt&&!honey.isEmpty()?"Tedaviyi başlat":"");
+                    "Bir bal şişesi ve "+HEAL_FE+" FE   ·   +4 sağlık",ok&&hurt&&!honey.isEmpty()?"Tedaviyi başlat":"");
                 if(!run)break;
                 if(!ok || !hurt || honey.isEmpty())return "Tedavi gerekmiyor veya malzeme eksik.";
-                if(!pay(w,800))return low;
+                if(!pay(w,HEAL_FE))return low;
                 honey.shrink(1);give(p,new ItemStack(Items.GLASS_BOTTLE));p.heal(4);return "Tedavi tamamlandı.";
             }
             case "rinse_column","rinse_jet" -> {
@@ -92,10 +93,10 @@ final class DeckLife {
                 boolean ok=rinseReady(w,pos,kind);
                 lines(v,"Arındırma  /  Giysi","Kir %"+dust+" • Zehir %"+state.getInt("surfaceToxin")+" • Toz %"+state.getInt("surfaceFallout"),
                     ok?"Toz ve zehri giderir. Doz korunur.":"İki sütun ve iki püskürtücüyü kontrol et.",
-                    "Bir su kovası   ·   500 FE",ok&&(dust>0||poison)&&!water.isEmpty()?"Arındır":"");
+                    "Bir su kovası   ·   "+RINSE_FE+" FE",ok&&(dust>0||poison)&&!water.isEmpty()?"Arındır":"");
                 if(!run)break;
                 if(!ok || (dust==0&&!poison) || water.isEmpty())return "Sistem hazır değil veya giysi temiz.";
-                if(!pay(w,500))return low;
+                if(!pay(w,RINSE_FE))return low;
                 water.shrink(1);give(p,new ItemStack(Items.BUCKET));Atmosphere.clear(state);
                 p.removeEffect(MobEffects.POISON);return "Giysi arındırıldı.";
             }

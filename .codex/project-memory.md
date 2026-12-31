@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## Ship station JEI • 1 January 2027 • .106
+
+[Record](conversations/2027-01-01_desktop_station_jei.md) · [Guide](../docs/Gemi_Mutfagi.md#jei). Use the real JEI recipe and catalyst views for ship operations. R shows a product, U shows uses of ingredients and stations. The layouts are read-only, with server checks in the existing panels. Keep grade, quantity, FE, remainders and prerequisites aligned with server actions. Phase crystal switches to WE after stability. Keep laptop sync paused.
+
 ## Galley and hydroponics • 1 January 2027 • .105
 
 [Desktop tests](conversations/2027-01-01_desktop_galley.md) · [Player guide](../docs/Gemi_Mutfagi.md). Keep the owner's layout. Use the existing Sefer ocağı and four active trays per interior, including mature crops and unloaded trays. Farming at scale belongs on planets. The hob reads the server's live recipes and the user's main inventory. The ship's own meals use the same projections as the nutrition ledger. Farmer's Delight, Corn Delight, Mysterious Mountain Lib and Storage Delight now ship together. The SC Guns knife recipe is active. Laptop sync remains paused.

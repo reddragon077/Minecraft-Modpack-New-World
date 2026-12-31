@@ -38,6 +38,7 @@ public final class Expedition {
         String key(){return id.split(":")[1];}
         ResourceKey<Level> world(){return ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(id));}
     }
+    static final List<String> CHART_GATES=List.of("Sıçrama hesabı","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal");
     static final List<Route> ROUTES=List.of(
         new Route("Köz","sefer:koz","minecraft:red_sand","kızıl kum","Camlaşmış kumda bir el izi var. Avucunu bastırınca iki çizgi de aynı yerde bitiyor."),
         new Route("Kırağı","sefer:kiragi","minecraft:snowball","kar topu","Buzun içindeki ses seni bir numarayla çağırıyor. İkinci ses cevap veriyor. Sen henüz konuşmadın."),
@@ -340,7 +341,7 @@ public final class Expedition {
             if (!id.equals("kubejs:infinity_"+(i+1))) continue;
             if (open(p,r)) return r.name+" zaten açık.";
             String gate=List.of("jump_calc","network","map","synthesis","complete").get(i);
-            if (!done(p,gate)) return "Eksik araştırma • "+List.of("Sıçrama hesabı","ME bağlantı kartı","Analiz L2","Sentez","01 İlk sinyal").get(i)+" • /nw1";
+            if (!done(p,gate)) return "Eksik araştırma • "+CHART_GATES.get(i)+" • /nw1";
             if (i>0 && !done(p,"sample_"+ROUTES.get(i-1).key())) return "Önce "+ROUTES.get(i-1).name+" sahasında numune al.";
             if (p.server.getLevel(r.world())==null || entry(p,"route_"+r.key())==null) return "Hedef verisi eksik. Çip korunuyor.";
             chip.shrink(1);

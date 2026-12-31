@@ -27,7 +27,6 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     private static final String[] RESEARCH={"Güç","Metal","Örüntü","ME ağı","Otomasyon","Sentez","Yoğunluk","Kararlılık","Motor","Hesap"};
     private static final String[] MATERIAL={"Odun kömürü","Analizli ham metal","Kızıltaş","Enerjili çelik","Logic Processor","Fluix Crystal","Dielektrik kasa","Faz kristali","Warp merceği","Hasarlı seyir kartı"};
     private static final String[] GATES={"Saha ölçümünü tamamla.","Powah ve yatak analizi.","Metal araştırması gerekli.","Yoğunluk araştırması gerekli.","ME ve ilk döküm gerekli.","Örüntü, otomasyon ve ilk kazım.","Önce enerjili çelik üret.","Önce Elektronik araştır.","Önce Kararlılık araştır.","Sürücü, L2, örüntü ve kazım."};
-    private static final int[] COST={1000,3000,3000,5000,8000,10000};
     private static final String[] PLANETS={"Köz","Kırağı","Arşiv","Yarık","Yankı"};
     private static final String[] REQUIRE={"Sıçrama","ME ağı","L2 analizi","Sentez","İlk sinyal"};
     private final List<Hit> buttons=new ArrayList<>();
@@ -37,20 +36,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
     private int mx,my,detail;
     private String lastInput="";
     private static int recipe(String item){
-        var gear=FieldGear.input(item);
-        if(gear!=null)return RESEARCH.length+gear.ordinal();
-        return switch(item){
-            case "minecraft:charcoal","minecraft:copper_ingot" -> 0;
-            case "minecraft:redstone" -> 2;
-            case "powah:steel_energized" -> 3;
-            case "ae2:logic_processor" -> 4;
-            case "ae2:fluix_crystal" -> 5;
-            case "powah:dielectric_casing" -> 6;
-            case "kubejs:phase_crystal" -> 7;
-            case "kubejs:warp_lens" -> 8;
-            case "kubejs:damaged_nav" -> 9;
-            default -> ProductionChamber.PRODUCTS.containsKey(item)?1:-1;
-        };
+        return Research.indexOfInput(item);
     }
     private String tip;
     private boolean buttonDown;
@@ -274,7 +260,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             txt(g,MATERIAL[i]+"  ›  "+RESEARCH[i],220,178,164,tint);
             var row=Research.ALL.get(i);
             boolean unlocked=v.getBoolean(row.node());
-            int repeat=i<6?COST[i]*v.getInt("press")/100:row.fe()/10;
+            int repeat=i<6?row.repeatFe()*v.getInt("press")/100:row.repeatFe();
             txt(g,unlocked?row.count()+" adet / "+amount(repeat)+" FE":row.seconds()/60+" dk / "+amount(row.fe()*v.getInt("studyRate")/100)+" FE",220,193,164,INK);
             String hint=v.getString("active").equals(row.node())?"Araştırma sürüyor":
                     unlocked?"Araştırıldı • Tekrar basılabilir":GATES[i];

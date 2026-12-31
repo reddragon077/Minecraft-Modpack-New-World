@@ -28,9 +28,11 @@ public final class ExpeditionKit {
     private ExpeditionKit() {}
     private static final EquipmentSlot[] SLOTS={EquipmentSlot.FEET,EquipmentSlot.LEGS,EquipmentSlot.CHEST,EquipmentSlot.HEAD};
     private static final String[] ARMOR={"boots","leggings","chestplate","helmet"};
-    private static final String[] TOOLS={"pickaxe","axe","shovel","sword"};
+    static final String[] TOOLS={"pickaxe","axe","shovel","sword"};
     private static final String OWNER="nwSuitOwner";
-    private static final String TOOL="kubejs:expedition_";
+    static final String TOOL="kubejs:expedition_";
+    static final String[] STEPS={"Güç","ME bağlantısı","Sentez"};
+    static final String[] CARDS={"kubejs:grid_board","kubejs:network_board","kubejs:synthesis_board"};
     private static Item item(String id){return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
     private static boolean mine(ServerPlayer p,ItemStack s){
         return s.getItem() instanceof QuantumArmorBase
@@ -186,12 +188,10 @@ public final class ExpeditionKit {
         if(level<1 || level>=4)return "Bu alet son kademede.";
         int i=level-1;
         String[] gate={"grid","network","synthesis"};
-        String[] steps={"Güç","ME bağlantısı","Sentez"};
-        String[] material={"kubejs:grid_board","kubejs:network_board","kubejs:synthesis_board"};
         String[] cards={"güç devresi","ME bağlantı kartı","sentez kartı"};
-        if(!done(p,gate[i]))return "Gerekli araştırma • "+steps[i];
+        if(!done(p,gate[i]))return "Gerekli araştırma • "+STEPS[i];
         var card=tray.card();
-        if(!card.is(item(material[i])))return "Kart yuvasına "+cards[i]+" koy.";
+        if(!card.is(item(CARDS[i])))return "Kart yuvasına "+cards[i]+" koy.";
         var next=item(id.substring(0,id.length()-1)+(level+1));
         if(next==Items.AIR || stack.getCount()!=1)return "Başlık bulunamadı.";
         // Preserve custom name, enchants and other patches, using the new tier's tool defaults.

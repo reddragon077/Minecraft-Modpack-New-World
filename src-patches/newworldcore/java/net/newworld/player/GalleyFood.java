@@ -9,7 +9,7 @@ import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-/** These preparations belong to the ship. Their ingredients are also used by the JEI information page. */
+/** These preparations belong to the ship. Their ingredients are also used by the JEI recipe layout. */
 enum GalleyFood {
     BRIDGE("bridge_sandwich",7,450,"","bread cooked_salmon carrot"),
     WATCH("watch_stew",8,550,"","cooked_beef brown_mushroom baked_potato bowl"),

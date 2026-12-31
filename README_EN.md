@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.105.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.106.0
 
 [Galley and hydroponics (Turkish guide)](docs/Gemi_Mutfagi.md) · Use your ship's range for Farmer's Delight and Corn Delight recipes. Check a meal's effect before cooking. Choose from 13 crops across four active trays per ship.
 
@@ -50,7 +50,7 @@ Visit the radar and mining terminals, then take the lift down to the power, engi
 
 ### Reading a quest
 
-In **Ellerim biliyor** (“My hands remember”), the task is to make a crafting table. Click its icon under **Görevler** (Tasks) to open the recipe in JEI. Some recipes appear only after the relevant research or landing.
+In **Ellerim biliyor** (“My hands remember”), the task is to make a crafting table. Click its icon under **Görevler** (Tasks) to open the recipe in JEI. Some recipes appear only after the relevant research or landing. Press **R** over a product or **U** over a station or ingredient. The [ship station pages](docs/Gemi_Mutfagi.md#jei) list inputs, energy, time and prerequisites in Turkish.
 
 | 1 · Select the item under Tasks | 2 · Check the recipe in JEI |
 |:---:|:---:|

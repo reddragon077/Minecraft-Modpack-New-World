@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## JEI station pages in 0.5.106.0
+
+From .105 only NewWorldCore changes. Back up both forks, saves and schematics with the game closed. Replace the core, keep JEI enabled and verify the whole instance. Use the recipe key on Köprü Sandviçi and the uses key on Sefer ocağı. The station pages are read-only. Laptop sync remains paused.
+
 ## Galley and hydroponics in 0.5.105.0
 
 Keep laptop sync paused. When authorized to move from .104, close Minecraft and back up saves, schematics and both forks. Replace the core and install the four locked files for Farmer's Delight, Corn Delight, Mysterious Mountain Lib and Storage Delight together. Keep DoctorWhoMod 5.8.22. Wait for CurseForge to recognize the files before refreshing a lock from the launcher. Older installations also need all intervening changes. Use the full profile verifier. Existing ship layouts do not need another paste.

@@ -75,11 +75,11 @@ final class Galley {
         }
         return false;
     }
-    static String prepare(ServerPlayer p,int index,CompoundTag v,boolean run){
-        var w=p.serverLevel();
-        var e=BOOK.get(index);
-        var r=e.own==null?recipe(p,e):null;
-        var output=result(p,e,r);
+    // Both the server and JEI resolve the same entry against their synced recipes.
+    record Bill(ItemStack output,List<Ingredient> needs,int inputs,int cost){}
+    static Bill bill(Entry e,Recipe<?> r,net.minecraft.core.HolderLookup.Provider registries){
+        var output=e.own!=null?new ItemStack(e.own.item()):
+                r==null?ItemStack.EMPTY:r.getResultItem(registries).copy();
         if(output.isEmpty()||switch(e.tab){
             case 0 -> e.own==null;
             case 1 -> !(r instanceof AbstractCookingRecipe);
@@ -87,7 +87,7 @@ final class Galley {
             case 3 -> !(r instanceof CraftingRecipe);
             case 4 -> !(r instanceof CuttingBoardRecipe);
             default -> true;
-        })return "Tarif yüklü değil.";
+        })return null;
         int cost=e.own!=null?e.own.fe: switch(e.tab){case 1->300;case 2->Math.max(300,((CookingPotRecipe)r).getCookTime()*3);case 3->150;default->100;};
         var needs=new ArrayList<Ingredient>();
         if(e.own!=null){
@@ -101,7 +101,18 @@ final class Galley {
             if(!vessel.isEmpty())for(int i=0;i<output.getCount();i++)needs.add(Ingredient.of(vessel.getItem()));
         }else if(r instanceof CuttingBoardRecipe cut)needs.add(cut.getTool());
         if(inputs==0||needs.size()>9||e.tab==2&&inputs>6|| (e.tab==1||e.tab==4)&&inputs!=1)
-            return "Tarif mutfağa uygun değil.";
+            return null;
+        return new Bill(output,List.copyOf(needs),inputs,cost);
+    }
+    static String prepare(ServerPlayer p,int index,CompoundTag v,boolean run){
+        var w=p.serverLevel();
+        var e=BOOK.get(index);
+        var r=e.own==null?recipe(p,e):null;
+        var bill=bill(e,r,p.registryAccess());
+        if(bill==null)return "Tarif yüklü değil veya mutfağa uygun değil.";
+        var output=bill.output;
+        var needs=bill.needs;
+        int cost=bill.cost, inputs=bill.inputs;
         var inv=p.getInventory().items;
         int[] slots=allocate(needs,inv);
         var missing=false;

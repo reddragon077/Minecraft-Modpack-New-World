@@ -1,8 +1,10 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • galley .105
+Updated 2027-01-01 • REDDRAGON07 • main • station JEI .106
 
 ## Desktop player check
+
+[.106 test record](conversations/2027-01-01_desktop_station_jei.md) · [JEI station cards](../docs/Gemi_Mutfagi.md#jei). Check R on Köprü Sandviçi, U on the hob, R on a planted crop and the research cost before and after a study. Keep the ship layout unchanged. Use a test copy. Laptop sync remains paused.
 
 [.105 test record](conversations/2027-01-01_desktop_galley.md) · [Gemi mutfağı](../docs/Gemi_Mutfagi.md). In a survival copy, take a bread, a cooked salmon and a carrot to Sefer ocağı → Kumanya. The first sandwich from fresh 50s and a zero timer projects 01:30 of Denge I. Put a grow light two blocks above each tray, leaving one air block. Use one seed, water bottle and bone meal per planting. Check the practical pacing of four active trays. Keep the player's interior and personal layouts untouched. Do not update the laptop until requested.
 
@@ -48,10 +50,12 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.105.0-alpha-galley.jar` (9085662 bytes) SHA-256 `bf7cf89302759d25a2ba8395835447b5e76c4b51b3f9c63bed3e1f476b5d3019`
+- `NewWorldCore-1.21.1-NeoForge-0.5.106.0-alpha-station-jei.jar` (9108210 bytes) SHA-256 `5c3eb9d563d32ab64b852b6efebc5a6d2b5674ce0963d26f882ff25918df755d`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Desktop .105 installation verified on NeoForge 21.1.268. The full profile check passed after CurseForge indexed all four additions, with 320 pinned add-ons and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-galley105-20270101-000041` contains 12 saves, 31 schematics and both custom JARs from .104. Upgrade NewWorldCore and the four new pins together. DoctorWhoMod is unchanged. See [profile verification](conversations/2027-01-01_desktop_galley.md) and [the original .95 migration](conversations/2026-12-31_desktop_bridge.md).
+Desktop .106 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-jei106-20270101-022948` includes 12 saves, 31 schematics and both previous JARs. The single-player JEI test covered 201 operations, 16 catalyst links, 143 prepared dishes and R/U in the station panels. See the [test record](conversations/2027-01-01_desktop_station_jei.md) for remaining limits and the existing AE2 Useful Utilities bookmark warning. Laptop sync remains paused.
+
+Previous desktop .105 installation verified on NeoForge 21.1.268. The full profile check passed after CurseForge indexed all four additions, with 320 pinned add-ons and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-galley105-20270101-000041` contains 12 saves, 31 schematics and both custom JARs from .104. Upgrade NewWorldCore and the four new pins together. DoctorWhoMod is unchanged. See [profile verification](conversations/2027-01-01_desktop_galley.md) and [the original .95 migration](conversations/2026-12-31_desktop_bridge.md).
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

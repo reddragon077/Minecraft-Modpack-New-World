@@ -1,5 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.106 • JEI istasyonları
+
+- [İstasyon kartları](Gemi_Mutfagi.md#jei) sabit temel maliyetleri gösterir. Kişisel beceri indirimleri ve mevcut FE/WE kuru istasyonda hesaplanır. Kartlar otomatik malzeme aktarmaz. Bir kartın görünmesi, araştırma koşulunu tamamladığın anlamına gelmez.
+- Çok oyunculu sunucu ve oyun sırasında veri paketi yenileme ayrıca sınanacak.
+- .105 ve .106 testlerinde AE2 Useful Utilities, JEI yer imleri için `BookmarkOverlayMixin` uyumsuzluğu bildirdi. İstasyon tarifleri açıldı. Bu eklentinin yer imi davranışı doğrulanmadı.
+
 ## 0.5.105 • Mutfak ve hidroponik tarım
 
 - [Sefer ocağı](Gemi_Mutfagi.md) ana envanterdeki ve hızlı erişim çubuğundaki malzemeleri kullanır. Dolap ve ME deposundan çekmez. Dört etkin tepsi sınırı NewWorldCore hidroponik tepsileri içindir. Normal tarım alanlarını kapsamaz.

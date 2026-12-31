@@ -4,6 +4,8 @@ Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
 
+- [~] 1 Ocak • .106 [JEI istasyonları](Gemi_Mutfagi.md#jei). Dokuz kategoride malzemeler, makineler, işlem süresi, enerji, ön koşullar ve sonuçlar listeleniyor. [Masaüstü denemesi](../.codex/conversations/2027-01-01_desktop_station_jei.md) tek oyunculu profilde yapıldı. Eşli oyun ve veri paketi yenileme testi açık.
+
 - [~] 1 Ocak • .105 [Sefer ocağı ve hidroponik tarım](Gemi_Mutfagi.md). [İstemci testinde](../.codex/conversations/2027-01-01_desktop_galley.md) beş sekmeden üretim, malzeme kontrolü, tokken beslenme, dört tepsi sınırı, yeniden yükleme, doğal büyüme ve hasatla yer açılması doğrulandı. Uzun sefer dengesi ve eşli oyun testi açık.
 
 - [~] 31 Aralık • .104 [Dengeli beslenme](Nano_Vizor.md#dengeli-beslenme) için 60 ve 80 puanda iki bonus kademesi eklendi. [İstemci testinde](../.codex/conversations/2026-12-31_desktop_balance.md) gemide başlangıç öğünü, Tanık'ta kalan süre, 80 → 79 ve 60 → 59 geçişleri doğrulandı. Doğal sefer dengesi ve eşli oyun testi açık.

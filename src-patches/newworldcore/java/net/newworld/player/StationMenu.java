@@ -183,8 +183,8 @@ public final class StationMenu extends AbstractContainerMenu {
             data.putBoolean("sample"+i,done(operator,"sample_"+r.key()));
             i++;
         }
-        data.putInt("paper",CrewSkills.has(operator,"kesif","survey")?1600:2000);
-        data.putInt("crystal",CrewSkills.has(operator,"kesif","decode")?4800:6000);
+        data.putInt("paper",CrewSkills.has(operator,"kesif","survey")?MAP_FE*80/100:MAP_FE);
+        data.putInt("crystal",CrewSkills.has(operator,"kesif","decode")?DECODE_FE*80/100:DECODE_FE);
         data.putLong("we",WarpEnergySystem.getEnergy(level));
     }
     private void refresh() throws Exception {

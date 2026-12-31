@@ -3,14 +3,34 @@ package net.newworld.player;
 import java.util.*;
 import java.util.function.IntConsumer;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.nbt.*;
 import net.minecraft.world.item.*;
 import static net.newworld.player.TabletFrame.*;
 
 /** Select a fixed server entry. The client never provides costs, inventory slots or output. */
 final class GalleyPanel {
-    private static final String[] TABS={"Kumanya","Ocak","Tencere","Hazırlık","Kesim"};
+    static final String[] TABS={"Kumanya","Ocak","Tencere","Hazırlık","Kesim"};
     private final DeckMenu menu;
+    private final DeckScreen owner;
+    record Icon(ItemStack item,Rect2i bounds){}
+    private final List<Icon> targets=new ArrayList<>();
+    private final ItemStack water=PotionContents.createItemStack(Items.POTION,Potions.WATER);
+    Icon iconAt(double mx,double my){
+        for(var icon:targets)if(icon.bounds.contains((int)mx,(int)my))return icon;
+        return null;
+    }
+    // JEI expects absolute GUI coordinates. Use the same pivot and scale as the tablet.
+    private void icon(ItemStack stack,int x,int y){
+        ui.g.renderItem(stack,x,y);
+        float k=fit(owner,WIDTH,HEIGHT);
+        int left=Math.round(owner.width/2f+((owner.width-WIDTH)/2+x-owner.width/2f)*k);
+        int top=Math.round(owner.height/2f+((owner.height-HEIGHT)/2+y-owner.height/2f)*k);
+        int size=Math.round(k*16);
+        targets.add(new Icon(stack,new Rect2i(left,top,size,size)));
+    }
     private final Tanik ui;
     private final IntConsumer send;
     private final Map<String,ItemStack> icons=new HashMap<>();
@@ -18,7 +38,7 @@ final class GalleyPanel {
     private CompoundTag v;
     private ListTag book;
     GalleyPanel(DeckScreen screen,DeckMenu menu,IntConsumer send){
-        this.menu=menu;ui=new Tanik(screen);this.send=send;
+        owner=screen;this.menu=menu;ui=new Tanik(screen);this.send=send;
     }
     boolean click(double x,double y,int b){return ui.click(x,y,b);}
     private List<Integer> visible(){
@@ -40,6 +60,7 @@ final class GalleyPanel {
     }
     private static String time(long seconds){return seconds/60+":"+(seconds%60<10?"0":"")+seconds%60;}
     void render(GuiGraphics g,int x,int y){
+        targets.clear();
         v=menu.view;boolean garden=menu.garden();
         book=v.getList("book",Tag.TAG_STRING);
         ui.start(g,x,y,4,garden?"HİDROPONİK TARIM":"GEMİ MUTFAĞI",
@@ -65,7 +86,7 @@ final class GalleyPanel {
                 shown|=marked;
                 ui.button(15,top,199,23,"",MINT,growing?null:()->send.accept(Galley.SELECT+i));
                 if(marked)box(g,15,top+2,3,19,MINT);
-                g.renderItem(value,22,top+3);
+                icon(value,22,top+3);
                 ui.text(value.getHoverName().getString(),44,top+8,165,marked?MINT:growing?SUB:INK);
             }
             ui.button(15,238,60,22,"‹ Geri",INK,page==0||growing?null:()->open(tab,page-1));
@@ -77,7 +98,7 @@ final class GalleyPanel {
             }
             ui.panel(224,76,300,153);
             var value=output(sel);
-            g.renderItem(value,233,81);
+            icon(value,233,81);
             ui.text((garden?"":v.getInt("amount")+" × ")+value.getHoverName().getString(),254,85,196,INK);
             int cost=garden?Hydroponics.CROPS.get(sel).fe():v.getInt("cost");
             ui.text(cost+" FE",455,85,66,GOLD);
@@ -89,7 +110,7 @@ final class GalleyPanel {
         }finally{ui.end();}
     }
     private void ingredient(int x,int y,ItemStack s,String label,boolean ok,String note){
-        if(!s.isEmpty())ui.g.renderItem(s,x,y);
+        if(!s.isEmpty())icon(s,x,y);
         ui.text(label,x+18,y+4,73,ok?MINT:CORAL);
         if(ui.over(x,y,92,17))ui.tooltip=label+(ok?"  •  Var":"  •  Eksik")+note;
     }
@@ -100,7 +121,7 @@ final class GalleyPanel {
         if(n==0){
             ui.text("Birer adet gerekli",234,111,275,SUB);
             ingredient(234,130,seed,seed.getHoverName().getString(),v.getBoolean("seed"),"");
-            ingredient(330,130,stack("potion"),"Su şişesi",v.getBoolean("water"),"");
+            ingredient(330,130,water,"Su şişesi",v.getBoolean("water"),"");
             ingredient(426,130,stack("bone_meal"),"Kemik tozu",v.getBoolean("bone"),"");
         }else{
             ui.text(n==3?"Hasada hazır":"Büyüme  "+n+" / 2     •     Kalan  "+time(v.getLong("left")),234,115,280,MINT);

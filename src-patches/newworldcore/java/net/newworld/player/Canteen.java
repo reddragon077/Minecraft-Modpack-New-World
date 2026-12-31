@@ -23,7 +23,7 @@ final class Canteen extends Item {
     static int left(ItemStack s){
         return s.is(item())?Math.clamp(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("sips"),0,MAX_SIPS):-1;
     }
-    private static void set(ItemStack s,int count){
+    static void set(ItemStack s,int count){
         CustomData.update(DataComponents.CUSTOM_DATA,s,n->n.putInt("sips",count));
     }
     static ItemStack active(ServerPlayer p){

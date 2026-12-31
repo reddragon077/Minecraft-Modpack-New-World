@@ -28,6 +28,7 @@ import net.newworld.navigation.NavigationDiscoverySavedData.Discovery;
 @EventBusSubscriber(modid="newworldcore")
 public final class ChapterOne {
     private ChapterOne() {}
+    static final int MAP_FE=2000, DECODE_FE=6000;
     private static final String LAB="kubejs:research_console", ARCHIVE="kubejs:archive_console";
     private static final List<BlockPos> BRIDGE=List.of(new BlockPos(0,112,-15),
             new BlockPos(12,112,-20),new BlockPos(-5,112,-20));
@@ -174,7 +175,7 @@ public final class ChapterOne {
             tray.input().shrink(1);
             return "Yedek dönüşüm • "+cost+" FE ve bir kızıltaş bloğu → 10 WE";
         }
-        if (in.equals("minecraft:charcoal") || in.equals("minecraft:copper_ingot")) return print(p,tray,ship,"grid","grid_board",4,1000);
+        if (in.equals("minecraft:charcoal") || in.equals("minecraft:copper_ingot")) return print(p,tray,ship,"grid");
         if (!done(p,"grid")) return "Odun kömürüyle başla. Powah reaktörünü besle. /nw1";
         if (ProductionChamber.PRODUCTS.containsKey(in)) {
             if (!done(p,"power") && !done(p,"metals")) return "Önce alt kattaki Powah reaktörünü çalıştır.";
@@ -182,22 +183,22 @@ public final class ChapterOne {
             for (var item:((Map<?,?>)PlayerOverview0670.field(row,"discoveries")).values()) {
                 if (item instanceof Discovery d && "GEOLOGY".equals(d.kind) && d.visited
                         && in.equals(d.primaryResource) && Navigation0610DiscoveryRuntime.analysisLevel(d)>0)
-                    return print(p,tray,ship,"metals","metal_die",3,3000);
+                    return print(p,tray,ship,"metals");
             }
             return NEED_METAL;
         }
         if (!done(p,"metals")) return NEED_METAL;
-        if (in.equals("minecraft:redstone")) return print(p,tray,ship,"patterns","pattern_board",4,3000);
+        if (in.equals("minecraft:redstone")) return print(p,tray,ship,"patterns");
         if (in.equals("powah:steel_energized") && !done(p,"density"))return "Önce dielektrik kasa ile yoğunlaştırmayı araştır.";
-        if (in.equals("powah:steel_energized")) return print(p,tray,ship,"network","network_board",6,5000);
+        if (in.equals("powah:steel_energized")) return print(p,tray,ship,"network");
         if (in.equals("ae2:logic_processor")) {
             if (!done(p,"network") || !done(p,"casting") || !done(p,"terminal")) return "ME kartı bas, kurulu ME terminalini aç ve ilk dökümü bitir.";
-            return print(p,tray,ship,"automation","automation_board",6,8000);
+            return print(p,tray,ship,"automation");
         }
         if (in.equals("ae2:fluix_crystal")) {
             if (!done(p,"patterns") || !done(p,"automation") || !done(p,"mined"))
                 return "Tanımlama, otomasyon ve Mining Module ile ilk kazım gerekli.";
-            return print(p,tray,ship,"synthesis","synthesis_board",4,10000);
+            return print(p,tray,ship,"synthesis");
         }
         return "Kızıltaş • Enerjilendirilmiş çelik • Logic Processor • Fluix Crystal. Ayrıntılar /nw1";
     }
@@ -228,7 +229,7 @@ public final class ChapterOne {
             award(p,second?"archive":"map");
             return d.label+" • L"+next+" kayıtlı. Malzeme harcanmadı.";
         }
-        int cost=second?6000:2000;
+        int cost=second?DECODE_FE:MAP_FE;
         if(CrewSkills.has(p,"kesif",second?"decode":"survey"))cost=cost*80/100;
         if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return "FE yetersiz. Powah reaktörünü kontrol et.";
         if (!Navigation0610DiscoveryRuntime.upgradeAnalysis(db,ship,key,next,System.currentTimeMillis(),"FIELD")) {
@@ -243,10 +244,12 @@ public final class ChapterOne {
         return ShipRoomRegistry.feIoModules(ship)>0 && LongFEEnergySystem.consume(p.serverLevel(),ship,cost,
                 ShipRoomRegistry.feEmergencyReserve(ship),simulate)==cost;
     }
-    private static String print(ServerPlayer p,StationSlots tray,String ship,String node,String output,int amount,int cost) {
+    private static String print(ServerPlayer p,StationSlots tray,String ship,String node) {
         if(!done(p,node))return Research.begin(p,tray,node);
-        cost=cost*CrewSkills.efficiency(p,"press","yield")/100;
-        var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("kubejs:"+output));
+        var study=Research.find(node);
+        int amount=study.count();
+        int cost=study.repeatFe()*CrewSkills.efficiency(p,"press","yield")/100;
+        var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(study.id()));
         if (item.isEmpty() || entry(p,node)==null) return "Paket verisi eksik.";
         if (!tray.output().isEmpty()) return "Önce ürünü al.";
         if (!power(p,ship,cost,true) || !power(p,ship,cost,false)) return cost+" FE gerekli. Powah reaktörünü kontrol et.";

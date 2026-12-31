@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.106.0
+
+- [Gemi istasyonlarında JEI](docs/Gemi_Mutfagi.md#jei) dokuz sekmede 201 işlem gösteriyor. Üründen tarife **R**, istasyon veya malzemeden kullanımlara **U** ile geçebilirsin.
+- Kartlar malzemeleri, ürün miktarını veya işlemin etkisini, süreyi, FE tüketimini ve ön koşulları gösteriyor. İlk araştırma ve tekrar üretim ayrı fiyatlandırılıyor.
+- .105 sürümünden geçerken yalnızca NewWorldCore değişir.
+
 ## 1 Ocak 2027 · 0.5.105.0
 
 - [Sefer ocağı](docs/Gemi_Mutfagi.md) artık çantandan tarif hazırlıyor. Beş sekmeden birinde seçtiğin yemeğin besin etkilerini ve Denge süresini görebilirsin. Kumanyalar JEI bilgi sayfalarında listeleniyor.
