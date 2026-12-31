@@ -39,11 +39,25 @@ def compose(*parts,gap=0):
         start+=p.size[0]+gap
     return out
 
+def system(kind):
+    plan=Plan(3,3,3,(1,0,-2))
+    for x in range(3):
+        for z in range(3):
+            for y in range(3):
+                if (x,y,z)==(1,1,1):
+                    plan.put(x,y,z,"system_"+kind,facing="north")
+                elif (x,y,z)==(1,1,2) and kind in ("radar","mining"):
+                    plan.put(x,y,z,"structure_radar" if kind=="radar" else "mining_terminal")
+                else:
+                    plan.put(x,y,z,"system_base" if y==0 else "system_shell")
+    return plan
+
 def fixtures():
     p=plans()
     fe,engine,warp=(matrix(k) for k in ("fe","engine","warp"))
     # compose moves the clipboard origin two blocks outside the equipment.
-    return dict(mx_fe=compose(fe),mx_motor=compose(engine),mx_warp=compose(warp),
+    systems={kind:system(kind) for kind in ("arc","shield","gravity","radar","mining")}
+    return dict(**systems,systems=compose(*systems.values(),gap=1),mx_fe=compose(fe),mx_motor=compose(engine),mx_warp=compose(warp),
                 mx_set=compose(fe,engine,warp,gap=1),
                 food=compose(p["galley"],p["nursery"],gap=1),
                 care=compose(p["wash"],p["infirmary"],gap=1),

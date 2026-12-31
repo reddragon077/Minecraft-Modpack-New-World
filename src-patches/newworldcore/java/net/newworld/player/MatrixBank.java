@@ -25,14 +25,14 @@ import static net.newworld.player.DeckBlocks.key;
 /** The bays themselves are authoritative. No second inventory, update packet or ticking part. */
 public enum MatrixBank {
     FE(RoomType.FE,"Güç matrisi",Direction.NORTH,0,-15,-2,-15,8,-5,119,
-        new Bay("Depolama","fe_storage_cell",8,1),new Bay("Giriş / çıkış","fe_io_module",8,1),
-        new Bay("Dağıtıcı","fe_provider",8,0),new Bay("Acil rezerv","fe_emergency_capacitor",8,1)),
+        new Bay("Depolama","fe_storage_cell",8,1),new Bay("G/Ç","fe_io_module",8,1),
+        new Bay("Dağıtıcı","fe_provider",8,0),new Bay("Rezerv","fe_emergency_capacitor",8,1)),
     WARP(RoomType.WARP,"Warp matrisi",Direction.WEST,12,-20,12,-23,20,-15,117,
-        new Bay("Kondansatör","warp_capacitor",8,1),new Bay("Dönüştürücü","warp_converter",8,1),
-        new Bay("Verim bobini","warp_efficiency_coil",8,0),new Bay("Katalizör","warp_catalyst_chamber",8,0)),
+        new Bay("Depo","warp_capacitor",8,1),new Bay("Çevirici","warp_converter",8,1),
+        new Bay("Verim","warp_efficiency_coil",8,0),new Bay("Katalizör","warp_catalyst_chamber",8,0)),
     ENGINE(RoomType.ENGINE,"Motor matrisi",Direction.EAST,-5,-20,-11,-22,-5,-14,115,
         new Bay("Menzil","engine_range_coil",5,0),new Bay("Verim","engine_efficiency_module",5,0),
-        new Bay("Dengeleyici","engine_stabilizer",5,0),new Bay("Gezegensel","engine_dimensional_drive",1,0),
+        new Bay("Denge","engine_stabilizer",5,0),new Bay("Gezegen","engine_dimensional_drive",1,0),
         new Bay("Evrensel","engine_universal_drive",1,0));
 
     record Bay(String name,String path,int n,int start){
@@ -232,6 +232,8 @@ public enum MatrixBank {
             if(!be.integrate())throw new IllegalStateException("Invalid bridge assembly "+m);
             if(m==ENGINE)checkBridgeLink(w,be.tardisId());
         }
+        // The forward instrument bays overlap walls removed by the old room conversion.
+        ShipMachine.commission(w);
     }
 
     int tier(Level w,int i,int j){
@@ -293,51 +295,27 @@ public enum MatrixBank {
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(e.getEntity() instanceof ServerPlayer p && p.mayBuild()&&!p.isSpectator()
                 &&p.canInteractWithBlock(pos,1)&&m.connected(p,be)){
-            m.use(p,e,m.center(),m.face);
+            m.use(p,e);
         }
         return true;
     }
     BlockPos center(){return at(width/2,2,2);}
-    void use(ServerPlayer p,PlayerInteractEvent.RightClickBlock e,BlockPos center,Direction front){
+    void use(ServerPlayer p,PlayerInteractEvent.RightClickBlock e){
         BridgeTraining.visitBank(p,port);
-        if(e.getItemStack().isEmpty()||p.isShiftKeyDown()){
-            DeckMenu.open(p,e.getPos(),"bank");
-            return;
-        }
-        var target=socket(e.getHitVec(),center,front);
-        if(target==null){
-            p.displayClientMessage(Component.literal("§eÖn yüzdeki boş yuvayı hedefle. Bilgi için boş elle sağ tıkla."),true);
-            return;
-        }
-        var msg=install(p,target);
-        p.displayClientMessage(Component.literal(msg),true);
+        DeckMenu.open(p,e.getPos(),"bank");
     }
-
-    // The hit grid and renderer share one coordinate system. Slot zero is on the viewer's left.
-    record Socket(int row,int index){}
-    static final double TOP=1.62, PITCH=.38;
-    double step(){return this==ENGINE?.79:.388;}
-    double first(){return this==ENGINE?1.58:1.055;}
-    double slotX(int i,int j){
-        if(this==ENGINE&&i>=3)return first()-(i==3?.5:3.5)*step();
-        return first()-j*step();
+    // Installation is a menu operation only. The casing still persists the old per-address data.
+    private record Socket(int row,int index){}
+    private ItemStack material(ServerPlayer p,int row,int mk){
+        if(accepts(p.getMainHandItem(),row,mk))return p.getMainHandItem();
+        for(var stack:p.getInventory().items)if(accepts(stack,row,mk))return stack;
+        return ItemStack.EMPTY;
     }
-    static double slotY(int i){return TOP-(Math.min(i,3)+.5)*PITCH;}
-    Socket socket(net.minecraft.world.phys.BlockHitResult hit,BlockPos center,Direction face){
-        if(hit.getDirection()!=face)return null;
-        var side=face.getClockWise();
-        var d=hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atCenterOf(center));
-        double z=face.getStepX()*d.x+face.getStepZ()*d.z;
-        double x=side.getStepX()*d.x+side.getStepZ()*d.z;
-        if(Math.abs(z-2.5)>.015)return null;
-        int i=(int)Math.floor((TOP-(d.y+2.5))/PITCH);
-        int j=(int)Math.floor((first()-x)/step()+.5);
-        if(i<0||i>=4||j<0)return null;
-        if(this==ENGINE&&i==3){
-            if(j>=5||j==2)return null;
-            return new Socket(j<2?3:4,0);
-        }
-        return j<bays[i].n?new Socket(i,j):null;
+    String insert(ServerPlayer p,int address,CompoundTag view){
+        int row=address/8,index=address%8;
+        if(address<0||row>=bays.length||index>=bays[row].n)return "Geçersiz yuva.";
+        if(view.getInt("mk"+row)!=active(p.serverLevel(),row))return "Kademe değişti. Yuvayı tekrar seç.";
+        return install(p,new Socket(row,index));
     }
     boolean connected(ServerPlayer p,RoomControllerBlockEntity be){
         if(be==null)return false;
@@ -409,10 +387,10 @@ public enum MatrixBank {
             String missing=lock(p,i,mk+1);
             if(!missing.isEmpty())return "§eMK"+(mk+1)+" için gerekli • "+missing;
             if(!advance(p,i,mk))return "§eKademe açılamadı.";
-            mk++;
+            return "Kademe açıldı. Yeni yuvayı seç.";
         }
-        var stack=p.getMainHandItem();
-        if(tier(w,i,j)>=mk)return "§eBu yuva dolu. Karanlık bir yuva seç.";
+        var stack=material(p,i,mk);
+        if(tier(w,i,j)>=mk)return "§eBu yuva dolu. Boş bir yuva seç.";
         String missing=lock(p,i,mk);
         if(!missing.isEmpty())return "§eGerekli • "+missing;
         if(!accepts(stack,i,mk))return "§e"+b.name+" • "+new ItemStack(b.block(mk)).getHoverName().getString()
@@ -456,6 +434,33 @@ public enum MatrixBank {
             case ENGINE -> count(w,4)>0?"Evrensel sürücü":count(w,3)>0?"Gezegensel sürücü":"Yerel uçuş";
         };
         v.putString("status",status);
+        long amount,capacity;
+        switch(this){
+            case FE -> {
+                amount=LongFEEnergySystem.getEnergy(w,id);
+                capacity=LongFEEnergySystem.getCapacity(w,id);
+                v.putString("line1","Acil rezerv   "+fmt(FETierSupport.emergencyReserveLongForShip(id))+" FE");
+                v.putString("line2","Aktarım sınırı   "+fmt(ShipRoomRegistry.feTransferLimit(id))+" FE/t");
+                v.putString("line3","Ark reaktörü   "+Auxiliary.output(w));
+            }
+            case WARP -> {
+                amount=WarpEnergySystem.getEnergy(w);
+                capacity=WarpEnergySystem.capacityForController(be);
+                v.putString("line1","Üretim sınırı   "+WarpEnergySystem.maxRateForShip(id)+" WE/t");
+                v.putString("line2","Dönüşüm   "+WarpEnergySystem.costForShip(id)+" FE / WE");
+                v.putString("line3",WarpFeed.status(w));
+            }
+            default -> {
+                amount=0;capacity=17;
+                for(int r=0;r<bays.length;r++)amount+=count(w,r);
+                v.putString("line1","Menzil   "+fmt(ShipRoomRegistry.maxRange(id))+" blok");
+                v.putString("line2","Verim   "+count(w,1)+"/5     Dengeleyici   "+count(w,2)+"/5");
+                v.putString("line3","Takılı modül   "+amount+" / 17");
+            }
+        }
+        v.putInt("pct",capacity<=0?0:(int)Math.clamp(100.0*amount/capacity,0,100));
+        v.putBoolean("idle",DeckLife.idle(TardisStateManager.get(w).orElseThrow()));
+
         for(int i=0;i<bays.length;i++){
             int k=active(w,i),n=filled(w,i,k);
             var b=bays[i];
@@ -468,7 +473,11 @@ public enum MatrixBank {
             v.putInt("count"+i,n);
             for(int j=0;j<b.n;j++)v.putInt("s"+i+j,tier(w,i,j));
             v.putString("info"+i,full&&k==last()?"Tamamlandı":!missing.isEmpty()?missing:full?"Açılıyor":"Hazır");
-            v.putString("part"+i,b.id(goal));
+            v.putString("part"+i,b.id(k));
+            int total=0;
+            if(!full)for(var stack:p.getInventory().items)if(accepts(stack,i,k))total+=stack.getCount();
+            v.putInt("stock"+i,total);
         }
     }
+    static String fmt(long value){return String.format(Locale.forLanguageTag("tr"),"%,d",value);}
 }

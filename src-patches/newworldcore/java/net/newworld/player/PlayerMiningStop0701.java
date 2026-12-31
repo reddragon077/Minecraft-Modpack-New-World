@@ -5,7 +5,7 @@ import java.util.*;
 import net.newworld.config.NewWorldConfig;
 import static net.newworld.player.PlayerOverview0670.*;
 
-/** Two-step, owner/ship/link-bound stop. The only world write is mining shield OFF. */
+/** Two-step, owner/ship/link-bound stop. The only world write is excavator OFF. */
 public final class PlayerMiningStop0701 {
     public static final int ARM = 11, STOPPED = 1_440_003_100, ALREADY = STOPPED + 1,
             DENIED = STOPPED + 2, EXPIRED = STOPPED + 3, WAIT = STOPPED + 4, FAILED = STOPPED + 5;
@@ -23,7 +23,11 @@ public final class PlayerMiningStop0701 {
     public static boolean tokenCode(int code) { return code <= -1_000_001 && code >= -2_000_000; }
     public static boolean isRequest(int code) { return code == ARM || tokenCode(code); }
     public static boolean isReply(int code) { return tokenCode(code) || code >= STOPPED && code <= FAILED; }
-    public record Context(String ship, Object manager, boolean allowed) {}
+    public interface Switch {
+        boolean isMiningEnabled();
+        boolean setMiningEnabled(boolean enabled);
+    }
+    public record Context(String ship, Switch manager, boolean allowed) {}
     public record Observation(String ship, long time) {}
     public record Ticket(String ship, int token, long time) {}
 
@@ -57,9 +61,9 @@ public final class PlayerMiningStop0701 {
             if (!tokenCode(mode) || ticket == null || ticket.token != mode || !ticket.ship.equals(context.ship)
                     || now - ticket.time < 200_000_000L || now - ticket.time > confirmTicks() * 50_000_000L) return EXPIRED;
             try {
-                boolean wasOn = Boolean.TRUE.equals(call(context.manager, "isShieldsMiningEnabled"));
-                if (wasOn) call(context.manager, "setShieldsMiningState", false);
-                if (Boolean.TRUE.equals(call(context.manager, "isShieldsMiningEnabled"))) return FAILED;
+                boolean wasOn = context.manager.isMiningEnabled();
+                if (wasOn) context.manager.setMiningEnabled(false);
+                if (context.manager.isMiningEnabled()) return FAILED;
                 stopped.put(player, now);
                 return wasOn ? STOPPED : ALREADY;
             } catch (Exception e) { System.err.println("[NewWorld Mining Stop] failed: " + e); return FAILED; }
@@ -75,7 +79,7 @@ public final class PlayerMiningStop0701 {
         try {
             if (link.ship() != null && link.snapshot().allowed()) {
                 Object manager = link.ship().manager();
-                context = new Context(link.ship().id(), manager, call(manager, "getWorld") != null);
+                context = new Context(link.ship().id(), new Auxiliary.Excavator(manager), call(manager, "getWorld") != null);
             }
             int result = SERVER.apply(player, mode, context, now);
             stat("net.newworld.player.PlayerFieldSurvey0504Bridge", "sendResult", player, result);
@@ -88,15 +92,15 @@ public final class PlayerMiningStop0701 {
         if (!clientShip.equals(PlayerMining0700.clientSnapshot().ship())) { resetClient(); return; }
         if (tokenCode(code)) {
             if (waiting && System.nanoTime() - clientStarted < 5_000_000_000L) {
-                waiting = false; clientToken = code; clientArmed = System.nanoTime(); message = "Confirm: mining shield OFF only. No restart.";
+                waiting = false; clientToken = code; clientArmed = System.nanoTime(); message = "Confirm to stop excavation.";
             }
             return;
         }
         if (!waiting) return;
         clientToken = 0; waiting = false;
         message = switch (code) {
-            case STOPPED -> "STOPPED / MINING SHIELD OFF";
-            case ALREADY -> "ALREADY STOPPED / MINING SHIELD OFF";
+            case STOPPED -> "STOPPED / EXCAVATOR OFF";
+            case ALREADY -> "ALREADY STOPPED / EXCAVATOR OFF";
             case DENIED -> "STOP DENIED / CHECK LINK AND SERVER CONFIG";
             case EXPIRED -> "CONFIRM EXPIRED / TRY AGAIN";
             case WAIT -> "STOP COOLDOWN / PLEASE WAIT";

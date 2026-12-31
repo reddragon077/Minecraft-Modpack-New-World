@@ -5,7 +5,7 @@ import java.util.*;
 import net.newworld.config.NewWorldConfig;
 import static net.newworld.player.PlayerOverview0670.*;
 
-/** Owner-scoped telemetry; stop clicks delegate to the separately guarded shield-OFF action. */
+/** Owner-scoped telemetry; stop clicks delegate to the separately guarded excavator-OFF action. */
 public final class PlayerMining0700 {
     public static final int MODE = 9, WIRE_BASE = 1_540_000_000, BEGIN = WIRE_BASE + 0x1000000, END = BEGIN + 1;
     private static final int MAX_BYTES = 4096, TEXTS = 19;

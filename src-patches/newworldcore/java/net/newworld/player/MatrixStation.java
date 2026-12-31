@@ -103,7 +103,7 @@ final class MatrixStation extends Block implements EntityBlock {
         }else if(!d.bank().connected(p,MatrixBank.anchor(w,d.bank().port))){
             p.displayClientMessage(Component.literal("§eAna matris bağlı değil. Alt güvertedeki denetleyiciyi ve kasayı kontrol et."),true);
         }else{
-            d.bank().use(p,e,d.getBlockPos(),d.face());
+            d.bank().use(p,e);
         }
         return true;
     }

@@ -19,19 +19,19 @@
 	quest.139207EEE970498F.quest_desc: [ "Batıya geç. X -12, Y 129, Z -2 veya 2 konumundaki Replication terminaline yaklaş. Alt katta tanımlama odası örüntüyü okur, çip saklar, ayrıştırıcı maddeyi tanklara yollar. İleride doğal kaynakları çoğaltacaksın." ]
 	quest.133C962C897A230B.title: "Beş • Ufkun ötesi"
 	quest.133C962C897A230B.quest_subtitle: "Geminin penceresi yok. Yine de ormanın altını görebiliyor."
-	quest.133C962C897A230B.quest_desc: [ "Doğu tarafında X 14, Y 129, Z -1 konumundaki radara yaklaş. Radar uzaktaki adayları bulur. Yüzeyde N → Tarama ile doğrulayacaksın. Hemen yanındaki seyir terminali rota seçer." ]
+	quest.133C962C897A230B.quest_desc: [ "Doğu tarafında X 14, Y 129, Z -1 konumundaki radara yaklaş. Alt güvertede X 15 Z -14 radar kasası da aynı ekranı açar. Radar uzaktaki adayları bulur. Yüzeyde N → Tarama ile doğrulayacaksın. Hemen yanındaki seyir terminali rota seçer." ]
 	quest.1BC3B5F1BD311584.title: "Altı • Ambar"
 	quest.1BC3B5F1BD311584.quest_subtitle: "Paslı bir ses. Boş bir hazne. Bir zamanlar burada çalışan biri vardı."
-	quest.1BC3B5F1BD311584.quest_desc: [ "Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Toplama tamponuna bak. Kazı enerji ister ve el freni çekiliyken çalışır. Makineyi çalıştırmadan girişin önündeki asansöre dön." ]
+	quest.1BC3B5F1BD311584.quest_desc: [ "Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Alt güvertede X 6 Z -14 kazı kasası da aynı ekranı açar. Kaynaklar sayfasından toplama tamponunu kontrol et. Kazı enerji ister ve el freni çekiliyken çalışır. Makineyi çalıştırmadan girişin önündeki asansöre dön." ]
 	quest.1B5B78971D83529E.title: "Yedi • Akım"
 	quest.1B5B78971D83529E.quest_subtitle: "Asansör ikinci kez durunca ayaklarının altında bir uğultu başlıyor."
-	quest.1B5B78971D83529E.quest_desc: [ "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE matrisine yaklaş. Kasaya boş elle sağ tıkla. Depolama ve acil rezerv ayrı sıralardır. Güç araştırmasından sonra parçayı ana eline alıp ön yüzdeki boş yuvasına sağ tıkla. Parça kalıcıdır. Her sırada sekiz yuva var. Hepsi dolunca ve Metalürji bitince yuvalar MK2 için açılır. Eski katkı korunur." ]
+	quest.1B5B78971D83529E.quest_desc: [ "X 0 Z -20'deki asansörde iki kez eğil. Her katta tuşu bırak. Y 124 ara katını geçip Y 110'a in. Güneye yürü, X 0 Z -15'te FE matrisine yaklaş. Kasaya sağ tıkla. Genel bakışta depoyu ve acil rezervi kontrol et. Güç araştırmasından sonra Yükseltmeler sayfasında boş yuva seç ve Kalıcı işle’ye bas. Parça çantandan alınır ve sökülemez. Her sırada sekiz yuva var. Hepsi dolunca ve Metalürji bitince yuvalar MK2 için açılır. Eski katkı korunur." ]
 	quest.1EAF60A2B422675A.title: "Sekiz • İtki"
 	quest.1EAF60A2B422675A.quest_subtitle: "Motor titreşirken elin kendiliğinden fren kolunu arıyor."
-	quest.1EAF60A2B422675A.quest_desc: [ "Y 110'da asansöre dön ve batıdaki motor matrisine yaklaş. X -5 Z -20. Ön yüzde menzil, verim ve dengeleyici için beşer yuva var. Alttaki iki geniş yuva sürücülere ayrıldı. Şimdilik boş elle kasaya sağ tıklayıp durumu incele. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı." ]
+	quest.1EAF60A2B422675A.quest_desc: [ "Y 110'da asansöre dön ve batıdaki motor matrisine yaklaş. X -5 Z -20. Genel bakışta menzili incele. Yükseltmeler sayfasında menzil, verim ve dengeleyici için beşer yuva var. Son iki satır sürücülere ayrıldı. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı." ]
 	quest.145C6E7B2BAFF9F1.title: "Dokuz • Katlanan mesafe"
 	quest.145C6E7B2BAFF9F1.quest_subtitle: "Son istasyonda iki sayaç var. Biri gücü, diğeri geride bırakabileceğin mesafeyi ölçüyor."
-	quest.145C6E7B2BAFF9F1.quest_desc: [ "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Kondansatör, dönüştürücü, bobin ve katalizör bağımsız gelişir. Sıra doluysa panelde beklenen araştırmayı kontrol et. Köz uçuşuna 1.000 WE ayır." ]
+	quest.145C6E7B2BAFF9F1.quest_desc: [ "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Kondansatör, dönüştürücü, bobin ve katalizör bağımsız gelişir. Yükseltmeler sayfasında sıranın üstüne gelerek beklenen araştırmayı gör. Kalıcı işle, seçilen yuvaya bir parça ekler. Köz uçuşuna 1.000 WE ayır." ]
 	quest.1EB5D602AE9B9633.title: "On • Basınç dengesi"
 	quest.1EB5D602AE9B9633.quest_subtitle: "Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor."
 	quest.1EB5D602AE9B9633.quest_desc: [ "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında araştırma ve seyir konsolları var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç." ]
@@ -67,7 +67,7 @@
 	quest.1B837BA1E6F24B8F.quest_desc: [ "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. İlk maden örneklerine şimdi hazırsın." ]
 	quest.1B5E3243B905F392.title: "Karanlıktan çıkış"
 	quest.1B5E3243B905F392.quest_subtitle: "Tanık • Karanlıktan çıkış"
-	quest.1B5E3243B905F392.quest_desc: [ "Alt katta X 7 Y 110 Z −27 konumundaki mevcut Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et." ]
+	quest.1B5E3243B905F392.quest_desc: [ "Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et." ]
 	quest.10EC3DC79399C124.title: "Gözlem penceresi"
 	quest.10EC3DC79399C124.quest_subtitle: "Yüzeydeki kum, eksik kuvarsı tamamlayabilir."
 	quest.10EC3DC79399C124.quest_desc: [ "Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir." ]
@@ -259,7 +259,7 @@
 	quest.17683C43C7975892.quest_desc: [ "Köprüde X 13 Y 129 Z ±2 konumundaki ME üretim terminalini aç. Bir eşya depola ve geri al. Kurulu bloğa sağ tıkla." ]
 	quest.12B626599270764C.title: "Birinci kazım"
 	quest.12B626599270764C.quest_subtitle: "Kayıt defteri ilk başarılı blok çıkarımını bekliyor."
-	quest.12B626599270764C.quest_desc: [ "Dış gövdeyi tanınan cevherin bulunduğu bölgeye getir. El frenini çek. Köprüde Mining Terminal ile tarama ve kazımı başlat. Collection Buffer'da yer bırak. MINED RESOURCES artınca gemide birkaç saniye bekle." ]
+	quest.12B626599270764C.quest_desc: [ "Dış gövdeyi tanınan cevherin bulunduğu bölgeye getir. El frenini çek. Köprüdeki madencilik terminalinde veya alt güvertedeki kazı makinesinde Kazıyı başlat düğmesine bas. Kalkan gerekmez. Freni bırakırsan kazı durur. Tekrar park edince düğmeden başlat. Collection Buffer'da yer bırak. MINED RESOURCES artınca gemide birkaç saniye bekle." ]
 	quest.1F6FACEAE97F07A7.title: "Kanal tanısı"
 	quest.1F6FACEAE97F07A7.quest_subtitle: "Yan görev • Hatların doluluğunu izle."
 	quest.1F6FACEAE97F07A7.quest_desc: [ "ME Network Analyser üret. Depolama ve terminalden sonra kanalları kontrol et. Sky Dust için göktaşı malzemesini işle." ]
@@ -346,7 +346,7 @@
 	quest.18969FD8756CC0F5.quest_desc: [ "Paketleyici üret. Ağdan gelen aynı tarife ait parçaları tek iş emrinde birleştir." ]
 	quest.14950A7C8EE5B41B.title: "Gezegensel sürücü"
 	quest.14950A7C8EE5B41B.quest_subtitle: "Tanık • Gezegensel sürücü"
-	quest.14950A7C8EE5B41B.quest_desc: [ "Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. İnişten sonra sürücüyü ana eline al. Motorun ön yüzünde en alttaki sol geniş yuvaya sağ tıkla. Bu işlem kalıcıdır. Boş elle kasaya sağ tıklayıp sürücünün etkin olduğunu doğrula. Eski gemilerde sürücüyü motor odasına yerleştir, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz." ]
+	quest.14950A7C8EE5B41B.quest_desc: [ "Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. İnişten sonra motor kasasına sağ tıkla. Yükseltmeler → Gezegensel satırındaki boş yuvayı seç ve Kalıcı işle’ye bas. Sürücü çantandan alınır. Genel bakışta etkin olduğunu doğrula. Eski gemilerde sürücüyü motor odasına yerleştir, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz." ]
 	quest.1470C81F0D3F1350.title: "Sipariş teslimi"
 	quest.1470C81F0D3F1350.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.1470C81F0D3F1350.quest_desc: [ "Örüntü sağlayıcıyı moleküler birleştiricinin yanına koy. Kodlanmış örüntüyü tak, terminalden küçük bir sipariş ver." ]

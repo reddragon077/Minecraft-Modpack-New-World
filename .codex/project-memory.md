@@ -1,11 +1,13 @@
 # New World project memory
 
-Last synchronized 2026-12-30
+Last synchronized 2026-12-31
 
-## Current desktop state • Physical sockets .93 • 30 December 2026
+## Current desktop state • Systems .94 • 31 December 2026
 
-- [Socket rules and test images](../docs/Gemi_Donanimi.md#fiziksel-yuvalar) · [Desktop record](conversations/2026-12-30_desktop_sockets.md). Matrix installation is permanent. FE and Warp each have four independent eight-port rows. Preserve legacy tier positions, research markers, real controllers and CC wiring. The motor retains five sockets each for range, efficiency and stabilization plus two individual drives.
-- Empty hand inspects. The server uses the main-hand item and front hit point. Old menu buttons cannot install, remove or swap. WorldEdit station copies act on the same ship. Undoing a paste does not refund a module.
+- [Tablet and machines](../docs/Gemi_Donanimi.md#tablet) · [Desktop record](conversations/2026-12-31_desktop_auxiliary.md). Installation is permanent via an explicit tablet slot and confirm. Keep the hidden tier markers, eight FE and Warp sockets per family, three motor rows of five, two one-off drives and all CC wiring. WorldEdit copies share the ship state.
+- The arc feeds the common FE matrix, including mod loads. Only one active reactor per ship, research from 2,000 to 100,000 FE/t. External sources may supplement it. Reserve and node limits still apply.
+- Mineral extraction uses the brake plus its own saved switch. Releasing the brake clears it. Mining Shield stays available to the player outside. Keep old bridge equipment, collection buffer and routing. The generator protects the landed exterior separately. Future gas systems need explicit integration.
+- There are 21 player schematics. The player will design the bridge. Keep personal builds intact. Fresh ships receive five machines after the matrix room conversion. Preserve previous interiors.
 
 ## Previous desktop state • WorldEdit .92 • 30 December 2026
 

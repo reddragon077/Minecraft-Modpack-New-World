@@ -1,8 +1,8 @@
 # Gemi donanımı · Donanım Güvertesi
 
-[15 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
+[21 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
-## Elle yerleşim · .92 ve .93
+## Elle yerleşim · .94
 
 [Ölçüler, komutlar ve dört oyun içi görüntü](../structures/nw_kit/README.md) ile yeni köprüyü bir test kopyasında kurabilirsin. Üçlü dizilimi tek seferde yerleştirmek için güneye bakıp önce `//schem load nw_mx_set`, sonra `//paste -a` kullan.
 
@@ -22,19 +22,19 @@ Yeni gemide köprü asansörüne bin ve iki kez eğilerek Y=110'a in. Asansörü
 
 Üç odanın tabanı toplam 265 bloktu. Makineler 85 blok kaplıyor. Aradaki **180 blok** geçiş yolları dahil brüt kazanç. WorldEdit ile plan yaparken Y=110…114 arasındaki kasaları, asansörü, kabloları ve reaktör bağlantılarını koru. Makine bağlantıları bu konumlara sabit. Eski dünyalarda odalar ve eski paneller çalışmaya devam eder. Yeni düzeni görmek için yeni bir gemiyle başla.
 
-### Fiziksel yuvalar
+<a id="fiziksel-yuvalar"></a>
 
-Gemiyi indir. **Boş elle kasaya sağ tıklarsan** tablette her sıranın doluluğunu ve gereken araştırmayı görürsün. Sıranın üzerine gelince parça adı çıkar. **Parçayı ana eline alıp ön yüzdeki boş yuvaya sağ tıklarsan** yalnız o yuvaya bir parça işlenir. Dolu yuvada tutamak ve ışık, boş yuvada yuvarlak bağlantı ağzı görünür. Parçayı sökemezsin. Hatalı tür, yanlış kademe, dolu yuva veya eksik araştırma eşya harcamaz.
+### Tablet
 
-| MK1 dolu, Metalürji bekliyor | Metalürji sonrası MK2 yerleşimi |
+Kasaya sağ tıklayınca **Genel bakış** açılır. Depo, doluluk ve aktarımı buradan kontrol et. **Yükseltmeler** sayfasında parçanın satırından boş bir yuva seç. Tablet çantandaki uygun parça sayısını ve gereken araştırmayı gösterir. Gemiyi indir ve **Kalıcı işle** düğmesine bas. Sunucu doğru kademeden bir parça alır. Kurulum kalıcıdır. Kasaya elinde parçayla tıklamak tek başına eşya harcamaz.
+
+| Genel bakış | Yükseltmeler |
 |---|---|
-| [![MK1 sıraları](gorseller/donanim/yuva-mk1.png)](gorseller/donanim/yuva-mk1.png) | [![MK2 yuvaları](gorseller/donanim/yuva-mk2.png)](gorseller/donanim/yuva-mk2.png) |
+| [![Güç ve rezerv](gorseller/donanim/tablet-94.png)](gorseller/donanim/tablet-94.png) | [![Yuva seçimi](gorseller/donanim/yukseltme-94.png)](gorseller/donanim/yukseltme-94.png) |
 
-[Test gemisindeki araştırma bekleme ekranı](gorseller/donanim/yuva-arastirma.png). Sarı işaret eski sürümden korunan üst kademe parçayı gösterir.
+**Sekizli sıralar nasıl çalışır?** FE ve Warp'ta her parça türü kendi hızında ilerler. Örneğin acil rezervde bir MK1 hazır gelir. Yedi tane daha yerleştirince 8/8 olur. Metalürji araştırıldıysa tabletteki sıra MK2 için boşalır. Araştırman eksikse 8/8 kalır ve araştırmayı bitirip gemideyken kendiliğinden açılır. İniş ve gemi bağlantısı gerekir. MK8 dolunca sıra tamamlanır.
 
-**Sekizli sıralar nasıl çalışır?** FE ve Warp'ta her parça türü kendi hızında ilerler. Örneğin acil rezervde bir MK1 hazır gelir. Yedi tane daha yerleştirince 8/8 olur. Metalürji araştırıldıysa ön yüzdeki sıra MK2 için boşalır. Araştırman eksikse 8/8 kalır ve araştırmayı bitirip gemideyken kendiliğinden açılır. İniş ve gemi bağlantısı gerekir. MK8 dolunca sıra tamamlanır.
-
-Tabandaki yuvalar mevcut kademeyi, üstteki makine ise kazanılmış gücü gösterir. Bir MK1 depolama hücresi 1 milyon FE, bir MK2 hücresi 4 milyon FE kapasite sağlar. Sekiz MK1 hücresi kasaya 8 milyon FE ekler. İlk MK2 ile bu katkı 11 milyona çıkar. Depolanmış FE korunur. Acil rezerv ve taban kapasitesi ayrıca sayılır. Eski bir kayıttaki üst kademe parçalar ilgili kademeye gelince de dolu görünür.
+Yükseltmeler sekmesi mevcut kademeyi, Genel bakış toplam kapasiteyi gösterir. Bir MK1 depolama hücresi 1 milyon FE, bir MK2 hücresi 4 milyon FE kapasite sağlar. Sekiz MK1 hücresi kasaya 8 milyon FE ekler. İlk MK2 ile bu katkı 11 milyona çıkar. Depolanmış FE korunur. Acil rezerv ve taban kapasitesi ayrıca sayılır. Eski bir kayıttaki üst kademe parçalar ilgili kademeye gelince de dolu görünür.
 
 | Kademe | Tarif ve kurulum için gerekli çalışma |
 |---|---|
@@ -49,11 +49,41 @@ Tabandaki yuvalar mevcut kademeyi, üstteki makine ise kazanılmış gücü gös
 
 Her üst kademeye geçmek için alt kademenin sekiz yuvasını da doldur. Güç matrisinde depolama, giriş ve çıkış, dağıtıcı, acil rezerv var. Warp matrisinde kondansatör, dönüştürücü, verim bobini ve katalizör var.
 
-**Motorun** menzil, verim ve dengeleyici sıralarında beşer kalıcı yuva bulunur. Güç araştırmasıyla açılırlar. En alttaki geniş yuvalardan soldaki Gezegensel itki araştırmasının sürücüsü, sağdaki Yarık örneğinin evrensel sürücüsü içindir. İkisi bağımsızdır. Eski oda tipi sistemde tarama ve bütünleştirme korunur.
+**Motorun** menzil, verim ve dengeleyici sıralarında beşer kalıcı yuva bulunur. Güç araştırmasıyla açılırlar. Gezegensel ve evrensel sürücülerin ayrı satırları var. İlkini Gezegensel itki, ikincisini Yarık örneği açar. Eski oda tipi sistemde tarama ve bütünleştirme korunur.
 
-| Motor ve iki sürücü yuvası | Warp kondansatörlerinde MK2 |
-|---|---|
-| [![Motor](gorseller/donanim/yuva-motor.png)](gorseller/donanim/yuva-motor.png) | [![Warp](gorseller/donanim/yuva-warp.png)](gorseller/donanim/yuva-warp.png) |
+### Sistemler
+
+![Beş makinenin test güvertesinde önden görünüşü](gorseller/donanim/sistemler-94.png)
+
+Yeni gemilerde Y 110 katında her kasa 3 × 3 × 3 blok kaplar. Aşağıda merkezlerin X ve Z konumları var. Mevcut gemilere otomatik blok eklenmez. Kendi düzenin için [WorldEdit şemalarını](../structures/nw_kit/README.md#beş-yeni-makine) kullan.
+
+| Makine | X / Z | Panelin işlevi |
+|---|---|---|
+| Ark reaktörü | 0 / −29 | Üretim, anlık aktarım ve sıradaki araştırma |
+| Kalkan jeneratörü | −5 / −29 | Dış alanı açma, kapatma ve menzil |
+| Yer çekimi düzenleyici | −10 / −29 | Standart, hafif veya ağır çekim |
+| Yapı radarı | 15 / −14 | Mevcut yapı ve jeoloji taramaları |
+| Madencilik | 6 / −14 | Kazı düğmesi, ilerleme ve Kaynaklar ekranı |
+
+**Ark reaktörü** yakıt istemez. Ana FE matrisine enerji verir. Gemi ile bağlı mod makineleri aynı depoyu kullanır. Mevcut çıkış, öncelik ve acil rezerv kuralları geçerlidir. Depo dolunca üretim boş yer kadar düşer. Gemi başına bir ark çalışır. Başka modlardan gelen enerji bu sınıra dahil olmaz. Gemi sahibi çevrimdışıyken üretim durur.
+
+| Araştırma | Tavan (FE/t) |
+|---|---:|
+| Başlangıç | 2.000 |
+| Güç | 5.000 |
+| Elektronik | 10.000 |
+| Köz örneği | 20.000 |
+| Kırağı örneği | 40.000 |
+| Arşiv örneği | 65.000 |
+| Yarık örneği | 100.000 |
+
+**Dış kalkan** inmiş geminin dış konumunu merkez alır. 12, 20, 32 ve 48 blok yarıçap için sırasıyla 1.000, 3.500, 14.200 ve 46.000 FE/t harcar. Alandaki oyuncularda ateş, lav ve sıcak zemin hasarını önler, zehir etkisini temizler ve düşmanları dışarı iter. Gaz koruması şu an Minecraft zehir etkisiyle sınırlı. Bağımsız gezegen gazları ve sıcaklık ölçerleri henüz bağlı değil.
+
+**Yer çekimi düzenleyici** 500 FE/t harcar. 0,5 g, 1 g veya 1,5 g seç. Ayar güvertelerde ve etkin dış kalkanın içinde geçerlidir. Alan dışına çıktığında kendi çekim değerin geri gelir.
+
+**Kazı** için köprü terminalini veya alt güvertedeki kasayı aç. El frenini çek ve **Kazıyı başlat** düğmesine bas. **Kazıyı durdur** veya freni bırak. Yeniden park etmek tek başına kazıyı başlatmaz. **Kaynaklar** ayrıntılı terminali açar. Tarama %100’de kalıyor ve çıkarma başlamıyorsa Replication tanımlama odasında cevheri öğret ve belleği kazı modülünün yakınında sakla. Enerji ve toplama tamponunu da kontrol et. Mining Shield oyuncuya dışarıda kazma hızı sağlar ve otomatik kazıdan bağımsızdır.
+
+![Madencilik paneli](gorseller/donanim/kazi-94.png)
 
 ### Köprü monitörü
 
@@ -71,7 +101,7 @@ WorldEdit ile güverteyi düzenlerken motor kontrolcüsünü (−5, 112, −20),
 | **Warp halkası** | **Yükseltme paneli** |
 | [![Warp matrisi](gorseller/donanim/matris-warp.png)](gorseller/donanim/matris-warp.png) | [![Parça seçimi](gorseller/donanim/matris-panel.png)](gorseller/donanim/matris-panel.png) |
 
-Bu dört kare eski sürümü gösterir. .93 ile kurulum doğrudan ön yüzdeki yuvalara taşındı. [İlk taslakta](gorseller/donanim/matris-taslak.png) farklı doluluk seviyelerini karşılaştırabilirsin. Yeni gemi temel parçalarla başlar.
+Bu dört kare eski sürümü gösterir. .93 sürümündeki ön yüz yuvaları .94 ile tablete taşındı. [İlk taslakta](gorseller/donanim/matris-taslak.png) farklı doluluk seviyelerini karşılaştırabilirsin. Yeni gemi temel parçalarla başlar.
 
 ## Diğer istasyonlar · .90
 

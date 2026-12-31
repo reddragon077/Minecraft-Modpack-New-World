@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.94.0
+
+- Matrislere sağ tıklayınca durum ve kapasite açılır. Kalıcı parçaları Yükseltmeler sayfasında seçip onayla.
+- Kazı için el frenini çek ve köprü terminalinden veya alt güverteden başlat. Freni bırakmak kazıyı durdurur. Mining Shield bağımsız çalışır.
+- Yeni gemide radar, kazı, kalkan, çekim ve ark makineleri bulunur. Ark bağlı tüm makinelere ortak FE deposundan enerji verir. Üst sınır gemi başına 100.000 FE/t.
+- Mevcut gemileri düzenlemek için [altı yeni WorldEdit şeması](structures/nw_kit/README.md) eklendi. CC komutları artık `setMiningEnabled` ve `getStatus().miningEnabled`.
+
 ## 0.5.93.0 · Fiziksel matris yuvaları · 30 Aralık 2026
 
 - [FE ve Warp kasalarındaki her sıraya](docs/Gemi_Donanimi.md#fiziksel-yuvalar) sekiz parça yerleşir. Dolan kademe, gerekli araştırma açıkken makineye kalıcı olarak işlenir. Üst kademenin yuvaları yeniden kullanılabilir.

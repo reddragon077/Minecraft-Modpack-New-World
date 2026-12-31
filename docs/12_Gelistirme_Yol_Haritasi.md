@@ -1,8 +1,12 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 30 Aralık 2026
+Son kayıt 31 Aralık 2026
 
 ## Gemi donanımı
+
+- [x] 31 Aralık • .94 [Tablet ve beş gemi sistemi](Gemi_Donanimi.md#sistemler). Yeni gemide beş kasa ve eski köprü terminali bulundu. Kazı el freniyle ve ayrı düğmeyle çalışıyor. Freni aynı tikte bırakıp çekmek bile kazıyı yeniden başlatmadı. Mining Shield açıkken ve kapalıyken test edildi. HUD’dan durdurma, kaynak paneli ve radar doğrulandı. İlk tarama %100, araştırmasız çıkarma bekliyor. Geçici tanınmış cevher verisi ile 7 ilmenit çıkarılıp AE ağına gönderildi. Kazı kapalı ve Mining Shield açıkken sayaç 140 tik boyunca değişmedi.
+- [x] Tabletin Genel bakış ve Yükseltmeler sayfaları, kalıcı tek parça, 8/8 bekleme ve araştırma geçişi denendi. Ark tüm FE matrisini besler. Araştırma tavanı 100.000 FE/t. İkinci kasa tavanı çoğaltmadı. WorldEdit kiti 21 şemaya çıktı.
+- [~] Dış koruma ve çekim. Ateş, zehir, düşman itme ve alan sınırı tek oyuncuda denendi. Gezegene özel sıcaklık ve gaz sistemleri ayrıca bağlanacak.
 
 - [x] 30 Aralık • [.89 test alanı](../structures/nw_deck/README.md). .89 ile mutfak, dört tepsili fidanlık, arındırma, revir, seyir arşivi, FE, Warp, motor ve köprü iki laboratuvar makinesine eklendi. Üç 5×5×5 oda geçici gemiye bağlandı. Dokuz yeni şema WorldEdit ile dört yönde yapıştırılıp geri alındı. Asıl gemi şablonu korunuyor.
 - [x] .90 ile üç küçük matris odası denemesi emekliye ayrıldı. Mevcut gemilerde orijinal odalar ve yükseltmeler korunuyor.
@@ -11,7 +15,7 @@ Son kayıt 30 Aralık 2026
 - [x] 30 Aralık • .91 ile yeni geminin alt güvertesine [üç yükseltilebilir makine](Gemi_Donanimi.md) kuruldu. 265 blokluk taban 85 bloğa indi. Modül takma, değiştirme, sökme, araştırma, kapasite sınırı ve tur sonunda çıkış izni tek oyuncuda denendi.
 - [x] .91.1 • [Köprü monitörü](Gemi_Donanimi.md#köprü-monitörü). Eski motor duvarındaki veri bloğu korundu. Kopuk .91.0 test kaydı kopyasında otomatik onarım, yeni gemide ilk bağlantı ve her iki monitörde canlı FE, WE ve motor değerleri doğrulandı.
 - [x] .91.1 onarımını oyuncu doğruladı. .92 ile [15 WorldEdit şeması](../structures/nw_kit/README.md) dört yönde yapıştırılıp geri alındı. Test kopyasında üç istasyon paneli açıldı, FE hücresi ana matrise takılıp geri alındı. Yeniden yüklemede döndürülmüş motor, ocak ve koltuk açıldı. Köprüde canlı veri korundu.
-- [x] .93 • [Fiziksel matris yuvaları](Gemi_Donanimi.md#fiziksel-yuvalar). .92 kopyasında eski MK2 ve MK1 birlikte korundu. Sekiz MK1 acil kapasitör araştırmayı bekledi. Metalürji ile sıra otomatik açıldı. Yanlış parça, çift tıklama ve eski sökme komutu reddedildi. Döndürülmüş motor, ortak FE ve Warp yerleşimleri ile canlı monitör doğrulandı. Yeniden yüklemede 20.750.000 FE kapasite korundu. Test kopyasında depolama ve Warp kondansatörleri MK8’e kadar doldu, fazladan parça reddedildi.
+- [x] .93 • [Fiziksel matris yuvaları](../.codex/conversations/2026-12-30_desktop_sockets.md). .92 kopyasında eski MK2 ve MK1 birlikte korundu. Sekiz MK1 acil kapasitör araştırmayı bekledi. Metalürji ile sıra otomatik açıldı. Yanlış parça, çift tıklama ve eski sökme komutu reddedildi. Döndürülmüş motor, ortak FE ve Warp yerleşimleri ile canlı monitör doğrulandı. Yeniden yüklemede 20.750.000 FE kapasite korundu. Test kopyasında depolama ve Warp kondansatörleri MK8’e kadar doldu, fazladan parça reddedildi.
 - [ ] Makine düzenini oyuncuyla değerlendir. Gezegensel uçuşta gemi, takılı modüller ve dönüşte enerji durumunu ayrıca test et.
 - [x] .88 tek oyunculu denemesinde [iki laboratuvar makinesi](../structures/nw_lab/README.md) dört yönde tanındı. Tarayıcı dört kart bastı. Düzen bozulunca dört kart geri geldi. Tezgâh özel adı ve Verimlilik II büyüsünü korudu. Dört aletin 12 yükseltmesi ve Quantum kask şarjı geçti. Her iki şema WorldEdit 7.3.8 ile alt ortadaki konsola hizalanıp dört yönde yapıştırıldı ve geri alındı.
 - [x] CelesTech kurulu. Beş görevi isteğe bağlı. Seyir arşivi FE düğümü olmadan hücreyi onaylamadı. Diğer koşullar tamamlanınca Stellar Fabricator olmadan İlk sinyal açıldı, 1k ME hücresi korundu.

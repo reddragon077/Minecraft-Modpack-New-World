@@ -4,7 +4,7 @@
       "text": "Sekiz • İtki"
     },
     "description": {
-      "text": "Y 110'da asansöre dön ve batıdaki motor matrisine yaklaş. X -5 Z -20. Ön yüzde menzil, verim ve dengeleyici için beşer yuva var. Alttaki iki geniş yuva sürücülere ayrıldı. Şimdilik boş elle kasaya sağ tıklayıp durumu incele. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı."
+      "text": "Y 110'da asansöre dön ve batıdaki motor matrisine yaklaş. X -5 Z -20. Genel bakışta menzili incele. Yükseltmeler sayfasında menzil, verim ve dengeleyici için beşer yuva var. Son iki satır sürücülere ayrıldı. N → Özet altında motor durumunu incele. Madencilik için fren çekili, uçuş için serbest olmalı."
     },
     "icon": {
       "id": "newworldcore:engine_room_controller"

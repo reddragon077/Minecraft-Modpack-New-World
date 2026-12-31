@@ -1,6 +1,6 @@
-# Gemi içi için 15 WorldEdit şeması
+# Gemi içi için 21 WorldEdit şeması
 
-New World 0.5.93.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
+New World 0.5.94.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Şemalar profilin `config/worldedit/schematics` klasöründe. Mevcut köprüyü, duvarları ve oda ölçülerini sen belirleyebilirsin.
 
 ## İlk yerleşim
 
@@ -31,7 +31,7 @@ New World 0.5.93.0 ve WorldEdit ile yaratıcı bir test kopyasında çalış. Ş
 
 ## Matrisleri kullanırken
 
-Kendi geminde kasaya boş elle sağ tıklayıp durumunu incele. Ana makineler yerinde ve yüklüyken bütün istasyonlar aynı [fiziksel yuvaları](../../docs/Gemi_Donanimi.md#fiziksel-yuvalar) kullanır. Elindeki parçayla boş yuvaya sağ tıklarsan parça ana makineye kalıcı olarak işlenir. İstasyonun yerleşimini `//undo` ile geri almak bu işlemi geri almaz. Şemalarda gemi kimliği, enerji veya takılı parça saklanmaz. Gemi dışında yerleşim önizlemesi yapabilirsin.
+Kendi geminde kasaya sağ tıkla. Ana makineler yerinde ve yüklüyken tüm istasyonlar aynı [tablet yuvalarını](../../docs/Gemi_Donanimi.md#tablet) kullanır. Yükseltmeler sekmesinde boş yuva seçip **Kalıcı işle** düğmesine bas. İstasyonu `//undo` ile kaldırmak parçayı iade etmez. Şemalar gemi kimliği, enerji veya takılı parça içermez. Gemi dışında yerleşimi önizleyebilirsin.
 
 **Alt güvertedeki üç asıl makineyi, kontrolcüleri, motor veri bloğunu ve kablolamayı koru.** Şemayı yapıştırmak bunları taşımaz. Köprü monitörü için özellikle `-10 113 -14` konumundaki veri bloğunu ve `-10 113 -13` konumundaki modemi yerinde bırak. Şemaları tam boy yapıştır, kasayı kırparak kopyalama.
 
@@ -49,6 +49,22 @@ Bu şemalarda **ön sıranın üzerinde** dur, yapıştırdıktan sonra bir adı
 | `nw_refit_arm` | 3×2×2 | Tezgâh, alt orta konsol |
 | `nw_archive` | 4×1×3 | Seyir arşivi, soldan ikinci blok |
 | `nw_bridge` | 5×1×2 | Köprü kumandaları, ortadaki navigasyon terminali |
+
+## Beş yeni makine
+
+Boş bir test güvertesinde güneye bak. `//schem load nw_systems` ve ardından `//paste -a` ile beşini aralarında birer blok bırakarak yerleştir. Toplam 19 × 3 × 3 blok yer gerekir. Ön sıra iki blok öteden başlar. Her makineyi tek başına da yükleyebilirsin.
+
+| Şema | Boyut | İşlev |
+|---|---|---|
+| `nw_arc` | 3×3×3 | Ana FE matrisine yakıtsız üretim |
+| `nw_shield` | 3×3×3 | Dış koruma ve menzil seçimi |
+| `nw_gravity` | 3×3×3 | Gemi ve kalkan alanı için çekim profili |
+| `nw_radar` | 3×3×3 | Yapı ve jeoloji terminali |
+| `nw_mining` | 3×3×3 | Kazı düğmesi ve kaynak terminali |
+
+Kendi geminde ark, kalkan ve yer çekimi kasalarını **Gemiye bağla** ile devral. Aynı türde yalnızca son bağlanan makine çalışır. Yer değiştirme sırasında kalkan ve çekimi tekrar aç. Radar ve madencilik eski istasyonlarla aynı veriyi kullanır. Köprüdeki kazı modülünü, toplama tamponunu, aktarım hatlarını ve bellekleri koru. Ayrıntılar [donanım rehberinde](../../docs/Gemi_Donanimi.md#sistemler).
+
+![Test gemisine WorldEdit ile yerleştirilen beş makine](../../docs/gorseller/donanim/sistemler-94.png)
 
 ## Test gemisinden görüntüler
 

@@ -25,7 +25,7 @@ final class DeckLife {
         if(ship==null)return w==w.getServer().overworld() && DEMO.equals(w.getServer().getWorldData().getLevelName())
             && w.getServer().getWorldData().getGameType()==GameType.CREATIVE;
         String id=ship.getId();
-        long reserve=ShipRoomRegistry.feEmergencyReserve(id);
+        long reserve=FETierSupport.emergencyReserveLongForShip(id);
         if(LongFEEnergySystem.consume(w,id,amount,reserve,true)!=amount)return false;
         long paid=LongFEEnergySystem.consume(w,id,amount,reserve,false);
         if(paid==amount)return true;
@@ -130,7 +130,7 @@ final class DeckLife {
             case "bridge_brake" -> {
                 boolean lock=m!=null && m.isHandbrakeLocked();
                 lines(v,"Köprü  /  El freni",m==null?"Sergide uçuş devre dışı.":lock?"Kilitli":"Serbest",
-                    "Yalnızca gemi yerdeyken kullanılabilir.","Fren, motorun uçuş iznini denetler.",
+                    "Yalnızca gemi yerdeyken kullanılabilir.","Freni bırakırsan kazı durur.",
                     m==null||!idle(m)?"":lock?"Freni bırak":"Freni kilitle");
                 if(!run)break;
                 if(m==null||!idle(m))return "Uçuş sırasında fren değiştirilemez.";

@@ -19,9 +19,19 @@ public final class PlayerMining0701SmokeTest {
             Files.writeString(config,"stop.enabled=bad\nstop.confirm_ticks=99999\nstop.cooldown_ticks=99999\ntop_resources.rows=999\n"); NewWorldConfig.reload();
             check(enabled(),"Fallback"); eq(confirmTicks(),200); eq(cooldownTicks(),1200); eq(PlayerMining0700.resourceRows(),5);
             Files.writeString(config,""); NewWorldConfig.reload();
-            yieldsTest(); actualPersistence(); stop(config); wireAndLayout(); auditHooks();
+            yieldsTest(); actualPersistence(); stop(config); wireAndLayout(); auditHooks(); auditSwitch();
             System.out.println("Mining yield persistence, actual State reset, injection audit, stop guards/OFF-only, config, wire and detail layout smoke test passed.");
         } finally { Files.deleteIfExists(config); Files.deleteIfExists(root); }
+    }
+    static void auditSwitch() throws Exception {
+        for(String name:List.of("MiningRuntime","MiningPhaseRuntime","MiningRoutingRuntime","ReplicationFeedRuntime",
+                "MiningGuiBootstrap$ModuleStatusContainer","MiningTerminalPeripheral")){
+            try(var in=PlayerMining0701SmokeTest.class.getResourceAsStream("/net/newworld/mining/"+name+".class")){
+                String pool=new String(in.readAllBytes(),java.nio.charset.StandardCharsets.ISO_8859_1);
+                check(!pool.contains("isShieldsMiningEnabled")&&!pool.contains("setShieldsMiningState"),"Shield dependency in "+name);
+                check(pool.contains("net/newworld/player/Auxiliary"),"Missing excavator switch in "+name);
+            }
+        }
     }
     static void yieldsTest() throws Exception {
         Object phase = PlayerMining0700SmokeTest.state("MiningPhaseSavedData");
@@ -82,7 +92,7 @@ public final class PlayerMining0701SmokeTest {
         Gate changed = new Gate(); changed.observe(player,"ship",t); token = changed.apply(player,ARM,context,t);
         changed.observe(player,"other",t+1); changed.observe(player,"ship",t+2);
         eq(changed.apply(player,token,context,t+300_000_000L),EXPIRED);
-        Gate broken = new Gate(); broken.observe(player,"ship",t); Manager noOp = new Manager() { public boolean setShieldsMiningState(boolean value) { return false; } };
+        Gate broken = new Gate(); broken.observe(player,"ship",t); Manager noOp = new Manager() { public boolean setMiningEnabled(boolean value) { return false; } };
         Context bad = new Context("ship",noOp,true); token = broken.apply(player,ARM,bad,t);
         eq(broken.apply(player,token,bad,t+300_000_000L),FAILED);
     }
@@ -184,10 +194,10 @@ public final class PlayerMining0701SmokeTest {
         public Tag getCompound(String k) { return values.get(k) instanceof Tag t?t:new Tag(); }
         public boolean contains(String k) { return values.containsKey(k); } public Set<String> getAllKeys() { return values.keySet(); }
     }
-    public static class Manager {
+    public static class Manager implements PlayerMiningStop0701.Switch {
         public boolean mining=true,handbrake=true,shield=true; public int writes,route=17;
-        public boolean isShieldsMiningEnabled() { return mining; }
-        public boolean setShieldsMiningState(boolean value) { check(!value,"Attempted restart"); writes++; mining=value; return true; }
+        public boolean isMiningEnabled() { return mining; }
+        public boolean setMiningEnabled(boolean value) { check(!value,"Attempted restart"); writes++; mining=value; return true; }
     }
     public static class Storage { public Storage() {} public void setDirty() {} }
     public static class Nbt {

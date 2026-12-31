@@ -90,6 +90,7 @@ public final class DeckBlocks {
     @SubscribeEvent public static void register(RegisterEvent e){
         MatrixBank.register(e);
         MatrixStation.register(e);
+        ShipMachine.register(e);
         for(String name:PARTS){
             var id=ResourceLocation.fromNamespaceAndPath("newworldcore",name);
             e.register(Registries.BLOCK,id,()->{
@@ -156,6 +157,7 @@ public final class DeckBlocks {
         if(e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE)return;
         var at=e.getPos();
         var s=e.getLevel().getBlockState(at);
+        if(ShipMachine.interact(e,s))return;
         if(e.getHand()!=InteractionHand.MAIN_HAND){
             if(MatrixStation.part(s)||s.getBlock() instanceof MatrixBank.Part){
                 e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);

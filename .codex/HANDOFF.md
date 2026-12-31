@@ -1,12 +1,14 @@
 # New World current handoff
 
-Updated 2026-12-30 • REDDRAGON07 • main • Physical sockets .93
+Updated 2026-12-31 • REDDRAGON07 • main • Ship systems .94
 
 ## Current desktop check
 
-[Deployment and verification](conversations/2026-12-30_desktop_sockets.md) · [Sockets and research](../docs/Gemi_Donanimi.md#fiziksel-yuvalar) · [WorldEdit .92](conversations/2026-12-30_desktop_worldedit.md) · [15 schematics and screenshots](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)
+[Deployment and verification](conversations/2026-12-31_desktop_auxiliary.md) · [Tablet](../docs/Gemi_Donanimi.md#tablet) · [21 schematics](../structures/nw_kit/README.md) · [Bridge telemetry](../docs/Gemi_Donanimi.md#köprü-monitörü)
 
-The .93 upgrade uses permanent physical sockets. Right-click an empty socket on the front with the correct module in the main hand. Empty hand inspects the read-only panel. A full FE or Warp row opens for the next tier when its study is unlocked aboard a landed ship. Eight sockets per row through MK8. Existing mixed tiers, engine counts and two one-off drives remain. Preserve all controller and shell positions.
+On a landed ship, open the casing, select Yükseltmeler, choose an empty slot and press Kalıcı işle. A full FE or Warp row opens for the next tier when its study is unlocked. Eight sockets per row through MK8. Existing mixed tiers, engine counts and both drives remain. Keep controllers, tier markers, mining hardware and buffer.
+
+The bridge and the new miner both open the same switch. Release of the handbrake stops it. Mining Shield and the area shield operate independently. Ark feeds every load through the main FE matrix, capped at 100,000 FE/t per ship. For older ships, try `//schem load nw_systems` then `//paste -a` on an empty 19 × 3 × 3 test floor. Bind the reactor, shield and gravity regulator on the selected ship. Rebinding replaces the previous machine.
 
 The player confirmed the .91.1 bridge fix. Use a creative test copy of a .91 ship for manual placement. Face south on an empty deck and run `//schem load nw_mx_set` followed by `//paste -a`. Seven new selections start two blocks away. The previous eight retain their offsets. The four floor grates in nw_wash and nw_care replace flooring.
 
@@ -20,10 +22,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.93.0-alpha-sockets.jar` (4280426 bytes) SHA-256 `8c18b349ffbf4ff3f4b2a5d5c7e80480673b11bc37c59b328bd3d555b13fa579`
+- `NewWorldCore-1.21.1-NeoForge-0.5.94.0-alpha-auxiliary.jar` (4314628 bytes) SHA-256 `96330efbb8a88874e02d26bf2dc17aa30a6e904981c0e8af5aa309546e18f16d`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.21-Voyage.jar` (4781299 bytes) SHA-256 `cf4b6d582c76775843235b9ef552710997ac3e8077421c8bd9092dba439819dc`
 
-Desktop verified with -PendingCurseForgeScan. Ten worlds, 17 schematics, affected quest files and .92 backed up at `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-sockets-20261230-220033`. One .93 core, two quest language files and four advancement descriptions deployed. Existing schematics retained. No personal world loaded. Catalogue refresh remains separate.
+Desktop verified with `-PendingCurseForgeScan` for NeoForge 21.1.268, 317 pinned add-ons and 310 active JARs. Ten worlds, 17 schematics, both project JARs and affected files backed up at `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auxiliary-20261231-084237`. Verified 5,160 hashes. Installed .94, 11 support files, six new schematics and the separate blank creative `New World - Gemi Sistemleri .94 [TEST]` in `NW-Gemi-Sistemleri-94-TEST`. First join commissions the player's own ship. No personal world was opened. Catalogue refresh remains separate.
 
 Laptop last confirmed at .89. Only on an approved sync, use the [laptop checklist](LAPTOP_RESUME_PROMPT.md). Preserve saves and personal WorldEdit work locally.
 

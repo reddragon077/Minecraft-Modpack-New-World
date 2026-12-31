@@ -79,6 +79,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final net.minecraft.world.level.block.entity.BlockEntity anchor;
     private final MatrixStation.Display station;
     private final MatrixBank bank;
+    private final ShipMachine.Hub hub;
     private final List<RoomStops.Stop> stops;
     private int page;
     private RoomStops.Stop selected;
@@ -92,6 +93,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
+        hub=world!=null&&(kind.equals("aux")||kind.equals("mine"))?ShipMachine.find(world,pos):null;
         boolean machine=world!=null&&kind.equals("bank")&&pos!=null;
         station=machine&&MatrixStation.part(world.getBlockState(pos))?MatrixStation.find(world,pos):null;
         bank=!machine?null:station!=null?station.bank():MatrixBank.containing(pos);
@@ -107,6 +109,9 @@ public final class DeckMenu extends AbstractContainerMenu {
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
         return world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
+            && (!kind.equals("mine") || Expedition.aboard(user)&&(hub==null?block.equals("newworldcore:mining_terminal"):
+                    hub.device()==ShipMachine.Device.MINING&&hub.complete(world)&&hub.contains(pos)))
+            && (!kind.equals("aux") || hub!=null&&hub.complete(world)&&hub.contains(pos)&&Expedition.aboard(user))
             && (!kind.equals("bank") || bank!=null&&MatrixBank.valid(user,bank.port,anchor)
                 && (station==null || !station.isRemoved()&&world.hasChunkAt(station.getBlockPos())
                     &&world.getBlockEntity(station.getBlockPos())==station&&station.bank()==bank&&station.contains(pos)))
@@ -124,7 +129,21 @@ public final class DeckMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
         if(kind.equals("bank")){
-            return false; // Physical sockets only. Refuse old clients' install, swap and remove packets.
+            if(id<80||id>=120||station!=null&&!station.complete(world))return false;
+            respond(bank.insert(user,id-80,view));
+        }else if(kind.equals("mine")){
+            if(id==1)respond(Auxiliary.toggle(user));
+            else if(id==2){
+                var at=hub==null?pos:hub.getBlockPos().relative(hub.face().getOpposite());
+                var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),
+                        net.minecraft.core.Direction.UP,at,false);
+                net.newworld.mining.MiningTerminalGuiBootstrap.onRightClick(
+                    new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(
+                        user,net.minecraft.world.InteractionHand.MAIN_HAND,at,hit));
+            }else return false;
+        }else if(kind.equals("aux")){
+            if(id!=1&&id!=2)return false;
+            respond(Auxiliary.action(user,hub,id));
         }else if(kind.equals("stop")){
             if(id!=1)return false;
             respond(RoomStops.get(world).change(world,pos,"",true));
@@ -156,6 +175,10 @@ public final class DeckMenu extends AbstractContainerMenu {
         v.putBoolean("demo",demo(user));
         if(kind.equals("bank")){
             if(bank!=null)bank.snapshot(user,v);
+        }else if(kind.equals("mine")){
+            Auxiliary.miningView(user,v);
+        }else if(kind.equals("aux")){
+            Auxiliary.view(user,hub,v);
         }else if(kind.equals("stop")){
             var old=RoomStops.get(world).lookup(world,pos);
             boolean on=old!=null&&old.enabled();

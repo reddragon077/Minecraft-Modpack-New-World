@@ -41,7 +41,7 @@ Eski mürettebat gemiye döndüğünde boş bir çanta yuvasına bir kez tablet 
 
 ## Özet ve uyarılar
 
-**Özet** enerji, motor, el freni, Mining Shield, rota, matrix ve dış konumu özetler. `OUT` enerji çıkışını, `NET` net değişimi gösterir.
+**Özet** enerji, motor, el freni, kazı düğmesi, rota, matrix ve dış konumu özetler. `OUT` enerji çıkışını, `NET` net değişimi gösterir.
 
 `ALERT HISTORY` ortak Overview uyarılarını ve Collection/drive kontrollerini izler. Varsayılan FE/WE eşikleri %20 uyarı, %5 kritiktir. Collection yüzdesi eşya sayısını değil kullanılan tür yuvalarını ölçer. Eksik veri, sağlıklı durum veya çözülmüş arıza sayılmaz.
 
@@ -74,7 +74,7 @@ Sol kart **seçili hedef**, sağ kart **mevcut rota** olduğu için farklı yerl
 
 `MINED RESOURCES` çıkarılan **blokları** sayar; düşen eşya/stack sayısı değildir. Eski, izlenmemiş kazımlar ayrıca gösterilir ve kaynaklara uydurma dağıtılmaz. Sayaçlar aynı tarama alanında kaydedilir; yeni alanla sıfırlanır. Scan ve Extraction yüzdeleri bir depositin kalan rezerv yüzdesi değildir.
 
-`STOP MINING` iki tıklamayla onaylanır ve Mining Shield'ı kapatır. Yeniden başlatma, routing, öncelik, Keep ve upgrade ayarları fiziksel terminaldedir.
+El frenini çek. Köprü terminalinde veya alt güvertedeki [madencilik panelinde](Gemi_Donanimi.md#sistemler) **Kazıyı başlat** düğmesine bas. **Kaynaklar** yönlendirme ekranını açar. Freni bırakmak, **Kazıyı durdur** veya gemi ekranındaki iki onaylı `STOP MINING` kazıyı kapatır. Fren tekrar çekilince düğmeyle yeniden başlat. Mining Shield bağımsızdır. CC betiklerinde kazı için `setMiningEnabled(boolean)` ve `getStatus().miningEnabled` kullan.
 
 ## Acil dönüş
 

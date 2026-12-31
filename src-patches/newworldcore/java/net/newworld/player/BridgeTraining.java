@@ -30,7 +30,7 @@ public final class BridgeTraining {
                 new BlockPos(-12,129,-2),new BlockPos(-12,129,2),new BlockPos(-13,129,-1),new BlockPos(-13,129,1)),
         new Stop("radar_tour","newworldcore:structure_radar","Radar • Adayları burada bul. Kesin kayıt için yüzeyde N → Tarama kullan.",
                 new BlockPos(14,129,-1)),
-        new Stop("mining_tour","newworldcore:mining_terminal","Kazı için el frenini çek. Şimdi X 0, Z -20 asansörüne git. İki kez eğilerek Y 110'a in.",
+        new Stop("mining_tour","newworldcore:mining_terminal","Kazı için el frenini çek ve terminalden başlat. Şimdi X 0, Z -20 asansörüne git. İki kez eğilerek Y 110'a in.",
                 new BlockPos(-14,129,-1)),
         new Stop("fe_tour","newworldcore:fe_room_controller","FE matrisi • Makineler ve zırh bu depoyu kullanır. I/O enerji aktarır. Acil dönüş rezervi ayrı tutulur. Şimdi batıya, motora git.",
                 new BlockPos(0,112,-15)),
@@ -153,6 +153,10 @@ public final class BridgeTraining {
     }
     // A validated click on the new casing is itself a visit. The opposite edge can be
     // several blocks from the original controller, beyond the proximity tour radius.
+    static void visitTerminal(ServerPlayer p,boolean radar){
+        int index=radar?2:3;
+        if(progress(p,false)==index+FIRST)teach(p,index);
+    }
     static void visitBank(ServerPlayer p,BlockPos controller){
         int index=progress(p,false)-FIRST;
         if(index<0||index>=STOPS.length||!STOPS[index].block().endsWith("_room_controller"))return;

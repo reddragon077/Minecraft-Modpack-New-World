@@ -171,6 +171,7 @@ public final class NewWorldClassPatcher {
         classNames.add(ROOM_PROTECTION_OWNER);
         classNames.add(EMERGENCY_POLICY_OWNER);
         classNames.add(REPLICATION_OWNER);
+        for(String name:MINING_SWITCH.keySet())classNames.add("net/newworld/mining/"+name);
         classNames.add(GEOLOGY_UI_OWNER);
         classNames.add(TRUE_SINGLE_GEOLOGY_UI_OWNER);
         classNames.add("net/newworld/player/PlayerShipClientEvents");
@@ -336,6 +337,13 @@ public final class NewWorldClassPatcher {
             replacements++;
         }
         int expected = classTargets.size();
+        if(className.startsWith("net/newworld/mining/")){
+            String name=className.substring(className.lastIndexOf('/')+1);
+            if(MINING_SWITCH.containsKey(name)){
+                replacements+=isolateMining(node);
+                expected+=MINING_SWITCH.get(name);
+            }
+        }
         if (className.equals("net/newworld/player/PlayerShipClientEvents")) {
             for (MethodNode method : node.methods) if (method.name.equals("onClientTick")
                     && method.desc.equals("(Lnet/neoforged/neoforge/client/event/ClientTickEvent$Post;)V")) {
@@ -452,6 +460,52 @@ public final class NewWorldClassPatcher {
         ClassWriter writer = new ClassWriter(0);
         node.accept(writer);
         return writer.toByteArray();
+    }
+
+    // Fail the build if the baseline ever changes the number of switch calls.
+    private static final Map<String,Integer> MINING_SWITCH=Map.of(
+        "MiningRuntime",1,"MiningPhaseRuntime",1,"MiningRoutingRuntime",1,"ReplicationFeedRuntime",1,
+        "MiningGuiBootstrap$ModuleStatusContainer",3,"MiningGuiBootstrap",0,"MiningModuleScreen",0,
+        "MiningRuntimeBootstrap",0,"MiningTerminalPeripheral",3);
+    private static String miningLabel(String s){
+        return s.replace("Handbrake + Mining Shield","Handbrake + excavator switch").replace("MINING SHIELD BEKLENIYOR","KAZI KAPALI").replace("MINING SHIELD","KAZI")
+                .replace("Mining Shield","Kazı").replace("miningShield","miningEnabled")
+                .replace("SHIELD","KAZI").replace("TOGGLE","AÇ / KAPAT");
+    }
+    private static int isolateMining(ClassNode node){
+        int count=0;
+        String target="net/newworld/player/Auxiliary";
+        for(MethodNode m:node.methods){
+            if(m.name.equals("setMiningShield"))m.name="setMiningEnabled";
+            for(AbstractInsnNode n:m.instructions.toArray()){
+                if(n instanceof FieldInsnNode f&&f.owner.equals("net/newworld/mining/MiningStatus")
+                        &&f.name.equals("WAITING_FOR_MINING_SHIELD"))f.name="OFF";
+                if(n instanceof InvokeDynamicInsnNode dynamic){
+                    for(int i=0;i<dynamic.bsmArgs.length;i++)
+                        if(dynamic.bsmArgs[i] instanceof String s)dynamic.bsmArgs[i]=miningLabel(s);
+                }
+                if(n instanceof MethodInsnNode call&&call.owner.equals("net/drgmes/dwm/common/tardis/TardisStateManager")
+                        &&(call.name.equals("isShieldsMiningEnabled")||call.name.equals("setShieldsMiningState"))){
+                    boolean set=call.name.startsWith("set");
+                    m.instructions.set(n,new MethodInsnNode(Opcodes.INVOKESTATIC,target,set?"setMining":"mining",
+                        set?"(Ljava/lang/Object;Z)Z":"(Ljava/lang/Object;)Z",false));
+                    count++;
+                }
+                if(n instanceof LdcInsnNode ldc&&ldc.cst instanceof String s){
+                    if(!s.equals("isShieldsMiningEnabled")&&!s.equals("setShieldsMiningState")){
+                        ldc.cst=miningLabel(s);continue;
+                    }
+                    ldc.cst=s.startsWith("set")?"writeMining":"readMining";
+                    for(AbstractInsnNode t=n.getNext();t!=null;t=t.getNext()){
+                        if(t instanceof MethodInsnNode c&&c.owner.equals(node.name)&&(c.name.equals("call")||c.name.equals("invoke"))
+                                &&c.desc.equals("(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;")){
+                            c.owner=target;c.name="miningCall";count++;break;
+                        }
+                    }
+                }
+            }
+        }
+        return count;
     }
 
     private static int patchMiningYield(ClassNode node) {

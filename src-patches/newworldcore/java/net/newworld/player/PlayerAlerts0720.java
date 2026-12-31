@@ -156,7 +156,7 @@ public final class PlayerAlerts0720 {
         if("UNKNOWN".equals(s.engineMatrix()))values.put(Kind.ENGINE_MATRIX,-1);
         if("UNKNOWN".equals(s.engine()))values.put(Kind.ENGINE,-1);
         if("UNKNOWN".equals(s.mining()))for(Kind k:List.of(Kind.BLOCKED,Kind.MINING_ENERGY,Kind.MINING_WAIT))values.put(k,-1);
-        if("UNKNOWN".equals(s.shield()))values.put(Kind.MINING_WAIT,-1);
+        if("UNKNOWN".equals(s.excavator()))values.put(Kind.MINING_WAIT,-1);
     }
     public static Kind overviewKind(String text){
         return switch(text){

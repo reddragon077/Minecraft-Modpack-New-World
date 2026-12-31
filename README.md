@@ -4,11 +4,11 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.93.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.94.0
 
-[15 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
+[21 WorldEdit şeması](structures/nw_kit/README.md) · [Tanık ile oda ulaşımı](structures/nw_deck/README.md) · [Donanım görselleri](docs/Gemi_Donanimi.md)
 
-Yeni gemideki güç, motor ve Warp matrislerini köprü asansörüyle iki kat inerek bulabilirsin. Durum için boş elle, kalıcı kurulum için elindeki parçayla [ön yüzdeki boş yuvaya](docs/Gemi_Donanimi.md#fiziksel-yuvalar) sağ tıkla. Eski gemilerin odaları korunur.
+Köprü asansörüyle iki kat in. [Güç, Warp ve motor matrislerinde](docs/Gemi_Donanimi.md#tablet) **Genel bakış** durumunu gösterir. Kalıcı parçaları **Yükseltmeler** sekmesinden tak. Ark reaktörü gemiyle birlikte bağlı makineleri de besler. Kazı için el frenini çek ve terminalden **Kazıyı başlat** düğmesine bas. Kalkanı bağımsız kullanabilirsin. Eski gemilerin yerleşimi korunur.
 
 [Kurulum](docs/Kurulum.md)　·　[Oyun içi galeri](docs/Galeri.md)　·　[İlk sefer rehberi](docs/21_Tanik_Sefer.md)　·　[Geri bildirim](https://github.com/reddragon077/Minecraft-Modpack-New-World/issues/new)
 

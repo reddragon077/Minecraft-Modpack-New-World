@@ -101,7 +101,9 @@ public final class PlayerOverview0670 {
         view.energy = fe; view.tick = tick; view.consumed = consumed; view.meterKnown = meterKnown;
         String feMatrix = matrix(id, "FE"), warpMatrix = matrix(id, "WARP"), engineMatrix = matrix(id, "ENGINE");
         String handbrake = flag(manager, "isHandbrakeLocked", "LOCKED", "RELEASED");
-        String shield = flag(manager, "isShieldsMiningEnabled", "ON", "OFF");
+        String excavator;
+        try { excavator = Boolean.TRUE.equals(stat("net.newworld.player.Auxiliary","mining",manager))?"ON":"OFF"; }
+        catch (Exception | LinkageError e) { excavator="UNKNOWN"; }
         String engine = "UNKNOWN";
         try {
             Object flight = call(manager, "getSystem", Class.forName("net.drgmes.dwm.common.tardis.systems.TardisSystemFlight"));
@@ -141,10 +143,10 @@ public final class PlayerOverview0670 {
             if (!entry.endsWith(" ONLINE")) active.put(entry, 1);
         }
         if ("BROKEN".equals(engine) || "UNKNOWN".equals(engine)) active.put("ENGINE " + engine, "BROKEN".equals(engine) ? 2 : 1);
-        if (mining.startsWith("WAITING_") && "ON".equals(shield) || mining.equals("NO_ENERGY") || mining.equals("BUFFER_FULL")) active.put("MINING " + mining, mining.equals("NO_ENERGY") ? 2 : 1);
-        if (mining.equals("UNKNOWN") || navigation.equals("UNKNOWN") || dimension.equals("UNKNOWN") || handbrake.equals("UNKNOWN") || shield.equals("UNKNOWN")) active.put("PARTIAL TELEMETRY / CHECK LOG", 1);
+        if (mining.startsWith("WAITING_") && "ON".equals(excavator) || mining.equals("NO_ENERGY") || mining.equals("BUFFER_FULL")) active.put("MINING " + mining, mining.equals("NO_ENERGY") ? 2 : 1);
+        if (mining.equals("UNKNOWN") || navigation.equals("UNKNOWN") || dimension.equals("UNKNOWN") || handbrake.equals("UNKNOWN") || excavator.equals("UNKNOWN")) active.put("PARTIAL TELEMETRY / CHECK LOG", 1);
         if (!active.isEmpty()) severity = Math.max(1, severity);
-        Snapshot result = new Snapshot(id, fe, cap, we, weCap, rate, engine, handbrake, shield,
+        Snapshot result = new Snapshot(id, fe, cap, we, weCap, rate, engine, handbrake, excavator,
                 mining, navigation, feMatrix, warpMatrix, engineMatrix, dimension, position,
                 severity == 2 ? "CRITICAL" : severity == 1 ? "WARNING" : "NOMINAL", view.warnings.update(active));
         String statusKey = result.health + "/" + result.engine + "/" + result.mining + "/" + result.navigation;
@@ -178,7 +180,7 @@ public final class PlayerOverview0670 {
     }
 
     public record Snapshot(String ship, long fe, long feCapacity, long warp, long warpCapacity,
-            String rate, String engine, String brake, String shield, String mining, String navigation,
+            String rate, String engine, String brake, String excavator, String mining, String navigation,
             String feMatrix, String warpMatrix, String engineMatrix, String dimension, String position,
             String health, List<String> warnings) {
         public Snapshot { warnings = List.copyOf(warnings); }
@@ -194,7 +196,7 @@ public final class PlayerOverview0670 {
         DataOutputStream out = new DataOutputStream(bytes);
         out.writeInt(1);
         out.writeLong(value.fe); out.writeLong(value.feCapacity); out.writeLong(value.warp); out.writeLong(value.warpCapacity);
-        for (String text : List.of(value.ship, value.rate, value.engine, value.brake, value.shield, value.mining, value.navigation,
+        for (String text : List.of(value.ship, value.rate, value.engine, value.brake, value.excavator, value.mining, value.navigation,
                 value.feMatrix, value.warpMatrix, value.engineMatrix, value.dimension, value.position, value.health)) out.writeUTF(clean(text));
         int count = Math.min(3, value.warnings.size());
         out.writeInt(count);
@@ -278,7 +280,7 @@ public final class PlayerOverview0670 {
             String[] energy = {"FE " + amount(s.fe) + " / " + amount(s.feCapacity), s.rate,
                     "WARP " + amount(s.warp) + " / " + amount(s.warpCapacity) + " WE",
                     "FE MATRIX " + s.feMatrix, "WARP MATRIX " + s.warpMatrix, "ENGINE MATRIX " + s.engineMatrix};
-            String[] systems = {"ENGINE " + s.engine, "HANDBRAKE " + s.brake, "MINING SHIELD " + s.shield,
+            String[] systems = {"ENGINE " + s.engine, "HANDBRAKE " + s.brake, "EXCAVATOR " + s.excavator,
                     "MINING " + s.mining.replace('_', ' '), "NAV " + s.navigation, "SHIP " + s.ship};
             for (int i = 0; i < energy.length; i++) {
                 label(screen, graphics, energy[i], x + 7, top + 116 + i * 15, i == 1 ? 0xFF8DA7B4 : 0xFFD5E7EF, 225);

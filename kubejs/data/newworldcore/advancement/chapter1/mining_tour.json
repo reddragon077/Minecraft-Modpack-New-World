@@ -4,7 +4,7 @@
       "text": "Altı • Ambar"
     },
     "description": {
-      "text": "Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Toplama tamponuna bak. Kazı enerji ister ve el freni çekiliyken çalışır. Makineyi çalıştırmadan girişin önündeki asansöre dön."
+      "text": "Batıda X -14, Y 129, Z -1 konumundaki madencilik terminaline yaklaş. Alt güvertede X 6 Z -14 kazı kasası da aynı ekranı açar. Kaynaklar sayfasından toplama tamponunu kontrol et. Kazı enerji ister ve el freni çekiliyken çalışır. Makineyi çalıştırmadan girişin önündeki asansöre dön."
     },
     "icon": {
       "id": "newworldcore:mining_terminal"

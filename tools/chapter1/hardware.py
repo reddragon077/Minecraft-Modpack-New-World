@@ -69,7 +69,8 @@ def build(root):
     save(art/"models/block/matrix_bank.json",{"parent":"minecraft:block/cube_all",
         "textures":{"all":"newworldcore:block/industrial/carbon"}})
     # WorldEdit fixtures use one render anchor, a solid footing and an invisible hit envelope.
-    for name in ("station_fe","station_warp","station_engine","matrix_shell","matrix_plinth"):
+    for name in ("station_fe","station_warp","station_engine","matrix_shell","matrix_plinth",
+                 "system_arc","system_shield","system_gravity","system_radar","system_mining","system_shell","system_base"):
         save(art/"blockstates"/(name+".json"),{"variants":{"":{"model":"newworldcore:block/matrix_bank"}}})
     for name, content in industrial.textures():
         save(art/"textures/block/industrial"/name, content)
@@ -82,6 +83,10 @@ def build(root):
         path=art/"lang"/(loc+".json")
         actual=json.loads((root/path).read_bytes())
         actual.update({"block.newworldcore."+k:v[i] for k,v in fittings.items()})
+        for k,tr,en in (("arc","Ark reaktörü","Arc reactor"),("shield","Kalkan jeneratörü","Shield generator"),
+                        ("gravity","Yer çekimi düzenleyici","Gravity regulator"),("radar","Yapı radarı","Structure radar"),
+                        ("mining","Madencilik","Mining"),("base","Sistem tabanı","System base"),("shell","Sistem kasası","System housing")):
+            actual["block.newworldcore.system_"+k]=(tr,en)[i]
         save(path,actual)
     for key in fittings:
         name="newworldcore:block/"+key

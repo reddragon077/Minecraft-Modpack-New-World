@@ -4,7 +4,7 @@
       "text": "Karanlıktan çıkış"
     },
     "description": {
-      "text": "Alt katta X 7 Y 110 Z −27 konumundaki mevcut Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et."
+      "text": "Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et."
     },
     "icon": {
       "id": "powah:reactor_starter"
