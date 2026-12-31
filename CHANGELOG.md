@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 31 Aralık 2026 · 0.5.103.0
+
+- [Besin etkileri](docs/Nano_Vizor.md#besin-etkileri) sayfasından eksik grubun sahada neyi değiştirdiğini ve hangi yemeğin işe yaradığını görebilirsin. 25 puanda hafif, 10 puanda ağır etki başlar. Gemide etkiler durur.
+- Bir grubu 26'ya çıkardığında etkisi hemen kalkar. Tokken de eksik grup için önerilen yemeği eline alıp eğilerek sağ tıkı basılı tutabilirsin.
+
 ## 31 Aralık 2026 · 0.5.102.0
 
 - [Nano vizör](docs/Nano_Vizor.md) canı, Quantum şarjını, suyu ve tokluğu gösterir. Seferde pusulayı ve dönüş süresini izle. Son 15 saniyede dönüş uyarısı öğün önerisinin yerini alır.

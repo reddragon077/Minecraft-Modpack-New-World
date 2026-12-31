@@ -43,7 +43,7 @@ public final class NanoVisor {
     static void reset(){last=null;visible=false;suggestion=ItemStack.EMPTY;}
     static void read(CompoundTag v){
         var diet=v.getIntArray("diet");
-        if(diet.length!=5){reset();return;}
+        if(diet.length!=ProvisionRules.SIZE){reset();return;}
         last=v;
         received=Minecraft.getInstance().gui.getGuiTicks();
         int i=ProvisionRules.least(diet);
@@ -236,13 +236,17 @@ public final class NanoVisor {
         else if(water<=35)warn=pick("SU AZALIYOR","LOW WATER")+"   "+water+"%";
         else if(low>=0){
             String label=(tr?ProvisionRules.TR:ProvisionRules.EN)[low];
-            warn=label+pick(" düşük"," low");
+            int n=v.getIntArray("diet")[low];
+            if(!home&&n<=ProvisionRules.DEFICIT){
+                tone=n<=ProvisionRules.CRITICAL?HOT:GOLD;
+                warn=(mc.gui.getGuiTicks()/60)%2==0?label+"  "+n+"%":ProvisionRules.effect(low,n,tr);
+            }else warn=label+pick(" düşük"," low");
             meal=true;
         }
         if(!warn.isEmpty()){
             y-=22;bezel(x,y,179,22,tone);
             icon(tone==HOT?Icon.ALERT:water<=35?Icon.WATER:Icon.FOOD,x+7,y+4,14);
-            draw(font.plainSubstrByWidth(warn,149),x+25,y+7,tone);
+            draw(font.plainSubstrByWidth(warn,meal?126:149),x+25,y+7,tone);
             if(meal)g.renderItem(suggestion,x+153,y+3);
         }
         if(heat!=0||(!home&&v.getInt("site")!=0)){

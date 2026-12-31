@@ -4,6 +4,7 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2026-12-31 — desktop — nutrition effects .103](2026-12-31_desktop_diet.md) — Reversible field penalties, Tanık food recommendations and recovery at full hunger. Laptop sync remains paused.
 - [2026-12-31 — desktop — nano visor .102](2026-12-31_desktop_nano.md) — Personal canteen, five food groups, survival HUD and tablet. Laptop sync remains paused.
 - [2026-12-31 — desktop — planet conditions .101](2026-12-31_desktop_planets.md) — Gravity, thermal exposure, gas, radiation and six field studies. Laptop sync remains paused.
 

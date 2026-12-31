@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.102.0-alpha-nano",
+  "version": "0.5.103.0-alpha-diet",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Apply reversible field penalties for five dietary deficiencies, show severity and recovery foods on the visor and tablet, and allow targeted food intake at full hunger.",
     "Add a personal nano visor, ship-refillable water slot, expedition thirst and five food groups with tablet readings.",
     "Connect surface gravity, gas, heat and radiation to the expedition, Curios equipment, shield, rinse and Tanik tablet.",
     "Use the F1 desk as a Tanik helm for the actual loaded ship console. Confirm flight and materialization on the server.",

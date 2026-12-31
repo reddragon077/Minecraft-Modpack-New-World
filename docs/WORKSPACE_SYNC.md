@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Nutrition in 0.5.103.0
+
+Laptop sync remains paused. An approved update from .102 requires only NewWorldCore. Keep the existing diet, hydration and meal history in the save. Check **N → Voyage → Nutrition / Canteen → Diet effects** on a survival copy. Effects pause aboard the owner's ship and resume on departure if the deficiency remains.
+
 ## Nano visor in 0.5.102.0
 
 Laptop sync remains paused. A later approved .101 upgrade needs only NewWorldCore with the game closed and the usual backups. Check **N → Voyage → Nutrition**, the new Water slot and the remappable drink key on a survival copy. Keep personal key bindings, layouts and saves out of Git.

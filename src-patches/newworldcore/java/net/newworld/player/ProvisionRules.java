@@ -3,19 +3,38 @@ package net.newworld.player;
 /** Expedition timing is in active server seconds. Fractional costs survive landing and reconnect. */
 final class ProvisionRules {
     private ProvisionRules(){}
-    static final int SIZE=5, LOW=40, SIP=20, MAX_SIPS=4;
+    static final int SIZE=5, LOW=40, DEFICIT=25, CRITICAL=10, BALANCED=60, SIP=20, MAX_SIPS=4;
+    static final int CARBS=0, PROTEIN=1, FAT=2, VITAMINS=3, MINERALS=4;
     static final String[] TR={"Karbonhidrat","Protein","Yağ","Vitamin","Mineral"};
     static final String[] EN={"Carbs","Protein","Fat","Vitamins","Minerals"};
     static final String[] IDEAS={"bread","cooked_salmon","cooked_beef","carrot","mushroom_stew"};
+    private static final int[] STEP={5,10,8,15,10};
+    private static final String[] EFFECT_TR={"Hareket","Kazı hızı","Saldırı hızı","İyileşme","Su kaybı"};
+    private static final String[] EFFECT_EN={"Movement","Mining speed","Attack speed","Healing","Water loss"};
 
-    static int waterRate(int site,boolean shield,boolean liner,boolean sprint,boolean balanced){
+    static int stage(int points){return points<=CRITICAL?2:points<=DEFICIT?1:0;}
+    static int severity(int group,int points){return STEP[group]*stage(points);}
+    static String effect(int group,int points,boolean tr){
+        int percent=severity(group,points);
+        if(percent==0)return "";
+        String sign=group==MINERALS?"+":"−";
+        return (tr?EFFECT_TR:EFFECT_EN)[group]+" "+sign+(tr?"%"+percent:percent+"%");
+    }
+    static boolean supplement(String id,int[] diet){
+        if(diet.length!=SIZE)return false;
+        for(int i=0;i<SIZE;i++)if(diet[i]<=DEFICIT&&IDEAS[i].equals(id))return true;
+        return false;
+    }
+
+    static int waterRate(int site,boolean shield,boolean liner,boolean sprint,int[] diet){
         int rate=shield?4:switch(site){
             case 1 -> liner?5:8;
             case 2 -> 3;
             case 3,5 -> 5;
             default -> 4;
         };
-        return (rate+(sprint?2:0))*(balanced?9:10); // tenths per minute
+        int factor=diet[least(diet)]>=BALANCED?90:100+severity(MINERALS,diet[MINERALS]);
+        return (rate+(sprint?2:0))*factor/10; // tenths per minute, including running
     }
     static int drink(int water){return Math.min(100,water+SIP);}
     static int strength(int previous){return Math.max(6,10-Math.max(0,previous-1));}

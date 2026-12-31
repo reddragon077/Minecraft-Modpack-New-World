@@ -42,6 +42,13 @@ public final class ShipControls {
             Minecraft.getInstance().setScreen(new PlayerShipScreen(6));
     }
 
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOW)
+    public static void supplementUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        var frame=PlayerShipScreen.environment;
+        if(e.getLevel().isClientSide()&&frame!=null&&e.getEntity().isShiftKeyDown())
+            Provisions.startSupplement(e,frame.getIntArray("diet"));
+    }
+
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
         while(DRINK.consumeClick()){

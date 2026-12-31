@@ -113,14 +113,42 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     }
     private String time(int t){return String.format(Locale.ROOT,"%02d:%02d",t/60,t%60);}
     static net.minecraft.nbt.CompoundTag environment;
-    private boolean conditions,provisions;
+    private boolean conditions,provisions,dietDetails;
+    private int dietColor(int n){
+        return n<=ProvisionRules.CRITICAL?TabletFrame.CORAL:n<=ProvisionRules.DEFICIT?0xffffad70:n<ProvisionRules.LOW?GOLD:TEAL;
+    }
+    private void dietReport(GuiGraphics g,int[] diet){
+        String[] headers=tr?new String[]{"BESİN","DÜZEY","SAHA ETKİSİ","ÖNERİLEN ÖĞÜN"}:
+                new String[]{"NUTRIENT","LEVEL","FIELD EFFECT","SUGGESTED FOOD"};
+        int[] offsets={34,127,243,371};
+        for(int j=0;j<4;j++)put(g,headers[j],offsets[j],116,MUTED,130);
+        for(int i=0;i<ProvisionRules.SIZE;i++){
+            int n=diet[i],yy=130+i*21,tint=dietColor(n);
+            rect(g,24,yy,491,19,i%2==0?0xff142f3c:0xff102732);
+            put(g,(tr?ProvisionRules.TR:ProvisionRules.EN)[i],34,yy+6,LIGHT,89);
+            rect(g,127,yy+8,65,4,0xff354e5c);
+            if(n>0)rect(g,127,yy+8,Math.max(1,65*n/100),4,tint);
+            put(g,n+"%",199,yy+6,tint,40);
+            String effect=ProvisionRules.effect(i,n,tr);
+            if(effect.isEmpty())effect=n<ProvisionRules.LOW?pick("Uyarı","Warning"):"Normal";
+            put(g,effect,243,yy+6,tint,122);
+            String item=Component.translatable("item.minecraft."+ProvisionRules.IDEAS[i]).getString();
+            put(g,item,371,yy+6,n<=ProvisionRules.DEFICIT?LIGHT:MUTED,137);
+        }
+        put(g,pick("26 ve üzeri etkisiz   /   11–25 hafif   /   0–10 ağır","26+ no penalty   /   11–25 mild   /   0–10 severe"),26,242,LIGHT,487);
+        put(g,pick("Tokken eksik besin için önerilen yemeği eline al, eğil ve sağ tıkı basılı tut.",
+                "If full, hold the suggested food for a deficiency, sneak and hold Use."),26,259,MUTED,487);
+    }
     private void supplies(GuiGraphics g,int x,int y){
         var v=environment;
-        put(g,pick("SU VE BESLENME","WATER AND NUTRITION"),26,91,TEAL,270);
+        boolean home=v!=null&&v.getBoolean("home");
+        String title=home?pick("GEMİDE  /  ETKİLER ASKIDA","ABOARD  /  EFFECTS PAUSED"):pick("SAHADA  /  BESİN DENGESİ","FIELD  /  NUTRITION");
+        put(g,dietDetails?title:pick("SU VE BESLENME","WATER AND NUTRITION"),26,91,TEAL,235);
+        button(g,271,86,127,18,dietDetails?pick("‹ Beslenme","‹ Nutrition"):pick("Besin etkileri ›","Diet effects ›"),"diet",x,y);
         button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"supplies",x,y);
-        if(v==null||v.getIntArray("diet").length!=5){put(g,pick("Bağlanıyor…","Connecting..."),26,122,MUTED,200);return;}
+        if(v==null||v.getIntArray("diet").length!=ProvisionRules.SIZE){put(g,pick("Bağlanıyor…","Connecting..."),26,122,MUTED,200);return;}
+        if(dietDetails){dietReport(g,v.getIntArray("diet"));return;}
         int water=v.getInt("water"),sips=v.getInt("sips");
-        boolean home=v.getBoolean("home");
         rect(g,24,111,219,164,0xff102732);
         rect(g,251,111,264,164,0xff102732);
         int blue=0xff59dfff;
@@ -137,8 +165,8 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         put(g,pick("Su şişesi de 20 puan verir.","Bottled water also gives 20."),35,254,MUTED,196);
         int[] diet=v.getIntArray("diet");
         int low=ProvisionRules.least(diet);
-        for(int i=0;i<5;i++){
-            int yy=123+i*18,n=diet[i],color=n<40?GOLD:TEAL;
+        for(int i=0;i<ProvisionRules.SIZE;i++){
+            int yy=123+i*18,n=diet[i],color=dietColor(n);
             put(g,(tr?ProvisionRules.TR:ProvisionRules.EN)[i],262,yy,LIGHT,84);
             rect(g,350,yy+2,112,5,0xff354e5c);
             if(n>0)rect(g,350,yy+2,n*112/100,5,color);
@@ -146,11 +174,13 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         }
         int meal=v.getInt("meal");
         put(g,meal>0?pick("Son öğünün katkısı   ","Last meal benefit   ")+meal+"%":pick("İlk öğün bekleniyor","Waiting for first meal"),262,219,MUTED,241);
-        if(diet[low]<40){
+        if(diet[low]<ProvisionRules.LOW){
             String item=Component.translatable("item.minecraft."+ProvisionRules.IDEAS[low]).getString();
             put(g,pick("Öneri   ","Try   ")+item,262,236,GOLD,244);
-        }else put(g,diet[low]>=60?pick("Dengeli • Su kaybı −%10","Balanced • 10% less thirst"):pick("Beş besin de yeterli","All five groups sufficient"),262,236,TEAL,244);
-        put(g,pick("Beşi de 60 olunca su kaybı azalır.","All five at 60 reduce water use."),262,254,MUTED,243);
+        }else put(g,diet[low]>=ProvisionRules.BALANCED?pick("Dengeli • Su kaybı −%10","Balanced • 10% less thirst"):pick("Beş besin de yeterli","All five groups sufficient"),262,236,TEAL,244);
+        if(diet[low]<=ProvisionRules.DEFICIT)
+            put(g,home?pick("Gemide etkiler askıda","Effects paused aboard"):ProvisionRules.effect(low,diet[low],tr),262,254,dietColor(diet[low]),243);
+        else put(g,pick("Beşi de 60 olunca su kaybı azalır.","All five at 60 reduce water use."),262,254,MUTED,243);
     }
     private void gauge(GuiGraphics g,int y,String name,int value,int color){
         put(g,name,32,y,LIGHT,119);
@@ -324,12 +354,13 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             if(x>=501&&x<526&&y>=5&&y<29){onClose();return true;}
             if(TabletFrame.home(W,H,x,y)||(x>=225&&x<282&&y>=5&&y<29)){ TabletFrame.homeScreen(this);return true; }
             if(PlayerDiscoveries0650.selectHeader(this,x,y>=44&&y<46?46:y)){
-                actions.clear(); journal=false; conditions=false; provisions=false; requested=0; return true;
+                actions.clear(); journal=false; conditions=false; provisions=false; dietDetails=false; requested=0; return true;
             }
             if (tab==6) {
                 for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
                     if(a.key().equals("environment")){conditions=!conditions;actions.clear();return true;}
-                    if(a.key().equals("supplies")){provisions=!provisions;actions.clear();return true;}
+                    if(a.key().equals("supplies")){provisions=!provisions;dietDetails=false;actions.clear();return true;}
+                    if(a.key().equals("diet")){dietDetails=!dietDetails;actions.clear();return true;}
                     if(provisions&&minecraft.getConnection()!=null){
                         minecraft.getConnection().sendCommand("sefer "+a.key());actions.clear();return true;
                     }

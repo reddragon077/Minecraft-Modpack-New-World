@@ -1,5 +1,9 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.103 • Besin etkileri
+
+- [Besin etkileri](Nano_Vizor.md#besin-etkileri) için sınır değerleri ayrı test dünyasında denendi. Eşli oyun, uzun seferlerde denge ve can değerini doğrudan değiştiren modlar ayrıca kontrol edilmeli. Vitamin etkisi NeoForge iyileşme olayını kullanan can kazanımlarında çalışır.
+
 ## 0.5.102 • Nano vizör
 
 - [Beslenme](Nano_Vizor.md) için modlu yemekler etiket ve tokluk değerine göre yaklaşık puan alır. Her modun özel tüketim yöntemi, tam sefer dengesi ve eşli oyun henüz doğrulanmadı.

@@ -5,18 +5,65 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.*;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import static net.newworld.player.ProvisionRules.*;
 
 /** Personal stores are separate from air and the ship's shared research. */
 @EventBusSubscriber(modid="newworldcore")
 public final class Provisions {
     private Provisions(){}
+    // Attribute keys are scoped to each attribute. Our modifiers never overwrite potions or gear.
+    private static final ResourceLocation DIET=ResourceLocation.parse("newworldcore:field_nutrition");
+    private static void adjust(AttributeInstance a,int penalty){
+        if(a==null)return;
+        var current=a.getModifier(DIET);
+        if(penalty==0){
+            if(current!=null)a.removeModifier(DIET);
+        }else if(current==null||current.amount()!=-penalty/100.0){
+            a.addOrUpdateTransientModifier(new AttributeModifier(DIET,-penalty/100.0,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
+    }
+    private static void modifiers(ServerPlayer p,int[] diet){
+        adjust(p.getAttribute(Attributes.MOVEMENT_SPEED),diet==null?0:severity(CARBS,diet[CARBS]));
+        adjust(p.getAttribute(Attributes.BLOCK_BREAK_SPEED),diet==null?0:severity(PROTEIN,diet[PROTEIN]));
+        adjust(p.getAttribute(Attributes.ATTACK_SPEED),diet==null?0:severity(FAT,diet[FAT]));
+    }
+    private static boolean crew(ServerPlayer p){
+        return p.isAlive()&&"crew".equals(Expedition.state(p).getString("mode"));
+    }
+    private static boolean field(ServerPlayer p){
+        return !p.isCreative()&&!p.isSpectator()&&crew(p)&&!Expedition.aboard(p);
+    }
+    private static void refresh(PlayerEvent e){
+        if(e.getEntity() instanceof ServerPlayer p)modifiers(p,field(p)?levels(Expedition.state(p)):null);
+    }
+    @SubscribeEvent public static void moved(PlayerEvent.PlayerChangedDimensionEvent e){refresh(e);}
+    @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){refresh(e);}
+    @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){refresh(e);}
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void mode(PlayerEvent.PlayerChangeGameModeEvent e){
+        if(e.getEntity() instanceof ServerPlayer p)
+            modifiers(p,e.getNewGameMode().isSurvival()&&crew(p)&&!Expedition.aboard(p)?levels(Expedition.state(p)):null);
+    }
+    @SubscribeEvent(priority=EventPriority.LOW)
+    public static void healing(LivingHealEvent e){
+        if(e.getEntity() instanceof ServerPlayer p&&e.getAmount()>0&&field(p)){
+            int penalty=severity(VITAMINS,levels(Expedition.state(p))[VITAMINS]);
+            if(penalty>0)e.setAmount(e.getAmount()*(100-penalty)/100f);
+        }
+    }
     static int water(CompoundTag t){return t.contains("water102")?Math.clamp(t.getInt("water102"),0,100):100;}
     static int[] levels(CompoundTag t){
         int[] v=t.getIntArray("diet102").clone();
@@ -25,7 +72,7 @@ public final class Provisions {
         return v;
     }
     static int tick(ServerPlayer p,CompoundTag t,boolean home){
-        if(home)Canteen.issue(p);
+        if(home){modifiers(p,null);Canteen.issue(p);}
         if(home||p.isCreative())return 0;
         int site=Atmosphere.index(p.serverLevel().dimension());
         boolean shield=site!=0&&Auxiliary.protectedAt(p.serverLevel(),p.position());
@@ -37,7 +84,8 @@ public final class Provisions {
             seconds=0;
         }
         t.putInt("mealSeconds",seconds);
-        int rate=waterRate(site,shield,site==1&&FieldGear.read(p).climate(),p.isSprinting(),diet[least(diet)]>=60);
+        modifiers(p,diet);
+        int rate=waterRate(site,shield,site==1&&FieldGear.read(p).climate(),p.isSprinting(),diet);
         int due=t.getInt("waterUnits")+rate;
         t.putInt("waterUnits",due%600);
         int old=water(t),now=Math.max(0,old-due/600);
@@ -47,6 +95,26 @@ public final class Provisions {
         }
         // Dry suit cooling draws on the existing recall clock. No direct health or hunger damage.
         return now==0?1:0;
+    }
+    // Full hunger must not trap a player with a deficiency. Start normal use, so the
+    // game still owns timing, interruption, item consumption and empty bowl returns.
+    static void startSupplement(PlayerInteractEvent.RightClickItem e,int[] diet){
+        var p=e.getEntity();
+        if(!p.isShiftKeyDown()||p.isCreative()||p.isSpectator()||!p.isAlive()||p.isUsingItem()||p.canEat(false))return;
+        var s=e.getItemStack();
+        var id=BuiltInRegistries.ITEM.getKey(s.getItem());
+        if(!id.getNamespace().equals("minecraft")||!supplement(id.getPath(),diet)
+                ||s.getFoodProperties(p)==null||p.getCooldowns().isOnCooldown(s.getItem()))return;
+        p.startUsingItem(e.getHand());
+        if(p.isUsingItem()){
+            e.setCancellationResult(InteractionResult.CONSUME);
+            e.setCanceled(true);
+        }
+    }
+    @SubscribeEvent(priority=EventPriority.LOW)
+    public static void supplementUse(PlayerInteractEvent.RightClickItem e){
+        if(e.getEntity() instanceof ServerPlayer p&&p.isShiftKeyDown()&&crew(p))
+            startSupplement(e,levels(Expedition.state(p)));
     }
     private static String foodKey(ItemStack s,String id){
         if(id.startsWith("minecraft:")&&!id.matches("minecraft:(.*berries|melon_slice|beetroot|cod|salmon|beef|chicken|mutton|rabbit|porkchop)"))return id;
@@ -74,6 +142,7 @@ public final class Provisions {
             for(int i=0;i<8;i++)if(id.equals(t.getString("meal"+i)))repeats++;
             for(int i=0;i<SIZE;i++)v[i]=Math.min(100,v[i]+benefit(points[i],repeats));
             t.putIntArray("diet102",v);
+            modifiers(p,Expedition.aboard(p)?null:v);
             int index=t.getInt("mealIndex")&7;
             t.putString("meal"+index,id);
             t.putInt("mealIndex",(index+1)&7);

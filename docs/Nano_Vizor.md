@@ -33,6 +33,26 @@ Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı 
 
 Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. Sıfırda soğutma sistemi her saniye bir saniye ek yaşam desteği harcar. Su kaybı doğrudan can götürmez. Gemide su ve besin kaybı durur. Matarayı doldurmakla içmek ayrı işlemlerdir.
 
+## Besin etkileri
+
+**N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında her besin için kalan puanı, sahadaki etkiyi ve önerilen yemeği görebilirsin. Tanık en düşük gruba öncelik verir. Acil dönüş ve su uyarılarını önce gösterir.
+
+![Sahada Tanık'ın gösterdiği besin değerleri, etkiler ve yemek önerileri](gorseller/tanik/besin_etkileri.png)
+
+| Eksik grup | 11–25 puan | 0–10 puan | Toparlanmak için |
+| --- | --- | --- | --- |
+| Karbonhidrat | Hareket hızı −%5 | Hareket hızı −%10 | Ekmek |
+| Protein | Kazı hızı −%10 | Kazı hızı −%20 | Pişmiş somon |
+| Yağ | Saldırı hızı −%8 | Saldırı hızı −%16 | Biftek |
+| Vitamin | İyileşme −%15 | İyileşme −%30 | Havuç |
+| Mineral | Su kaybı +%10 | Su kaybı +%20 | Mantar güveci |
+
+**26–39 puanda** yalnızca uyarı görürsün. 40'a çıkınca uyarı kaybolur. Her grup bağımsızdır. Aynı eksiklik zamanla üst üste binmez. Birden fazla eksiklik farklı özellikleri aynı anda etkileyebilir. 50 puanla başlayıp hiç yemek yemezsen ilk hafif etki toplam 18 dakika 45 saniye, ağır etki 30 dakika dışarıda kaldıktan sonra başlar.
+
+Gemine dönünce etkiler durur. Besin puanların korunur, bu yüzden yemeğini yemeden tekrar dışarı çıkarsan aynı etkiler geri gelir. Besin eksikliği canını doğrudan azaltmaz. Vitamin azlığı can kazanımını, mineral azlığı ise tablodaki su tüketimini etkiler. Örneğin Yeryüzü'nde dakikada 4 su yerine ağır mineral eksikliğiyle 4,8 su harcarsın.
+
+**Tokken** 25 veya altındaki bir grup için tablodaki yemeği eline al. Havaya bak, eğil ve yeme işlemi bitene kadar sağ tıkı basılı tut. Önerilen yemeği tüketirsin. Acıktığında diğer yiyeceklerle de puan kazanabilirsin.
+
 ## Öğün planı
 
 Tokluk, Minecraft'ın açlık değerini izler. Beslenme beş ayrı gruptan oluşur. Her biri 50 puanla başlar, sahada her 45 saniyede birer puan azalır. En düşük grup 40'ın altına indiğinde vizör bir yemek önerir. Beş grup da en az 60 olduğunda **su kaybı %10 azalır**.

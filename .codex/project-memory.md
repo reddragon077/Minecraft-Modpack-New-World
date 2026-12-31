@@ -2,6 +2,10 @@
 
 Last synchronized 2026-12-31
 
+## Diet effects • 31 December 2026 • .103
+
+Keep the existing .102 personal nutrition stores. Below 40 the visor warns. Values of 25 and 10 trigger mild and severe effects outdoors. A score of 26 removes the effect. Movement, mining, attack speed, healing and water consumption are separate. In the player's own ship the effects pause. Open N → Sefer → Beslenme / Matara → Besin etkileri. At full hunger sneak and hold Use with the suggested food for a deficient group. Laptop sync is still paused. See [the desktop record](conversations/2026-12-31_desktop_diet.md).
+
 ## Nano visor • 31 December 2026 • .102
 
 The accepted HUD integrates with the existing crew expedition. The Water slot joins the four lab slots. Issue one full canteen aboard, including to existing crew. Drink with F8 or use N → Sefer → Beslenme / Matara. Water and five diet groups persist per player, sips per item. Keep the tablet and physical galley in sync. No third-party additions or laptop sync. See [the desktop record](conversations/2026-12-31_desktop_nano.md).

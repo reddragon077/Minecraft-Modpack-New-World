@@ -4,9 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.102.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.103.0
 
-[Nano vizör ve sefer erzağı](docs/Nano_Vizor.md) · **F8** ile su iç. Gemide **N → Sefer → Beslenme** üzerinden mataranı doldur, sonraki öğününü seç.
+[Nano vizör ve sefer erzağı](docs/Nano_Vizor.md) · **F8** ile su iç. Gemide **N → Sefer → Beslenme / Matara** üzerinden mataranı doldur. **Besin etkileri** sayfasında hangi yemeğin sana yardımcı olacağını gör.
 
 [Gezegen koşulları ve altı donanım](docs/Gezegen_Kosullari.md) · **N → Sefer → Çevre** ile çekimi, gazı ve ışınımı izle. Köz’e inmeden karbon filtresini hazırla.
 
