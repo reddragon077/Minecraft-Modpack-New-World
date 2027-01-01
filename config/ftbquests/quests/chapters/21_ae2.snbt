@@ -2,7 +2,7 @@
 	filename: "21_ae2"
 	group: "1BFE9E55342B4BB7"
 	id: "1D4A1C4031A6ED3C"
-	order_index: 17
+	order_index: 18
 	icon: { id: "kubejs:network_board", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

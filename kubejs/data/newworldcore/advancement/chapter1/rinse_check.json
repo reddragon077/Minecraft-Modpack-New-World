@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Kabin kontrolü"
+    },
+    "description": {
+      "text": "Ara katta X 8 Y 124 Z −5’te arındırma sütununa sağ tıkla. İki yıkama başlığı ve iki sütun bağlıysa giysindeki kir, zehir ve toz değerlerini inceleyebilirsin. Temiz giysiyle de kontrol yapabilirsin."
+    },
+    "icon": {
+      "id": "newworldcore:rinse_column"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/suit"
+}

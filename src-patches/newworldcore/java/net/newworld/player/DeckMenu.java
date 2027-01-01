@@ -67,10 +67,11 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     static boolean holding(ServerPlayer p){return tablet(p.getMainHandItem())||tablet(p.getOffhandItem());}
     static void open(ServerPlayer p,BlockPos at,String kind){
+        if(!LifeDeck.allowPanel(p,kind))return;
         p.openMenu(new SimpleMenuProvider((id,inv,who)->new DeckMenu(id,inv,kind,at),
             Component.literal("Tanık")),buf->buf.writeUtf(kind,32));
-        if(kind.equals("galley_hob") && p.containerMenu instanceof DeckMenu menu && menu.stillValid(p))
-            Preflight.action(p,"galley_open");
+        if(at!=null && p.containerMenu instanceof DeckMenu menu && menu.kind.equals(kind)
+                && at.equals(menu.pos) && menu.stillValid(p))LifeDeck.inspect(p,at,kind);
     }
 
     final String kind;
@@ -129,7 +130,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         if(p!=user || !user.isAlive() || user.serverLevel()!=world || !p.mayBuild() || p.isSpectator()
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
-        return world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
+        return LifeDeck.available(user,kind) && world.hasChunkAt(pos) && user.canInteractWithBlock(pos,1) && is(world,pos,block)
             && (!kind.equals("helm") || block.equals("newworldcore:decor_console")&&Expedition.aboard(user))
             && (!kind.equals("mine") || Expedition.aboard(user)&&(hub==null?block.equals("newworldcore:mining_terminal"):
                     hub.device()==ShipMachine.Device.MINING&&hub.complete(world)&&hub.contains(pos)))

@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.113.0-alpha-preflight",
+  "version": "0.5.114.0-alpha-lifedeck",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Commission a galley, infirmary and rinse station with the stock bridge. Use the suit lesson for access and teach the installed equipment without research.",
     "Teach ship cooking on the first return, check worn protections and reserve the return trip before Koz without changing expedition or research timers.",
     "Recover Station 11 at three surveyed Overworld sites, compare the two recordings and research the Koz atmosphere at the ship laboratory.",
     "Inspect the three matrices and test a timed engine outage with the ship parked and protected.",

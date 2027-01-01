@@ -73,7 +73,9 @@ final class DeckLife {
                     lines(v,"Mutfak  /  Su filtresi","Takılı veya eldeki matara   ·   "+Canteen.left(bottle)+" / 4",
                         "Geminin içme suyu hattı","Dolu mataradan sonra cam şişe doldurabilirsin.","Matarayı doldur");
                     if(!run)break;
-                    return Canteen.change(p,bottle,true).equals("filled")?"Matara dolu.":"Matara doldurulamadı.";
+                    if(!Canteen.change(p,bottle,true).equals("filled"))return "Matara doldurulamadı.";
+                    LifeDeck.checkWater(p);
+                    return "Matara dolu.";
                 }
                 var water=first(p,Items.WATER_BUCKET);var flask=first(p,Items.GLASS_BOTTLE);
                 lines(v,"Mutfak  /  Su filtresi","Bir su kovası ve bir cam şişe gerekir.",
@@ -87,7 +89,7 @@ final class DeckLife {
             }
             case "med_arm","med_chair" -> {
                 var seat=kind.equals("med_chair")?pos:pos.below(2);
-                boolean ok=is(w,seat,"med_chair") && w.isEmptyBlock(seat.above()) && is(w,seat.above(2),"med_arm");
+                boolean ok=LifeDeck.validChair(w,seat);
                 var port=ShipPorts.existing(w,seat);
                 var honey=supplied(p,port,Items.HONEY_BOTTLE);
                 boolean hurt=p.getHealth()<p.getMaxHealth();
@@ -97,7 +99,10 @@ final class DeckLife {
                 if(!run)break;
                 if(!ok || !hurt || honey.isEmpty())return "Tedavi gerekmiyor veya malzeme eksik.";
                 if(!service(p,port,honey,Items.GLASS_BOTTLE,HEAL_FE))return "FE veya iade yeri gerekli.";
-                p.heal(4);return "Tedavi tamamlandı.";
+                float before=p.getHealth();
+                p.heal(4);
+                if(p.getHealth()>before)Preflight.action(p,"med_heal");
+                return "Tedavi tamamlandı.";
             }
             case "rinse_column","rinse_jet" -> {
                 var state=Expedition.state(p);

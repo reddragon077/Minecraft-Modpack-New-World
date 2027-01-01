@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-02 — desktop — Life deck](2027-01-02_desktop_lifedeck.md) — .114 starter kitchen, infirmary and decontamination on new bridges. Basic operation follows the suit lesson. Final walkthrough deferred to the layout pass.
+
 - [2027-01-02 — desktop — First return and Köz preparation](2027-01-02_desktop_preflight.md) — .113 kitchen lessons, worn protection, return reserve, dive warning and casting residue. Stage 12 partial.
 
 - [2027-01-01–02 — desktop — First Köz flight](2027-01-01_desktop_pace.md) — .112 assisted Normal Survival, 34 outings, 13 full-duration studies, drive, registered chip and landing. Stage 12 partial.

@@ -2,7 +2,7 @@
 	filename: "12_kiragi"
 	group: "19281333FF027F7E"
 	id: "15FB7D470C19FCF2"
-	order_index: 11
+	order_index: 12
 	icon: { id: "kubejs:infinity_2", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

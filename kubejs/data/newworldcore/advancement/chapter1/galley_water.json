@@ -1,10 +1,10 @@
 {
   "display": {
     "title": {
-      "text": "Eve dönünce"
+      "text": "İçme suyu hattı"
     },
     "description": {
-      "text": "İlk dönüşünde matarayı Su yuvasına tak veya eline al. N → Sefer → Beslenme / Matara ile 4 yuduma tamamla. Görev ödülündeki tek seferlik ocağı al. Yeni ocak ve otomasyon için Güç araştırması gerekir."
+      "text": "Su yuvasındaki veya elindeki matarayla mutfak evyesini aç. Eksikse Matarayı doldur. Dört yudumun varsa paneli açman yeterli. Yeni gemide evye ara katta X −8 Y 124 Z 1. Ödülündeki balı revir için sakla."
     },
     "icon": {
       "id": "newworldcore:field_canteen"
@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "newworldcore:chapter1/return_home"
+  "parent": "newworldcore:chapter1/suit"
 }

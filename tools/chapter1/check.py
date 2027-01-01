@@ -85,15 +85,17 @@ def check():
     for key,parent in (("clone_sample","suit"),("clone_ready","clone_sample"),("recover_item","clone_ready")):
         assert key in OPTIONAL and deps[key]=={parent} and uid(key) in pages["00_bridge"]
     assert deps["field_pack"]=={"tool","light","stash"}
-    for page in ("01_galley","08_preflight"):
+    for page in ("01_galley","01_care","08_preflight"):
+        assert "\tdisable_toast: true" in pages[page], page
         for key,(name,x,y) in layout():
             if name==page:
                 assert key in OPTIONAL and f'advancement: "{NS+key}"' in pages[page],key
                 assert not json.loads((ADV/(node(key)+".json")).read_bytes())["display"]["show_toast"]
-    assert deps["galley_water"]=={"return_home"} and deps["galley_open"]=={"galley_water"}
+    assert deps["galley_water"]==deps["galley_open"]==deps["med_scan"]==deps["rinse_check"]=={"suit"}
+    assert deps["med_heal"]=={"med_scan"} and deps["rinse_suit"]=={"rinse_check"}
     assert deps["galley_meal"]=={"galley_open"} and deps["galley_balance"]=={"galley_meal"}
-    assert deps["galley_bottle"]=={"galley_water","grid"} and deps["galley_crop"]=={"galley_bottle"}
-    assert uid("reward.galley_water") in pages["01_galley"]
+    assert deps["galley_bottle"]=={"galley_water"} and deps["galley_crop"]=={"galley_bottle","grid"}
+    assert 'id: "'+uid("reward.galley_water")+'", item: { id: "minecraft:honey_bottle", count: 1 }' in pages["01_galley"]
     assert deps["suit_check"]=={"suit_air","suit_heat","suit_gravity"}
     # The AE2 tour can be incomplete even after a first flight in .112.
     assert deps["suit_gravity"]==deps["drive_ready"]==deps["return_stock"]=={"metals"}
@@ -564,6 +566,8 @@ def check_tablet(core):
         for marker in (b"newworld_machine_io", b"RegisterCapabilitiesEvent", b"loadAllItems", b"saveAllItems"):
             assert marker in cls("player/ShipPorts"),marker
         assert b"prepareBill" in cls("player/PortWork")
+        for name in ("Expedition","DeckMenu","DeckLife","ShipPorts$Port"):
+            assert b"LifeDeck" in cls("player/"+name),name
         assert b"ShipPorts" in cls("mixin/MachineRemovalMixin")
         assert b"RadarAccess" in cls("mixin/RadarSupplyMixin")
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")

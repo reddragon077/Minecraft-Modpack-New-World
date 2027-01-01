@@ -2,9 +2,11 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.113.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.114.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
-**.112 → .113** Oyun kapalıyken dünyaları ve profili yedekle. NewWorldCore’u kilitteki .113 sürümüyle değiştir. Aynı sürümden `config/ftbquests/quests/chapters/`, `config/ftbquests/quests/lang/` ve `kubejs/data/newworldcore/advancement/chapter1/` dosyalarını birlikte güncelle. Önceki görev kimlikleri korunur. Eski dünyada ilk dönüşün kayıtlıysa gemide dolu mataranı eline al veya Su yuvasına tak. **Gemi Mutfağı** sayfasından ocağını al.
+**.113 → .114** Oyun kapalıyken profili ve dünyaları yedekle. Kilitteki tek NewWorldCore sürümünü kur. Aynı sürümden `config/ftbquests/quests/chapters/`, `config/ftbquests/quests/lang/` ve `kubejs/data/newworldcore/advancement/chapter1/` dosyalarını birlikte güncelle. Yeni gemide üç istasyon ara kata yerleşir. Önceki gemin, çantandaki ocak ve tamamladığın görevler korunur. Daha önce matara ödülünü aldıysan ikinci ödül gelmez. [Eski gemiye kurulum](Gemi_Mutfagi.md).
+
+**.112 → .113** Görev sayfalarını, iki dil dosyasını ve başarım ağacını birlikte güncelle. .114’e geçiyorsan yalnız son sürümü kur.
 
 **.111 → .112** Oyun kapalıyken dünyaları ve profili yedekle. Yalnız kilitteki .112 NewWorldCore JAR’ını kullan. Aynı sürümden `config/ftbquests/quests/chapters/`, `config/ftbquests/quests/lang/` ve `kubejs/data/newworldcore/advancement/chapter1/` dosyalarını güncelle. Yeni dünya gerekmez. İstasyon 11 yapıları, dünya içinde konumu kontrol edip onayladığında kurulur. Başlamış Köz hesabı sürer. Daha önce bitirdiysen tekrar açman gerekmez.
 

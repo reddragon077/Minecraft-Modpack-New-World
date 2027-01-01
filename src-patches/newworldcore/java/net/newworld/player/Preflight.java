@@ -12,7 +12,7 @@ import static net.newworld.player.ChapterOne.*;
 final class Preflight {
     private Preflight(){}
     static void action(ServerPlayer p,String key){
-        if(!p.isCreative()&&!p.isSpectator()&&Expedition.aboard(p)&&done(p,"return_home"))award(p,key);
+        if(!p.isCreative()&&!p.isSpectator()&&Expedition.aboard(p)&&done(p,"suit"))award(p,key);
     }
     static void snapshot(ServerPlayer p,CompoundTag v){
         var w=p.serverLevel();
@@ -35,9 +35,9 @@ final class Preflight {
         v.putBoolean("packed",food);v.putInt("gasSeconds",seconds);
         v.putBoolean("prepared",stock&&suit&&full&&food&&drive&&we>=1000&&ship.isFuelHarvesting());
         v.putBoolean("firstKoz",!done(p,"arrived_koz"));
-        if(p.isCreative()||p.isSpectator()||!done(p,"return_home"))return;
-        if(full)award(p,"galley_water");
+        if(p.isCreative()||p.isSpectator())return;
         if(done(p,"galley_meal")&&ProvisionRules.balance(v.getIntArray("diet"))>0)award(p,"galley_balance");
+        if(!done(p,"return_home"))return;
         if(seconds>0 && done(p,"grid"))award(p,"suit_air");
         if(v.getBoolean("liner") && done(p,"metals"))award(p,"suit_heat");
         if(v.getInt("anchor")>0 && done(p,"automation"))award(p,"suit_gravity");

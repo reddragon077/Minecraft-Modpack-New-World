@@ -2,7 +2,7 @@
 	filename: "04_rooms"
 	group: ""
 	id: "1E8AA937B4414FF6"
-	order_index: 5
+	order_index: 6
 	icon: { id: "kubejs:metal_die", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

@@ -160,7 +160,7 @@ def generate():
             criterion["conditions"]["items"][0]["count"]={"min":QUANTITIES[key]}
         display={"title":{"text":title},"description":{"text":hint},"icon":{"id":item},
                  "frame":"challenge" if key=="end" else "goal" if server else "task",
-                 "announce_to_chat":False,"show_toast":server and filename not in {"00_bridge","01_galley","08_preflight"},"hidden":False}
+                 "announce_to_chat":False,"show_toast":server and filename not in {"00_bridge","01_galley","01_care","08_preflight"},"hidden":False}
         adv={"display":display,"criteria":{"verified":criterion}}
         if deps:
             adv["parent"]=NS+node(deps[0])
@@ -192,7 +192,7 @@ def generate():
         if key in OPTIONAL:
             q["optional"]=True
             q["shape"]="square"
-            if filename not in {"01_galley","08_preflight"}:
+            if filename not in {"01_galley","01_care","08_preflight"}:
                 q["hide_dependency_lines"]=True
         if key in {"bench","end"}:
             q["size"]=1.25
@@ -226,6 +226,11 @@ def generate():
                      icon=page[0]["icon"],hide_quest_details_until_startable=True,
                      hide_quest_until_deps_complete=order>0,hide_quest_until_deps_visible=True,
                      default_hide_dependency_lines=False,default_quest_shape="circle",quest_links=[])
+        # FTB considers a page with only optional lessons complete on the first action.
+        # Keep the individual quest notifications without announcing a premature finish.
+        if filename in {"01_galley","01_care","08_preflight"}:
+            assert all(q.get("optional") for q in page)
+            chapter["disable_toast"]=True
         content="{\n"+"".join("\t"+k+": "+snbt(v)+"\n" for k,v in chapter.items())
         content+="\tquests: [\n"+"".join("\t\t"+snbt(q)+"\n" for q in page)+"\t]\n}\n"
         (FTB/f"chapters/{filename}.snbt").write_text(content,encoding="utf8",newline="\n")

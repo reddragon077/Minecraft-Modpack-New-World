@@ -180,6 +180,7 @@ public final class Expedition {
             t.putBoolean("restored",true);
             ChapterOne.bindBridge(p.serverLevel(),ship.getId(),true);
             MatrixBank.commission(p.serverLevel());
+            LifeDeck.commission(p.serverLevel());
             // Recover one calibration charge from the failed jump. Never on reload or existing ships.
             var reserve=p.server.overworld().getDataStorage().computeIfAbsent(WarpEnergySavedData.FACTORY,WarpEnergySavedData.DATA_NAME);
             reserve.addEnergy(ship.getId(),300,300);

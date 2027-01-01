@@ -105,7 +105,10 @@ public final class BridgeTraining {
     }
     static void inspected(ServerPlayer p){
         if(Expedition.state(p).getInt("replay79")==2) Expedition.state(p).putInt("replay79",3);
-        else if(done(p,"briefing"))award(p,"suit");
+        else if(done(p,"briefing")&&!done(p,"suit")){
+            award(p,"suit");
+            note(p,"Yaşam Güvertesi açıldı. Mutfak, revir ve arındırma kullanımına hazır.");
+        }
     }
     static int progress(ServerPlayer p,boolean opened){
         var tag=Expedition.state(p);

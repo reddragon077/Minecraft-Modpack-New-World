@@ -1,8 +1,13 @@
 # Gemi mutfağı ve hidroponik tarım
 
-İlk gezinde bir ekmek, bir pişmiş somon ve bir havuç ayır. Gemiye dönünce dolu matarayı eline al veya **Su** yuvasına tak. **N → Sefer → Beslenme / Matara** ile dört yuduma tamamla. Görev kitabında **Gemi Mutfağı → Eve dönünce** ödülünü bir kez alabilirsin. Ocağı gemiye yerleştir, sağ tıkla ve **Kumanya → Köprü Sandviçi → Hazırla** ile 450 FE harca. İlk pişirmeyi elle yap. Beş besin grubunu da %60’a getir.
+**Gemi Tanıtımı → İkinci deri** görevinde **N → Sefer → Kask** ekranını incele. Artık araştırma beklemeden mutfağı, reviri ve arındırma kabinini kullanabilirsin. İlk seferden önce uğrayabilir veya turu bitirip dönebilirsin. Yeni gemide üçü de ara katta, Y 124’te.
 
-**Güç** araştırmasından sonra JEI'de **Sefer ocağı**, **Su arıtma evyesi**, **Hidroponik tepsi** ve **Fidanlık ışığı** tariflerini bulabilirsin. Geminde bu bloklar zaten varsa doğrudan sağ tıkla. Hazır yerleşim için bir test kopyasında [nw_food şemasını](../structures/nw_kit/README.md) kullan. Güncelleme kendi gemine oda eklemez.
+* **Sefer ocağı** (X −8, Z −1). Çantandaki ekmek, pişmiş somon ve havuçla **Kumanya → Köprü Sandviçi → Hazırla** seç. İlk öğün 450 FE harcar. Beş besin grubunu da %60’a getirmek için öğünlerini çeşitlendir.
+* **Su arıtma evyesi** (X −8, Z 1). Mataranı eline al veya **Su** yuvasına tak. Evyeyi aç, eksikse dört yuduma tamamla. **Gemi Mutfağı → İçme suyu hattı** ödülündeki balı revir için sakla. Matara doluyken bir kova su, cam şişe ve 100 FE ile şişeyi doldurabilirsin.
+* **Revir** (X 8, Z 2). Muayene koltuğundan sağlık durumuna ücretsiz bak. Yaralıysan bir bal şişesi ve 800 FE ile en fazla iki kalp iyileşir.
+* **Arındırma** (X 8, Z −5). Kabin sütunundan giysini kontrol et. Temizlik bir kova su ve 500 FE harcar. Kir, zehir ve yüzey tozu temizlenir, birikmiş radyasyon dozu kalır. **Revir ve Arındırma** sayfasındaki tedavi ve temizlik görevlerini ihtiyaç duyduğunda yap.
+
+**Güç** araştırması ek cihaz üretimini, hidroponik tepsiyi ve ocak otomasyonunu açar. Önceden kurulmuş gemilere otomatik blok eklenmez. Elindeki cihazlar aynı görevle çalışır. Tasarım yapıyorsan [Yaşam Güvertesi şemalarından](../structures/nw_deck/README.md) `nw_galley`, `nw_infirmary` ve `nw_wash` bölümlerini bir dünya kopyasında yerleştirebilirsin. Görevler cihazları taşımana izin verir.
 
 ## AE2 ile 64 sandviç
 

@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## Life deck • 2 January 2027
+
+[.114 record](conversations/2027-01-02_desktop_lifedeck.md). New standard ships carry a starter kitchen, infirmary and rinse cabin on Y 124. Gate personal access on İkinci deri (suit). Inspections are free, treatment and washing optional. Keep production of extra machines, hydroponics and cooking automation behind Güç. Preserve IDs and previous layouts. Do not add required stops before the player's WorldEdit layout is final. Maintain the existing research times and emergency rules. Laptop paused.
+
 ## First return and Köz preparation • 2 January 2027
 
 [.113 test record](conversations/2027-01-02_desktop_preflight.md). Keep the 15–30 minute life support clock and 111 minutes of required research. Two parallel pages teach cooking before Power and protection before calculating the first jump. A full canteen after return earns one stove. The checklist counts real equipment, credit and carried pearls, never ME or chest items. Köz only needs the return leg. The new lessons and equipment are optional. Keep previous quest IDs, personal saves and manual ship layouts. Laptop paused. Validate an unassisted full round trip next.

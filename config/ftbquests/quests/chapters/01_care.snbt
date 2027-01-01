@@ -1,0 +1,20 @@
+{
+	filename: "01_care"
+	group: ""
+	id: "1AF725D8D538968A"
+	order_index: 3
+	icon: { id: "newworldcore:med_chair", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	disable_toast: true
+	quests: [
+		{ id: "1E4AC7EFB80D3B0F", x: -1.75d, y: -0.875d, icon: { id: "newworldcore:med_chair", count: 1 }, tasks: [ { type: "advancement", id: "11A2D7894EE425D0", advancement: "newworldcore:chapter1/med_scan" }, { type: "item", id: "1130E9358DFA10E1", item: { id: "newworldcore:med_chair", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1A2711D6C1B02C32", item: { id: "newworldcore:med_arm", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "126FF6EF2DDE79FF" ], shape: "square", optional: true }
+		{ id: "199689CFE6FEF8DD", x: -1.75d, y: 0.875d, icon: { id: "newworldcore:rinse_column", count: 1 }, tasks: [ { type: "advancement", id: "1173E903E7DB291E", advancement: "newworldcore:chapter1/rinse_check" } ], dependencies: [ "126FF6EF2DDE79FF" ], shape: "square", optional: true }
+		{ id: "1BD99A7578D177CC", x: 0.0d, y: -0.875d, icon: { id: "newworldcore:med_arm", count: 1 }, tasks: [ { type: "advancement", id: "10EECF221948A698", advancement: "newworldcore:chapter1/med_heal" }, { type: "item", id: "1D9709FE7DBC7EC4", item: { id: "minecraft:honey_bottle", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1E4AC7EFB80D3B0F" ], shape: "square", optional: true }
+		{ id: "1E85C09931550655", x: 0.0d, y: 0.875d, icon: { id: "newworldcore:rinse_jet", count: 1 }, tasks: [ { type: "advancement", id: "1FB427940C8DDDCD", advancement: "newworldcore:chapter1/rinse_suit" }, { type: "item", id: "119A4FFC602D4064", item: { id: "newworldcore:rinse_column", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1923FEA5EE9382A0", item: { id: "newworldcore:rinse_jet", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1E4BBFCB6B7DEAB4", item: { id: "minecraft:water_bucket", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "199689CFE6FEF8DD" ], shape: "square", optional: true }
+	]
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Nabzımı tanıyor"
+    },
+    "description": {
+      "text": "Yeni gemide ara katta X 8 Y 124 Z 2’de muayene koltuğuna sağ tıkla. Tanı kolu bağlıysa sağlık ve zırh değerlerin görüntülenir. Muayene ücretsiz. Sağlıklıysan tedaviye ihtiyacın yok."
+    },
+    "icon": {
+      "id": "newworldcore:med_chair"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/suit"
+}

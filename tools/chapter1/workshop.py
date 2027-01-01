@@ -6,12 +6,14 @@ from rooms import encode
 # Actual ingredients only. Inspecting installed devices never requires carrying them.
 GUIDES = {
     "galley_open":["newworldcore:galley_hob"],
+    "med_scan":["newworldcore:med_chair","newworldcore:med_arm"],
+    "med_heal":["minecraft:honey_bottle"],
+    "rinse_suit":["newworldcore:rinse_column","newworldcore:rinse_jet","minecraft:water_bucket"],
     "galley_meal":["newworldcore:bridge_sandwich","minecraft:bread","minecraft:cooked_salmon","minecraft:carrot"],
     "galley_bottle":["newworldcore:galley_sink","minecraft:glass_bottle","minecraft:water_bucket"],
     "galley_crop":["newworldcore:grow_bed","newworldcore:grow_lamp","minecraft:bone_meal"],
     "suit_air":["minecraft:coal_block"], "suit_heat":["powah:dielectric_paste"],
     "suit_gravity":["minecraft:compass"],
-    "rinse_suit":["newworldcore:rinse_column","newworldcore:rinse_jet","minecraft:water_bucket"],
     "return_stock":["minecraft:ender_pearl","minecraft:lapis_lazuli","minecraft:amethyst_shard","minecraft:gold_ingot"],
     "return_supplies":["newworldcore:field_canteen","newworldcore:bridge_sandwich"],
     "water_loop":["minecraft:coal"], "two_clocks":["minecraft:paper"],

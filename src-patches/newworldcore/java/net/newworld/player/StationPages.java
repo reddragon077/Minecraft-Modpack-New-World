@@ -59,7 +59,7 @@ final class StationPages {
                 default -> e.own()==GalleyFood.SOY?"Tepside çoğaltılabilir.":"Çanta veya G/Ç • AE2";
             };
             add(HOB,e.key().toString(),"Mutfak / "+GalleyPanel.TABS[e.tab()],inputs,outputs,"",fe(bill.cost()),NOW,
-                gate(e.own()==null?"":e.own().gate()),note);
+                e.own()==null||e.own().gate().isEmpty()?"Görev • İkinci deri":gate(e.own().gate()),note);
         }
     }
     private void garden(){
@@ -75,11 +75,11 @@ final class StationPages {
         }
         add(WATER,"bottle","Su şişesi",List.of(slot("water_bucket"),slot("glass_bottle")),
             List.of(water(),new Slot(new ItemStack(Items.BUCKET),"Boş kova iade edilir.")),"",
-            fe(DeckLife.WATER_FE),NOW,gate(""),"Önce matara dolar.");
+            fe(DeckLife.WATER_FE),NOW,"Görev • İkinci deri","Önce matara dolar.");
         var full=new ItemStack(Canteen.item());
         Canteen.set(full,ProvisionRules.MAX_SIPS);
         add(WATER,"refill","Matara dolumu",List.of(new Slot(new ItemStack(Canteen.item()),"Boş veya eksik matara")),
-            List.of(new Slot(full)),"",fe(0),NOW,gate(""),"Elde veya su yuvasında.");
+            List.of(new Slot(full)),"",fe(0),NOW,"Görev • İkinci deri","Elde veya su yuvasında.");
     }
     private void laboratory(){
         for(var s:Research.ALL){
@@ -123,9 +123,9 @@ final class StationPages {
         add(st,key,label,List.of(slot(input)),List.of(),effect,cost,NOW,need,note);
     }
     private void services(){
-        service(MED,"heal","Doku onarımı","honey_bottle","+4 sağlık",fe(DeckLife.HEAL_FE),"Yaralıyken • tedavi kolu","Boş şişe geri döner.");
+        service(MED,"heal","Doku onarımı","honey_bottle","+4 sağlık",fe(DeckLife.HEAL_FE),"İkinci deri • yara ve tanı kolu","Boş şişe geri döner.");
         service(RINSE,"clean","Zırh yıkama","water_bucket","Kir ve\nzehir gider",fe(DeckLife.RINSE_FE),
-            "4 sütun bloğu ve 2 püskürtücü","Doz kalır. Kova iade edilir.");
+            "İkinci deri • 4 sütun, 2 başlık","Doz kalır. Kova iade edilir.");
         service(ARCHIVE,"map","Yapı analizi","paper","Analiz L2",fe(ChapterOne.MAP_FE),"Güç ve Powah • ziyaret edilmiş L1 saha kaydı","Keşif becerisiyle "+fe(ChapterOne.MAP_FE*80/100));
         service(ARCHIVE,"decode","Derin analiz","amethyst_shard","Analiz L3",fe(ChapterOne.DECODE_FE),"Güç ve Powah • aynı yapıda L2","Keşif becerisiyle "+fe(ChapterOne.DECODE_FE*80/100));
         for(int i=0;i<Expedition.ROUTES.size();i++){

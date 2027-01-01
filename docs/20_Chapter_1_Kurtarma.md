@@ -49,7 +49,7 @@ Köz’e kadar dokuz ana araştırma 98 dakika ve 7.075.000 FE, İstasyon 11’i
 
 İstersen ilk iniş için [karbon filtresi, ısıl astar ve çekim çapasını](Gezegen_Kosullari.md) toplam 10 dakikada ayrıca araştır. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.
 
-**Sefer hazırlığı.** Yaşam desteği su altında nefes almanı sağlamaz. Uzun kazılarda su seviyesini ve nefes baloncuklarını ayrı izle. Gemide matarayı doldur. Ekmekle karnın doysa da [besin gruplarını](Nano_Vizor.md) kontrol et. Güç araştırmasından sonra [Sefer ocağında](Gemi_Mutfagi.md) ekmek, pişmiş somon ve havuçla Köprü Sandviçi hazırlayabilirsin.
+**Sefer hazırlığı.** Yaşam desteği su altında nefes almanı sağlamaz. Uzun kazılarda su seviyesini ve nefes baloncuklarını ayrı izle. Gemide matarayı doldur. Ekmekle karnın doysa da [besin gruplarını](Nano_Vizor.md) kontrol et. İkinci deri görevinden sonra [Sefer ocağında](Gemi_Mutfagi.md) ekmek, pişmiş somon ve havuçla Köprü Sandviçi hazırlayabilirsin.
 
 ### Küreye güç verme
 

@@ -81,6 +81,7 @@ final class PortWork {
     }
     static boolean waitFor(Port port,String error){port.status=error;return false;}
     static boolean run(ServerLevel w,ServerPlayer owner,Port port) throws Exception {
+        if(!port.accessible(owner))return waitFor(port,LifeDeck.LOCKED);
         port.status="Malzeme bekleniyor";
         if(port.station)return laboratory(w,owner,port);
         if(port.hob())return cook(w,owner,port);

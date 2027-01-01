@@ -5,9 +5,13 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Life deck in 0.5.114.0
+
+Install the locked core together with the chapters, both language files and Chapter 1 advancements. Preserve the player's worlds and schematics. A fresh ship receives three stations on the middle deck. Older ships keep their layout. The former stove reward is now one honey bottle with the same claim ID. The tour route stays unchanged until the final interior is ready. Laptop sync remains paused.
+
 ## Preflight in 0.5.113.0
 
-Laptop sync remains paused. Deploy the pinned core together with the FTB chapters, both language files and chapter 1 advancements. Keep each machine’s saves, schematics and player data. On an existing ship check the full canteen after returning, then open the new kitchen chapter. See [Kurulum](Kurulum.md).
+Laptop sync remains paused. Deploy the pinned core together with the FTB chapters, both language files and chapter 1 advancements. Keep each machine’s saves, schematics and player data. On .114, check the full canteen at the sink. See [Kurulum](Kurulum.md).
 
 ## Station 11 fieldwork in 0.5.112.0
 

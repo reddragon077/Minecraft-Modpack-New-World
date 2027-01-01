@@ -4,22 +4,23 @@ def lessons(step,by):
     def task(key,deps,icon,title,text):
         step(key,deps,"!"+("kubejs:" if icon=="warp_lens" else "newworldcore:")+icon,title,text)
 
-    by["clearance"][7]+=" İlk dönüşte yemek yapacağız. Birer ekmek, pişmiş somon ve havuç ayır."
-    by["return_home"][7]+=" Su altında sefer süren olsa da nefesin biter. Dönüşte Gemi Mutfağı sayfasından ocağını al."
-    task("galley_water","return_home","field_canteen","Eve dönünce",
-         "İlk dönüşünde matarayı Su yuvasına tak veya eline al. N → Sefer → Beslenme / Matara ile 4 yuduma tamamla. Görev ödülündeki tek seferlik ocağı al. Yeni ocak ve otomasyon için Güç araştırması gerekir.")
-    by["galley_water"][8]="newworldcore:galley_hob 1"
-    task("galley_open","galley_water","galley_hob","Sıcak bir şeyler",
-         "Sefer ocağını gemide boş bir yere yerleştir ve sağ tıkla. Enerjiyi gemiden çeker. Malzemeleri çantanda tut. İlk yemek için makine hattı kurmana gerek yok.")
+    by["suit"][7]+=" Kaskını incelediğinde mutfak, revir ve arındırma açılır. Ara katta Y 124’teki istasyonları şimdi veya turdan sonra deneyebilirsin."
+    by["clearance"][7]+=" Dışarı çıkmadan Gemi Mutfağı’na uğra. İlk sandviçin malzemeleri çantanda."
+    by["return_home"][7]+=" Su altında sefer süren olsa da nefesin biter. Dönüşte Revir ve Arındırma sayfasından giysi temizliğine bak."
+    task("galley_water","suit","field_canteen","İçme suyu hattı",
+         "Su yuvasındaki veya elindeki matarayla mutfak evyesini aç. Eksikse Matarayı doldur. Dört yudumun varsa paneli açman yeterli. Yeni gemide evye ara katta X −8 Y 124 Z 1. Ödülündeki balı revir için sakla.")
+    by["galley_water"][8]="honey_bottle 1"
+    task("galley_open","suit","galley_hob","Sıcak bir şeyler",
+         "Sefer ocağına sağ tıkla. Yeni gemide asansörden Y 124’e in, güneye ilerle, sağındaki tezgâha bak. Ocak X −8 Z −1. Elle yemek yapabilirsin. Ek cihaz üretimi ve ocak otomasyonu Güç araştırmasıyla açılır.")
     task("galley_meal","galley_open","bridge_sandwich","Köprüde ilk öğün",
          "Ocakta ekmek, pişmiş somon ve havuçla köprü sandviçi hazırla. 450 FE. Bunları yediysen Kumanya menüsünden başka bir öğün de olur. Malzemeyi yuvaya bıraktıysan elle pişirmeden önce çantana al.")
     task("galley_balance","galley_meal","watch_stew","Tek çeşit yetmez",
          "N → Sefer → Beslenme ekranında beş grubu da en az %60’a çıkar. %80’de ikinci kademe açılır. Eksik gruplar için farklı yemekler seç. Gemide tokken de eğilip sağ tıkla takviye yiyebilirsin. Dengeyi gemide kontrol et.")
-    task("galley_bottle","galley_water grid","galley_sink","Temiz su",
-         "Güç araştırmasından sonra mutfak lavabosunu kur. Önce matarayı doldur. Bir kova su ve cam şişeyle lavaboda su şişesi hazırla. Kovayı geri alırsın.")
-    task("galley_crop","galley_bottle","grow_bed","Dört tepsilik bahçe",
+    task("galley_bottle","galley_water","galley_sink","Temiz su",
+         "Matara doluyken bir kova su ve cam şişeyle evyeyi aç. Şişeyi doldur. 100 FE harcanır ve kovayı geri alırsın. İlk seferden önce su kovası ararsan bakım fıçısına bak.")
+    task("galley_crop","galley_bottle grid","grow_bed","Dört tepsilik bahçe",
          "Tepsinin iki blok üstüne yetiştirme lambası koy. Arada hava bırak. Havuç, su şişesi ve kemik tozuyla ekim yap. Işığı ve FE’yi koru. Olgunlaşınca ilk hasadı panelden elle al. Gemide en fazla dört aktif tepsi çalışır.")
-    by["grid"][7]+=" Gemi Mutfağı’nda su ve tarım, Köz Hazırlığı’nda karbon filtresi açıldı."
+    by["grid"][7]+=" Ocak otomasyonu ve hidroponik tepsi üretimi açıldı. Köz Hazırlığı’nda karbon filtresini incele."
     by["metals"][7]+=" Konsolda Çevre → Isıl astar artık kullanılabilir."
     by["automation"][7]+=" Bitince Çevre → Çapa’yı incele."
     by["casting"][7]+=" Hazneye her yuvada tek parça olacak şekilde yükle. Kalan metali de dök. Masada çok az yabancı sıvı kalırsa boş kovayla eğilerek sağ tıkla."
@@ -35,8 +36,14 @@ def lessons(step,by):
          "Elektronik araştırması bittikten sonra Çevre → Çapa. Normal pusula, 5 dk ve 200.000 FE. Yerçekimi çapasını Saha yuvasına tak. Köz’ün 1,25 g çekimi normale yaklaşır. Sıçramadan önce düşüş payı bırak.")
     task("suit_check","suit_air suit_heat suit_gravity","carbon_filter","Üçlü kontrol",
          "Gemide astarı, çapayı ve en az 60 saniyelik yoğun gaz süresi kalan filtreyi aynı anda tak. N → Sefer → Köz hazırlığı anlık değerleri gösterir. Kirlenen giysini arındır. Bu hazırlıkları 30 dakikalık seyir hesabından önce yap.")
-    task("rinse_suit","metals","rinse_jet","Tozu içeride bırakma",
-         "İki blok arayla ikişer blok yüksekliğinde iki arındırma sütunu dik. Boşluğun üstüne iki yıkama başlığı tak. Kirli giysiyi bir su kovası ve 500 FE ile panelden arındır. Kişisel radyasyon dozu kalır. Temizsen bu yan görevi dönüşe bırak.")
+    task("med_scan","suit","med_chair","Nabzımı tanıyor",
+         "Yeni gemide ara katta X 8 Y 124 Z 2’de muayene koltuğuna sağ tıkla. Tanı kolu bağlıysa sağlık ve zırh değerlerin görüntülenir. Muayene ücretsiz. Sağlıklıysan tedaviye ihtiyacın yok.")
+    task("med_heal","med_scan","med_arm","Doku onarımı",
+         "Yaralı döndüğünde revir panelinden Tedaviyi başlat. Bir bal şişesi ve 800 FE ile en fazla iki kalp iyileşir. Şişeyi geri alırsın. Balı Gemi Mutfağı → İçme suyu hattı ödülünden alabilirsin. Kendini yaralama, bu görev bekleyebilir.")
+    task("rinse_check","suit","rinse_column","Kabin kontrolü",
+         "Ara katta X 8 Y 124 Z −5’te arındırma sütununa sağ tıkla. İki yıkama başlığı ve iki sütun bağlıysa giysindeki kir, zehir ve toz değerlerini inceleyebilirsin. Temiz giysiyle de kontrol yapabilirsin.")
+    task("rinse_suit","rinse_check","rinse_jet","Tozu içeride bırakma",
+         "Keşiften kirli döndüğünde su kovasını çantana al. Kabin panelinden Arındır’ı seç. 500 FE harcanır ve kova geri gelir. Kir, zehir ve yüzeydeki toz gider. Birikmiş radyasyon dozu kalır. Temizsen bu yan görevi sonraya bırak.")
     by["pearl"][7]+=" İki kapasitör incisine ek olarak gidişe 7, dönüşe 7 inci ayır. 16 inci için toplam 32 ametist, 32 lapis ve 16 altın gerekir."
     by["stability"][7]+=" N → Sefer → Köz hazırlığı, gidişi ayırdıktan sonra kalan dönüş payını gösterir."
     task("return_stock","metals","warp_lens","Dönüşü de hesapla",

@@ -2,7 +2,7 @@
 	filename: "07_station"
 	group: ""
 	id: "11421BD4182C0773"
-	order_index: 8
+	order_index: 9
 	icon: { id: "minecraft:water_bucket", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

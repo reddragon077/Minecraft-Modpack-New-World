@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Doku onarımı"
+    },
+    "description": {
+      "text": "Yaralı döndüğünde revir panelinden Tedaviyi başlat. Bir bal şişesi ve 800 FE ile en fazla iki kalp iyileşir. Şişeyi geri alırsın. Balı Gemi Mutfağı → İçme suyu hattı ödülünden alabilirsin. Kendini yaralama, bu görev bekleyebilir."
+    },
+    "icon": {
+      "id": "newworldcore:med_arm"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/med_scan"
+}

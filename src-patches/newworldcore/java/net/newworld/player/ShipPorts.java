@@ -177,6 +177,9 @@ public final class ShipPorts extends SavedData {
         void changed(){setDirty();next=0;}
         boolean farm(){return block.equals("newworldcore:grow_bed");}
         boolean hob(){return block.equals("newworldcore:galley_hob");}
+        boolean accessible(ServerPlayer p){
+            return !block.startsWith("newworldcore:")||LifeDeck.available(p,block.substring("newworldcore:".length()));
+        }
         boolean valid(ServerLevel w){
             return w.hasChunkAt(at)&&ports.get(at)==this&&key(w.getBlockState(at)).equals(block);
         }

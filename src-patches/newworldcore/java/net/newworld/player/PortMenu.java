@@ -37,6 +37,7 @@ public final class PortMenu extends AbstractContainerMenu {
         var w=p.serverLevel();
         var port=ShipPorts.resolve(w,at);
         if(port==null){p.displayClientMessage(Component.literal("Bu yapıda etkin bir eşya bağlantısı yok."),true);return;}
+        if(!port.accessible(p)){p.displayClientMessage(Component.literal("§e"+LifeDeck.LOCKED),true);return;}
         if(port.hob()&&choice>=0&&choice<Galley.BOOK.size()){
             String key=Galley.BOOK.get(choice).key().toString();
             if(!key.equals(port.recipe)){
@@ -98,7 +99,7 @@ public final class PortMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player user){
         if(port==null)return world==null;
         return user instanceof ServerPlayer p&&p.serverLevel()==world&&p.isAlive()&&!p.isSpectator()&&p.mayBuild()
-            &&p.canInteractWithBlock(access,1)&&Expedition.aboard(p)&&port.valid(world)&&port.at.equals(anchor(world,access));
+            &&port.accessible(p)&&p.canInteractWithBlock(access,1)&&Expedition.aboard(p)&&port.valid(world)&&port.at.equals(anchor(world,access));
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(port==null||p.containerMenu!=this||!stillValid(p)||id<0||id>6)return false;

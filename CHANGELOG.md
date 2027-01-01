@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 2 Ocak 2027 · 0.5.114.0
+
+- Yeni gemilerin ara katına mutfak, revir ve arındırma kabini kuruldu. İkinci deri görevinde kaskını inceleyince üçü de açılır. Ek ocak üretimi ve otomatik pişirme için Güç araştırması sürüyor.
+- Gemi Mutfağı’nda dolu matarayı evyede kontrol et. Ödül artık revirde kullanabileceğin bir bal şişesi. Önceki ödülü aldıysan elindeki ocak sende kalır.
+- Revir ve Arındırma sayfasında muayene ve kabin kontrolü ücretsiz. Tedaviyi yaralanınca, temizliği kirlenince dene. Bu görevler turu veya ilk çıkışı engellemez.
+- Önceki gemilerin yerleşimi korunur. Eski görev ilerlemesi ve araştırma süreleri değişmedi.
+
 ## 2 Ocak 2027 · 0.5.113.0
 
 - İlk dönüşte Gemi Mutfağı açılır. Dolu matara görevi bir Sefer ocağı verir. İlk öğün, besin dengesi, su arıtma ve hasat görevlerini gemide tamamla.

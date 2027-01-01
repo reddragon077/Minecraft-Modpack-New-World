@@ -2,6 +2,12 @@
 
 Son kayıt 2 Ocak 2027
 
+## Yeryüzü • Yaşam güvertesi
+
+- [x] .114 ile yeni gemide [mutfak, revir ve arındırma](Gemi_Mutfagi.md) hazır. İkinci deri görevi temel kullanımı açar. Yeni cihaz üretimi ve otomatik pişirme Güç araştırmasında kalır.
+- [x] Gemi Mutfağı ilk seferden önce açılır. Revir ve Arındırma ayrı bir sayfa. Muayene ve kabin kontrolünden sonra tedavi ve temizlik gerçek ihtiyaç doğduğunda yapılır.
+- [ ] İç tasarım kesinleşince üç bölümü gemi turuna ekle. Yönleri ve kat bilgisini son yerleşime göre güncelle.
+
 ## Yeryüzü • İlk dönüş ve Köz hazırlığı
 
 - [x] 2 Ocak • .113 [Gemi Mutfağı](Gemi_Mutfagi.md). Eski kaydın kopyasında ilk dönüş ve dolu matara için tek seferlik ocak, Güç öncesi 450 FE ile sandviç, temiz su, besin dengesi ve tepsi hasadı denendi.
@@ -97,7 +103,7 @@ Son kayıt 2 Ocak 2027
 Chapter 1 oyuncu geri bildirimi. Numaralı aşamaların kabul durumu aynı kaldı.
 
 - [x] Aletin kendi plan listesine [Gemi Dökümhanesi](08_Production_Chamber.md) eklendi. Metalürji kilidi ve dört yön masaüstündeki ayrı test dünyasında denendi.
-- [x] .113 ile 36 sayfada 258 görev, 169 eşya ve 89 eylem hedefi, 50 ek malzeme bağlantısı var. Yeni 15 görev isteğe bağlı.
+- [x] .114 ile 37 sayfada 261 görev, 169 eşya ve 92 eylem hedefi, 53 ek malzeme bağlantısı var. 113 görev isteğe bağlı.
 - [x] .112 ile 34 sayfada 243 görev var. 169 eşya görevi, 74 eylem görevi ve 27 ek malzeme bağlantısı doğrulandı. Çalışma masasının görev simgesi JEI tarifini açtı.
 - [x] [Madde Özleri](20_Chapter_1_Kurtarma.md) isteğe bağlı teknoloji dalı. İlk madencinin çıkışı, 64 üretim kaydı, sekiz madde değeri ve dokuz kademenin tarif zinciri denetlendi.
 - [ ] Laptopta kaydın kopyasıyla eski görev ilerlemesini kontrol et. Metalürji açıldığında elindeki yedi parçayla reaktör odasında kur ve külçe dök. Köz sonrası tam bir üretim çevrimini gerçek enerji bütçesiyle gözle. [Test kaydı](../.codex/conversations/2026-12-29_desktop_essence.md)
