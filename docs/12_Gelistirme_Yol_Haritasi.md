@@ -4,6 +4,8 @@ Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
 
+- [x] 1 Ocak • .107 [Hammaddeden tek sipariş](Gemi_Mutfagi.md#hammaddeden-tek-sipariş). İki bağımsız denemede 64’er sandviç teslim edildi. Dört tepsinin her biri 16 hasat yaptı. İkinci denemede boş şişeler de kovalarla birlikte ME ağına döndü. [Gecikme uyarıları ve ölçümler](../.codex/conversations/2027-01-01_desktop_me_harvest.md).
+
 - [x] 1 Ocak • .107 tek oyunculu [ME siparişi](Gemi_Mutfagi.md#ae2-ile-64-sandviç). Sefer ocağı paneli kapalıyken örüntü sağlayıcıdan gelen 64 set malzemeyi işledi. ME deposuna tam 64 Köprü Sandviçi döndü. 143 mutfak tarifi ayrıca makine yuvalarından geçti.
 - [~] 1 Ocak • [Makine otomasyonu ve test kapsamı](../.codex/conversations/2027-01-01_desktop_machine_ae2.md). Evye, tepsi, laboratuvar, arşiv, kişisel bakım, matrisler ve gemi sistemleri eşya aktarımına bağlı. İlk araştırma, rota ve kişisel işlemler oyuncu onayında. Eşli sunucuda eşzamanlı erişim, uçuş sırasında yükleme ve farklı örüntü zincirleri açık.
 

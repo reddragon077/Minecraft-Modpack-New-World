@@ -4,6 +4,8 @@
 
 ## AE2 ile 64 sandviç
 
+Elinde ekmek, pişmiş somon ve havuç varsa tek ocak yeter. Buğday ve çiğ somonla başlamak için [beş tarifli kuruluma](#hammaddeden-tek-sipariş) geç.
+
 **Boş ana elle Shift + sağ tık** makinenin G/Ç panelini açar. Eşyalar panel kapanınca cihazda kalır. Ocağın normal **Hazırla** düğmesi çantanı kullanmaya devam eder.
 
 1. Gemide **Sefer ocağı → Kumanya → Köprü Sandviçi → G/Ç • Bu tarifi seç** yolunu izle. Başlıkta sandviçin adını ve **Oto açık** durumunu kontrol et. Her ocak aynı anda bir tarif uygular. Tarifi değiştirmeden önce girişleri boşalt.
@@ -28,6 +30,48 @@ Gemi sahibi çevrimiçiyken ve makinenin bulunduğu bölge çalışırken üreti
 | Laboratuvar ve başlıkları | Sahibi gemideyken açılmış baskılar, WE beslemesi ve doğru kartla alet yükseltmesi yapılabilir. İlk araştırmayı oyuncu başlatır. Normal istasyon ekranından çıkınca otomatik işlem devam eder. |
 | Arşiv, revir, arındırma | Malzemeyi ağ sağlar. Rota, analiz, tedavi ve yıkamayı ilgili panelde sen başlatırsın. Şişe ve kovayı iade yüzünden al. |
 | FE, Warp, motor, radar, kazı, kalkan ve yer çekimi | Kasaya uygun modülleri gönder. Kurulumu cihaz panelinden onayla. Madenlerin mevcut AE ve Replication tamponları ayrı çalışır. Yakıtsız Ark reaktörüne eşya beslemesi gerekmez. |
+
+## Hammaddeden tek sipariş
+
+ME terminalinde **64 Köprü Sandviçi** iste. Ağda ekmek, pişmiş somon, havuç, su şişesi ve sandviç stoku sıfırken de üretim planı çıkmalı. Testte 4k üretim işlemcisi, 4k eşya hücresi, ME denetleyicisi, üç Sefer ocağı, bir evye ve dört ışıklı tepsi kullandık. AE ağlarını test için yaratıcı enerji hücreleriyle besledik. Cihazlar enerjiyi geminin FE deposundan çekti.
+
+**Ana depoya koy** — 192 buğday, 64 çiğ somon, 64 su kovası, 64 boş cam şişe ve 64 kemik tozu. Her tepsinin girişine bir havuç koy. Bu dört havuç ekimlik olarak tepsilerde dönecek.
+
+Her satırı ayrı bir **Processing Pattern** olarak kodla. Su şişesini iki örüntüde de aynı şekilde seç. Denetleyiciden mutfak sağlayıcılarına, mutfak çıkışlarına, tepsilere ve şişe iadelerine ayrı kablo kolları çek. Üç ocağın her birinde ilgili tarifi **G/Ç • Bu tarifi seç** ile sabitle. Ürünleri Import Bus ile aynı ağa döndür. Evyeden hem su şişesini hem boş kovayı al.
+
+| Cihaz | Bir işlem için girdi | Örüntüdeki çıktı | 64 işlem için FE |
+|---|---|---|---:|
+| Ekmek ocağı | 3 buğday | 1 ekmek | 9.600 |
+| Balık ocağı | 1 çiğ somon | 1 pişmiş somon | 19.200 |
+| Evye | 1 su kovası, 1 cam şişe | 1 su şişesi | 6.400 |
+| Dört tepsinin ortak sağlayıcısı | 1 su şişesi, 1 kemik tozu | 1 havuç | 38.400 |
+| Sandviç ocağı | 1 ekmek, 1 pişmiş somon, 1 havuç | 1 Köprü Sandviçi | 28.800 |
+
+### Ekimlik nasıl korunur?
+
+Dört tepsiyi tek bir Pattern Provider’ın kuzey, doğu, güney ve batı yüzlerine yerleştir. Sağlayıcıda **Blocking Mode** açık olsun. Beslemeyi alttan bağla. Her tepsinin iki blok üstüne Fidanlık ışığı koy, aradaki bloğu boş bırak.
+
+| Tepsiye göre konum | G/Ç modu | Bağlantı |
+|---|---|---|
+| Ortak sağlayıcıya bakan yüz | Giriş | Ana ağdan su şişesi ve kemik tozu gelir. |
+| Alt | Ürün | Ana ağın Import Bus bağlantısı her hasatta bir havuç alır. |
+| Dışa bakan yüz | İade | Sadece havuca ayarlı Import Bus ekimliği alır. |
+| Yan yüz | Giriş | Aynı tepsinin ekimlik hattındaki Storage Bus sadece yazma modunda çalışır. |
+| Üst | İade | Işığın üstündeki Import Bus yalnızca boş cam şişeleri ana ağa yollar. |
+
+Her tepside dıştaki Import Bus ile yan yüzdeki Storage Bus’ı kendi güç kaynağı olan ayrı bir kabloyla birleştir. Bu dört küçük ağı ana ağdan ve birbirinden ayrı tut. Böylece bir havuç tekrar ekilirken diğeri siparişe gider. Ekimliği havuç örüntüsüne girdi olarak eklersen AE2 aynı ürünü kendi üretimi için arar.
+
+**Şişe filtresini bağlantıyı açmadan önce ayarla.** Fidanlık ışığı tepsiyle aynı envanteri kullanır. Filtreyi kaldırırsan ekimlik havuç da ana depoya gidebilir.
+
+### Test sonucu
+
+Tek siparişte ana ağa **64 sandviç, 64 boş cam şişe ve 64 boş kova** döndü. Her tepsi 16 havuç üretti ve bir ekimlikle kaldı. İşlemci boşta kaldığında üç ocak ve evye boştu. Üretim planı 1.168 bayt, gemideki cihazların toplam tüketimi **102.400 FE** oldu. AE ağlarının ve geminin diğer sistemlerinin enerjisi bu toplama dahil değil.
+
+| Sipariş öncesi | Beş tarifli plan | Teslim ve iadeler |
+|---|---|---|
+| [![Ham malzemeler](gorseller/tanik/ae2-ham-stok.png)](gorseller/tanik/ae2-ham-stok.png) | [![ME planı](gorseller/tanik/ae2-ham-plan.png)](gorseller/tanik/ae2-ham-plan.png) | [![Sandviç, şişe ve kovalar](gorseller/tanik/ae2-ham-teslim.png)](gorseller/tanik/ae2-ham-teslim.png) |
+
+**Süreyi havuç belirliyor.** Dört tepside 16 tur gerekir. Havuç üç dakikada büyür. Test dünyasında ilk 300 sunucu adımından sonra Minecraft’ın hızlandırmasını kullandık. Teslimi 58.700 adımda doğruladık. Bu, normal hızda yaklaşık **48 dakika 55 saniye** eder. AE2 Crafting Time hasatlar arasında “Havuç is delayed” uyarısı verebilir. Testte 15 kez çıktı ve sipariş devam etti. Sonraki hasat gelmezse ışığı, ekimliği, suyu, kemik tozunu ve FE’yi kontrol et.
 
 ## JEI
 

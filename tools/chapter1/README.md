@@ -63,6 +63,14 @@ Compile `MachineOrderAudit.java` with Java 21 in a separate test client against 
 2. In the ME terminal call `request` once the entry appears. Wait for the quantity screen before calling `quantity`. Once the plan loads, call `start`. Return to the terminal. On the server, count successful 450 FE debits for this isolated job independently of generation.
 3. Require 64 debits, `received` on the client and `check(player, terminal, hob, true)` on the server. Fail on timeout after 120 seconds. Never include test classes, credentials or worlds in the player pack.
 
+### Repeat from raw stock
+
+Use a fresh ship copy and the [five processing patterns](../../docs/Gemi_Mutfagi.md#hammaddeden-tek-sipariş). Reuse the four client actions above. The earlier server `check` assumes prepared food, so use these server checks for this scenario.
+
+1. Confirm that all five outputs are craftable, all four trays are empty except one seed carrot apiece, and the controller sees 192 wheat plus 64 each of raw salmon, bone meal, water buckets and glass bottles. Require zero of all five outputs. Inspect water potion components when encoding the two linked patterns.
+2. Request 64 sandwiches once. Reject a simulated plan. Keep the owner online and the ship loaded. Observe each tray every server tick and count mature to empty transitions. Sample ME stock and CPU status every 100 ticks. Stock must never exceed total harvests. Allow at least 48 minutes at 20 TPS. A disposable integrated server can sprint after the CPU starts. Do not change growth delays, inject products or advance the clock by skipping ticks.
+3. Require 64 delivered on both sides, 64 fresh harvests, one seed in each tray input, empty devices otherwise, 64 empty buckets and 64 empty glass bottles in ME, no residual ingredients and an idle CPU. For this isolated layout expect 64 charges apiece of 100, 150 and 450 FE and 192 charges of 300 FE across cooking and two growth stages. Count the actual successful ship debits independently from ongoing ship loads.
+
 ## Audit a live registry
 
 `ChapterAudit.java` is a development helper. Compile it with Java 21 in a NeoForge 21.1.268 test harness, adding the package declaration for the harness as needed. After the server and datapacks are ready in a disposable world, call `ChapterAudit.export(server, Path.of("audit"))` on the server thread. This returns the number of sampled shaped recipes which resolve to their own ID. Keep the helper, client harness and exports out of the player profile.

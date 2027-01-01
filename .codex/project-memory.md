@@ -4,6 +4,8 @@ Last synchronized 2027-01-01
 
 ## AE2 machine design • 1 January 2027
 
+[Raw ingredient acceptance](conversations/2027-01-01_desktop_me_harvest.md) on .107 used a real five-pattern ME order in two fresh copies. Keep one seed carrot per tray in an independent return loop. Only the product face supplies edible carrots. Filter lamp-top returns to empty glass for the main network. At 20 TPS allow about 49 minutes for 64 sandwiches starting with four seeds. AE2 Crafting Time can warn during normal crop growth.
+
 Use shared, persistent slots for item-processing machines. Separate outputs and container returns. ShipPorts in .107 supports AE2 via NeoForge sided item handlers. The [ME acceptance run](conversations/2027-01-01_desktop_machine_ae2.md) returned 64 sandwiches with the hob menu closed. Each hob runs one pinned recipe. Preserve research, FE reserves, the four-tray limit and owner confirmation for personal and navigation actions. Keep mining buffers separate. Laptop sync remains paused.
 
 ## Ship station JEI • 1 January 2027 • .106

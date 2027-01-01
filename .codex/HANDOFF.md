@@ -4,7 +4,9 @@ Updated 2027-01-01 • REDDRAGON07 • main • AE2 machine automation .107
 
 ## Machine automation
 
-[Machine test record](conversations/2027-01-01_desktop_machine_ae2.md) · [Player wiring guide](../docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç). ME ordered and received 64 Köprü Sandviçi through a processing pattern and an import bus with the hob menu closed. Shift + right-click with an empty main hand opens persistent slots and face controls. Owner must be online and the machine ticking. Repeat laboratory work requires the owner aboard. Preserve manual first research, service and navigation authorization. Check a provider chain for a vessel recipe on a disposable survival copy next. Dedicated server and concurrent players remain untested.
+[Raw ingredient test](conversations/2027-01-01_desktop_me_harvest.md) · [Five patterns](../docs/Gemi_Mutfagi.md#hammaddeden-tek-sipariş). Two independent jobs delivered 64 sandwiches each with four trays and three hobs. The last also returned all 64 bottles and 64 buckets to ME. Keep the four seed loops isolated and filter bottles. Delayed crop chat warnings remain. Next, check one power interruption and reload with survival grid power in a disposable copy.
+
+[Machine test record](conversations/2027-01-01_desktop_machine_ae2.md) · [Player wiring guide](../docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç). ME ordered and received 64 Köprü Sandviçi through a processing pattern and an import bus with the hob menu closed. Shift + right-click with an empty main hand opens persistent slots and face controls. Owner must be online and the machine ticking. Repeat laboratory work requires the owner aboard. Preserve manual first research, service and navigation authorization. Dedicated server and concurrent players remain untested.
 
 ## Desktop player check
 

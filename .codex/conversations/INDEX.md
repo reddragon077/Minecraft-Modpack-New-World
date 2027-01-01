@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-01 — desktop — ME from wheat, salmon and four seed carrots](2027-01-01_desktop_me_harvest.md) — two 64-sandwich jobs, automatic replanting, full vessel return and delayed crop notifications on .107.
+
 - [2027-01-01 — desktop — ME automation](2027-01-01_desktop_machine_ae2.md) — .107 persistent machine inventories, ME order of 64, port, station and hydroponics checks.
 
 - [2027-01-01 — desktop — AE2 machine inventories](2027-01-01_desktop_ae2_slots.md) — .106 inventory audit and design requirement. Followed by .107.
