@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.109.0-alpha-expedition",
+  "version": "0.5.110.0-alpha-recovery",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Link ready NeoSync deck bodies to the crew, remember the last loss and confirm real recovery flights from Tanik.",
     "Start life support at 15 minutes with three 5-minute skills. Preserve a one-minute full recharge, halved by Fast Charge.",
     "Report the age of real-time field discoveries without truncating timestamps and localize deposit labels in Turkish.",
     "Keep ship alert sequences and cooldowns through dimension changes during one connection.",

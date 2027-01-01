@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Geride kalanlar"
+    },
+    "description": {
+      "text": "İsteğe bağlı. Bilerek ölmen gerekmiyor. Ölürsen N → Sefer → Kurtarma altında son boyut ve koordinatları oku. Kapsülü yenile. El frenini bırak, rotayı incele, WE bedelini kontrol edip gemiyle uç. Zaten yakındaysan doğrudan dış kapıdan in. Son ölümünde düşürdüğün bir eşyayı yerden al. Lav ve boşluk eşyaları yok edebilir. Gemi içinde öldüysen kayıtlı konuma yürü."
+    },
+    "icon": {
+      "id": "minecraft:recovery_compass"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/clone_ready"
+}

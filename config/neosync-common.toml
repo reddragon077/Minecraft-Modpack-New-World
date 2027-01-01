@@ -3,18 +3,18 @@
 	#Enable instant shell construction (creative mode)
 	enableInstantShellConstruction = false
 	#Warn player instead of killing them when they don't have enough health
-	warnPlayerInsteadOfKilling = false
+	warnPlayerInsteadOfKilling = true
 
 #Damage settings
 [damage]
 	#Damage dealt when creating a shell (in half hearts)
 	# Default: 20.0
 	# Range: 0.0 ~ 40.0
-	fingerstickDamage = 19.5
+	fingerstickDamage = 2.0
 	#Damage dealt when creating a shell in hardcore mode
 	# Default: 40.0
 	# Range: 0.0 ~ 80.0
-	hardcoreFingerstickDamage = 19.5
+	hardcoreFingerstickDamage = 2.0
 
 #Energy settings
 [energy]

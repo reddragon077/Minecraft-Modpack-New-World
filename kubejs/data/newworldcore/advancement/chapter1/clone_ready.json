@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci nabız"
+    },
+    "description": {
+      "text": "N → Sefer → Kurtarma ekranını aç. Üretim için 102.400 FE gerekir. Yüzde ilerlemiyorsa arkadaki FE düğümünü kontrol et. Gemide yedek hazır olunca otomatik dönüş etkinleşir. Bir ölüm bir klon kullanır. Yedek kalmazsa normal doğuş kuralları geçerlidir. Çıkmadan ikinci bir kapsül hazırlayabilirsin."
+    },
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/clone_sample"
+}

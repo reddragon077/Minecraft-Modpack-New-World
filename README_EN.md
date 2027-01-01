@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.109.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.110.0
 
 [Order 64 sandwiches from the ME terminal](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Set a processing pattern for one bread, one cooked salmon and one carrot. Connect a Pattern Provider and an Import Bus to the hob. Sneak and right-click with an empty main hand to configure its six faces.
 
@@ -48,7 +48,9 @@ Open **FTB Quests** from your inventory and select **Gemi Tanıtımı** (Ship To
 
 Try storing an item in the **AE2** terminal and taking it back out. Across the bridge, inspect the **Replication** terminal. The storage network and these terminals are already aboard. The replicator itself comes later, and replication is limited to raw resources.
 
-Visit the radar and mining terminals, then take the lift down to the power, engine, and warp matrices. Return to the entrance to unlock the outer door. The book continues with **Hayatta Kalma** (Survival) and **Overworld**. There are **231 quests across 33 chapters**, including 90 optional quests.
+After the helmet tutorial, [prepare a backup body on the clone deck](docs/21_Tanik_Sefer.md#klon-ve-kurtarma). If you die, open **N → Sefer → Kurtarma** to check your last coordinates and review the cost of flying back to collect your gear.
+
+Visit the radar and mining terminals, then take the lift down to the power, engine, and warp matrices. Return to the entrance to unlock the outer door. The book continues with **Hayatta Kalma** (Survival) and **Overworld**. There are **234 quests across 33 chapters**, including 95 optional quests.
 
 ### Reading a quest
 

@@ -35,6 +35,20 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → 
 
 **.79'da çıkış izni aldıysan** üç yeni matris görevi tamamlanmış sayılır. Kapı tekrar kilitlenmez. **N → Sefer → Gemi turunu tekrarla** ile dersleri yerinde dinleyebilir ve turu dilediğin an durdurabilirsin. Daha eski bir kayıtta takılı zırh parçalarının çantaya taşınması ve dört alet için yeterince yer aç.
 
+### Klon ve kurtarma
+
+**Gemi Tanıtımı → İki • İkinci deri** görevinden sonra üç yan görev açılır. Turu tamamlamak için ölmen gerekmez.
+
+1. **Yedek bir kalp.** Giriş asansöründe bir kez eğil. Y 124 katında güneye yürü. Üç NeoSync kapsülü Z 14 üzerinde, X −1, 0 ve 1 konumlarında. Canın bir kalpten fazlayken boş elle boş kapsüle sağ tıkla. Bir örnek en çok bir kalp götürür.
+2. **İkinci nabız.** Kapsül başına 102.400 FE gerekir. Dolum durursa arkadaki enerji düğümünü kontrol et. Gemide **N → Sefer → Kurtarma** sayfasında otomatik dönüşü doğrula. Varsayılan hayatta kalma kurallarında her ölüm bir hazır beden tüketir. Klonsuz kalırsan normal yeniden doğuş geçerlidir.
+3. **Geride kalanlar.** Ölürsen Tanık son boyutunu ve tam X, Y, Z konumunu kaydeder. Bu kayıt kişiseldir ve sonraki ölümde yenilenir. Yeni bir klon hazırlayıp **Kurtarma rotasını incele** düğmesine bas. İniş yerini ve maliyeti kontrol et. El frenini bırakıp 15 saniye içinde **Gemiyle uç** seçeneğini onayla. Süre dolarsa tekrar inceleyebilirsin. İnişten sonra **N → Sefer → Dış kapıdan in** yoluyla dışarı çık. Son ölümünde düşürdüğün bir eşyayı yerden aldığında görev tamamlanır.
+
+![Köz’deki ölüm kaydı. TARDIS dört blok ötedeki iniş için 110 WE istiyor.](gorseller/klon-kurtarma.png)
+
+Köprüde F1 konsolun varsa **Kurtarma** sekmesi de aynı kaydı açar. Tanık gemiyi kendiliğinden hareket ettirmez. Normal uçuş koşulları geçerlidir. Menzil yetmiyorsa önce yaklaş. Kuru zemin yoksa yakında başka bir iniş seç. Gemi zaten yakınsa dış kapıdan in. Gemide öldüysen kayıtlı konuma yürü.
+
+Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 15 dakikadır. Lav, boşluk ve diğer tehlikeler hâlâ eşyayı yok edebilir. Özellikle mağaralarda **son ölüm** yüksekliği ile **iniş** yüksekliğini karıştırma.
+
 ### İlk saha gezisi
 
 **N → Sefer → Dış kapıdan in** ile yüzeye çık. Birkaç kütük topla ve **Gemiye dön** ile geri gel. Pusulaya sağ tıklamak Sefer menüsünü açar. Eğilerek kullanırsan geri dönersin. Süren bitince gemi seni geri çeker.

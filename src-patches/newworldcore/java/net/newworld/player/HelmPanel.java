@@ -7,7 +7,7 @@ import static net.newworld.player.Helm.Key.*;
 import static net.newworld.player.TabletFrame.*;
 
 final class HelmPanel {
-    private static final String[] TABS={"Uçuş","Koordinatlar","Kalkanlar","Sistemler"};
+    private static final String[] TABS={"Uçuş","Koordinatlar","Kalkanlar","Sistemler","Kurtarma"};
     private static final String[] DIRECTIONS={"Kuzey","Doğu","Güney","Batı"};
     private static final String[] SCAN={"Yukarı doğru","Aşağı doğru","Tam konum","Kapalı"};
     private final DeckMenu menu;
@@ -31,8 +31,11 @@ final class HelmPanel {
     }
     void render(GuiGraphics g,int x,int y){
         v=menu.view;
-        ui.start(g,x,y,4,"KÖPRÜ KONSOLU",state());
+        boolean rescue=menu.kind.equals("recovery");
+        ui.start(g,x,y,4,rescue?"KLON VE KURTARMA":"KÖPRÜ KONSOLU",
+                rescue?(v.getBoolean("aboard")?"Gemide":"Sahada"):state());
         try{
+            if(rescue){recovery(true);return;}
             if(!v.getBoolean("linked")){
                 if(!v.getBoolean("checked"))ui.empty(15,102,510,4,"Bağlantı kuruluyor","Gemi verileri bekleniyor.");
                 else{
@@ -48,6 +51,7 @@ final class HelmPanel {
                 case 1 -> target();
                 case 2 -> shields();
                 case 3 -> systems();
+                case 4 -> {recovery(false);return;}
             }
             String hint=v.getString("hint");
             box(g,15,267,510,1,LINE);
@@ -160,6 +164,54 @@ final class HelmPanel {
         toggle(Oxygen,"Oksijen",15,129);toggle(Heat,"Isı ve alev",273,129);
         toggle(Med,"Tıbbi destek",15,174);toggle(Gravity,"Yer çekimi",273,174);
         toggle(Mine,"Madencilik",15,219);toggle(Special,"Özel koruma",273,219);
+    }
+    private void recovery(boolean standalone){
+        if(standalone){
+            ui.text("KURTARMA  /  Kişisel kayıt",19,52,290,INK);
+            ui.text("Otomatik dönüş için yedek hazırla",301,52,219,SUB);
+        }
+        var loss=v.getCompound("loss");
+        boolean known=loss.contains("world"),armed=v.getBoolean("armed");
+        int count=v.getInt("bodies"),progress=v.getInt("growth");
+        ui.panel(15,78,200,130);
+        ui.text("KLON GÜVERTESİ",27,91,174,BLUE);
+        ui.text(armed?count+" yedek hazır":count>0?"Otomatik geçiş kapalı":"Hazır klon yok",27,109,174,armed?MINT:GOLD);
+        ui.meter(27,126,175,progress>=0?progress:armed?100:0,armed?MINT:BLUE);
+        ui.text(progress>=0?"Üretim   %"+progress:"X −1, 0, 1   Y 124   Z 14",27,139,174,INK);
+        ui.text("Boş kapsüle sağ tıkla.",27,159,174,SUB);
+        ui.text("FE ile dolar. Her ölümde",27,174,174,SUB);
+        ui.text("bir yedek kullanılır.",27,188,174,SUB);
+        ui.starfield(221,78,304,130);
+        ui.text("SON ÖLÜM",234,91,95,GOLD);
+        ui.text(!known?"Kayıt yok":loss.getBoolean("inside")?"Gemi içi":dimension(loss.getString("world")),330,91,180,INK);
+        if(known){
+            ui.text("X "+loss.getInt("x")+"    Y "+loss.getInt("y")+"    Z "+loss.getInt("z"),234,112,276,INK);
+            ui.text(loss.getBoolean("found")?"En az bir eşya geri alındı":loss.getBoolean("dropped")?
+                    "Eşyalar düştü. Lav ve boşluğa dikkat.":"Yerde eşya kaydı yok.",234,132,276,SUB);
+        }else{
+            ui.text("Ölünce konumun buraya kaydedilir.",234,112,276,INK);
+            ui.text("Klonun hazırsa gemide uyanırsın.",234,132,276,SUB);
+        }
+        var pad=v.getIntArray("landing");
+        String blocker=v.getString("blocker");
+        String hint=v.getString("hint");
+        if(pad.length==3){
+            int price=v.getInt("price"),we=v.getInt("supply");
+            ui.text("İNİŞ   X "+pad[0]+"   Y "+pad[1]+"   Z "+pad[2],234,157,276,MINT);
+            ui.text("Uçuş  "+price+" WE     /     Depo  "+we+" WE",234,178,276,price>we?CORAL:INK);
+            ui.button(15,219,200,35,"Vazgeç",INK,()->send.accept(CloneRecovery.CANCEL));
+            ui.button(221,219,304,35,"Gemiyle uç   /   "+v.getInt("left")+" sn",MINT,
+                    v.getBoolean("brake")||we<price?null:()->send.accept(CloneRecovery.FLY));
+            if(hint.isEmpty())hint=v.getBoolean("brake")?"Kalkış için el frenini bırak.":we<price?"Warp matrisini doldur.":
+                    "İnişten sonra N → Sefer → Dış kapıdan in. Son ölüm koordinatına yürü.";
+        }else{
+            ui.text("Önceki uçuş hedefin onaya kadar",234,157,276,SUB);
+            ui.text("korunur. Motor ve WE kuralları geçerli.",234,174,276,SUB);
+            ui.button(15,219,510,35,"Kurtarma rotasını incele",MINT,
+                    known&&blocker.isEmpty()?()->send.accept(CloneRecovery.PLAN):null);
+            if(hint.isEmpty())hint=blocker.isEmpty()?"İniş alanı son konumun yakınında aranır.":blocker;
+        }
+        ui.mid(hint,15,275,510,GOLD);
     }
     private void systems(){
         ui.starfield(15,78,510,57);

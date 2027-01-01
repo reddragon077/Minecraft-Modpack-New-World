@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Yedek bir kalp"
+    },
+    "description": {
+      "text": "Girişteki asansörde bir kez eğilip Y 124 ara katına in. Güneye, X −1, 0 veya 1 ve Z 14 konumundaki üç klon kapsülüne git. Canın bir kalpten fazlayken boş elinle boş bir kapsüle sağ tıkla. Örnek alımı bir kalbe kadar can götürür. Üretim başlayınca yanında bekle."
+    },
+    "icon": {
+      "id": "neosync:shell_constructor"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/suit"
+}

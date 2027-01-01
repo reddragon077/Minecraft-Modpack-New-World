@@ -79,6 +79,12 @@ public final class Voyage {
         // Keep coordinates close so even a basic range coil can select the first safe landing.
         BlockPos at=surface(w,old,true);
         if(at==null)return "Güvenli zemin yok. Yerel uçuşla başka bir bölge dene.";
+        return depart(p,ship,w,at,r==null?"Overworld":r.name());
+    }
+
+    // Both chart jumps and recovery use the real DWM flight, including its engine gate.
+    static String depart(ServerPlayer p,TardisStateManager ship,net.minecraft.server.level.ServerLevel w,BlockPos at,String label){
+        var flight=ship.getSystem(TardisSystemFlight.class);
         var previous=ship.getDestinationExteriorDimension();
         var previousPos=ship.getDestinationExteriorPosition();
         var previousFace=ship.getDestinationExteriorFacing();
@@ -93,6 +99,6 @@ public final class Voyage {
         }
         state(p).putBoolean("flying85",true);
         ship.setDirty();
-        return (r==null?"Overworld":r.name())+" • Sıçrama başladı. İnişten sonra dış kapıyı kullan.";
+        return label+" • Sıçrama başladı. İnişten sonra dış kapıyı kullan.";
     }
 }

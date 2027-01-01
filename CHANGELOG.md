@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.110.0
+
+- [Klon güvertesi ve kurtarma](docs/21_Tanik_Sefer.md#klon-ve-kurtarma) için Gemi Tanıtımı’na üç yan görev eklendi. Bir örnek en çok bir kalp götürür. Hazır kişisel klon ölümde otomatik devreye girer.
+- N → Sefer → Kurtarma ve köprüdeki F1 konsolu son ölüm yerini gösterir. İniş ve WE maliyetini onayladıktan sonra TARDIS ile geri dönebilirsin. Düşen eşyaların kaybolma süresi en az 15 dakika.
+
 ## 1 Ocak 2027 · 0.5.109.0
 
 - [İlk keşif](docs/21_Tanik_Sefer.md) artık 15 dakika. Nabız, Çift filtre ve Kapalı devre ile destek kapasitesi 20, 25 ve 30 dakikaya çıkıyor.

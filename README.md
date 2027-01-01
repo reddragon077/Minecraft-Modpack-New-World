@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.109.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.110.0
 
 [ME terminalinden 64 sandviç sipariş et](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Sefer ocağını ağa bağla, ürünlerle boş kapları ayrı yüzlerden topla.
 
@@ -42,7 +42,9 @@ Envanterdeki **FTB Quests** simgesinden **Gemi Tanıtımı** sayfasına gir. Kö
 
 [![Gemi Tanıtımı görev zinciri. İlk iki durak yeşil, sırada Quantum kaskı var.](docs/gorseller/essence/gemi-turu.png)](docs/Galeri.md)
 
-Kitapta **33 sayfaya yayılan 231 görev** var. Bunların 90’ı yan görev. İlk turdan sonra **Hayatta Kalma** ve **Overworld** ile devam et. Gezegenler, teknoloji ve büyü sayfaları sen ilerledikçe açılır.
+**İkinci deri** görevinden sonra [klon güvertesinde yedek beden hazırlayabilirsin](docs/21_Tanik_Sefer.md#klon-ve-kurtarma). Ölürsen **N → Sefer → Kurtarma** son konumunu ve TARDIS ile dönüş maliyetini gösterir.
+
+Kitapta **33 sayfaya yayılan 234 görev** var. Bunların 95’i yan görev. İlk turdan sonra **Hayatta Kalma** ve **Overworld** ile devam et. Gezegenler, teknoloji ve büyü sayfaları sen ilerledikçe açılır.
 
 **Tarifi nerede bulacağım?** Görev ayrıntısında **Görevler** sütunundaki eşya simgesine tıkla. JEI o aşamada açtığın tarifleri gösterir. Ürünün üzerindeyken **R**, istasyon veya malzeme üzerindeyken **U** tuşuna bas. [Gemi istasyonlarının tarif kartları](docs/Gemi_Mutfagi.md#jei) süreyi, enerji tüketimini ve koşulları gösterir.
 

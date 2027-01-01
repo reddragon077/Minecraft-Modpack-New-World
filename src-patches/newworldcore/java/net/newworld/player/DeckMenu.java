@@ -80,6 +80,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final MatrixStation.Display station;
     private final MatrixBank bank;
     private final Helm helm;
+    private final CloneRecovery.Route recovery;
     private final ShipMachine.Hub hub;
     private final List<RoomStops.Stop> stops;
     private int page;
@@ -96,6 +97,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
+        recovery=world!=null&&(kind.equals("recovery")||kind.equals("helm"))?new CloneRecovery.Route():null;
         helm=world!=null&&kind.equals("helm")?new Helm(user):null;
         hub=world!=null&&(kind.equals("aux")||kind.equals("mine"))?ShipMachine.find(world,pos):null;
         boolean machine=world!=null&&kind.equals("bank")&&pos!=null;
@@ -116,6 +118,8 @@ public final class DeckMenu extends AbstractContainerMenu {
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
     @Override public boolean stillValid(Player p){
         if(user==null)return true;
+        if(kind.equals("recovery"))return p==user && user.isAlive() && !user.isSpectator()
+                && user.serverLevel()==world && "crew".equals(Expedition.state(user).getString("mode"));
         if(p!=user || !user.isAlive() || user.serverLevel()!=world || !p.mayBuild() || p.isSpectator()
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
         if(kind.equals("list"))return holding(user);
@@ -140,6 +144,11 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
+        if(kind.equals("recovery")||kind.equals("helm")&&id>=CloneRecovery.PLAN&&id<=CloneRecovery.CANCEL){
+            if(id<CloneRecovery.PLAN||id>CloneRecovery.CANCEL||!getCarried().isEmpty())return false;
+            respond(recovery.act(user,id));
+            return true;
+        }
         if(id==240&&getCarried().isEmpty()&&pos!=null){
             PortMenu.open(user,garden()?bed():pos,kind.equals("galley_hob")?choice:-1);
             return true;
@@ -207,8 +216,10 @@ public final class DeckMenu extends AbstractContainerMenu {
             v.putInt("selected",choice);
             if(!garden())v.merge(catalogue);
             v.putString("hint",garden()?Hydroponics.panel(user,bed(),choice,v,false):Galley.prepare(user,choice,v,false));
-        }else if(kind.equals("helm"))helm.snapshot(user,v);
-        else if(kind.equals("bank")){
+        }else if(recovery!=null){
+            if(helm!=null)helm.snapshot(user,v);
+            recovery.snapshot(user,v);
+        }else if(kind.equals("bank")){
             if(bank!=null)bank.snapshot(user,v);
         }else if(kind.equals("mine")){
             Auxiliary.miningView(user,v);

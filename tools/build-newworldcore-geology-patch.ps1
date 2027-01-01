@@ -156,7 +156,7 @@ try {
     if ((Get-FileHash -LiteralPath $FarmersDelightJar -Algorithm SHA1).Hash -ne $fd[0].sha1) { throw 'Farmer''s Delight JAR mismatch.' }
     $compile += (Resolve-Path -LiteralPath $FarmersDelightJar).Path
     # Verify the equipment, tablet, recipe viewer and portal APIs used by this build.
-    foreach ($pattern in @('appliedenergistics2-*.jar','AdvancedAE-*.jar','curios-neoforge-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar','MultiBuilderTool-*.jar','ftb-quests-neoforge-*.jar','ftb-teams-neoforge-*.jar','architectury-*.jar')) {
+    foreach ($pattern in @('NeoSync-*.jar','appliedenergistics2-*.jar','AdvancedAE-*.jar','curios-neoforge-*.jar','geckolib-neoforge-*.jar','ftb-library-neoforge-*.jar','emi-1*.jar','immersive_portals-*.jar','jei-1*.jar','Mekanism-1*.jar','Powah-*.jar','astages-*.jar','productivemetalworks-*.jar','MultiBuilderTool-*.jar','ftb-quests-neoforge-*.jar','ftb-teams-neoforge-*.jar','architectury-*.jar')) {
         $pin = @($lock.addons | Where-Object { $_.fileName -like $pattern })
         if ($pin.Count -ne 1) { throw "Ambiguous interface pin $pattern" }
         $file = Join-Path (Split-Path $SkillsJar -Parent) $pin[0].fileName

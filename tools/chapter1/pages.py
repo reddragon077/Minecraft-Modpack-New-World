@@ -44,6 +44,8 @@ def layout():
             for i,key in enumerate(grid.split()):
                 col=i if i<=6 else 12-i
                 yield key,(filename,1.5*(col-3),-1.0 if i<=6 else 1.0)
+            for i,key in enumerate(("clone_sample","clone_ready","recover_item")):
+                yield key,(filename,1.5*(i-3),3.0)
             continue
         for col,names in enumerate(grid.split()):
             keys=names.split(",")

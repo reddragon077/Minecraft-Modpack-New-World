@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Clone recovery in 0.5.110.0
+
+Laptop sync stays paused. For a requested upgrade from .109, follow [Kurulum](Kurulum.md). Back up saves, schematics and existing files first. Pair the locked core with the NeoSync config, FTB bridge page, both quest languages and the three new advancements. Keep DoctorWhoMod 5.8.22 and the existing NeoSync 1.7.8. No new layout or save is required. Test on a copy only.
+
 ## Expeditions in 0.5.109.0
 
 From .108, close Minecraft and back up the instance, including the old skill definitions. Replace NewWorldCore and copy `kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json` together. Update the server and client together because the timer uses new bit widths. Existing saves keep remaining seconds and skill IDs. Check F6 and N → Sefer aboard. Laptop sync remains paused.

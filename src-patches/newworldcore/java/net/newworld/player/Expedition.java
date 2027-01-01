@@ -263,6 +263,7 @@ public final class Expedition {
         if (p.tickCount%20!=0 || !"crew".equals(t.getString("mode"))) return;
         boolean home=aboard(p);
         if (t.getBoolean("issued79")) ExpeditionKit.maintain(p);
+        CloneRecovery.tick(p,t,home);
         Research.tick(p,home);
         if (!home && !p.isCreative() && p.tickCount%600==0 && ExpeditionKit.suit(p)) {
             t.putInt("suitDust",Math.min(100,t.getInt("suitDust")+5));
@@ -453,6 +454,9 @@ public final class Expedition {
         if (cmd.startsWith("zirh")) return ExpeditionKit.control(p,cmd);
         switch (cmd) {
             case "su","doldur": Canteen.use(p,Canteen.active(p),cmd.equals("doldur"));return "";
+            case "kurtarma":
+                if(p.containerMenu==p.inventoryMenu)DeckMenu.open(p,null,"recovery");
+                return "";
             case "tur": return BridgeTraining.replay(p);
             case "inis": return land(p,null);
             case "dunya": return Voyage.jump(p,null);
@@ -475,7 +479,7 @@ public final class Expedition {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
-        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","beceri","numune","su","doldur","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
+        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","kurtarma","beceri","numune","su","doldur","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
         for(String page:SkillJournal.PAGES) options.add("beceri"+page);
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{

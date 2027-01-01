@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## Clone deck • 1 January 2027
+
+[.110 recovery](conversations/2027-01-01_desktop_clone.md). Use the three existing powered NeoSync constructors on deck Y 124. One personal ready body enables the normal NeoSync death transfer with default survival settings. The user wants a piloted TARDIS recovery trip. Store the last death privately per crew member, show it on the tablet and optional F1 console, and require a fresh quote before actual flight. Keep the original XYZ separate from the landing pad. No automatic launch, item delivery, forced deaths or interior edits. Three optional lessons branch off the helmet. Test copies only. Keep laptop sync paused.
+
 ## Expeditions • 1 January 2027
 
 [Desktop .109](conversations/2027-01-01_desktop_expedition.md) • Start at 900 seconds. Existing pulse, air and tank each add 300 up to 1800. Preserve existing seconds, skills and the 60-second minimum for landing. Empty to full takes 60 seconds or 30 with charge regardless of tier. Planet and nutrition costs still apply. Update the Sefer definitions with the JAR on both endpoints. Laptop remains paused. Stage 12 is partial. The legacy room menu test is separate from player-facing panel acceptance.

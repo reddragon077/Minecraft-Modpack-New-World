@@ -297,7 +297,8 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
         button(g,36,229,111,26,pick("Beceri günlüğü","Skill log"),"journal",x,y);
         button(g,151,229,85,26,pick("Ağaç ","Tree ")+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);
-        button(g,36,258,200,19,pick("Beslenme   /   Matara","Nutrition   /   Canteen"),"supplies",x,y);
+        button(g,36,258,116,19,pick("Beslenme / Matara","Diet / Canteen"),"supplies",x,y);
+        button(g,156,258,80,19,pick("Kurtarma","Recovery"),"kurtarma",x,y);
         if (training) {
             int step=s.induction();
             put(g,pick("GEMİ TANITIMI","SHIP TOUR")+"    "+step+"/"+TOUR_TR.length,264,94,TEAL,244);

@@ -82,6 +82,8 @@ def check():
     assert 'id: "36AC010000000001"' in pages['01_kurtarma']
     assert 'hide_quest_until_deps_complete: true' in pages['01_kurtarma']
     assert all(uid(k) in pages['00_bridge'] for k in chain[:-1])
+    for key,parent in (("clone_sample","suit"),("clone_ready","clone_sample"),("recover_item","clone_ready")):
+        assert key in OPTIONAL and deps[key]=={parent} and uid(key) in pages["00_bridge"]
     assert deps["field_pack"]=={"tool","light","stash"}
     from industry import QUANTITIES
     assert {"pmw_cast","kiln"} <= deps["casting"] and "power" in deps["metals"]

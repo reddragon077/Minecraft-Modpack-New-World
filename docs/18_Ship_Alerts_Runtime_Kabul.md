@@ -67,6 +67,6 @@ Düşük FE/geçmiş/çözülme ekran kanıtıyla; HUD bildirimi ve GUI yeniden 
 1. Diğer uyarı türleri için doğal oyun durumunda Overview/History eşleşmesini karşılaştır; kabul edilen temel FE/HUD/reopen kontrolünü sırf bu liste için tekrarlama.
 2. Oyuncunun erişebildiği bir bakım işlemi olduğunda matris bağlantısını arayüzden kontrol et. Dünyada blok kırma. GUI kapalıyken küçük uyarı, geçmişte olay ve düzeltince RESOLVED beklenir. Aynı durumda beklemek spam üretmemeli. Test sonunda önceki terminal ayarını geri getir.
 3. WE/Collection eşiğini doğal oyun durumu oluştuğunda fiziksel terminalle karşılaştır. Denemek için dünyayı/enerjiyi zorla değiştirme veya buffer doldurma gerekmez; oluşmayan durumları henüz test edilmedi diye bırak. Drive eksikliği yalnız mevcut uçuş hedefinin dimension gereksiniminde görünür; bu test için uçuş başlatmak gerekmez.
-4. Ölüm ve yeniden doğuşta aynı bağlantının geçmişini koruduğunu sına. Yeniden giriş ve menzil denemeleri tek oyuncuda geçti.
+4. [.110 tek oyuncu denemesinde](../.codex/conversations/2027-01-01_desktop_clone.md) aynı bağlantı ve önceki uyarı hem NeoSync klonuna geçiş hem klonsuz yeniden doğuş sonrasında korundu. .109 yeniden giriş ve menzil denemeleri de geçti. Eşli oyun açık.
 
 Bu kontrollerin tümü otomatik test geçişiyle oyun içinde geçti sayılmaz. Çok oyunculu, mod-protection etkileşimi, diğer HUD uyarı türleri ve gecikme/yük ölçümü ayrıca bekleniyor. Ekran ve ilgili log zamanı birlikte kaydedilir.
