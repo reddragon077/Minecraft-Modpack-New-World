@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • Station 11 fieldwork .112 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • Köz survival timing .112 • Stage 12 partial
+
+[Normal Survival timing](conversations/2027-01-01_desktop_pace.md) · [First landing](../docs/gorseller/tanik/koz-ilk-inis.png). On .112 a fresh, assisted solo run reached Köz in 3:19:52 of connected wall time at normal speed. All 13 required studies finished (111 minutes and 7,425,000 FE before discounts). Across 34 Overworld outings the longest successful trip took 9:30. Terrain assistance limits the pacing conclusions. The final flight consumed 1,000 WE, and one of seven return pearls remained. Check the first flight delays, return supplies and a blind second seed before any balancing. Laptop sync paused.
 
 [.112 desktop test](conversations/2027-01-01_desktop_ruins.md) · [Station 11 guide](../docs/21_Tanik_Sefer.md#on-bir-saniye-önce). After the receiver puzzle, open N → Sefer → İstasyon 11 on Yeryüzü. The three structures need explicit confirmation. Their locations and drawers belong to the world. Keep the evidence personal. Research S1–S4 through İst. 11 and align the clocks in the archive. New Köz calculations need the heat curve. Check the pacing on an unassisted survival trip next. Laptop sync paused.
 

@@ -1,13 +1,15 @@
 # New World — Aktif geliştirme yol haritası
 
-Son kayıt 1 Ocak 2027
+Son kayıt 2 Ocak 2027
 
 ## Yeryüzü • On bir saniye önce
+
+- [x] 2 Ocak • .112 [İlk Köz uçuşu](../.codex/conversations/2027-01-01_desktop_pace.md). Yeni dünyada normal zorlukta, süreleri değiştirmeden ve arazi bulma desteğiyle 13 araştırma, sürücü kurulumu, çip kaydı, gemiyle iniş ve dış kapı geçişi tamamlandı. Oyuncunun bağlı olduğu sürede iniş 3 sa 19 dk 52 sn aldı. [Araştırma bütçesi](20_Chapter_1_Kurtarma.md#araştırma-konsolu) 111 dk ve 7.425.000 FE.
 
 - [x] 1 Ocak • .112 [İstasyon 11](21_Tanik_Sefer.md#on-bir-saniye-önce). Test kopyasında üç yapının paneli hayatta kalma modunda açıldı. Pompa, çift makara, saat eşlemesi ve kesintisiz 11 saniyelik ölçüm geçti. Değişmiş zemine kurulum engellendi. Kayıt yeniden açıldığında kanıtlar, boş çekmeceler ve devam eden Köz hesabı korundu.
 - [x] 1 Ocak • .112 [Laboratuvar](20_Chapter_1_Kurtarma.md#araştırma-konsolu). Dört incelemenin girdi ve tamamlanma kontrolleri hızlandırılmış testte geçti. S4 öncesinde seyir kartı tüketilmedi. S4 sonrasında hesap başladı. [Test koşulları](../.codex/conversations/2027-01-01_desktop_ruins.md).
 - [x] .112 Doğal arazide üç konumda 36 örneğin 22’sinde alan bulundu. Aynı yoncalı çayırdaki 12 deneme, modlu bitki desteğiyle 0’dan 11’e çıktı. Her yapının güney merdiveni ve oymalı tüf paneli doğrulandı. 17 × 15 toprak zeminlerle de üç saha ve Köz hesabına kadar olan adımlar geçti.
-- [~] Başlangıçtan Köz uçuşuna kadar yardımsız sefer dengesi, araştırmaların tam süreleri ve koruyucu donanımın arazi ölçümleri açık. Aşama 12’nin çok oyunculu kabulü sürüyor.
+- [~] Başka bir dünyada yardımsız sefer dengesi, dönüş için yedi inci hazırlığı, ilk uçuşta sunucu gecikmesi ve koruyucu donanımın arazi ölçümleri açık. Aşama 12’nin çok oyunculu kabulü sürüyor.
 
 ## Gemi donanımı
 

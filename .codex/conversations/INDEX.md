@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-01–02 — desktop — First Köz flight](2027-01-01_desktop_pace.md) — .112 assisted Normal Survival, 34 outings, 13 full-duration studies, drive, registered chip and landing. Stage 12 partial.
+
 - [2027-01-01 — desktop — Station 11 fieldwork](2027-01-01_desktop_ruins.md) — .112 three physical structures, timed puzzles, shared loot, four studies and Köz research gate. Stage 12 partial.
 
 - [2027-01-01 — desktop — Matrix diagnostics and Station 11](2027-01-01_desktop_diagnostics.md) — .111 flight gate, timed motor service, first field puzzle, ME research lock and foundry checks. Stage 12 partial.

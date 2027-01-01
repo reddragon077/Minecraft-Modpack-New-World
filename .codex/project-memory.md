@@ -1,6 +1,10 @@
 # New World project memory
 
-Last synchronized 2027-01-01
+Last synchronized 2027-01-02
+
+## First Köz flight at normal speed • 2 January 2027
+
+[Normal Survival timing](conversations/2027-01-01_desktop_pace.md) · [First landing](../docs/gorseller/tanik/koz-ilk-inis.png). On .112 a fresh, assisted solo run reached Köz in 3:19:52 of connected wall time at normal speed. All 13 required studies finished (111 minutes and 7,425,000 FE before discounts). Across 34 Overworld outings the longest successful trip took 9:30. Terrain assistance limits the pacing conclusions. The final flight consumed 1,000 WE, and one of seven return pearls remained. Check the first flight delays, return supplies and a blind second seed before any balancing. Laptop sync paused.
 
 ## Station 11 fieldwork • 1 January 2027
 

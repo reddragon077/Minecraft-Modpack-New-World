@@ -8,7 +8,7 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 2. Hayatta Kalma sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçıyı tamamla. Açık havada dış kapıdan önce 32, sonra 96 blok uzaklaş. N → Sefer → [İstasyon 11](21_Tanik_Sefer.md#istasyon-11) ile sinyalin üç kaydını sırala. Kumdan cam yap ve geri dön. Süre biterse otomatik dönüş devreye girer.
 3. **Ara kat, X −4 Y 124 Z −21.** Bakım fıçısını bul. Zeminde engel varsa birkaç blok yanına bak. Araştırma ve seyir konsolları, hafıza çipi, külçe kalıbı, iki bakım parçası, hasarlı seyir kartı, Multi Builder Tool, kovalar ve ilk yakıt burada. Depo oyuncu başına bir kez hazırlanır.
 4. **X 7 Y 110 Z −27.** Kurulu Powah Starter’a su, uraninit, kömür ve kızıltaş ver. Çalışırken kontrol et. Köprü yanındaki boş odaya araştırma konsolunu ve seyir arşivini yerleştir. Reaktör odasına [döküm haznesini](08_Production_Chamber.md) kuracaksın.
-5. **Hazır cihazları kullan.** X 13 Y 125 civarında ME beslemesini, kabloyu ve sürücüyü denetle. Köprüde ME terminaline eşya bırakıp geri al. X −13 Y 125 tarafında Chip Storage’a ilk çipi tak. Tanımlama odasında ham metali okut. Replication terminalini, boruyu, tankı ve ayrıştırıcıyı kontrol et. Görevler cihazlara sağ tıklamanı izler. Numune tanımlama ve kazımın gerçekten çalıştığını ayrıca kontrol et.
+5. **Hazır cihazları kullan.** X 13 Y 125 civarında ME beslemesini, kabloyu ve sürücüyü denetle. Köprüde ME terminaline eşya bırakıp geri al. X −13 Y 125 Z −1’deki Tanımlama Odası’na (Identification Chamber) boş hafıza çipini ve ham metali birlikte koy. Okuma tamamlanınca çipi alıp Z 1’deki Chip Storage’a taşı. Replication terminalini, boruyu, tankı ve ayrıştırıcıyı kontrol et. Görevler cihazlara sağ tıklamanı izler. Numune tanımlama ve kazımın gerçekten çalıştığını ayrıca kontrol et.
 
 ## Araştırma konsolu
 
@@ -22,6 +22,8 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 
 **İlk sinyal** için CelesTech'in beş yan görevini atlayabilirsin. Yapı analizi, sentez, ayrıştırıcı, Replicator, ME Drive, ME Terminal, Pity Machine Frame ve FE Node Module görevlerinden sonra seyir arşivinde 1k ME hücreni doğrula. Hücre sende kalır.
 
+**Yatak doğrulama.** N → Tarama ile jeolojik tarama yaparken yatağın en fazla 48 blok yatay ve 128 blok dikey uzağında ol. Yüksek bir dağda sonuç çıkmazsa yatağın hizasında güvenli bir iniş yolu bulup daha aşağıdan yeniden dene.
+
 Bir araştırma çalışırken araziye çıkabilirsin. Enerji saniyelik çekilir. Bağlantı ya da güç yetmezse sayaç durur. Süre aktif oyun süresidir. Araştırma sırasında paneli kapatabilirsin. İlk ürün çantana gelir. Sonraki baskılar için girdi ve FE gerekir.
 
 Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli araştırma** tüketimi %10, **Düşük tüketim** toplam %20 azaltır. Örneğin Metalürji 50.000 yerine sırasıyla 45.000 veya 40.000 FE harcar. Çalışma süresi ve tekrar baskı maliyeti değişmez.
@@ -34,7 +36,7 @@ Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli 
 | Yoğunlaştırma | Enerjili çelik ürettikten sonra dielektrik kasa | 8 dk | 250.000 |
 | ME ağı | Powah küresinden enerjili çelik | 5 dk | 150.000 |
 | Elektronik | İlk döküm ve ME terminalinden sonra Logic Processor | 10 dk | 500.000 |
-| Kararlılık | Faz kristali | 15 dk | 1.000.000 |
+| Warp kararlılığı | Faz kristali | 15 dk | 1.000.000 |
 | Gezegensel motor | Warp merceği | 20 dk | 2.000.000 |
 | S1 • Arıtma | Güç ve pompa örneğinden sonra kömür | 2 dk | 25.000 |
 | S2 • İki saat | Güç ve iki makaradan sonra kâğıt | 3 dk | 75.000 |
@@ -43,14 +45,35 @@ Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli 
 | Köz hesabı | S4, sürücü, L2, kazım ve cihaz kontrollerinden sonra hasarlı seyir kartı | 30 dk | 3.000.000 |
 | Sentez | Elektronik, örüntü ve kazımdan sonra Fluix Crystal | 15 dk | 1.000.000 |
 
-Köz’e kadar gerekli araştırmalar toplam **98 dakika** sürer. İstersen ilk iniş için [karbon filtresi, ısıl astar ve çekim çapasını](Gezegen_Kosullari.md) toplam 10 dakikada ayrıca araştır. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.
+Köz’e kadar dokuz ana araştırma 98 dakika ve 7.075.000 FE, İstasyon 11’in dört saha incelemesi 13 dakika ve 350.000 FE tutar. Yeni bir kayıtta toplam **111 dakika** çalışma ve indirimsiz **7.425.000 FE** gerekir. Keşif, üretim ve yolculuk sırasında araştırma sürebilir. Güç kesintisinde geçen süre bu toplamın dışındadır. Sentez ilk uçuş için isteğe bağlıdır.
+
+İstersen ilk iniş için [karbon filtresi, ısıl astar ve çekim çapasını](Gezegen_Kosullari.md) toplam 10 dakikada ayrıca araştır. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.
+
+**Sefer hazırlığı.** Yaşam desteği su altında nefes almanı sağlamaz. Uzun kazılarda su seviyesini ve nefes baloncuklarını ayrı izle. Gemide matarayı doldur. Ekmekle karnın doysa da [besin gruplarını](Nano_Vizor.md) kontrol et. Güç araştırmasından sonra [Sefer ocağında](Gemi_Mutfagi.md) ekmek, pişmiş somon ve havuçla Köprü Sandviçi hazırlayabilirsin.
+
+### Küreye güç verme
+
+Powah çubuğu boşken geminin FE deposu dolu görünüyorsa reaktör odasındaki **X 9 Y 110 Z −29** düğümünün yönünü kontrol et. Giriş modunda reaktör gemiyi besler. Ark reaktöründen güç çekmek için düğümü çıkışa al ve kabloyu çubuğun tabanına bağla. Panelin önünü kablo kapatıyorsa kabloyu söküp ayardan sonra geri tak. Gemiyi bu hattan yeniden beslemek istediğinde giriş moduna dön. Küreye bir demir ve bir altın koy, işlem bitince iki enerjili çeliği al. Biri ME araştırmasına, diğeri baskı makinesine gider.
 
 ## Köz hazırlığı
 
 - Powah kablosu, küre ve çubuk kur. Demir ve altını enerjili çeliğe çevir. Raw Replica ve kızıltaşı aynı kürede işleyebilirsin.
 - Inscriber ile işlemci üret. Güç devresini, ME kartını ve örüntü kartını karıştırma. Tanımladığın cevheri gemiyle kaz. Bir yapının yanında tarama yap. Arşivde kaydı seçip kâğıtla L2 analizi yap.
-- Motor anahtarı, enerjili çelik, işlemci, Fluix ve stabilizatörle gezegensel sürücüyü üret. Motor matrisine takıp tara ve bütünleştir.
-- Köz hesabını tamamla. [Çipi](21_Tanik_Sefer.md) kaydet. [Warp üretiminde](11_Warp.md) Yakıt Toplama açık olmalı. Başlangıçtaki 300 WE harcanmadıysa ilk dolum için yedi inci gerekir. Dönüş için de yedi inci ve reaktör yakıtı taşı. İncinin alternatif tarifi iki lapis, iki ametist ve bir altındır.
+
+Elektronik araştırmasında harcadığın ilk işlemciden sonra aşağıdaki malzemeleri ayır. Kürede üç işlemle altı çelik alabilirsin.
+
+| Parça | Enerjili çelik | Mantık işlemcisi | Fluix kristali | Diğer malzemeler |
+|---|---:|---:|---:|---|
+| Gezegensel sürücü | 3 | 2 | 2 | Motor anahtarı, stabilizatör |
+| Köz çipi | 2 | 2 | 1 | Örüntü kartı, hesap verisi, faz kristali, otomasyon kartı |
+| **Toplam** | **5** | **4** | **3** | |
+
+- Motor anahtarı ve stabilizatörle gezegensel sürücüyü üret. Motor matrisinde **Yükseltmeler → Gezegensel → boş yuva → Kalıcı işle** yolunu izle ve 1/1 değerini doğrula. Eski oda düzenini kullanıyorsan sürücüyü yerleştir, tara ve bütünleştir.
+- Motor ve Köz araştırmaları sürerken [Warp üretimini](11_Warp.md) kontrol et. Yakıt Toplama açıkken 300 WE’ye kadar FE yeter. 300’den 1.000 WE’ye çıkmak için 7 Ender incisi ve temel verimde 7.000.000 FE gerekir. Bu bedel araştırma bütçesine eklenir. Gemiden ayrılmadan önce WE dolumunu kontrol et.
+- Stabilizatördeki Warp kapasitörü için 2, ilk dolum için 7 inci ayır. Dokuz inciyi alternatif tarifle üretmek için 18 lapis, 18 ametist parçası ve 9 altın külçesi gerekir. Dönüş yolculuğu için ayrıca 7 inci, reaktör yakıtı ve su hazırla. **Gidiş için dolu bir depo dönüşü karşılamaz.**
+- Köz hesabı bitince [İlk sıçrama hesabı](21_Tanik_Sefer.md) bölümündeki tarifle çipi üretip kaydet. El frenini bırakıp **N → Sefer → Köz** ile uç. Geminin dış kapısı hedefe bağlandığında inebilirsin.
+
+![Köz’de ilk iniş. Vizörde 1,25 g ve iki metre ilerideki gemi görünüyor.](gorseller/tanik/koz-ilk-inis.png)
 
 ## Void Miner
 
