@@ -2,6 +2,14 @@
 
 [29 WorldEdit şeması ve kurulum](../structures/nw_kit/README.md) · [Birleşen yüzeyler ve 54 dekor parçası](Kopru_Dekor.md) · [Oyun içi galeri](Galeri.md) · [Yaşam güvertesi](Yasam_Guvertesi_Test.md)
 
+## Matris bakımı
+
+Güç, motor veya Warp matrisini açıp **Bakım → Kasayı denetle** seç. Panel kasa ve yuvaları kontrol eder. Eksik parça varsa yerinde onar. Güç ve Warp depoları çalışmayı sürdürür.
+
+[![Motor matrisinden kısa süreli bağlantı testi](gorseller/tanik/motor-bakim.png)](gorseller/tanik/motor-bakim.png)
+
+Motor panelinde hedefin gerektirdiği sürücüyü görebilirsin. Bağlantıyı sınamak için kendi gemin tamamen indikten sonra el frenini çek. **Motor kesintisini sına** seçeneğini 10 saniye içinde onayla. Motor 240 oyun tiki boyunca uçuşa kapanır. Bu süre normal hızda 12 saniyedir. Panel kapansa da sayaç çalışır. **Şimdi bağla** ile erken bitirebilirsin. Sağlam motorun uyarısı ve çözümü N → Özet → Uyarı geçmişi sayfasına düşer. Bir parça hasar görmüşse onardıktan sonra el freni çekiliyken kasayı yeniden denetle.
+
 ## Köprü konsolu
 
 JEI’de **Köprü F1** diye ara. Kendi geminde eğimli bankonun orta parçasına veya iki kanadından birine **sağ tıkla**. Tek bir parça yeterli. Görünümü değiştirmek için ana elin boşken **Shift + sağ tıkla**. Bankoya bitişik blok yerleştirirken bloğu eline alıp Shift tuşunu basılı tut.

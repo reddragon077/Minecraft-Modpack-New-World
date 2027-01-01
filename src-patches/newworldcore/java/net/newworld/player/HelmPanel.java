@@ -31,6 +31,7 @@ final class HelmPanel {
     }
     void render(GuiGraphics g,int x,int y){
         v=menu.view;
+        if(menu.kind.equals("echo")){EchoPanel.render(ui,g,x,y,v,send);return;}
         boolean rescue=menu.kind.equals("recovery");
         ui.start(g,x,y,4,rescue?"KLON VE KURTARMA":"KÖPRÜ KONSOLU",
                 rescue?(v.getBoolean("aboard")?"Gemide":"Sahada"):state());
@@ -76,7 +77,7 @@ final class HelmPanel {
     private void button(Helm.Key key,int x,int y,int w,String label,int tint){
         ui.button(x,y,w,25,label,tint,key.enabled(v)?()->send.accept(key.id()):null);
     }
-    private static String dimension(String id){
+    static String dimension(String id){
         for(var route:Expedition.ROUTES)if(route.id().equals(id))return route.name();
         return switch(id){
             case "minecraft:overworld" -> "Yeryüzü";

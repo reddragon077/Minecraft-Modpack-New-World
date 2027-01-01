@@ -79,6 +79,8 @@ public final class DeckMenu extends AbstractContainerMenu {
     private final net.minecraft.world.level.block.entity.BlockEntity anchor;
     private final MatrixStation.Display station;
     private final MatrixBank bank;
+    private final MatrixService service;
+    private final EchoSurvey echo;
     private final Helm helm;
     private final CloneRecovery.Route recovery;
     private final ShipMachine.Hub hub;
@@ -97,10 +99,12 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
+        echo=world!=null&&kind.equals("echo")?new EchoSurvey():null;
         recovery=world!=null&&(kind.equals("recovery")||kind.equals("helm"))?new CloneRecovery.Route():null;
         helm=world!=null&&kind.equals("helm")?new Helm(user):null;
         hub=world!=null&&(kind.equals("aux")||kind.equals("mine"))?ShipMachine.find(world,pos):null;
         boolean machine=world!=null&&kind.equals("bank")&&pos!=null;
+        service=machine?new MatrixService():null;
         station=machine&&MatrixStation.part(world.getBlockState(pos))?MatrixStation.find(world,pos):null;
         bank=!machine?null:station!=null?station.bank():MatrixBank.containing(pos);
         anchor=world!=null&&kind.equals("stop")?world.getBlockEntity(pos):
@@ -118,7 +122,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
     @Override public boolean stillValid(Player p){
         if(user==null)return true;
-        if(kind.equals("recovery"))return p==user && user.isAlive() && !user.isSpectator()
+        if(echo!=null||kind.equals("recovery"))return p==user && user.isAlive() && !user.isSpectator()
                 && user.serverLevel()==world && "crew".equals(Expedition.state(user).getString("mode"));
         if(p!=user || !user.isAlive() || user.serverLevel()!=world || !p.mayBuild() || p.isSpectator()
                 || (!demo(user)&&!Expedition.aboard(user)))return false;
@@ -144,6 +148,11 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
+        if(echo!=null){
+            if(id<1||id>4||!getCarried().isEmpty())return false;
+            respond(echo.receive(user,id));
+            return true;
+        }
         if(kind.equals("recovery")||kind.equals("helm")&&id>=CloneRecovery.PLAN&&id<=CloneRecovery.CANCEL){
             if(id<CloneRecovery.PLAN||id>CloneRecovery.CANCEL||!getCarried().isEmpty())return false;
             respond(recovery.act(user,id));
@@ -167,8 +176,10 @@ public final class DeckMenu extends AbstractContainerMenu {
             if(result==null)return false;
             if(user.containerMenu==this)respond(result);
         }else if(kind.equals("bank")){
-            if(id<80||id>=120||station!=null&&!station.complete(world))return false;
-            respond(bank.insert(user,id-80,view));
+            if(!getCarried().isEmpty()||station!=null&&!station.complete(world))return false;
+            if(id>=MatrixService.CHECK&&id<=MatrixService.RESUME)respond(service.act(user,bank,id));
+            else if(id>=80&&id<120)respond(bank.insert(user,id-80,view));
+            else return false;
         }else if(kind.equals("mine")){
             if(id>=10&&id<20)respond(MachineParts.changeMining(user,id));
             else if(id==1)respond(Auxiliary.toggle(user));
@@ -216,11 +227,13 @@ public final class DeckMenu extends AbstractContainerMenu {
             v.putInt("selected",choice);
             if(!garden())v.merge(catalogue);
             v.putString("hint",garden()?Hydroponics.panel(user,bed(),choice,v,false):Galley.prepare(user,choice,v,false));
+        }else if(echo!=null){
+            echo.snapshot(user,v);
         }else if(recovery!=null){
             if(helm!=null)helm.snapshot(user,v);
             recovery.snapshot(user,v);
         }else if(kind.equals("bank")){
-            if(bank!=null)bank.snapshot(user,v);
+            if(bank!=null){bank.snapshot(user,v);service.view(user,bank,v);}
         }else if(kind.equals("mine")){
             Auxiliary.miningView(user,v);
         }else if(kind.equals("aux")){

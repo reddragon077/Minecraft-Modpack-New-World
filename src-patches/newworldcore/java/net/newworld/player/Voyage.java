@@ -27,6 +27,7 @@ public final class Voyage {
         return null;
     }
     public static boolean authorized(TardisStateManager ship){
+        if(MatrixService.testing(ship.getWorld()))return false;
         var dest=ship.getDestinationExteriorDimension();
         var from=ship.getCurrentExteriorDimension();
         if(dest==null || dest.equals(from))return true;

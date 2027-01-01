@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## Matrix diagnostics and Station 11 • 1 January 2027
+
+[.111 desktop test](conversations/2027-01-01_desktop_diagnostics.md) · [Station 11](../docs/21_Tanik_Sefer.md#istasyon-11) · [Maintenance](../docs/Gemi_Donanimi.md#matris-bakımı). New lab access needs the surface signal after 96 blocks, glass and working Powah. Preserve previous study progress. Check ME research restrictions on player orders and keep the 240-tick engine test temporary. The original layout stays intact. Laptop sync paused.
+
 ## Clone deck • 1 January 2027
 
 [.110 recovery](conversations/2027-01-01_desktop_clone.md). Use the three existing powered NeoSync constructors on deck Y 124. One personal ready body enables the normal NeoSync death transfer with default survival settings. The user wants a piloted TARDIS recovery trip. Store the last death privately per crew member, show it on the tablet and optional F1 console, and require a fresh quote before actual flight. Keep the original XYZ separate from the landing pad. No automatic launch, item delivery, forced deaths or interior edits. Three optional lessons branch off the helmet. Test copies only. Keep laptop sync paused.

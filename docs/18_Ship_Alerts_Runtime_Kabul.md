@@ -1,5 +1,24 @@
 # Tanık • Gemi uyarıları
 
+## 1 Ocak 2027 • .111 hedef, bakım ve analiz
+
+[Tek oyunculu test kaydı](../.codex/conversations/2027-01-01_desktop_diagnostics.md) • [Bakım düğmeleri](Gemi_Donanimi.md#matris-bakımı)
+
+| Deneme | Gözlenen sonuç |
+|---|---|
+| Köz → Nether | 17.50.07 kritik sürücü uyarısı. 17.50.14 gerçek uçuş denetimi evrensel sürücü istedi. Hedef Köz olunca geçmişte 1 numaralı uyarı 4 numaralı kayıtla kapandı. |
+| Motor → Bakım | İlk onaysız deneme reddedildi. Panelden onaylı kesintide 17.50.28 HUD uyarısı, ardından 5 ve 6 numaralı uyarı ve çözüm kayıtları. Panel kapalıyken iki ölçümde uçuş kilitliydi. 240 tikte kendiliğinden bağlandı. |
+| Köz → Yeryüzü | 17.50.47 uçuş denetimi gezegensel sürücü istedi. İki reddin ardından da 300 WE vardı. Fren serbestken kesinti başlamadı. |
+| Şimdi bağla | Fren çekilince ikinci testi başlattık. Daha 10 saniye varken yeniden bağladık. 17.51.04 itibarıyla 8 ve 9 numaralı kayıtlar göründü. Sürücü uyarısı 7 numarada kaldı. |
+| Kasa denetimi | Güç, Warp ve motor denetleyicilerinde sağlam kasa ve yuvalar doğrulandı. İlk denemede parça kırılmadı. |
+| Hasarlı motor | Ayrı kopyada kesinti testi sırasında X −5 Y 114 Z −16 konumundaki kasa parçasını kaldırdık. Sayaç sıfırlandığında 18.21.23’te panel hâlâ eksik kasa bildirdi. Parçayı yerine koyup 18.21.27’de denetlediğimizde motor hazırdı. |
+| El freni | İkinci testte freni bırakınca kesinti sona erdi. 18.21.35’te motor hazırdı, yerel uçuş izni geri geldi. |
+| Dünyayı yeniden açma | Kesinti bitmeden 10 saniye önce dünyayı normal biçimde kapattık. Aynı kaydın kopyasını yeniden açtık. 18.25.11’deki geçici bilinmiyor uyarısının ardından 18.25.12’de motor hazır ve depo 300/1.000 WE oldu. 60. ve 120. tiklerde kasa sağlam, bağlantı ve yerel uçuş izni açıktı. |
+| Servis ekranı | Kopyaya kurulan motor servis istasyonunda kasayı denetledik. Eksik gövdeyle işlem, kapanmış menüden onay ve menzil dışından tıklama reddedildi. İzleyici ekranı açamadı. Tam istasyonda 18.25.44’te uçuş izni kapandı, elle yeniden bağlanınca geri geldi. |
+| Saha kaydı | Test aracı 17.57.22’de tek bir L1 yapı kaydı ekledi. 17.57.31 ve 17.57.44’te L2 ve L3 güncellemeleri, 17.57.51’de tekrar görüldü olayı geldi. 17.58.46’da tek keşif bildirimi vardı. |
+
+[![Motor testinde uçuş kilidi ve yeniden bağlama](gorseller/tanik/motor-bakim.png)](gorseller/tanik/motor-bakim.png)
+
 ## 1 Ocak 2027 • Motor matrisi ve sıçrama enerjisi
 
 [.109 test koşulları](../.codex/conversations/2027-01-01_desktop_expedition.md) • Tek oyunculu test dünyasının ayrı kopyalarını kullandık.
@@ -8,7 +27,7 @@
 |---|---|
 | [![Motor matrisi bağlantısı kesilince gelen uyarı](gorseller/tanik/motor-matrisi-uyari.png)](gorseller/tanik/motor-matrisi-uyari.png) | [![Sıçrama enerjisi uyarısı ve kritik duruma geçiş](gorseller/tanik/we-uyari.png)](gorseller/tanik/we-uyari.png) |
 
-Motor matrisini eski oda menüsünün sunucu işlemiyle ayırdık. 15.39.30’da tek uyarı geldi. Tekrar tara ve bütünleştir işlemlerinden sonra 15.39.40’ta aynı tür için çözüm kaydı oluştu. Geçmişte sıra numaraları 4 ve 5’ti. Yeryüzü’ne çıkıp gemiye döndüğümüzde geçmiş değişmedi. Yeni panelde doğrudan bir kapatma düğmesi yok.
+Motor matrisini eski oda menüsünün sunucu işlemiyle ayırdık. 15.39.30’da tek uyarı geldi. Tekrar tara ve bütünleştir işlemlerinden sonra 15.39.40’ta aynı tür için çözüm kaydı oluştu. Geçmişte sıra numaraları 4 ve 5’ti. Yeryüzü’ne çıkıp gemiye döndüğümüzde geçmiş değişmedi. Bu eski sürümde süreli bakım testi yoktu.
 
 1.000 WE kapasitede, test aracı geminin tüketim işlevini kullanarak depoyu 300’den 190’a, sonra 40’a indirdi. 15.43.45’te uyarı, 15.43.53’te kritik bildirim geldi. Tablet iki kaydı ayrı gösterdi. 40 WE’de beklerken yeni bir düşük enerji kaydı oluşmadı. İlk yüklemede matris bilgileri gelmeden görülen geçici veri uyarıları ayrı olaylar.
 
@@ -65,8 +84,8 @@ Düşük FE/geçmiş/çözülme ekran kanıtıyla; HUD bildirimi ve GUI yeniden 
 ## Kalan genişletilmiş kontrol
 
 1. Diğer uyarı türleri için doğal oyun durumunda Overview/History eşleşmesini karşılaştır; kabul edilen temel FE/HUD/reopen kontrolünü sırf bu liste için tekrarlama.
-2. Oyuncunun erişebildiği bir bakım işlemi olduğunda matris bağlantısını arayüzden kontrol et. Dünyada blok kırma. GUI kapalıyken küçük uyarı, geçmişte olay ve düzeltince RESOLVED beklenir. Aynı durumda beklemek spam üretmemeli. Test sonunda önceki terminal ayarını geri getir.
-3. WE/Collection eşiğini doğal oyun durumu oluştuğunda fiziksel terminalle karşılaştır. Denemek için dünyayı/enerjiyi zorla değiştirme veya buffer doldurma gerekmez; oluşmayan durumları henüz test edilmedi diye bırak. Drive eksikliği yalnız mevcut uçuş hedefinin dimension gereksiniminde görünür; bu test için uçuş başlatmak gerekmez.
+2. Ayrı sunucuda yetkisiz ikinci oyuncunun denetleyiciye ve servis ekranına erişimini dene. İki oyuncunun uyarı geçmişini karşılaştır.
+3. WE ve toplama eşiğini doğal oyun koşullarında fiziksel terminalle karşılaştır. .111 denemesinde gerçekten uçulmadı. Çalışan sürücüyle tam uçuşu ve yakıtı ayrıca ölç.
 4. [.110 tek oyuncu denemesinde](../.codex/conversations/2027-01-01_desktop_clone.md) aynı bağlantı ve önceki uyarı hem NeoSync klonuna geçiş hem klonsuz yeniden doğuş sonrasında korundu. .109 yeniden giriş ve menzil denemeleri de geçti. Eşli oyun açık.
 
 Bu kontrollerin tümü otomatik test geçişiyle oyun içinde geçti sayılmaz. Çok oyunculu, mod-protection etkileşimi, diğer HUD uyarı türleri ve gecikme/yük ölçümü ayrıca bekleniyor. Ekran ve ilgili log zamanı birlikte kaydedilir.

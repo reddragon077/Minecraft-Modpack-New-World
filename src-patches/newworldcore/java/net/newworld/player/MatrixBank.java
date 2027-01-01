@@ -275,6 +275,7 @@ public enum MatrixBank {
         return ItemStack.EMPTY;
     }
     String insert(ServerPlayer p,int address,CompoundTag view){
+        if(this==ENGINE&&MatrixService.testing(p.serverLevel()))return "Motor testi sürüyor.";
         int row=address/8,index=address%8;
         if(address<0||row>=bays.length||index>=bays[row].n)return "Geçersiz yuva.";
         if(view.getInt("mk"+row)!=active(p.serverLevel(),row))return "Kademe değişti. Yuvayı tekrar seç.";

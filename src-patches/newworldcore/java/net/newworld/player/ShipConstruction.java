@@ -27,7 +27,8 @@ public final class ShipConstruction {
     }
     static boolean surveyed(ServerPlayer p) {
         return ChapterOne.done(p,"lab") || ChapterOne.done(p,"grid") ||
-                (ChapterOne.done(p,"horizon") && ChapterOne.done(p,"power") && ChapterOne.done(p,"glass"));
+                (ChapterOne.done(p,"horizon") && ChapterOne.done(p,"echo_data") &&
+                 ChapterOne.done(p,"power") && ChapterOne.done(p,"glass"));
     }
     private static Plan plan(String name) {
         if(name.startsWith("hallways_") || name.startsWith("stairwells_"))

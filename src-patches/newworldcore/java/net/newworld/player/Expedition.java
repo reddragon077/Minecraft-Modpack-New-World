@@ -295,6 +295,7 @@ public final class Expedition {
             if (board(p,owner(p))) say(p,"İlk çıkış için Gemi Tanıtımı bölümünü tamamla.");
             return;
         }
+        EchoSurvey.tick(p,t,home);
         if (p.isCreative() && !home) return;
         int extra=p.isCreative()?0:Atmosphere.tick(p,t,home);
         extra+=Provisions.tick(p,t,home);
@@ -432,6 +433,7 @@ public final class Expedition {
         if (home && BridgeTraining.locked(p)) say(p,"Önce Gemi Tanıtımı • N → Sefer");
         else option(p,home?"inis":"don",home?"Dış kapı • yüzeye in":"Köprüye dön");
         if(home)option(p,"dunya","Overworld’e uç");
+        else if(p.serverLevel()==p.server.overworld())option(p,"sinyal","İstasyon 11 • Sinyal");
         option(p,"beceri","Mürettebat becerileri");
         for (Route r:ROUTES) {
             if (p.serverLevel().dimension().equals(r.world())) option(p,"numune","Numune • "+r.label);
@@ -454,6 +456,10 @@ public final class Expedition {
         if (cmd.startsWith("zirh")) return ExpeditionKit.control(p,cmd);
         switch (cmd) {
             case "su","doldur": Canteen.use(p,Canteen.active(p),cmd.equals("doldur"));return "";
+            case "sinyal":
+                if(p.serverLevel()!=p.server.overworld())return "Sinyal yalnızca Yeryüzü’nde alınır.";
+                if(p.containerMenu==p.inventoryMenu)DeckMenu.open(p,null,"echo");
+                return "";
             case "kurtarma":
                 if(p.containerMenu==p.inventoryMenu)DeckMenu.open(p,null,"recovery");
                 return "";
@@ -479,7 +485,7 @@ public final class Expedition {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("sefer").executes(ctx->{menu(ctx.getSource().getPlayerOrException());return 1;});
-        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","kurtarma","beceri","numune","su","doldur","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
+        List<String> options=new ArrayList<>(List.of("basla","don","dunya","inis","tur","sinyal","kurtarma","beceri","numune","su","doldur","zirh0","zirh1","zirh2","zirh3","zirhsarj"));
         for(String page:SkillJournal.PAGES) options.add("beceri"+page);
         for (var r:ROUTES) options.add(r.key());
         for (String cmd:options) root.then(Commands.literal(cmd).executes(ctx->{

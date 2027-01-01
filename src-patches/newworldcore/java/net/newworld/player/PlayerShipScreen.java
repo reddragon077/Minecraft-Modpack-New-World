@@ -294,6 +294,8 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
                 s.home()?(ready?"inis":null):"don",x,y);
         if(s.home() && (!training || s.replay())) {
             button(g,36,196,200,26,s.replay()?pick("Turu bitir","End tour"):pick("Gemi turunu tekrarla","Replay ship tour"),"tur",x,y);
+        } else if(!s.home()&&here.equals("minecraft:overworld")){
+            button(g,36,196,200,26,pick("İstasyon 11  /  Sinyal","Station 11  /  Signal"),"sinyal",x,y);
         } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
         button(g,36,229,111,26,pick("Beceri günlüğü","Skill log"),"journal",x,y);
         button(g,151,229,85,26,pick("Ağaç ","Tree ")+ShipControls.SKILLS.getTranslatedKeyMessage().getString(),"beceri",x,y);

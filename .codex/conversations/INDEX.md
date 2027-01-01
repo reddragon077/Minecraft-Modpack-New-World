@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-01 — desktop — Matrix diagnostics and Station 11](2027-01-01_desktop_diagnostics.md) — .111 flight gate, timed motor service, first field puzzle, ME research lock and foundry checks. Stage 12 partial.
+
 - [2027-01-01 — desktop — Clone deck and rescue flight](2027-01-01_desktop_clone.md) — .110 personal death record, NeoSync, optional tutorial and paid recovery. Single-player alert history check passed. Laptop paused.
 - [2027-01-01 — desktop — Expedition tiers and ship alerts](2027-01-01_desktop_expedition.md) — .109 extends exploration from 15 to 30 minutes. Stage 12 continues.
 

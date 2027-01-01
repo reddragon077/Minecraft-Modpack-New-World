@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • Clone deck and recovery .110 • Stage 12 partial
+Updated 2027-01-01 • REDDRAGON07 • main • Matrix diagnostics and Station 11 .111 • Stage 12 partial
+
+[.111 desktop test](conversations/2027-01-01_desktop_diagnostics.md) · [Station 11](../docs/21_Tanik_Sefer.md#istasyon-11) · [Maintenance](../docs/Gemi_Donanimi.md#matris-bakımı). New lab access needs the surface signal after 96 blocks, glass and working Powah. Preserve previous study progress. Check ME research restrictions on player orders and keep the 240-tick engine test temporary. The original layout stays intact. Laptop sync paused.
 
 [.110 desktop test](conversations/2027-01-01_desktop_clone.md) · [Player guide](../docs/21_Tanik_Sefer.md#klon-ve-kurtarma). NeoSync 1.7.8 already supplies three powered constructors at X −1, 0, 1 / Y 124 / Z 14. Sample with an empty hand and wait for the ready message. N → Sefer → Kurtarma and F1 use the same personal record. Each death consumes a ready body. A paid return flight requires explicit confirmation. Three optional quests follow İkinci deri. Keep the layout and existing quest IDs. Laptop sync paused.
 
@@ -64,8 +66,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.110.0-alpha-recovery.jar` (9162132 bytes) SHA-256 `812abefed6b30448cc682f637a13a86b34d5c107f6516f64179bb49fb305b052`
+- `NewWorldCore-1.21.1-NeoForge-0.5.111.0-alpha-diagnostics.jar` (9180928 bytes) SHA-256 `fc4f860752a32c8a95bd0482ef7e336f3bf966f742c914d362fd5edf16009760`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
+
+Desktop .111 passed the strict profile check on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-drive111-20270101-182609` verified 5,410 files across the two builds, changed files, 12 saves and 31 personal schematics. All 5,404 protected file hashes matched after installation. Only the core, two FTB pages, both languages and two advancement files changed. See [upgrade instructions](../docs/Kurulum.md).
 
 Desktop .110 passed the strict profile check after the CurseForge catalogue refreshed. NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-recovery110-20270101-163515` verified 5,409 files, including 12 saves and 31 personal WorldEdit schematics. The 5,404 hashes for the saves, schematics and DoctorWhoMod matched after deployment. Only the core, NeoSync config, bridge page, two FTB languages and three advancements changed. See [upgrade instructions](../docs/Kurulum.md).
 
@@ -203,7 +207,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable single-player copy. Respawn history passed in .110. Exercise the real drive gate. Leave matrix maintenance through the new player panel and multiplayer as separate checks. Then check the first Yeryüzü route through the exterior door, 32 and 96 block milestones, first study and first lava pour. Keep the laptop paused and leave the player's layouts alone.
+Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable server with a second player. Check non-owner access to both matrix interfaces and spectator access to the main controller, then compare the two personal warning histories. On a fresh solo ship follow the exterior door, 32 and 96 blocks, Station 11, Power, deposit analysis, Metallurgy and first pour without supplied flags or material. Keep the laptop paused.
 
 ## Remaining desktop checks
 

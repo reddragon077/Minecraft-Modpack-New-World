@@ -30,7 +30,7 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
         if(menu.kind.equals("galley_hob")||menu.garden()){
             imageWidth=WIDTH;imageHeight=HEIGHT;
             galley=new GalleyPanel(this,menu,this::send);
-        }else if(menu.kind.equals("helm")||menu.kind.equals("recovery")){
+        }else if(menu.kind.equals("helm")||menu.kind.equals("recovery")||menu.kind.equals("echo")){
             imageWidth=WIDTH;imageHeight=HEIGHT;
             helm=new HelmPanel(this,menu,this::send);
         }else if(menu.kind.equals("bank")||menu.kind.equals("aux")||menu.kind.equals("mine")){

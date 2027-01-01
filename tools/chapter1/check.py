@@ -90,6 +90,8 @@ def check():
     assert {"pmw_table","pmw_control","pmw_base"} <= deps["kiln"]
     assert all(len(grid.split())>=3 for _,group,_,grid in PAGES if group in {"tech","magic"})
     assert deps["trail"]=={"field_pack"} and deps["horizon"]=={"trail"}
+    assert deps["echo_data"]=={"horizon"} and deps["console"]=={"power","echo_data","glass"}
+    assert "echo_data" not in OPTIONAL and uid("echo_data") in pages["02_overworld"]
     assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
     for k, parents, x,y, icon, title, log, helptext, reward in ROWS:
         assert not set(parents.split())-keys and (x,y) not in rows
@@ -538,6 +540,13 @@ def check_tablet(core):
         assert b"RadarAccess" in cls("mixin/RadarSupplyMixin")
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
         assert b"collected" in cls("mixin/CastingTableMixin")
+        assert b"echo_data" in cls("player/ShipConstruction") and b"echo_data" in cls("player/EchoSurvey")
+        assert b"EchoPanel" in cls("player/HelmPanel") and b"sinyal" in cls("player/PlayerShipScreen")
+        assert b"MatrixService" in cls("player/Voyage") and b"MatrixService" in cls("player/DeckMenu")
+        mixins=json.loads(jar.read("newworldcore.mixins.json"))["mixins"]
+        for hook in ("MeCraftingMixin","MeEncodingMixin","MeOrderMixin"):
+            assert hook in mixins and b"MeResearch" in cls("mixin/"+hook)
+        assert b"getRestriction" in cls("player/MeResearch")
         assert b"production_controller" not in cls("player/Research")
         assert b"foundry_tap" in cls("player/ProductionChamber")
         assert b"getMultiblockData" in cls("player/ProductionChamber")

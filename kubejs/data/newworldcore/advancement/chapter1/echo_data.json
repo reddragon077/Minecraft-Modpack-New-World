@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Üç • Ön yankı"
+    },
+    "description": {
+      "text": "Yeryüzü’nde N → Sefer → İstasyon 11’e bak. Mavi izlere yaklaş. Açık havada işaretin 5 blok yakınında üç kaydı en eskiden en yeniye doğru seç. Yanlış sırada kayıtlar başa döner. Ulaşamazsan kapıdan en az 96 blok uzakta başka bir açık alanda yeniden ölç. Veri Tanık’ta kalır. Cam ve çalışan Powah ile ilk araştırmayı açar."
+    },
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/horizon"
+}

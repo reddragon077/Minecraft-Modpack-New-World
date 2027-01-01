@@ -55,6 +55,19 @@ Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 
 
 Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle.
 
+### İstasyon 11
+
+Tanık, 96 blok ölçümünden sonra geride bıraktığın yolda bir sinyal yakalar. **N → Sefer → İstasyon 11** ekranını aç. Yeryüzü’ndeyken `/sefer sinyal` komutu da aynı paneli açar.
+
+[![Tanık tabletinde İstasyon 11 sinyalinin üç zaman kaydı](gorseller/tanik/istasyon-11.png)](gorseller/tanik/istasyon-11.png)
+
+- Konumunu üstteki X ve Z ile karşılaştır. Açık gökyüzü altında mavi işaretin yatayda beş blok yakınına gel. İstasyonun yayınını yüzeyden dinliyorsun. Kazman gerekmiyor.
+- Üç kaydı zaman damgalarına göre en eskiden başlayarak seç. Sıralamayı karıştırırsan malzeme harcamadan tekrar dene. Gemide mola verirsen koordinat ve doğru adımların korunur.
+- İz ulaşılamayan bir yerdeyse kapıdan en az 96 blok ötede, açık bir alanda **Yeniden ölç** düğmesini kullan. İz ayağının altına gelir, sıra yeniden başlar.
+- Şema artık Tanık’ta. Cam üret, Powah Starter’ı çalıştır ve ara kattaki araştırma konsoluna bir odun kömürü koy. Güç araştırması temel maliyetle iki dakika ve 25.000 FE karşılığında dört kart verir. Konsolu kapatabilirsin.
+
+Önceden konsol, laboratuvar ya da Güç görevini bitirdiysen kendi gemine döndüğünde bu kayıt tamamlanır.
+
 **N → Sefer → Çevre** ekranından [gezegen çekimini, tehlikeleri ve korunma yollarını](Gezegen_Kosullari.md) izle. Köz uçuşundan önce laboratuvarda karbon filtresi, ısıl astar ve çekim çapası hazırlayabilirsin.
 
 **Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.

@@ -12,6 +12,7 @@ import static net.newworld.player.TabletFrame.*;
 /** A physical controller keeps its menu/session while the user changes tablet pages. */
 final class MachinePanel {
     private static final String[] TABS={"Genel bakış","Yükseltmeler"};
+    private static final String[] BANK_TABS={"Genel bakış","Yükseltmeler","Bakım"};
     private static final Locale TR=Locale.forLanguageTag("tr");
     private final DeckMenu menu;
     private final IntConsumer send;
@@ -25,11 +26,13 @@ final class MachinePanel {
         var v=menu.view;
         String device=v.getString("device");
         String title=v.getString("title").toUpperCase(TR);
-        ui.start(g,x,y,device.equals("MINING")?5:0,title,TABS[page]);
+        String[] tabs=menu.kind.equals("bank")?BANK_TABS:TABS;
+        ui.start(g,x,y,device.equals("MINING")?5:0,title,tabs[page]);
         try{
-            ui.tabs(TABS,page,id->{page=id;selected=-1;});
+            ui.tabs(tabs,page,id->{page=id;selected=-1;});
             if(title.isBlank()){ui.empty(15,115,510,0,"Bağlantı kuruluyor","Gemi verileri bekleniyor.");return;}
             if(page==0){overview(v);return;}
+            if(page==2){service(v);return;}
             switch(device){
                 case "ARC" -> arc(v);
                 case "SHIELD","GRAVITY" -> coils(v);
@@ -56,7 +59,7 @@ final class MachinePanel {
         }
         String hint=v.getString("hint");
         if(menu.kind.equals("bank")){
-            ui.text(v.getBoolean("idle")?"İniş tamamlandı   /   Bakım açık":"Seyir sürüyor   /   Bakım kilitli",18,253,330,MINT);
+            ui.text(v.getInt("remaining")>0?"Motor testi sürüyor":v.getBoolean("idle")?"İniş tamamlandı   /   Bakım açık":"Seyir sürüyor   /   Bakım kilitli",18,253,330,MINT);
             ui.text(hint.isEmpty()?"Kalıcı parça eklemek için bir yuva seç.":hint,18,273,330,SUB);
             ui.button(357,258,168,25,"Yükseltmeler  ›",MINT,()->page=1);
         }else{
@@ -65,6 +68,35 @@ final class MachinePanel {
             ui.button(15,263,mode.isBlank()?510:252,24,v.getString("button"),MINT,v.getBoolean("locked")?null:()->send.accept(1));
             if(!mode.isBlank())ui.button(273,263,252,24,mode,BLUE,()->send.accept(2));
         }
+    }
+    private void service(CompoundTag v){
+        int left=v.getInt("remaining");
+        boolean engine=v.getBoolean("engine"),armed=v.getBoolean("armedTest");
+        ui.starfield(15,80,510,55);
+        ui.text("DENETLEYİCİ   /   "+(left>0?"Test sürüyor":"Bağlı"),28,91,320,left>0?GOLD:MINT);
+        String report=v.getString("report");
+        ui.text(report.isEmpty()?"Kasa ile yuvaları denetle ve bağlantıyı doğrula.":report,28,112,335,INK);
+        ui.button(374,92,137,30,"Kasayı denetle",BLUE,()->send.accept(MatrixService.CHECK));
+        ui.panel(15,143,510,52);
+        if(!engine){
+            ui.text(v.getString("status"),28,154,484,MINT);
+            ui.text("Güç ve sıçrama depoları denetim sırasında çalışmaya devam eder.",28,174,484,INK);
+            ui.text("Kesinti testi için motor matrisini aç.",20,214,490,SUB);
+            ui.button(15,244,510,31,"Genel bakış",MINT,()->page=0);
+            return;
+        }
+        ui.text("HEDEF   /   "+HelmPanel.dimension(v.getString("target")),28,154,484,INK);
+        ui.text(v.contains("need")?v.getString("need"):"Hedef bilgisi bekleniyor.",28,174,484,v.getBoolean("missing")?CORAL:MINT);
+        boolean ready=v.getBoolean("parked");
+        ui.text(left>0?"Motor "+left+" sn sonra yeniden bağlanacak.":ready?
+            "Uçuş 12 sn kilitlenir. Paneli kapatsan da motor otomatik bağlanır.":
+            "Test için inişi tamamla ve el frenini çek.",18,207,505,ready?INK:GOLD);
+        if(armed){
+            ui.button(15,228,180,30,"Vazgeç",INK,()->send.accept(MatrixService.RESUME));
+            ui.button(205,228,320,30,"Kesintiyi onayla",GOLD,()->send.accept(MatrixService.START));
+        }else if(left>0)ui.button(15,228,510,30,"Şimdi bağla",MINT,()->send.accept(MatrixService.RESUME));
+        else ui.button(15,228,510,30,"Motor kesintisini sına",GOLD,ready?()->send.accept(MatrixService.ARM):null);
+        ui.text(v.getString("hint"),18,273,504,SUB);
     }
     private void arc(CompoundTag v){
         int stage=v.getInt("stage");
@@ -140,7 +172,7 @@ final class MachinePanel {
             boolean full=v.getInt("s"+row+(focus%8))>=v.getInt("mk"+row);
             help=v.getString("label"+row)+"   /   "+(full?"Takılı   •   Sökülemez":info.equals("Hazır")?"Çantada "+v.getInt("stock"+row):info);
         }
-        ui.text(idle?help:"İniş tamamlanana kadar bakım kilitli.",15,250,508,INK);
+        ui.text(idle?help:v.getInt("remaining")>0?"Motor testi bitince yükseltmeler açılır.":"İniş tamamlanana kadar bakım kilitli.",15,250,508,INK);
         ui.text(hint.isEmpty()?"Sağdaki sayı çantandaki uygun parçaları gösterir.":hint,15,275,340,SUB);
         int i=selected/8;
         boolean ok=selected>=0&&idle&&v.getInt("stock"+i)>0&&"Hazır".equals(v.getString("info"+i));

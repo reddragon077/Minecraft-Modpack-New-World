@@ -14,7 +14,7 @@ def revise(rows,optional):
         by[key][1]=deps
     step("locker","field_pack","mbtool:mbtool","Acil durum deposu","Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Araştırma ve seyir konsollarını ara kata yerleştir.")
     step("power","locker","!powah:reactor_starter","Karanlıktan çıkış","Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et.")
-    step("console","power horizon glass","!kubejs:research_console","Köprünün yanı","Bakım fıçısından aldığın araştırma konsolunu köprüye komşu ara kat odasına yerleştir. Dürbün gerekmiyor. Sağ tıkla.")
+    step("console","power echo_data glass","!kubejs:research_console","Köprünün yanı","Bakım fıçısından aldığın araştırma konsolunu köprüye komşu ara kat odasına yerleştir. Dürbün gerekmiyor. Sağ tıkla.")
     step("lab","console","!kubejs:research_console","İlk kayıt","Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur.")
     step("grid","lab","!kubejs:grid_board","İlk devre","Odun kömürünü laboratuvarda işle. 2 dakika ve 25.000 FE. Sonuç çantana gelir. Sonraki baskılar anlıktır.")
     step("archive_room","grid","!kubejs:archive_console","Seyir arşivi","Depodaki seyir arşivini araştırma masasının yanına yerleştir. Kayıtlar sekmesinden Tarama ile yerinde incelediğin bir yapıyı seç.")

@@ -85,7 +85,7 @@ final class StationPages {
         for(var s:Research.ALL){
             var gear=FieldGear.from(s.node());
             String need=gear!=null?gate(gear.gate):switch(s.node()){
-                case "grid" -> "Ufuk, cam ve Powah";
+                case "grid" -> "İstasyon 11, cam ve Powah";
                 case "metals" -> "Güç, Powah ve bu metalin yatağında saha analizi";
                 case "patterns" -> "Önce metalürji";
                 case "network" -> "Metalürji ve yoğunlaştırma";

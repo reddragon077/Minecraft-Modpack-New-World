@@ -5,7 +5,7 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 ## İlk güverte
 
 1. **N → Sefer** ile [tanıtımı](21_Tanik_Sefer.md) tamamla. Üç matrisin de yerini öğren. İlk çipten önce de Overworld içinde gemiyle uçabilirsin. Menzil, enerji, fren ve stabilizasyon kuralları geçerli.
-2. Hayatta Kalma sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçıyı tamamla. Açık havada dış kapıdan önce 32, sonra 96 blok uzaklaş. Kumdan cam yap ve geri dön. Süre biterse otomatik dönüş devreye girer.
+2. Hayatta Kalma sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçıyı tamamla. Açık havada dış kapıdan önce 32, sonra 96 blok uzaklaş. N → Sefer → [İstasyon 11](21_Tanik_Sefer.md#istasyon-11) ile sinyalin üç kaydını sırala. Kumdan cam yap ve geri dön. Süre biterse otomatik dönüş devreye girer.
 3. **Ara kat, X −4 Y 124 Z −21.** Bakım fıçısını bul. Zeminde engel varsa birkaç blok yanına bak. Araştırma ve seyir konsolları, hafıza çipi, külçe kalıbı, iki bakım parçası, hasarlı seyir kartı, Multi Builder Tool, kovalar ve ilk yakıt burada. Depo oyuncu başına bir kez hazırlanır.
 4. **X 7 Y 110 Z −27.** Kurulu Powah Starter’a su, uraninit, kömür ve kızıltaş ver. Çalışırken kontrol et. Köprü yanındaki boş odaya araştırma konsolunu ve seyir arşivini yerleştir. Reaktör odasına [döküm haznesini](08_Production_Chamber.md) kuracaksın.
 5. **Hazır cihazları kullan.** X 13 Y 125 civarında ME beslemesini, kabloyu ve sürücüyü denetle. Köprüde ME terminaline eşya bırakıp geri al. X −13 Y 125 tarafında Chip Storage’a ilk çipi tak. Tanımlama odasında ham metali okut. Replication terminalini, boruyu, tankı ve ayrıştırıcıyı kontrol et. Görevler cihazlara sağ tıklamanı izler. Numune tanımlama ve kazımın gerçekten çalıştığını ayrıca kontrol et.
@@ -13,6 +13,8 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 ## Araştırma konsolu
 
 **Güç** sonrasında [iki ayrı makine](../structures/nw_lab/README.md) kurabilirsin. Numune tarayıcı araştırma ve baskı işlerini, donanım tezgâhı sefer aletlerini ve zırh şarjını yönetir. Tek konsol iki işi de yapmaya devam eder.
+
+**ME ile üretim.** Örneğin laboratuvar kasasını üretmek için önce Güç araştırmasını bitir. Ardından JEI’de tarifi görebilir, ME terminalinde üretebilir ve örüntüsünü kaydedebilirsin. Eski bir örüntüyle sipariş verdiğinde Tanık kilitli parçayı bildirirse ilgili araştırmayı tamamlayıp siparişi yeniden ver. Bu kontrol, oyuncunun başlattığı siparişin ara üretimlerini de kapsar.
 
 **İlk sinyal** için CelesTech'in beş yan görevini atlayabilirsin. Yapı analizi, sentez, ayrıştırıcı, Replicator, ME Drive, ME Terminal, Pity Machine Frame ve FE Node Module görevlerinden sonra seyir arşivinde 1k ME hücreni doğrula. Hücre sende kalır.
 

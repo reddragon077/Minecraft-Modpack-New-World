@@ -73,10 +73,13 @@
 	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Araştırma ve seyir konsollarını ara kata yerleştir." ]
 	quest.1B837BA1E6F24B8F.title: "İki • Ufuk"
 	quest.1B837BA1E6F24B8F.quest_subtitle: "Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında."
-	quest.1B837BA1E6F24B8F.quest_desc: [ "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. İlk maden örneklerine şimdi hazırsın." ]
+	quest.1B837BA1E6F24B8F.quest_desc: [ "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. Tanık gömülü bir istasyonun izini yakalayınca N → Sefer → İstasyon 11’i aç." ]
 	quest.1B5E3243B905F392.title: "Karanlıktan çıkış"
 	quest.1B5E3243B905F392.quest_subtitle: "Tanık • Karanlıktan çıkış"
 	quest.1B5E3243B905F392.quest_desc: [ "Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et." ]
+	quest.1266E5884CDCB250.title: "Üç • Ön yankı"
+	quest.1266E5884CDCB250.quest_subtitle: "İstasyon 11 terk edilmiş. Alıcısı hâlâ senin nefesini kaydediyor."
+	quest.1266E5884CDCB250.quest_desc: [ "Yeryüzü’nde N → Sefer → İstasyon 11’e bak. Mavi izlere yaklaş. Açık havada işaretin 5 blok yakınında üç kaydı en eskiden en yeniye doğru seç. Yanlış sırada kayıtlar başa döner. Ulaşamazsan kapıdan en az 96 blok uzakta başka bir açık alanda yeniden ölç. Veri Tanık’ta kalır. Cam ve çalışan Powah ile ilk araştırmayı açar." ]
 	quest.10EC3DC79399C124.title: "Gözlem penceresi"
 	quest.10EC3DC79399C124.quest_subtitle: "Yüzeydeki kum, eksik kuvarsı tamamlayabilir."
 	quest.10EC3DC79399C124.quest_desc: [ "Kumu erit. Nether'a girmeden ilerlemek istersen kum, cam ve ametistten Kuvars numunesi yap. Yüksek fırında pişir." ]

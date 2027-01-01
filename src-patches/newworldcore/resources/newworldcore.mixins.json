@@ -4,6 +4,9 @@
   "package": "net.newworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "MeCraftingMixin",
+    "MeEncodingMixin",
+    "MeOrderMixin",
     "FoundryPlanMixin",
     "CastingTableMixin",
     "MachineRemovalMixin",

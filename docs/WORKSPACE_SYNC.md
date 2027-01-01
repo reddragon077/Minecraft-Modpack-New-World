@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Diagnostics and Station 11 in 0.5.111.0
+
+Keep laptop sync paused. When requested, use the [upgrade list](Kurulum.md) for the two chapter files, two language files and two advancement files with the locked core. The first research order needs the field record. On board, players with console, lab or grid progress receive the record automatically. Preserve saves and hand-built decks.
+
 ## Clone recovery in 0.5.110.0
 
 Laptop sync stays paused. For a requested upgrade from .109, follow [Kurulum](Kurulum.md). Back up saves, schematics and existing files first. Pair the locked core with the NeoSync config, FTB bridge page, both quest languages and the three new advancements. Keep DoctorWhoMod 5.8.22 and the existing NeoSync 1.7.8. No new layout or save is required. Test on a copy only.

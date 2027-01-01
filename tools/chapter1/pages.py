@@ -3,7 +3,7 @@
 PAGES = [
     ("00_bridge", "", "Gemi Tanıtımı", "aboard briefing suit me_tour matter_tour radar_tour mining_tour fe_tour engine_tour warp_tour clearance"),
     ("01_kurtarma", "", "Hayatta Kalma", "return_home bench stone tool,light,stash field_pack locker"),
-    ("02_overworld", "", "Overworld", "trail horizon iron,copper,glass red,gold,amethyst quartz,pearl,scope"),
+    ("02_overworld", "", "Overworld", "trail horizon echo_data iron,copper,glass red,gold,amethyst quartz,pearl,scope"),
     ("03_ship", "", "Geminin Hafızası", "console lab grid link archive_room map archive"),
     ("04_rooms", "", "Gemi Donanımı", "key,capsule metals,refit bus node service"),
     ("05_signal", "", "İlk Sinyal", "automation factory,synthesis end"),

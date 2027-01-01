@@ -221,7 +221,8 @@ public final class StationMenu extends AbstractContainerMenu {
             data.putInt("studyRate",CrewSkills.efficiency(operator,"kiln","casting"));
             data.putInt("press",CrewSkills.efficiency(operator,"press","yield"));
             data.putInt("convert",10*WarpEnergySystem.costForShip(ship));
-            for(String gate:List.of("casting","mined","horizon"))data.putBoolean(gate,done(operator,gate));
+            data.putBoolean("surveyed",ShipConstruction.surveyed(operator));
+            for(String gate:List.of("casting","mined","horizon","echo_data"))data.putBoolean(gate,done(operator,gate));
         }
         if(!data.equals(view)){
             view=data;

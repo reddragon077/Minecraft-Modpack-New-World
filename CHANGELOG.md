@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.111.0
+
+- Yeryüzü’ndeki ilk gezide **Ön yankı** görevini aç. [İstasyon 11](docs/21_Tanik_Sefer.md#istasyon-11) yayınındaki üç kaydı sıralayıp ilk güç devresinin şemasını kurtar. Laboratuvarı açmış mürettebat mevcut erişimini korur.
+- [Matris bakım sekmesi](docs/Gemi_Donanimi.md#matris-bakımı) kasa denetimi, hedef sürücüsü ve motor için 12 saniyelik kesinti testi sunuyor. Paneli kapatmak sayacı durdurmaz.
+- ME üretim ve örüntü terminalleri artık araştırma kilitlerini denetliyor. Kilitli bir tarif içeren siparişte malzemelerin depoda, boş örüntün terminalde kalır.
+
 ## 1 Ocak 2027 · 0.5.110.0
 
 - [Klon güvertesi ve kurtarma](docs/21_Tanik_Sefer.md#klon-ve-kurtarma) için Gemi Tanıtımı’na üç yan görev eklendi. Bir örnek en çok bir kalp götürür. Hazır kişisel klon ölümde otomatik devreye girer.

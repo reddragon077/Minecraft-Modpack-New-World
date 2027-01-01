@@ -92,6 +92,7 @@ public final class ChapterOne {
                     "bench Sefer → Dış kapıdan in. Odun topla, geri dön ve çalışma masası kur.",
                     "field_pack Hayatta Kalma • Fırın, taş kazma, meşale ve fıçı hazırla.",
                     "horizon Overworld • Dış kapıdan açık havada önce 32, sonra 96 blok uzaklaş.",
+                    "echo_data Yeryüzü • N → Sefer → Sinyal. Işıklı izin yanında kayıtları en eskiden başlat.",
                     "lab Bakım fıçısındaki araştırma konsolunu ara kata yerleştir ve aç.",
                     "grid Laboratuvar • Odun kömürü → devre kartları. Çalışan Powah → FE. Warp matrisi → WE.",
                     "metals Laboratuvar • Jeolojik tarama + aynı ham metal → döküm kalıpları.",
@@ -152,7 +153,7 @@ public final class ChapterOne {
             return archive(p,ship,in,tray.input());
         }
         if (!ShipConstruction.surveyed(p))
-            return "Önce ufuk ölçümünü yap, cam üret ve reaktörü çalıştır.";
+            return "Önce İstasyon 11 sinyalini çöz, cam üret ve Powah reaktörünü çalıştır.";
         award(p,"console");
         award(p,"lab");
         if (ShipRoomRegistry.feIoModules(ship)<1) return "FE matrisini tara ve bütünleştir. Depo ve I/O gerekli.";
