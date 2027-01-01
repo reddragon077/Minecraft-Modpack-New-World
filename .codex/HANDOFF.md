@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-02 • REDDRAGON07 • main • Köz survival timing .112 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • First return and Köz preparation .113 • Stage 12 partial
+
+[.113 test record](conversations/2027-01-02_desktop_preflight.md) · [Player checklist](../docs/20_Chapter_1_Kurtarma.md#köz-hazırlığı). The first return now opens a stove reward and kitchen lessons. N → Sefer → Köz hazırlığı checks the installed drive, reserve and equipped gear. The 15 new quests are optional. No timer edits. Laptop paused.
 
 [Normal Survival timing](conversations/2027-01-01_desktop_pace.md) · [First landing](../docs/gorseller/tanik/koz-ilk-inis.png). On .112 a fresh, assisted solo run reached Köz in 3:19:52 of connected wall time at normal speed. All 13 required studies finished (111 minutes and 7,425,000 FE before discounts). Across 34 Overworld outings the longest successful trip took 9:30. Terrain assistance limits the pacing conclusions. The final flight consumed 1,000 WE, and one of seven return pearls remained. Check the first flight delays, return supplies and a blind second seed before any balancing. Laptop sync paused.
 
@@ -70,8 +72,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.112.0-alpha-fieldwork.jar` (9208408 bytes) SHA-256 `82ef3d3e01def4b3e745ded76f299f54e2c9c7f94d24ddd319fea106c9b11d92`
+- `NewWorldCore-1.21.1-NeoForge-0.5.113.0-alpha-preflight.jar` (9215404 bytes) SHA-256 `80eefb78a6fdb26083806e476ddb4d8d0f979333d54f4fcedadff1d233e6eec7`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
+
+Desktop .113 passed the strict profile check after CurseForge indexed the new build. NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-flight113-20270102-012113` verified 5,450 files. All 5,403 personal file hashes across 12 saves and 31 schematics matched after deployment. Installed the core and 63 quest, language and advancement files. The isolated Survival fixture saved all 15 new tasks and quests. A fresh round trip remains open.
 
 Desktop .112 passed the strict profile check after refreshing the CurseForge mod list. NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-ruins112-20270101-200936` verified 5,434 files. All 5,403 hashes from 12 saves and 31 personal WorldEdit schematics matched after deployment. Replaced NewWorldCore and installed 28 FTB pages, both languages and nine advancement files. DoctorWhoMod stayed unchanged.
 
@@ -213,7 +217,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Start with the [Yeryüzü survival check](conversations/2027-01-01_desktop_ruins.md#next-executable-step). Check the 96-block signal, both field clues, the S1–S4 studies, the archive time correction and one complete Köz calculation at normal speed without supplying materials. Use a test copy.
+Run the [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) without terrain help, supplied flags or materials. Check the first stove, full meal cycle, all three environmental studies and the return trip. Record first jump latency separately.
 
 Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable server with a second player. Check non-owner access to both matrix interfaces and spectator access to the main controller, then compare the two personal warning histories. On a fresh solo ship follow the exterior door, 32 and 96 blocks, Station 11, Power, deposit analysis, Metallurgy and first pour without supplied flags or material. Keep the laptop paused.
 

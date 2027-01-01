@@ -53,6 +53,10 @@ Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 
 
 **N → Sefer → Dış kapıdan in** ile yüzeye çık. Birkaç kütük topla ve **Gemiye dön** ile geri gel. Pusulaya sağ tıklamak Sefer menüsünü açar. Eğilerek kullanırsan geri dönersin. Süren bitince gemi seni geri çeker.
 
+İlk dönüşte [Gemi Mutfağı](Gemi_Mutfagi.md) sayfasından ocağını al. Dalışta nano vizördeki **Nefes** uyarısını izle. Sefer sayacı akciğerinde kalan havayı göstermez.
+
+![Dalış denemesinde 14 dakika 49 saniye sefer süresine rağmen %29 kalan nefes](gorseller/tanik/dalis-nefesi.png)
+
 Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle.
 
 ### İstasyon 11

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dört tepsilik bahçe"
+    },
+    "description": {
+      "text": "Tepsinin iki blok üstüne yetiştirme lambası koy. Arada hava bırak. Havuç, su şişesi ve kemik tozuyla ekim yap. Işığı ve FE’yi koru. Olgunlaşınca ilk hasadı panelden elle al. Gemide en fazla dört aktif tepsi çalışır."
+    },
+    "icon": {
+      "id": "newworldcore:grow_bed"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/galley_bottle"
+}

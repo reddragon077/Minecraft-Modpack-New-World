@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Tozu içeride bırakma"
+    },
+    "description": {
+      "text": "İki blok arayla ikişer blok yüksekliğinde iki arındırma sütunu dik. Boşluğun üstüne iki yıkama başlığı tak. Kirli giysiyi bir su kovası ve 500 FE ile panelden arındır. Kişisel radyasyon dozu kalır. Temizsen bu yan görevi dönüşe bırak."
+    },
+    "icon": {
+      "id": "newworldcore:rinse_jet"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

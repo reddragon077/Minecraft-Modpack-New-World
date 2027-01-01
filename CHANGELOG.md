@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 2 Ocak 2027 · 0.5.113.0
+
+- İlk dönüşte Gemi Mutfağı açılır. Dolu matara görevi bir Sefer ocağı verir. İlk öğün, besin dengesi, su arıtma ve hasat görevlerini gemide tamamla.
+- Köz Hazırlığı ile çevre korumasını, sürücüyü, dönüş incilerini ve kumanyayı kontrol et. İlk uçuş öncesinde Tanık güncel durumu gösterir. İki yeni sayfadaki 15 görev isteğe bağlı. Sefer süreleri, araştırma süreleri ve maliyetler aynı kaldı.
+- Dalışta nefes uyarısı eklendi. Döküm masasında 1–10 mB kalıntıyı boş kovayla eğilip sağ tıklayarak temizleyebilirsin. Görev kitabında Powah çubuğunun beslemesi anlatılıyor.
+
 ## 1 Ocak 2027 · 0.5.112.0
 
 - [İstasyon 11](docs/21_Tanik_Sefer.md#on-bir-saniye-önce) sayfasındaki sekiz görevle pompa evini, röleyi ve kuyuyu keşfet. Mevcut dünyada önce ölç, konumu kontrol et ve kurulumu onayla.

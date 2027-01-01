@@ -2,7 +2,7 @@
 	filename: "03_ship"
 	group: ""
 	id: "1D519AE5EFFAC1AB"
-	order_index: 3
+	order_index: 4
 	icon: { id: "kubejs:research_console", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

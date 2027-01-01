@@ -4,7 +4,7 @@
       "text": "Dalgalanmayı bastır"
     },
     "description": {
-      "text": "Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle."
+      "text": "Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle. N → Sefer → Köz hazırlığı, gidişi ayırdıktan sonra kalan dönüş payını gösterir."
     },
     "icon": {
       "id": "kubejs:warp_lens"

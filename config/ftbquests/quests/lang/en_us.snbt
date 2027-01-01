@@ -43,16 +43,22 @@
 	quest.145C6E7B2BAFF9F1.quest_desc: [ "Asansörü geç ve Y 110'da doğu koridorunun sonuna yürü. X 12 Z -20. Warp matrisi sıçrama enerjisini WE olarak tutar. Dönüştürücü FE harcar. 300 WE üzeri için inci gerekir. Kondansatör, dönüştürücü, bobin ve katalizör bağımsız gelişir. Yükseltmeler sayfasında sıranın üstüne gelerek beklenen araştırmayı gör. Kalıcı işle, seçilen yuvaya bir parça ekler. Köz uçuşuna 1.000 WE ayır." ]
 	quest.1EB5D602AE9B9633.title: "On • Basınç dengesi"
 	quest.1EB5D602AE9B9633.quest_subtitle: "Kapının üstündeki lamba nefesinle aynı ritme giriyor. Ses ilk kez susuyor."
-	quest.1EB5D602AE9B9633.quest_desc: [ "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında araştırma ve seyir konsolları var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç." ]
+	quest.1EB5D602AE9B9633.quest_desc: [ "X 0 Z -20'deki asansöre dön. İki kez zıplayıp Y 128'e çık. Ara kattaki bakım fıçısında araştırma ve seyir konsolları var. Oda genişletmesi Köz’e indikten sonra açılır. Dış kapı açılınca Hayatta Kalma sayfasına geç. İlk dönüşte yemek yapacağız. Birer ekmek, pişmiş somon ve havuç ayır." ]
 	quest.16AC4F61E36D4561.title: "01 • Eşiğin ötesi"
 	quest.16AC4F61E36D4561.quest_subtitle: "Kapının dışında bir ağacın kokusunu tanıyorsun. Adını henüz hatırlamıyorsun."
-	quest.16AC4F61E36D4561.quest_desc: [ "N → Sefer → Dış kapıdan in. Birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen Quantum zırhı korunur, diğer eşyalar normal ölüm kurallarına tabidir." ]
+	quest.16AC4F61E36D4561.quest_desc: [ "N → Sefer → Dış kapıdan in. Birkaç kütük topla. Sefer → Gemiye dön. Süren biterse gemi seni geri çeker. Ölürsen Quantum zırhı korunur, diğer eşyalar normal ölüm kurallarına tabidir. Su altında sefer süren olsa da nefesin biter. Dönüşte Gemi Mutfağı sayfasından ocağını al." ]
 	quest.12066A6447D83EA2.title: "02 • Ellerim biliyor"
 	quest.12066A6447D83EA2.quest_subtitle: "Bir tahtayı çevirince ellerin gerisini kendiliğinden yapıyor."
 	quest.12066A6447D83EA2.quest_desc: [ "Dört tahtadan çalışma masası yap. Girişin önünü boş bırak. Sefer aletlerini saklayabilir veya kendi yaptığın aletlerle keşfe çıkabilirsin." ]
+	quest.19B6F5B68488A966.title: "Eve dönünce"
+	quest.19B6F5B68488A966.quest_subtitle: "Yan görev • Tanık • Eve dönünce"
+	quest.19B6F5B68488A966.quest_desc: [ "İlk dönüşünde matarayı Su yuvasına tak veya eline al. N → Sefer → Beslenme / Matara ile 4 yuduma tamamla. Görev ödülündeki tek seferlik ocağı al. Yeni ocak ve otomasyon için Güç araştırması gerekir." ]
 	quest.18CA03A46B0378D8.title: "03 • İlk gece"
 	quest.18CA03A46B0378D8.quest_subtitle: "Kapının iki yanında da gece. Yalnız birinde nefesini sayman gerekiyor."
 	quest.18CA03A46B0378D8.quest_desc: [ "Sefer kazmasıyla sekiz kırık taş topla ve fırın kur. Yakıtın yoksa alt yuvaya tahta, üst yuvaya kütük koy." ]
+	quest.1BD81FA08795BC27.title: "Sıcak bir şeyler"
+	quest.1BD81FA08795BC27.quest_subtitle: "Yan görev • Tanık • Sıcak bir şeyler"
+	quest.1BD81FA08795BC27.quest_desc: [ "Sefer ocağını gemide boş bir yere yerleştir ve sağ tıkla. Enerjiyi gemiden çeker. Malzemeleri çantanda tut. İlk yemek için makine hattı kurmana gerek yok.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1BB18A2723BA9979.title: "Daha derine"
 	quest.1BB18A2723BA9979.quest_subtitle: "Sapın üzerinde başparmağının oturduğu yerde eski bir oyuk var."
 	quest.1BB18A2723BA9979.quest_desc: [ "Fırın kaydından sonra ana elinde Sefer kazması veya kendi yaptığın bir kazma tut. Bir saniye bekle. İlk yükseltmeyi laboratuvarda yapabilirsin." ]
@@ -62,9 +68,15 @@
 	quest.1D758D60A148ED8B.title: "Sana ayrılmış yer"
 	quest.1D758D60A148ED8B.quest_subtitle: "Etiketin yazısı silinmiş. İlk harf senin mi?"
 	quest.1D758D60A148ED8B.quest_desc: [ "Altı tahta ve iki ahşap basamakla fıçı yap. İçine yedeklerini koy. Bir sonraki sayfa Overworld. Orada ilk izi ara." ]
+	quest.1A9A8AB1B203255A.title: "Köprüde ilk öğün"
+	quest.1A9A8AB1B203255A.quest_subtitle: "Yan görev • Tanık • Köprüde ilk öğün"
+	quest.1A9A8AB1B203255A.quest_desc: [ "Ocakta ekmek, pişmiş somon ve havuçla köprü sandviçi hazırla. 450 FE. Bunları yediysen Kumanya menüsünden başka bir öğün de olur. Malzemeyi yuvaya bıraktıysan elle pişirmeden önce çantana al.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.17880DB66CB27ED2.title: "Dışarıdan gelen ses"
 	quest.17880DB66CB27ED2.quest_subtitle: "Kendi sesin sandın. Kayıt, senden bir saniye önce nefes aldı."
 	quest.17880DB66CB27ED2.quest_desc: [ "Kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan." ]
+	quest.1F7C3D924A3BB2EB.title: "Tek çeşit yetmez"
+	quest.1F7C3D924A3BB2EB.quest_subtitle: "Yan görev • Tanık • Tek çeşit yetmez"
+	quest.1F7C3D924A3BB2EB.quest_desc: [ "N → Sefer → Beslenme ekranında beş grubu da en az %60’a çıkar. %80’de ikinci kademe açılır. Eksik gruplar için farklı yemekler seç. Gemide tokken de eğilip sağ tıkla takviye yiyebilirsin. Dengeyi gemide kontrol et." ]
 	quest.157C719682AD3E4E.title: "Bir • Kapı gözden kaybolunca"
 	quest.157C719682AD3E4E.quest_subtitle: "İlk kez arkanı döndüğünde kapı görünmüyor. Pusula hâlâ aynı yeri gösteriyor."
 	quest.157C719682AD3E4E.quest_desc: [ "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle." ]
@@ -97,13 +109,13 @@
 	quest.12C267AFB02AAEDB.quest_desc: [ "Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.123A8098D99CAF1A.title: "İlk devre"
 	quest.123A8098D99CAF1A.quest_subtitle: "Tanık • İlk devre"
-	quest.123A8098D99CAF1A.quest_desc: [ "Odun kömürünü laboratuvarda işle. 2 dakika ve 25.000 FE. Sonuç çantana gelir. Sonraki baskılar anlıktır.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.123A8098D99CAF1A.quest_desc: [ "Odun kömürünü laboratuvarda işle. 2 dakika ve 25.000 FE. Sonuç çantana gelir. Sonraki baskılar anlıktır. Gemi Mutfağı’nda su ve tarım, Köz Hazırlığı’nda karbon filtresi açıldı.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.13D157F6B18A09CA.title: "Seyir arşivi"
 	quest.13D157F6B18A09CA.quest_subtitle: "Tanık • Seyir arşivi"
 	quest.13D157F6B18A09CA.quest_desc: [ "Depodaki seyir arşivini araştırma masasının yanına yerleştir. Kayıtlar sekmesinden Tarama ile yerinde incelediğin bir yapıyı seç." ]
 	quest.1AC5EDEB920B0912.title: "Cevherin hafızası"
 	quest.1AC5EDEB920B0912.quest_subtitle: "Tanık • Cevherin hafızası"
-	quest.1AC5EDEB920B0912.quest_desc: [ "Radarla bir yatak bul. Yakınında N → Tarama ile jeolojik kayıt oluştur. Eşleşen ham metali konsolda 3 dakika ve 50.000 FE ile araştır. Elindeki Sefer kazmasını güç devresiyle yükseltebilirsin." ]
+	quest.1AC5EDEB920B0912.quest_desc: [ "Radarla bir yatak bul. Yakınında N → Tarama ile jeolojik kayıt oluştur. Eşleşen ham metali konsolda 3 dakika ve 50.000 FE ile araştır. Elindeki Sefer kazmasını güç devresiyle yükseltebilirsin. Konsolda Çevre → Isıl astar artık kullanılabilir." ]
 	quest.1CA17462817660D7.title: "Başlık değişimi"
 	quest.1CA17462817660D7.quest_subtitle: "Yan görev • Sapın içindeki kılcal kanallar yeniden parlıyor."
 	quest.1CA17462817660D7.quest_desc: [ "Laboratuvarda Girdi’ye sefer aletini, Kart’a bir güç devresi koy. Yükselt’e basıp Ürün’ü al. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
@@ -116,6 +128,12 @@
 	quest.18B442B987F16B34.title: "S2 • İki saat"
 	quest.18B442B987F16B34.quest_subtitle: "Tanık • S2 • İki saat"
 	quest.18B442B987F16B34.quest_desc: [ "Laboratuvar → İst. 11. Bir kâğıt, 3 dk ve 75.000 FE. Arşivde yaşayan iki farklı saatin aynı kesintisini bul.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.138AF8D87ECFF1B5.title: "Temiz su"
+	quest.138AF8D87ECFF1B5.quest_subtitle: "Yan görev • Tanık • Temiz su"
+	quest.138AF8D87ECFF1B5.quest_desc: [ "Güç araştırmasından sonra mutfak lavabosunu kur. Önce matarayı doldur. Bir kova su ve cam şişeyle lavaboda su şişesi hazırla. Kovayı geri alırsın.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1B5188906E6F699C.title: "Nefes payı"
+	quest.1B5188906E6F699C.quest_subtitle: "Yan görev • Tanık • Nefes payı"
+	quest.1B5188906E6F699C.quest_desc: [ "Araştırma konsolu → Çevre → Karbon. Bir kömür bloğu, 2 dk ve 50.000 FE. Filtreyi Curios → Solunum’a tak. Köz’de Y 68 ve altında tam karbon filtresi yaklaşık 60 saniye dayanır. Bu süre sefer sayacından bağımsızdır. Yedek taşı.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.12FDE0BABE81277A.title: "Saha notları • L2"
 	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
 	quest.12FDE0BABE81277A.quest_desc: [ "Radarda aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Seyir arşivinde Kayıtlar’dan aynı hedefi seç. Girdi’ye kâğıt koy. Analiz et’e bas. 2.000 FE gerekir." ]
@@ -131,6 +149,24 @@
 	quest.1E98FC46FC6CAD64.title: "Kesinti çizgisi"
 	quest.1E98FC46FC6CAD64.quest_subtitle: "Tanık • Kesinti çizgisi"
 	quest.1E98FC46FC6CAD64.quest_desc: [ "Seyir arşivinde İst. 11’i aç. A ve B’de aynı anda elektrik kesilmiş. B’nin saatini A’ya göre düzelt. İbrenin sıfırıyla karıştırma." ]
+	quest.150D69AB7F2CB2AE.title: "Dört tepsilik bahçe"
+	quest.150D69AB7F2CB2AE.quest_subtitle: "Yan görev • Tanık • Dört tepsilik bahçe"
+	quest.150D69AB7F2CB2AE.quest_desc: [ "Tepsinin iki blok üstüne yetiştirme lambası koy. Arada hava bırak. Havuç, su şişesi ve kemik tozuyla ekim yap. Işığı ve FE’yi koru. Olgunlaşınca ilk hasadı panelden elle al. Gemide en fazla dört aktif tepsi çalışır.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1E0A292222A2B52A.title: "Isıyı kes"
+	quest.1E0A292222A2B52A.quest_subtitle: "Yan görev • Tanık • Isıyı kes"
+	quest.1E0A292222A2B52A.quest_desc: [ "Çevre → Isıl astar. Bir Powah dielektrik macunu, 3 dk ve 90.000 FE. Astarı İklim yuvasına tak. İstasyon 11 ısı eğrisi astarın yerini tutmaz. Isı yükselirse gemiye çekil.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.103EEC43DA98C577.title: "Ağır adımlar"
+	quest.103EEC43DA98C577.quest_subtitle: "Yan görev • Tanık • Ağır adımlar"
+	quest.103EEC43DA98C577.quest_desc: [ "Elektronik araştırması bittikten sonra Çevre → Çapa. Normal pusula, 5 dk ve 200.000 FE. Yerçekimi çapasını Saha yuvasına tak. Köz’ün 1,25 g çekimi normale yaklaşır. Sıçramadan önce düşüş payı bırak.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1E85C09931550655.title: "Tozu içeride bırakma"
+	quest.1E85C09931550655.quest_subtitle: "Yan görev • Tanık • Tozu içeride bırakma"
+	quest.1E85C09931550655.quest_desc: [ "İki blok arayla ikişer blok yüksekliğinde iki arındırma sütunu dik. Boşluğun üstüne iki yıkama başlığı tak. Kirli giysiyi bir su kovası ve 500 FE ile panelden arındır. Kişisel radyasyon dozu kalır. Temizsen bu yan görevi dönüşe bırak.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1AE5B410B1B2FF11.title: "Dönüşü de hesapla"
+	quest.1AE5B410B1B2FF11.quest_subtitle: "Yan görev • Tanık • Dönüşü de hesapla"
+	quest.1AE5B410B1B2FF11.quest_desc: [ "Warp kararlılığı araştırmasını bitir. Önce gidişin 1.000 WE’sini karşıla. Ardından 7 inci daha ayır. Bunları çantanda taşı veya konsola yükle. Sandık ve ME sayılmaz. 7 inci için 14 ametist, 14 lapis ve 7 altın yeter. İnci enerji vermez, 300 WE üstünde üretime izin verir.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1DB4588772BF94F5.title: "Sürücü gerçekten bağlı mı?"
+	quest.1DB4588772BF94F5.quest_subtitle: "Yan görev • Tanık • Sürücü gerçekten bağlı mı?"
+	quest.1DB4588772BF94F5.quest_desc: [ "Gezegensel itki araştırmasından sonra sürücüyü üret. Çantada çalışmaz. Park hâlindeyken motor matrisinde Yükseltmeler → Gezegensel → boş yuva → Kalıcı işle. Etkin motoru Köz hazırlığı ekranından kontrol et." ]
 	quest.1B5DDF8D8AFFD0C5.title: "Derin analiz • L3"
 	quest.1B5DDF8D8AFFD0C5.quest_subtitle: "Ametist, işaretin son yankısını ayırdı."
 	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Kayıtlar’da aynı L2 yapısını seç. Kâğıdın yerine ametist parçası koyup Analiz et’e bas. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
@@ -140,6 +176,15 @@
 	quest.1B595593AF81B891.title: "Gece vardiyası"
 	quest.1B595593AF81B891.quest_subtitle: "Yan görev • Tek yığında 2 adet"
 	quest.1B595593AF81B891.quest_desc: [ "İki şerit aydınlatma bloğu edin. Işığı uzatmak için ilk parçanın yan yüzüne ikinciyi yerleştir." ]
+	quest.1CDFB018AA162949.title: "Üçlü kontrol"
+	quest.1CDFB018AA162949.quest_subtitle: "Yan görev • Tanık • Üçlü kontrol"
+	quest.1CDFB018AA162949.quest_desc: [ "Gemide astarı, çapayı ve en az 60 saniyelik yoğun gaz süresi kalan filtreyi aynı anda tak. N → Sefer → Köz hazırlığı anlık değerleri gösterir. Kirlenen giysini arındır. Bu hazırlıkları 30 dakikalık seyir hesabından önce yap." ]
+	quest.17A3E4B5A21C89B8.title: "İki yön, tek depo"
+	quest.17A3E4B5A21C89B8.quest_subtitle: "Yan görev • Tanık • İki yön, tek depo"
+	quest.17A3E4B5A21C89B8.quest_desc: [ "Yakıt Toplama’yı aç. Gemide 1.000 WE dolmasını ve dönüş payının korunmasını bekle. Köz’e inince toplamanın açık olduğunu kontrol et. Boş depodan yeniden 1.000 WE için 10 milyon FE üretmek gerekir. Ark reaktörü çalışabilir, Powah yedektir." ]
+	quest.185081ABFF0210B1.title: "Yola çıkmadan"
+	quest.185081ABFF0210B1.quest_subtitle: "Yan görev • Tanık • Yola çıkmadan"
+	quest.185081ABFF0210B1.quest_desc: [ "Dönüş payı hazırken yanına ocaktan bir öğün al ve matarayı dört yuduma tamamla. N → Sefer → Köz hazırlığı ile son kez kontrol et. Görevler geçmişi, panel şu an üzerindekileri gösterir.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.164E95CFCBDA1219.title: "Ergitme gözü"
 	quest.164E95CFCBDA1219.quest_subtitle: "Tanık • Ergitme gözü"
 	quest.164E95CFCBDA1219.quest_desc: [ "Bakım parçalarından birini sekiz ateş tuğlasıyla çevrele. Bu sayede ilk kontrolcü için külçe gerekmez." ]
@@ -169,7 +214,7 @@
 	quest.1C9439AC73E9B8DA.quest_desc: [ "Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin." ]
 	quest.14172ECFF6E3EA34.title: "İlk külçe"
 	quest.14172ECFF6E3EA34.quest_subtitle: "Tanık • İlk külçe"
-	quest.14172ECFF6E3EA34.quest_desc: [ "Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.14172ECFF6E3EA34.quest_desc: [ "Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır. Hazneye her yuvada tek parça olacak şekilde yükle. Kalan metali de dök. Masada çok az yabancı sıvı kalırsa boş kovayla eğilerek sağ tıkla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.169436D4A52D740D.title: "Demir dökümü"
 	quest.169436D4A52D740D.quest_subtitle: "Tanık • Demir dökümü"
 	quest.169436D4A52D740D.quest_desc: [ "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez." ]
@@ -193,7 +238,7 @@
 	quest.1C4DB27D09E1E659.quest_desc: [ "Jeotta tam büyümüş ametist kümesini kır. Tomurcuklanan bloğu yerinde bırak. Başlangıç için birkaç parça sakla." ]
 	quest.1915356E35628E1D.title: "Uzaklık katlanıyor"
 	quest.1915356E35628E1D.quest_subtitle: "İç mekân, dış gövdenin hacmine sığmıyor."
-	quest.1915356E35628E1D.quest_desc: [ "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir." ]
+	quest.1915356E35628E1D.quest_desc: [ "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir. İki kapasitör incisine ek olarak gidişe 7, dönüşe 7 inci ayır. 16 inci için toplam 32 ametist, 32 lapis ve 16 altın gerekir." ]
 	quest.1A0BC46D0B0D9568.title: "Sızdırmaz gövde"
 	quest.1A0BC46D0B0D9568.quest_subtitle: "Bir adet edin"
 	quest.1A0BC46D0B0D9568.quest_desc: [ "Macunla yalıtım çubuklarını üret, ardından dielektrik kasayı birleştir. Çubuk yönü için JEI’deki tarife bak." ]
@@ -232,7 +277,7 @@
 	quest.1A32435BD56DF7AD.quest_desc: [ "Bakım fıçısındaki tek boş Memory Chip’i al. İlk tarama için kullan." ]
 	quest.1DB8C1C55324B4C9.title: "Kıvılcım"
 	quest.1DB8C1C55324B4C9.quest_subtitle: "Tanık • İsteğe bağlı deney"
-	quest.1DB8C1C55324B4C9.quest_desc: [ "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle." ]
+	quest.1DB8C1C55324B4C9.quest_desc: [ "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle. Gemide X 9 Y 110 Z −29 enerji düğümünü Çıkış’a getirip çubuğu besle. İlk deneme için küreye birer demir ve altın koy." ]
 	quest.193922366B7E8DAB.title: "Yedek kapsül • isteğe bağlı"
 	quest.193922366B7E8DAB.quest_subtitle: "Yan görev • Kayıp bir gövde için eski imalat planı."
 	quest.193922366B7E8DAB.quest_desc: [ "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma." ]
@@ -301,7 +346,7 @@
 	quest.1F6FACEAE97F07A7.quest_desc: [ "ME Network Analyser üret. Depolama ve terminalden sonra kanalları kontrol et. Sky Dust için göktaşı malzemesini işle." ]
 	quest.186B99531D38D7BD.title: "Elektronik"
 	quest.186B99531D38D7BD.quest_subtitle: "Tanık • Elektronik"
-	quest.186B99531D38D7BD.quest_desc: [ "Logic Processor ile laboratuvarda 10 dakika ve 500.000 FE süren elektronik araştırmasını başlat.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.186B99531D38D7BD.quest_desc: [ "Logic Processor ile laboratuvarda 10 dakika ve 500.000 FE süren elektronik araştırmasını başlat. Bitince Çevre → Çapa’yı incele.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.14AEDC8680407586.title: "Veri henüz kutusuz"
 	quest.14AEDC8680407586.quest_subtitle: "Bir adet edin"
 	quest.14AEDC8680407586.quest_desc: [ "Dört Certus kristali, dört kızıltaş ve mantık işlemcisini birleştir. Bileşeni gövdeye takmadan önce çantana al." ]
@@ -334,7 +379,7 @@
 	quest.1928F93BEF6DE50F.quest_desc: [ "Paket bileşeni üret. İlk toplu iş için üçten fazla malzeme isteyen bir tarif seç." ]
 	quest.1DB11957824C41DC.title: "Dalgalanmayı bastır"
 	quest.1DB11957824C41DC.quest_subtitle: "Tanık • Dalgalanmayı bastır"
-	quest.1DB11957824C41DC.quest_desc: [ "Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1DB11957824C41DC.quest_desc: [ "Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle. N → Sefer → Köz hazırlığı, gidişi ayırdıktan sonra kalan dönüş payını gösterir.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1E0962571A0889A0.title: "Kimya bölmesi"
 	quest.1E0962571A0889A0.quest_subtitle: "Yan görev • Mekanism kimyasallarını ayrı bir hücrede tutabilirsin."
 	quest.1E0962571A0889A0.quest_desc: [ "Osmiyum, Quartz Glass ve kızıltaşla Chemical Cell Housing yap. 1k bileşenle Applied Mekanistics hücresini tamamla." ]
@@ -394,7 +439,7 @@
 	quest.165B906B241D7226.quest_desc: [ "Paket açıcıyı hedef makineye bağla. Dolu paketin üretime tek seferde gittiğini izle." ]
 	quest.1280693D22621067.title: "Kayıp koordinatlar"
 	quest.1280693D22621067.quest_subtitle: "Tanık • Kayıp koordinatlar"
-	quest.1280693D22621067.quest_desc: [ "İstasyon 11 ısı eğrisi, ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Köprüde Yakıt Toplama’yı aç. Her yönde 1.000 WE gerekir. Hedefte yeniden dolum için de 7 inci, reaktör yakıtı ve su götür." ]
+	quest.1280693D22621067.quest_desc: [ "İstasyon 11 ısı eğrisi, ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Önce Çevre araştırmalarını bitir. Hesap sürerken laboratuvar meşguldür. Bu sırada gemiyi şarj et, dönüş incilerini ve yemeği hazırla. Köz Hazırlığı sayfasına bak." ]
 	quest.15340869A5472360.title: "Köz • Sıçrama Çipi"
 	quest.15340869A5472360.quest_subtitle: "Kaydın ilk karesi bir mahkûm listesi. Son satırda iki kez aynı ad yazıyor."
 	quest.15340869A5472360.quest_desc: [ "Enerjili çelik, iki mantık işlemcisi, Fluix, faz kristali, örüntü ve otomasyon kartları, onarılmış seyir kartı. Çalışma masasında Köz için çipi programla. Seyir arşivi bu hesabı kalıcı olarak saklayacak." ]
@@ -403,10 +448,10 @@
 	quest.1D5EA6AE7700FE82.quest_desc: [ "Extended Crafting ile ilk masayı kur. PackagedAuto üzerinden kalıp tanımla. Exact Inputs ile girdi sayısını kontrol et." ]
 	quest.1F2705A45E4C845B.title: "Köz • Frekansı sabitle"
 	quest.1F2705A45E4C845B.quest_subtitle: "Bu yolun izini bir daha kaybetmeyeceksin."
-	quest.1F2705A45E4C845B.quest_desc: [ "Çipi arşivde Girdi’ye koy ve Kaydet’e bas. Kalkış için gezegensel sürücü ve 1.000 WE hazırla. Çip sadece ilk kayıt sırasında harcanır.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1F2705A45E4C845B.quest_desc: [ "Çipi arşivde Girdi’ye koy ve Kaydet’e bas. Kalkış için gezegensel sürücü ve 1.000 WE hazırla. Çip sadece ilk kayıt sırasında harcanır. Gemiyle uçmadan N → Sefer → Köz hazırlığı üzerinden dönüş payını ve takılı korumaları kontrol et.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.17AEAF4BC27EC400.title: "Köz • Gemiyi indir"
 	quest.17AEAF4BC27EC400.quest_subtitle: "Güvertedeki her şey seninle geliyor."
-	quest.17AEAF4BC27EC400.quest_desc: [ "El frenini bırak. N → Sefer → Köz ile motoru çalıştır. İniş tamamlanınca yerel rota seçebilir veya Dış kapıdan in ile yüzeye geçebilirsin. Dönüş uçuşu için de enerji ayır." ]
+	quest.17AEAF4BC27EC400.quest_desc: [ "El frenini bırak. N → Sefer → Köz ile motoru çalıştır. İniş tamamlanınca yerel rota seçebilir veya Dış kapıdan in ile yüzeye geçebilirsin. Dönüş uçuşu için de enerji ayır. Önce Yakıt Toplama’yı kontrol et ve gerekiyorsa dönüş incilerini yükle. Dönüş için N → Sefer → Overworld’e uç." ]
 	quest.1ED305CBCFE643D3.title: "Köz • Saha kaydı"
 	quest.1ED305CBCFE643D3.quest_subtitle: "Camdaki parmak izi senin. Fakat cam, kaçışından yıllar önce soğumuş."
 	quest.1ED305CBCFE643D3.quest_desc: [ "Kızıl kum al. Gemiden en az 96 blok uzaklaşıp açık havada yere bas. Malzemeyi ana elinde tut. N → Sefer → Numune al. Gemiye dön ile içeri geç. Yeni çip ve araştırmalar için tekrar örnek toplayabilirsin." ]
@@ -733,12 +778,14 @@
 	quest.1E06833EBF9622F9.quest_desc: [ "Re:Avaritia üretimini dokuz sıralı bir hatta taşı. Bu uzun vadeli proje evren geçişini kilitlemez." ]
 	chapter.18C30E1D8D86AF09.title: "Gemi Tanıtımı"
 	chapter.36AC010000000001.title: "Hayatta Kalma"
+	chapter.170108CFB99CFE1D.title: "Gemi Mutfağı"
 	chapter.136E54DA6DF71AF2.title: "Overworld"
 	chapter.1D519AE5EFFAC1AB.title: "Geminin Hafızası"
 	chapter.1E8AA937B4414FF6.title: "Gemi Donanımı"
 	chapter.1110A865696DB577.title: "İlk Sinyal"
 	chapter.132688FB55D5C966.title: "İlk uçuş"
 	chapter.11421BD4182C0773.title: "İstasyon 11"
+	chapter.198D5EAA0EAA11D4.title: "Köz Hazırlığı"
 	chapter.1B4BA8D9CC248FE9.title: "Köz"
 	chapter.15FB7D470C19FCF2.title: "Kırağı"
 	chapter.1426CCAD723D18A6.title: "Arşiv"

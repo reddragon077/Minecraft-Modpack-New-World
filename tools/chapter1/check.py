@@ -85,6 +85,20 @@ def check():
     for key,parent in (("clone_sample","suit"),("clone_ready","clone_sample"),("recover_item","clone_ready")):
         assert key in OPTIONAL and deps[key]=={parent} and uid(key) in pages["00_bridge"]
     assert deps["field_pack"]=={"tool","light","stash"}
+    for page in ("01_galley","08_preflight"):
+        for key,(name,x,y) in layout():
+            if name==page:
+                assert key in OPTIONAL and f'advancement: "{NS+key}"' in pages[page],key
+                assert not json.loads((ADV/(node(key)+".json")).read_bytes())["display"]["show_toast"]
+    assert deps["galley_water"]=={"return_home"} and deps["galley_open"]=={"galley_water"}
+    assert deps["galley_meal"]=={"galley_open"} and deps["galley_balance"]=={"galley_meal"}
+    assert deps["galley_bottle"]=={"galley_water","grid"} and deps["galley_crop"]=={"galley_bottle"}
+    assert uid("reward.galley_water") in pages["01_galley"]
+    assert deps["suit_check"]=={"suit_air","suit_heat","suit_gravity"}
+    # The AE2 tour can be incomplete even after a first flight in .112.
+    assert deps["suit_gravity"]==deps["drive_ready"]==deps["return_stock"]=={"metals"}
+    assert deps["warp_ready"]=={"drive_ready","return_stock"}
+    assert deps["jump_calc"]==set("drive_install mined map recycle terminal heat_curve".split())
     from industry import QUANTITIES
     assert {"pmw_cast","kiln"} <= deps["casting"] and "power" in deps["metals"]
     assert {"pmw_table","pmw_control","pmw_base"} <= deps["kiln"]

@@ -160,7 +160,7 @@ def generate():
             criterion["conditions"]["items"][0]["count"]={"min":QUANTITIES[key]}
         display={"title":{"text":title},"description":{"text":hint},"icon":{"id":item},
                  "frame":"challenge" if key=="end" else "goal" if server else "task",
-                 "announce_to_chat":False,"show_toast":server and filename!="00_bridge","hidden":False}
+                 "announce_to_chat":False,"show_toast":server and filename not in {"00_bridge","01_galley","08_preflight"},"hidden":False}
         adv={"display":display,"criteria":{"verified":criterion}}
         if deps:
             adv["parent"]=NS+node(deps[0])
@@ -192,7 +192,8 @@ def generate():
         if key in OPTIONAL:
             q["optional"]=True
             q["shape"]="square"
-            q["hide_dependency_lines"]=True
+            if filename not in {"01_galley","08_preflight"}:
+                q["hide_dependency_lines"]=True
         if key in {"bench","end"}:
             q["size"]=1.25
         if key=="end":

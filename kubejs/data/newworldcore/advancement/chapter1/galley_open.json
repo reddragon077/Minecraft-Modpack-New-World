@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Sıcak bir şeyler"
+    },
+    "description": {
+      "text": "Sefer ocağını gemide boş bir yere yerleştir ve sağ tıkla. Enerjiyi gemiden çeker. Malzemeleri çantanda tut. İlk yemek için makine hattı kurmana gerek yok."
+    },
+    "icon": {
+      "id": "newworldcore:galley_hob"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/galley_water"
+}

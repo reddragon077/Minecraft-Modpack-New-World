@@ -57,7 +57,17 @@ Powah çubuğu boşken geminin FE deposu dolu görünüyorsa reaktör odasındak
 
 ## Köz hazırlığı
 
-- Powah kablosu, küre ve çubuk kur. Demir ve altını enerjili çeliğe çevir. Raw Replica ve kızıltaşı aynı kürede işleyebilirsin.
+Görev kitabındaki **Köz Hazırlığı** sayfası araştırmaların ilerledikçe açılır. Önce [filtre, astar ve çapayı](Gezegen_Kosullari.md) incele. 30 dakikalık hesap sürerken [ocakta](Gemi_Mutfagi.md) bir yedek öğün hazırla, matarayı doldur ve dönüş incilerini ayır. Bu yan görevler ana yolu kilitlemez.
+
+**N → Sefer → Köz hazırlığı** güncel durumu gösterir. Sürücüyü işlediğinde motorun etkin olduğunu doğrula. Bir görev tamamlandıktan sonra ekipmanını çıkarırsan veya inci harcarsan panel tekrar eksik gösterir. Dolu depo yalnızca gidişi karşılar. Dönüş için önceden yüklediğin inci kredisi ve çantandaki inciler sayılır. ME ağı ve sandıklar hesaba girmez. Her yönde 1.000 WE gerekir. İnişte Yakıt Toplama’yı kontrol et. Boş depoyu yeniden doldurmak temel verimde 10 milyon FE harcar.
+
+![Köz uçuşunda dolu deponun yanında eksik olan 7 inci ve tükenmiş filtre](gorseller/tanik/koz-hazirlik.png)
+
+Köz’e indiğinde aynı panel yalnız dönüşü hesaplar. Yeryüzü’nde temel depoyla 300 WE ve yüklü kredi yoksa iki uçuş için toplam 14 inci gerekir. Depoyu 1.000 WE’ye doldurduğunda geriye yedi inci kalır. O yediyi önceden yüklediysen 700 WE üretim hakkın vardır ve yanında inci taşıman gerekmez.
+
+- Döküm masası tıkanırsa önce ürünü al. Sadece 1–10 mB kalıntı varsa gemide boş kovayla eğilerek sağ tıkla. Kalıntı atılır. Kalıp korunur. Soğuyan döküm temizlenemez.
+
+- Powah kablosu, küre ve çubuk kur. X 9 Y 110 Z −29 enerji düğümünü **Çıkış** olarak ayarla. Demir ve altını enerjili çeliğe çevir. Raw Replica ve kızıltaşı aynı kürede işleyebilirsin.
 - Inscriber ile işlemci üret. Güç devresini, ME kartını ve örüntü kartını karıştırma. Tanımladığın cevheri gemiyle kaz. Bir yapının yanında tarama yap. Arşivde kaydı seçip kâğıtla L2 analizi yap.
 
 Elektronik araştırmasında harcadığın ilk işlemciden sonra aşağıdaki malzemeleri ayır. Kürede üç işlemle altı çelik alabilirsin.
@@ -70,7 +80,7 @@ Elektronik araştırmasında harcadığın ilk işlemciden sonra aşağıdaki ma
 
 - Motor anahtarı ve stabilizatörle gezegensel sürücüyü üret. Motor matrisinde **Yükseltmeler → Gezegensel → boş yuva → Kalıcı işle** yolunu izle ve 1/1 değerini doğrula. Eski oda düzenini kullanıyorsan sürücüyü yerleştir, tara ve bütünleştir.
 - Motor ve Köz araştırmaları sürerken [Warp üretimini](11_Warp.md) kontrol et. Yakıt Toplama açıkken 300 WE’ye kadar FE yeter. 300’den 1.000 WE’ye çıkmak için 7 Ender incisi ve temel verimde 7.000.000 FE gerekir. Bu bedel araştırma bütçesine eklenir. Gemiden ayrılmadan önce WE dolumunu kontrol et.
-- Stabilizatördeki Warp kapasitörü için 2, ilk dolum için 7 inci ayır. Dokuz inciyi alternatif tarifle üretmek için 18 lapis, 18 ametist parçası ve 9 altın külçesi gerekir. Dönüş yolculuğu için ayrıca 7 inci, reaktör yakıtı ve su hazırla. **Gidiş için dolu bir depo dönüşü karşılamaz.**
+- Stabilizatördeki Warp kapasitörü için 2, ilk dolum için 7 inci ayır. Dokuz inciyi alternatif tarifle üretmek için 18 lapis, 18 ametist parçası ve 9 altın külçesi gerekir. Dönüş için 7 inci daha ayır. Toplam 16 inciyi üretmek için 32 lapis, 32 ametist ve 16 altın gerekir. Ark reaktörü yakıtsız çalışır. **Gidiş için dolu bir depo dönüşü karşılamaz.**
 - Köz hesabı bitince [İlk sıçrama hesabı](21_Tanik_Sefer.md) bölümündeki tarifle çipi üretip kaydet. El frenini bırakıp **N → Sefer → Köz** ile uç. Geminin dış kapısı hedefe bağlandığında inebilirsin.
 
 ![Köz’de ilk iniş. Vizörde 1,25 g ve iki metre ilerideki gemi görünüyor.](gorseller/tanik/koz-ilk-inis.png)

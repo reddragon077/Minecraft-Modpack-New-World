@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.112.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.113.0
 
 [Order 64 sandwiches from the ME terminal](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Set a processing pattern for one bread, one cooked salmon and one carrot. Connect a Pattern Provider and an Import Bus to the hob. Sneak and right-click with an empty main hand to configure its six faces.
 
@@ -50,7 +50,7 @@ Try storing an item in the **AE2** terminal and taking it back out. Across the b
 
 After the helmet tutorial, [prepare a backup body on the clone deck](docs/21_Tanik_Sefer.md#klon-ve-kurtarma). If you die, open **N → Sefer → Kurtarma** to check your last coordinates and review the cost of flying back to collect your gear.
 
-Visit the radar and mining terminals, then take the lift down to the power, engine, and warp matrices. Return to the entrance to unlock the outer door. The book continues with **Hayatta Kalma** (Survival) and **Overworld**. There are **243 quests across 34 chapters**, including 95 optional quests.
+Visit the radar and mining terminals, then take the lift down to the power, engine, and warp matrices. Return to the entrance to unlock the outer door. The book continues with **Hayatta Kalma** (Survival) and **Overworld**. There are **258 quests across 36 chapters**, including 110 optional quests. On your first return, claim the stove from **Gemi Mutfağı** (Ship Kitchen). Before your first jump, check your protection and return supplies under **N → Voyage → Preflight**.
 
 On your first survey, the tablet picks up an eleven-second transmission from [Station 11](docs/21_Tanik_Sefer.md#istasyon-11). Follow the signal and put the recordings in order to recover the power circuit schematic. Find the pump house and the silent relay, then compare their clocks in the ship archive. Why did the water start flowing before impact? Take a final gas reading at Well Eleven to chart a course for Köz. Before flight, check the engine drive in the [matrix maintenance panel](docs/Gemi_Donanimi.md#matris-bakımı).
 

@@ -1,0 +1,24 @@
+{
+	filename: "08_preflight"
+	group: ""
+	id: "198D5EAA0EAA11D4"
+	order_index: 9
+	icon: { id: "newworldcore:carbon_filter", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "1B5188906E6F699C", x: -1.75d, y: -2.625d, icon: { id: "newworldcore:carbon_filter", count: 1 }, tasks: [ { type: "advancement", id: "17DE78415057FB18", advancement: "newworldcore:chapter1/suit_air" }, { type: "item", id: "1D86C09CC9F4A86D", item: { id: "minecraft:coal_block", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "123A8098D99CAF1A" ], shape: "square", optional: true }
+		{ id: "1E0A292222A2B52A", x: -1.75d, y: -0.875d, icon: { id: "newworldcore:thermal_liner", count: 1 }, tasks: [ { type: "advancement", id: "18936163AE4878B3", advancement: "newworldcore:chapter1/suit_heat" }, { type: "item", id: "16F913EFF24C4EF0", item: { id: "powah:dielectric_paste", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "square", optional: true }
+		{ id: "103EEC43DA98C577", x: -1.75d, y: 0.875d, icon: { id: "newworldcore:gravity_anchor", count: 1 }, tasks: [ { type: "advancement", id: "1F6B488C45244033", advancement: "newworldcore:chapter1/suit_gravity" }, { type: "item", id: "10750F379128E27E", item: { id: "minecraft:compass", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "square", optional: true }
+		{ id: "1E85C09931550655", x: -1.75d, y: 2.625d, icon: { id: "newworldcore:rinse_jet", count: 1 }, tasks: [ { type: "advancement", id: "1FB427940C8DDDCD", advancement: "newworldcore:chapter1/rinse_suit" }, { type: "item", id: "119A4FFC602D4064", item: { id: "newworldcore:rinse_column", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1923FEA5EE9382A0", item: { id: "newworldcore:rinse_jet", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1E4BBFCB6B7DEAB4", item: { id: "minecraft:water_bucket", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "square", optional: true }
+		{ id: "1AE5B410B1B2FF11", x: 0.0d, y: 0.0d, icon: { id: "kubejs:warp_lens", count: 1 }, tasks: [ { type: "advancement", id: "1B46EC6D39C51E2A", advancement: "newworldcore:chapter1/return_stock" }, { type: "item", id: "16F53793F1D7AADB", item: { id: "minecraft:ender_pearl", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "13CACA52B3E066F8", item: { id: "minecraft:lapis_lazuli", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1E7FF4514422838D", item: { id: "minecraft:amethyst_shard", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1C524EF5189FBFDB", item: { id: "minecraft:gold_ingot", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "square", optional: true }
+		{ id: "1DB4588772BF94F5", x: 0.0d, y: 1.75d, icon: { id: "newworldcore:engine_dimensional_drive", count: 1 }, tasks: [ { type: "advancement", id: "1E289579DC07D071", advancement: "newworldcore:chapter1/drive_ready" } ], dependencies: [ "1AC5EDEB920B0912" ], shape: "square", optional: true }
+		{ id: "1CDFB018AA162949", x: 0.0d, y: -1.75d, icon: { id: "newworldcore:carbon_filter", count: 1 }, tasks: [ { type: "advancement", id: "15E567F1FA1B68DA", advancement: "newworldcore:chapter1/suit_check" } ], dependencies: [ "1B5188906E6F699C", "1E0A292222A2B52A", "103EEC43DA98C577" ], shape: "square", optional: true }
+		{ id: "17A3E4B5A21C89B8", x: 1.75d, y: 0.875d, icon: { id: "kubejs:warp_lens", count: 1 }, tasks: [ { type: "advancement", id: "1AD530D579D73144", advancement: "newworldcore:chapter1/warp_ready" } ], dependencies: [ "1DB4588772BF94F5", "1AE5B410B1B2FF11" ], shape: "square", optional: true }
+		{ id: "185081ABFF0210B1", x: 1.75d, y: -0.875d, icon: { id: "newworldcore:bridge_sandwich", count: 1 }, tasks: [ { type: "advancement", id: "149004BF0A869DF9", advancement: "newworldcore:chapter1/return_supplies" }, { type: "item", id: "119689A9E8B7F28D", item: { id: "newworldcore:field_canteen", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "149668D047B4538A", item: { id: "newworldcore:bridge_sandwich", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1AE5B410B1B2FF11" ], shape: "square", optional: true }
+	]
+}

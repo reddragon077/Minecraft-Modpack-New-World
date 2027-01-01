@@ -42,6 +42,7 @@ public final class Voyage {
             p.sendSystemMessage(Component.literal("§eÖnce "+target.name()+" çipini seyir arşivinde okut."));
             return false;
         }
+        if(target!=null && target.key().equals("koz") && !done(p,"arrived_koz"))Preflight.warn(p);
         return true;
     }
     static void arrival(ServerPlayer p){

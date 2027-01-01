@@ -2,6 +2,13 @@
 
 Son kayıt 2 Ocak 2027
 
+## Yeryüzü • İlk dönüş ve Köz hazırlığı
+
+- [x] 2 Ocak • .113 [Gemi Mutfağı](Gemi_Mutfagi.md). Eski kaydın kopyasında ilk dönüş ve dolu matara için tek seferlik ocak, Güç öncesi 450 FE ile sandviç, temiz su, besin dengesi ve tepsi hasadı denendi.
+- [x] [Köz hazırlığı](20_Chapter_1_Kurtarma.md#köz-hazırlığı). Gemide takılı filtre, astar, çapa, arındırma, sürücü, 1.000 WE, dönüş incileri ve kumanya denetlendi. Sefer ve araştırma süreleri aynı. [Test koşulları](../.codex/conversations/2027-01-02_desktop_preflight.md)
+- [x] Dalışta vizör gerçek nefes yüzdesini gösterdi. Döküm masası 10 mB kalıntıyı temizledi, kalıp korundu. Soğuyan döküm ve 11 mB korundu.
+- [~] Sırada ikinci tohumda arazi yardımı olmadan erken mutfak, üç çevre araştırması ve yedi yedek inciyle tam gidiş dönüş var. İlk uçuş gecikmesini ayrıca ölç. Aşama 12 ve laptop eşitlemesi önceki durumda.
+
 ## Yeryüzü • On bir saniye önce
 
 - [x] 2 Ocak • .112 [İlk Köz uçuşu](../.codex/conversations/2027-01-01_desktop_pace.md). Yeni dünyada normal zorlukta, süreleri değiştirmeden ve arazi bulma desteğiyle 13 araştırma, sürücü kurulumu, çip kaydı, gemiyle iniş ve dış kapı geçişi tamamlandı. Oyuncunun bağlı olduğu sürede iniş 3 sa 19 dk 52 sn aldı. [Araştırma bütçesi](20_Chapter_1_Kurtarma.md#araştırma-konsolu) 111 dk ve 7.425.000 FE.
@@ -90,6 +97,7 @@ Son kayıt 2 Ocak 2027
 Chapter 1 oyuncu geri bildirimi. Numaralı aşamaların kabul durumu aynı kaldı.
 
 - [x] Aletin kendi plan listesine [Gemi Dökümhanesi](08_Production_Chamber.md) eklendi. Metalürji kilidi ve dört yön masaüstündeki ayrı test dünyasında denendi.
+- [x] .113 ile 36 sayfada 258 görev, 169 eşya ve 89 eylem hedefi, 50 ek malzeme bağlantısı var. Yeni 15 görev isteğe bağlı.
 - [x] .112 ile 34 sayfada 243 görev var. 169 eşya görevi, 74 eylem görevi ve 27 ek malzeme bağlantısı doğrulandı. Çalışma masasının görev simgesi JEI tarifini açtı.
 - [x] [Madde Özleri](20_Chapter_1_Kurtarma.md) isteğe bağlı teknoloji dalı. İlk madencinin çıkışı, 64 üretim kaydı, sekiz madde değeri ve dokuz kademenin tarif zinciri denetlendi.
 - [ ] Laptopta kaydın kopyasıyla eski görev ilerlemesini kontrol et. Metalürji açıldığında elindeki yedi parçayla reaktör odasında kur ve külçe dök. Köz sonrası tam bir üretim çevrimini gerçek enerji bütçesiyle gözle. [Test kaydı](../.codex/conversations/2026-12-29_desktop_essence.md)

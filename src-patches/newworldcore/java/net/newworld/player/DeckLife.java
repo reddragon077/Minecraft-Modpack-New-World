@@ -82,7 +82,8 @@ final class DeckLife {
                 if(!run)break;
                 if(!pay(w,WATER_FE))return low;
                 water.shrink(1);flask.shrink(1);give(p,new ItemStack(Items.BUCKET));
-                give(p,PotionContents.createItemStack(Items.POTION,Potions.WATER));return "Temiz su hazır.";
+                give(p,PotionContents.createItemStack(Items.POTION,Potions.WATER));
+                Preflight.action(p,"galley_bottle");return "Temiz su hazır.";
             }
             case "med_arm","med_chair" -> {
                 var seat=kind.equals("med_chair")?pos:pos.below(2);
@@ -113,6 +114,7 @@ final class DeckLife {
                 if(!ok || (dust==0&&!poison) || water.isEmpty())return "Sistem hazır değil veya giysi temiz.";
                 if(!service(p,port,water,Items.BUCKET,RINSE_FE))return "FE veya iade yeri gerekli.";
                 Atmosphere.clear(state);
+                Preflight.action(p,"rinse_suit");
                 p.removeEffect(MobEffects.POISON);return "Giysi arındırıldı.";
             }
             case "bridge_brake" -> {

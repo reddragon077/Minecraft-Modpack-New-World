@@ -2,7 +2,7 @@
 	filename: "27_aux"
 	group: "1BFE9E55342B4BB7"
 	id: "1A56148C54389D5E"
-	order_index: 22
+	order_index: 24
 	icon: { id: "immersiveengineering:hammer", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

@@ -95,6 +95,8 @@ def revise(rows,optional):
     # All non-optional steps must be reachable from the same final objective.
     from workshop import miner_steps
     miner_steps(step)
+    from preflight import lessons
+    lessons(step,by)
     required=set()
     def visit(k):
         if k in required:return

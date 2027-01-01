@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.112.0-alpha-fieldwork",
+  "version": "0.5.113.0-alpha-preflight",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Teach ship cooking on the first return, check worn protections and reserve the return trip before Koz without changing expedition or research timers.",
     "Recover Station 11 at three surveyed Overworld sites, compare the two recordings and research the Koz atmosphere at the ship laboratory.",
     "Inspect the three matrices and test a timed engine outage with the ship parked and protected.",
     "Link ready NeoSync deck bodies to the crew, remember the last loss and confirm real recovery flights from Tanik.",

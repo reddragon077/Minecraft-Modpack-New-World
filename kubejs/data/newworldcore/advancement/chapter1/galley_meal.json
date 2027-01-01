@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Köprüde ilk öğün"
+    },
+    "description": {
+      "text": "Ocakta ekmek, pişmiş somon ve havuçla köprü sandviçi hazırla. 450 FE. Bunları yediysen Kumanya menüsünden başka bir öğün de olur. Malzemeyi yuvaya bıraktıysan elle pişirmeden önce çantana al."
+    },
+    "icon": {
+      "id": "newworldcore:bridge_sandwich"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/galley_open"
+}

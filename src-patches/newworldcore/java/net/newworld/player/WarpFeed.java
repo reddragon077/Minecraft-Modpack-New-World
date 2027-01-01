@@ -43,6 +43,7 @@ public final class WarpFeed extends SavedData {
         }
         return "Geçersiz katalizör.";
     }
+    static int pearlCredits(ServerLevel w){return of(w).credits[0];}
     static String status(ServerLevel w){
         int e=WarpEnergySystem.getEnergy(w),i=band(e);
         boolean on=net.drgmes.dwm.common.tardis.TardisStateManager.get(w).map(m->m.isFuelHarvesting()).orElse(false);

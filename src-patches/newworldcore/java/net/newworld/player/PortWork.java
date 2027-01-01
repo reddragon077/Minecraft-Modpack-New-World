@@ -100,6 +100,7 @@ final class PortWork {
         return d.pay(w,DeckLife.WATER_FE);
     }
     private static boolean cook(ServerLevel w,ServerPlayer owner,Port port){
+        if(!DeckBlocks.demo(owner)&&!ChapterOne.done(owner,"grid"))return waitFor(port,"Otomasyon için Güç araştırması gerekli");
         var e=selected(port);
         if(e==null)return waitFor(port,"Yeniden tarif seç");
         var r=recipe(w,e);

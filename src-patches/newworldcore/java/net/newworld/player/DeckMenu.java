@@ -69,6 +69,8 @@ public final class DeckMenu extends AbstractContainerMenu {
     static void open(ServerPlayer p,BlockPos at,String kind){
         p.openMenu(new SimpleMenuProvider((id,inv,who)->new DeckMenu(id,inv,kind,at),
             Component.literal("Tanık")),buf->buf.writeUtf(kind,32));
+        if(kind.equals("galley_hob") && p.containerMenu instanceof DeckMenu menu && menu.stillValid(p))
+            Preflight.action(p,"galley_open");
     }
 
     final String kind;

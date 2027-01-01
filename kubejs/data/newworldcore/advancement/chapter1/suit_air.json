@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Nefes payı"
+    },
+    "description": {
+      "text": "Araştırma konsolu → Çevre → Karbon. Bir kömür bloğu, 2 dk ve 50.000 FE. Filtreyi Curios → Solunum’a tak. Köz’de Y 68 ve altında tam karbon filtresi yaklaşık 60 saniye dayanır. Bu süre sefer sayacından bağımsızdır. Yedek taşı."
+    },
+    "icon": {
+      "id": "newworldcore:carbon_filter"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

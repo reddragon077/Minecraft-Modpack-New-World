@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Ağır adımlar"
+    },
+    "description": {
+      "text": "Elektronik araştırması bittikten sonra Çevre → Çapa. Normal pusula, 5 dk ve 200.000 FE. Yerçekimi çapasını Saha yuvasına tak. Köz’ün 1,25 g çekimi normale yaklaşır. Sıçramadan önce düşüş payı bırak."
+    },
+    "icon": {
+      "id": "newworldcore:gravity_anchor"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

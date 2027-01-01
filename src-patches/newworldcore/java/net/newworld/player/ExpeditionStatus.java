@@ -19,6 +19,16 @@ public record ExpeditionStatus(int air, int capacity, int routes, boolean home, 
         return INITIAL + STEP * ((pulse ? 1 : 0) + (filter ? 1 : 0) + (circuit ? 1 : 0));
     }
 
+    // Charge from 0 to 300 needs only FE. Reserve the unpaid part of the first leg before
+    // counting any unused credits, loose pearls or energy surviving the jump toward the second.
+    static int missingPearls(int we,int credit,int pearls){
+        return missingPearls(we,credit,pearls,false);
+    }
+    static int missingPearls(int we,int credit,int pearls,boolean returning){
+        int unpaid=Math.max(0,1000-Math.max(300,we));
+        int second=returning?0:Math.max(0,1000-Math.max(300,we-1000));
+        return Math.max(0,(unpaid+second-credit+99)/100-pearls);
+    }
     static int recharge(int air, int capacity, boolean fast) {
         return Math.min(capacity, air + capacity / (fast ? 30 : 60));
     }

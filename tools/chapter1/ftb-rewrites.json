@@ -7,136 +7,144 @@
     "f9dd3833df800d2922d558cfa7edf97ce1973ba2095f541433cdcb7649d2546a",
     "e0348436ed687168a0e3fc5ef2e3347805e0ec2e9efa3ea8bfbc4e415195424c"
   ],
+  "config\\ftbquests\\quests\\chapters\\01_galley.snbt": [
+    "09b15a999d24de18b5ff467f318a8ffc911607583a2d18720f1d6e9523f5634c",
+    "86441c6f0a50e1d975b1433dac41200e886b3be0229647100f6de8ede175f4b3"
+  ],
   "config\\ftbquests\\quests\\chapters\\01_kurtarma.snbt": [
     "50fd95449ec0d8f173f656c48f4a3186be70bce15ddfe8b9a4b32b5e7afd4b21",
     "26d81186df2d1df2f799230099aeec865f5dac54e36eee8d453998a4d6603e59"
   ],
   "config\\ftbquests\\quests\\chapters\\02_overworld.snbt": [
-    "a398612e8db4e6d1e86ed6673fb15e70098eff36d8dc755ea8bb130e60d9fcb3",
-    "2c9523f0efa6c4cbe5545a16a2e3b1348a2606bf6aa9e4977888f7c99784891c"
+    "b3b13b53ce594b17fde1187ed214498e3855d02044f3bf7e8859125b23d2eaa5",
+    "7c36512a6aa3236b044414ed547e65d419da48c0f0fa954a857e30ec285ac8c9"
   ],
   "config\\ftbquests\\quests\\chapters\\03_ship.snbt": [
-    "b84f26486de5d889ad29c8ef81bc75a1e060ab98b6a9adbb5a675dda8495c7e2",
-    "6a6683566f3a5f7c691e282078cd2062e4662939259f9c3322d0b5f5562a678e"
+    "9a1722dbe1d6cfe8958a9f9d76a766224b9fee232f3c08d981c7e44ddce1bde1",
+    "12c623043e4a595a14839b525af7e16cffceca4c283a514f021d29f2158cd4fa"
   ],
   "config\\ftbquests\\quests\\chapters\\04_rooms.snbt": [
-    "232c8d29f076f6e0ad0d842a36a1532ce728337feff914a76a374d349e2f72ab",
-    "1b81a7da35fb825339b49eb8d44de5ff024db9e6d0fde01bbfc5bab53e01095e"
+    "25410c7da4e5b54dfec01deebaf824c07cd7fe1735df7c8091424a7ec2c4c403",
+    "3027e46267dad7d78bc7fda352fb50e0b8e0d3bc5714f1551b4317bc82fe3032"
   ],
   "config\\ftbquests\\quests\\chapters\\05_signal.snbt": [
-    "609e7c68489d459133eb74d17bca434450e46db78b116684963d62225d80df32",
-    "50eca6874c80ac64af747b0f9ff9cb17cace276363bc02a62a80bae98a997391"
+    "d4fdea8c742c6746a7aae9ea96d46ca369b9aea0c01ce80729ce920049d646a3",
+    "4409d079d1adb4204001dbb434feb9970159aece599f796d3bafef54071765b8"
   ],
   "config\\ftbquests\\quests\\chapters\\06_motor.snbt": [
-    "a27a38ad3414310add31d71137c6af13094948482e9f612ef082c6dc8c21bc72",
-    "3c2b139a9ccfbb055e47d1a2bc0353b63ba7daf6d468f6ceaa2f570f340ceef6"
+    "b0dc248cbceca285658d407c7fc996198db280b75f6a9d225b95ee5c2fccfeb6",
+    "8268894a1fe122f7a080ae77e2ad762981629f633a01237121c57ea380b93707"
   ],
   "config\\ftbquests\\quests\\chapters\\07_station.snbt": [
-    "8d095771c195a1877c3812d31c7000a34f4c0766b9c4ca19e25affc68e19e9d0",
-    "15189ec83dc095872c6c1d4264186aa7433c4dd37807537a37a44cc74adb69ac"
+    "7ba0db6258af06511275fd5565d9ad2d6e76a982fe652abb215e439445f713bb",
+    "501e7a3a686b6d31df0b3d157c98a2beff81c49c5e20b733fa0346b62b6afd2b"
+  ],
+  "config\\ftbquests\\quests\\chapters\\08_preflight.snbt": [
+    "d73e6ebe82cbd0d85a82c880261ba334af93884c74a706217655a059a93c22c5",
+    "29c56ff10a6475290740edf5dc483849063e96b74f9a048a5efe7a63c571d5f0"
   ],
   "config\\ftbquests\\quests\\chapters\\11_koz.snbt": [
-    "7e8f160c3f84b03dcbe53b96bb2286e31dc942454b0b56a9f4055dee7915527d",
+    "f2e30f756634881befb48c6b2965b6c2d6dc7c4b679dab66ce895caa1507ca55",
     "683b8a121f6de1d30900283bf8f30615f5eb5d40a3abeac63c83b2dc3259cf89"
   ],
   "config\\ftbquests\\quests\\chapters\\12_kiragi.snbt": [
-    "c11631fab64bb862a7d9a0d8099b8ef204ef79f24999648e08f3b9115468ad2d",
+    "faef9dc8886ec885a1d8e399bb203db2c4867a59725273e1ecdd4e8bec764cbf",
     "8a699547f597ed5e1d1ef95076a3a247e12eda85282213052bb8c7889082d44f"
   ],
   "config\\ftbquests\\quests\\chapters\\13_arsiv.snbt": [
-    "f5e2be99e992cdd83b4fffd4179b8d2d7d49b4ce0eef6b040a1f55628faea9f5",
+    "78507a61a27e5db14553451f69c8982260d57cada6f73754454a36fbe56e0f67",
     "d69cb768cc29e5aa292d19b12a2e1579829e91efcab18d69761859d4b8f1ca78"
   ],
   "config\\ftbquests\\quests\\chapters\\14_yarik.snbt": [
-    "0e51875ef03282ed09e4881667514845dd70e15006857f47b5e1903a9d35b585",
+    "4c70297ff01542744e2b11d3a785ddf2b011ba8abc4358d4cdff96338da06f4d",
     "8561fd328d5bcfdbd87365e4e5122dde93f6100a0d8c01473bdb12181d0b14f9"
   ],
   "config\\ftbquests\\quests\\chapters\\15_yanki.snbt": [
-    "526102f9d35909c6907322bfe5f3c27c0f77d4686ba8aa7d441e8a4d8ebbe99c",
+    "952bd57a4028094d55d130db5bb6eab452e693a5b89803af51d0df4de6062d87",
     "1d817fa8264411705951f0bc83a1b47a483119952bd8b961946c3dc7577d7d71"
   ],
   "config\\ftbquests\\quests\\chapters\\19_foundry.snbt": [
-    "5ffb4896e97a26fc4dc01eb8162929ca80594a686561d99086906fad7d955033",
+    "740a1d2eb2a03629fbb50528c9c8dfbadf50a5cf736e76a8c9d7137c210945ef",
     "9e76c4fb884b3729edfec9cb5d85fa73e7cccf9358a8cbc80a40908e9840c23e"
   ],
   "config\\ftbquests\\quests\\chapters\\20_mekanism.snbt": [
-    "cbdfac98e6c217481446c01b72e7fd07bfa5b4e7a00a30b9eb9a9473eb09dcf4",
+    "a9f8609c0edfbf6c2ac850a75ce559ae98a0209871a5d53d15944ed195fd4076",
     "e6ad3f302fbd0a5defe54bccb81e9ffa0905b06064c659fbaa3441550409c7e1"
   ],
   "config\\ftbquests\\quests\\chapters\\21_ae2.snbt": [
-    "076e0a610af3d70ea6d08f491006498052b7f60043d1f8cfc358e5b474672579",
+    "4f518c4a1181a79483df8cf7414faebf9a9b7128d68dafbd4ede28f000bd6c78",
     "4c60a981cbf7b3a130effea6e43daf646a7bc74021c9dc0f54fe7824da9a0e05"
   ],
   "config\\ftbquests\\quests\\chapters\\22_ae_auto.snbt": [
-    "730c47b6c0057542331d85e08fc9c48bc9fdbc9ae6c80e6bf05f18aef2d2c68d",
+    "b6f1d403423ab4fa4c35ad53f2f2d110e55ba21d41745be184554b7ced241efe",
     "41f06c9dadbe4ea3100a85301ce9c12bfe4a270b63b035e782857a173b6866f1"
   ],
   "config\\ftbquests\\quests\\chapters\\23_ae_cells.snbt": [
-    "21058db081eac21985b457445c30fd6efcc9b4d8e313d5c86280c132f1ce6e62",
+    "520ad48b23bf371ee7885957ba7917efa8bf0d66b0d7c730e92cd853ffd0de82",
     "36b25b6cbc92bc022bac724550e3ecc2fa12d6ce86997727cbd82b641a2d3895"
   ],
   "config\\ftbquests\\quests\\chapters\\24_replication.snbt": [
-    "9aeb6ea123b7bb5ebd95cd52cba8da5f335ba08cb19950ce20fe37d80a2f6761",
+    "4750862835bd93259fd72dfb5b9e73297a79836fa78790fd013b3d6553da5f7a",
     "ee2ba4294c64adbc4d78de98e2b33ff897ee82c5f2a698bf4f5cb67f348a36bb"
   ],
   "config\\ftbquests\\quests\\chapters\\24_void.snbt": [
-    "250a8eb8ab9c2988d4474ca344eb382e104571f14d99777c66f38cf13c5f6654",
+    "6927ef63471422965f413521c966f15f64154a91e73dd0e523c636562d60976f",
     "c30126041da6db30743659e57f4191fbb452228f66ae69796789639cbe9b1835"
   ],
   "config\\ftbquests\\quests\\chapters\\25_celestech.snbt": [
-    "7ec3debf9d7c241a1820f4bf65584abaa3b8d2a8a997bdb81adc8dafa12a1bc3",
+    "eccc1abd8170471534c1596698bf5e0f5aa4aafe4619692d5a37c3ffee471c9f",
     "1247c021aa6196e3d31ce61620c929944db3108b1289b861ea04e3ea521a18d0"
   ],
   "config\\ftbquests\\quests\\chapters\\26_oritech.snbt": [
-    "fd62df13b2745c6e8f7001ff9da261b6e00d3c70e1e0ee38fb8214743a23b395",
+    "3bc09e4ed46d88d153a935b96ae8e34f44bcf16f28314d6fbacc5ce381af0ef0",
     "05b2b21da7c52107d435bf3c8c1abdc5c6bb899aac3884ec482a8874fe1dc1df"
   ],
   "config\\ftbquests\\quests\\chapters\\27_air.snbt": [
-    "11c117f51ae4e7ed7c6eb62e61c140273c861eeb2d6c443f4e1bd51107b096dd",
+    "6c2c41e678c872503e6ff3982cf5c185baa4640aa5bec0f181d47d3038ac2cfc",
     "e3ba989d5367229268fc457925562d6ad3c5a895927163e06214034ca6b371a4"
   ],
   "config\\ftbquests\\quests\\chapters\\27_aux.snbt": [
-    "dd9d8392e2cef30f1eb36c8cb4430d7d4851a753ebe5d6d8a857b039fd6fca02",
+    "6ca74f3f26807feb41f356455790e41e1fcf1254afb5228b92143a44539f1a35",
     "65c29a4c08eb5c9b5e7910fd6dcd1c7cf292816a193765c701b188a674a7864f"
   ],
   "config\\ftbquests\\quests\\chapters\\27_cc.snbt": [
-    "3e01851b494da25a4ba6607ebb24ae131c1c50700be526917a84c9587167d7ab",
+    "79ab0c751c4eb4e6216194d1d5cde595ced220530707c85bd5fd427db5ae4293",
     "a9c971e2e2677bd02b4cb4d659ec9ed3bff0a924730d5556b265745521105839"
   ],
   "config\\ftbquests\\quests\\chapters\\27_orb.snbt": [
-    "1eab2d9bbbb0a7c48c2e9950d9cee4fb42afa31a4ed7fffa4bd66fece139a817",
+    "caa306f9a28e69d6f7ac3a652fcf3c8006c5e6d08df8e77e0c1a3e7c91a778d9",
     "f05afb3b1f40430bee50bc56ac44b63de9460afade5a500e6b0b46006caa91c6"
   ],
   "config\\ftbquests\\quests\\chapters\\28_packaged.snbt": [
-    "3f780293643678e3dd99b6ddaf8d197b5ae770ea6d84c581ec1a1372e1a3947f",
+    "3dbc315b011c4e115b199b1f1ba4ec4217b0179a2ef069db687c2cd62631a575",
     "f1ad33307214438d295493a215380313cb8c0b4126a355263bcbece7e43f89be"
   ],
   "config\\ftbquests\\quests\\chapters\\29_foregoing.snbt": [
-    "55e00705bbaa969d28c8ec9c6d8c325c76d4bfa6a05c4acc246698b4a5a569f8",
+    "e6c462264ef616bc537a53753a14bd3b749268103b7a4141fc32ac77483aa116",
     "52c343ba228721a4880f5542c93b1b2fc13637870e2823f9f3412e8a3e48bf66"
   ],
   "config\\ftbquests\\quests\\chapters\\30_ars.snbt": [
-    "337f99e734ab4993ac26998b385935414ce0cdf8c6fe34e2523b05348464cf65",
+    "f81631c8e0ef5dde31425de1e418553dfdf0642ca9be376a00e057756b26bdf9",
     "98c48b8105fa21ed7d054d889811fc4abafd1bbd5d668ad8eb5b62240d71b601"
   ],
   "config\\ftbquests\\quests\\chapters\\30_ink.snbt": [
-    "a1e3002c05e6763743e8599643ab405df5ebb524ce2976ae41e536704bcdceb2",
+    "09748ae924f980f3eefac14138b0e159ca617f09c878bbdf0037482db3e85bdf",
     "1e502a36eed9c42580db8884bf66c80e98d5f20e5830d85e6ce2b42e0ae5ac37"
   ],
   "config\\ftbquests\\quests\\chapters\\31_mystical.snbt": [
-    "8e15e1e132d92b0f8fcb6093b2828eb3d7753ff1a2400df284966fbe80854fc2",
+    "0231cb7a2bbd5d4f7ab4cf39974e3a5153f9c1366f35f17a9f2abbf3080d6be4",
     "afb3007ebd38fae9407b5959c1f7f79ae6bcafb615cb9f55f25b3fd687393a62"
   ],
   "config\\ftbquests\\quests\\chapters\\32_botania.snbt": [
-    "396dae670c4b969c0cdbcc7980747b04b1cbe4d1631b4591426a3bcf96ed9354",
+    "965164a14694b8218943bc4513e649de5e0470331806dc088f82ae6829ea0fec",
     "2417c64d997dc1daac7b3727587be476c3a839e3a8df139e1ebeafa99fc8e1a9"
   ],
   "config\\ftbquests\\quests\\chapters\\33_vitae.snbt": [
-    "045a984975f115c70cb83d74b385b2c712d57ecf578f7215a5457e066a0da0f5",
+    "e6f2a99c1d52bc61bd59b2185c8eab651d147e820341778f1417085cdfe342ac",
     "0c5e763fd59b9d211d62ea3faa675f55ffb4872eaf20eb409dab900f903b79e2"
   ],
   "config\\ftbquests\\quests\\chapters\\35_apoth.snbt": [
-    "e80a2ffd4bc0d15c62a8f82c6ca3d342af9f6c2aeb8bf3fdc5229895b2e6f257",
+    "602b1ceda2fe3a5092e5f0ec5cb3ef3414ff12a9ffdb57a27d7e563e8001b1bd",
     "05b617fe3392b91be0e9d8b52e1babe9b7eb13b09b1512b5c7fd81bc80bde4c6"
   ],
   "config\\ftbquests\\quests\\data.snbt": [

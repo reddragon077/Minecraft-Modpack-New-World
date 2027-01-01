@@ -1,0 +1,21 @@
+{
+	filename: "01_galley"
+	group: ""
+	id: "170108CFB99CFE1D"
+	order_index: 2
+	icon: { id: "newworldcore:field_canteen", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "19B6F5B68488A966", x: -1.75d, y: 0.0d, icon: { id: "newworldcore:field_canteen", count: 1 }, tasks: [ { type: "advancement", id: "10F3CFA083714C2C", advancement: "newworldcore:chapter1/galley_water" } ], dependencies: [ "16AC4F61E36D4561" ], shape: "square", optional: true, rewards: [ { type: "item", id: "18EB3622B59E6503", item: { id: "newworldcore:galley_hob", count: 1 } } ] }
+		{ id: "1BD81FA08795BC27", x: 0.0d, y: -0.875d, icon: { id: "newworldcore:galley_hob", count: 1 }, tasks: [ { type: "advancement", id: "1CE35E282B841448", advancement: "newworldcore:chapter1/galley_open" }, { type: "item", id: "14E2401A1D913DE5", item: { id: "newworldcore:galley_hob", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "19B6F5B68488A966" ], shape: "square", optional: true }
+		{ id: "1A9A8AB1B203255A", x: 1.75d, y: -0.875d, icon: { id: "newworldcore:bridge_sandwich", count: 1 }, tasks: [ { type: "advancement", id: "1653B61C0AB6A5F7", advancement: "newworldcore:chapter1/galley_meal" }, { type: "item", id: "15729D75BDBFE92F", item: { id: "newworldcore:bridge_sandwich", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "10013877635568D3", item: { id: "minecraft:bread", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1950BD54677FDC50", item: { id: "minecraft:cooked_salmon", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "124EF2CC1E2922B1", item: { id: "minecraft:carrot", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1BD81FA08795BC27" ], shape: "square", optional: true }
+		{ id: "1F7C3D924A3BB2EB", x: 3.5d, y: 0.0d, icon: { id: "newworldcore:watch_stew", count: 1 }, tasks: [ { type: "advancement", id: "16E6DCAB54A53D3F", advancement: "newworldcore:chapter1/galley_balance" } ], dependencies: [ "1A9A8AB1B203255A" ], shape: "square", optional: true }
+		{ id: "138AF8D87ECFF1B5", x: 0.0d, y: 0.875d, icon: { id: "newworldcore:galley_sink", count: 1 }, tasks: [ { type: "advancement", id: "1B08E802FA99EC40", advancement: "newworldcore:chapter1/galley_bottle" }, { type: "item", id: "196B913D73F2F9DD", item: { id: "newworldcore:galley_sink", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "1271EABF3B1558C9", item: { id: "minecraft:glass_bottle", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "15133CE3A2A8EDF2", item: { id: "minecraft:water_bucket", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "19B6F5B68488A966", "123A8098D99CAF1A" ], shape: "square", optional: true }
+		{ id: "150D69AB7F2CB2AE", x: 1.75d, y: 0.875d, icon: { id: "newworldcore:grow_bed", count: 1 }, tasks: [ { type: "advancement", id: "1588242EF651CF31", advancement: "newworldcore:chapter1/galley_crop" }, { type: "item", id: "10EC7157076CB6F7", item: { id: "newworldcore:grow_bed", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "103EDD3CD64251ED", item: { id: "newworldcore:grow_lamp", count: 1 }, consume_items: false, optional_task: true }, { type: "item", id: "124B839AC55D9CE7", item: { id: "minecraft:bone_meal", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "138AF8D87ECFF1B5" ], shape: "square", optional: true }
+	]
+}

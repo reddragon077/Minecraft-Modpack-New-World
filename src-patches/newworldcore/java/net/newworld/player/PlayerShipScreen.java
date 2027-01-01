@@ -113,7 +113,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
     }
     private String time(int t){return String.format(Locale.ROOT,"%02d:%02d",t/60,t%60);}
     static net.minecraft.nbt.CompoundTag environment;
-    private boolean conditions,provisions,dietDetails;
+    private boolean conditions,provisions,dietDetails,preflight;
     private int dietColor(int n){
         return n<=ProvisionRules.CRITICAL?TabletFrame.CORAL:n<=ProvisionRules.DEFICIT?0xffffad70:n<ProvisionRules.LOW?GOLD:TEAL;
     }
@@ -217,6 +217,44 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         rect(g,32,y+13,181,3,0xff365262);
         rect(g,32,y+13,Math.clamp(value,0,100)*181/100,3,color);
     }
+    private void checkLine(GuiGraphics g,int x,int y,String label,String value,boolean good){
+        put(g,label,x,y,MUTED,124);
+        put(g,value,x+127,y,good?TEAL:GOLD,96);
+    }
+    private void checklist(GuiGraphics g,ExpeditionStatus s,int x,int y){
+        button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"preflight",x,y);
+        put(g,pick("KÖZ   /   UÇUŞ ÖNCESİ","EMBER   /   PREFLIGHT"),26,91,TEAL,350);
+        var v=environment;
+        if(v==null||!v.contains("jumpWE")){
+            put(g,pick("Gemi bağlantısı bekleniyor","Waiting for ship link"),26,120,MUTED,450);return;
+        }
+        rect(g,22,111,242,118,0xff102732);
+        rect(g,270,111,244,118,0xff102732);
+        int we=v.getInt("jumpWE"),need=v.getInt("needPearls"),gas=v.getInt("gasSeconds");
+        int sips=v.getInt("sips");
+        String ok=pick("Hazır","Ready"),no=pick("Eksik","Missing");
+        boolean back=v.getBoolean("atKoz");
+        put(g,back?pick("YERYÜZÜ’NE DÖNÜŞ","RETURN TO EARTH"):pick("GİDİŞ VE DÖNÜŞ","ROUND TRIP"),32,119,LIGHT,220);
+        checkLine(g,32,137,pick("Sürücü","Drive"),v.getBoolean("driveReady")?ok:no,v.getBoolean("driveReady"));
+        checkLine(g,32,155,pick("Uçuş · 1000 WE","Jump · 1000 WE"),we+" WE",we>=1000);
+        checkLine(g,32,173,pick("Yakıt toplama","Fuel harvesting"),v.getBoolean("fuelOn")?pick("Açık","On"):pick("Kapalı","Off"),v.getBoolean("fuelOn"));
+        checkLine(g,32,191,pick("İnci / kredi","Pearls / credit"),v.getInt("pearls")+" / "+v.getInt("pearlWE")+" WE",true);
+        checkLine(g,32,209,pick("Eksik inci","Pearls needed"),String.valueOf(need),need==0);
+        put(g,pick("KORUMA VE KUMANYA","PROTECTION AND SUPPLIES"),280,119,LIGHT,220);
+        checkLine(g,280,137,pick("Yoğun gaz · Y ≤ 68","Gas · Y ≤ 68"),time(gas),gas>=60);
+        checkLine(g,280,155,pick("Isıl astar","Thermal liner"),v.getBoolean("liner")?ok:no,v.getBoolean("liner"));
+        checkLine(g,280,173,pick("Yerçekimi","Gravity"),v.getInt("anchor")>0?ok:no,v.getInt("anchor")>0);
+        checkLine(g,280,191,pick("Matara","Canteen"),sips<0?no:sips+" / 4",sips==4);
+        checkLine(g,280,209,pick("Gemi yemeği","Ship meal"),v.getBoolean("packed")?ok:no,v.getBoolean("packed"));
+        put(g,pick("Her yön 1000 WE. ME ve sandıklar sayılmaz.","1000 WE each way. ME and chests excluded."),26,238,LIGHT,300);
+        put(g,back?pick("İncileri yükle. Yakıt toplamayı açık tut.","Load pearls. Keep fuel harvesting on."):
+            pick("İnişte FE ile yeniden doldur. Yedek filtre al.","Recharge with FE on landing. Pack spare filters."),26,254,MUTED,305);
+        boolean can=s.home()&&(back||s.unlocked(0))&&s.air()>=60&&s.induction()==0&&we>=1000&&v.getBoolean("driveReady");
+        String label=!back&&!s.unlocked(0)?pick("Çip gerekli","Chip needed"):!v.getBoolean("driveReady")?pick("Sürücü gerekli","Drive needed"):
+            we<1000?pick("1000 WE gerekli","1000 WE needed"):!can?pick("Uçuş kapalı","Flight locked"):
+            back?pick("Yeryüzü’ne dön","Return to Earth"):v.getBoolean("prepared")?pick("Köz’e uç","Fly to Ember"):pick("Eksiklerle uç","Fly anyway");
+        button(g,338,238,176,28,label,can?(back?"dunya":"koz"):null,x,y);
+    }
     private void climate(GuiGraphics g,int x,int y){
         var v=environment;
         button(g,406,86,108,18,pick("‹ Sefer","‹ Voyage"),"environment",x,y);
@@ -271,6 +309,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             button(g,26,132,212,26,pick("Sefere katıl","Join crew"),"basla",x,y);
             return;
         }
+        if(preflight){checklist(g,s,x,y);return;}
         if(provisions){supplies(g,x,y);return;}
         if(conditions){climate(g,x,y);return;}
         if(journal){drawJournal(g,x,y);return;}
@@ -293,7 +332,8 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         button(g,36,163,200,26,training && !s.replay()?pick("Tanıtım • Kapı kilitli","Induction in progress"):s.home()?(ready?pick("Dış kapıdan in","Land outside"):pick("1 dk dolum gerekli","Charge to 1 min")):pick("Gemiye dön","Return to ship"),
                 s.home()?(ready?"inis":null):"don",x,y);
         if(s.home() && (!training || s.replay())) {
-            button(g,36,196,200,26,s.replay()?pick("Turu bitir","End tour"):pick("Gemi turunu tekrarla","Replay ship tour"),"tur",x,y);
+            button(g,36,196,91,26,s.replay()?pick("Turu bitir","End tour"):pick("Gemi turu","Ship tour"),"tur",x,y);
+            button(g,131,196,105,26,pick("Köz hazırlığı","Preflight"),"preflight",x,y);
         } else if(!s.home()&&here.equals("minecraft:overworld")){
             button(g,36,196,200,26,pick("İstasyon 11  /  Saha","Station 11  /  Field"),"sinyal",x,y);
         } else button(g,36,196,200,26,pick("Numune al","Seal sample"),site>=0 && s.unlocked(site)?"numune":null,x,y);
@@ -316,7 +356,7 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             String caption=i==site?pick("Buradasın","Here"):!open?pick("Çip gerekli","Chip needed")
                     :!s.home()?pick("Gemiden başlat","Board first"):!ready?pick("Dolum","Recharging"):pick("Gemiyle uç","Fly ship");
             button(g,264,110+i*26,248,22,(i+1)+"   "+NAMES[i]+"   /   "+caption,
-                    open && s.home() && ready?KEYS[i]:null,x,y);
+                    open && s.home() && ready?(i==0&&(environment==null||environment.getBoolean("firstKoz"))?"preflight":KEYS[i]):null,x,y);
         }
         if(site>=0) {
             put(g,pick("Ana el • ","Main hand • ")+(tr?SAMPLES:SAMPLES_EN)[site],264,247,GOLD,250);
@@ -390,10 +430,11 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
             if(x>=501&&x<526&&y>=5&&y<29){onClose();return true;}
             if(TabletFrame.home(W,H,x,y)||(x>=225&&x<282&&y>=5&&y<29)){ TabletFrame.homeScreen(this);return true; }
             if(PlayerDiscoveries0650.selectHeader(this,x,y>=44&&y<46?46:y)){
-                actions.clear(); journal=false; conditions=false; provisions=false; dietDetails=false; requested=0; return true;
+                actions.clear(); journal=false; conditions=false; provisions=false; dietDetails=false; preflight=false; requested=0; return true;
             }
             if (tab==6) {
                 for(Action a:actions) if(a.hit(x,y) && ExpeditionStatus.current()!=null) {
+                    if(a.key().equals("preflight")){preflight=!preflight;actions.clear();return true;}
                     if(a.key().equals("environment")){conditions=!conditions;actions.clear();return true;}
                     if(a.key().equals("supplies")){provisions=!provisions;dietDetails=false;actions.clear();return true;}
                     if(a.key().equals("diet")){dietDetails=!dietDetails;actions.clear();return true;}

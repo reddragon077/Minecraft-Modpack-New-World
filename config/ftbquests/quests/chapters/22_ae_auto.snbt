@@ -2,7 +2,7 @@
 	filename: "22_ae_auto"
 	group: "1BFE9E55342B4BB7"
 	id: "14BA70606934EE66"
-	order_index: 16
+	order_index: 18
 	icon: { id: "ae2netanalyser:network_analyser", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

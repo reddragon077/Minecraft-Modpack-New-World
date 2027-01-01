@@ -2,6 +2,10 @@
 
 [İlk sefer](21_Tanik_Sefer.md) · [Gemi donanımı](Gemi_Donanimi.md) · [Kurulum](Kurulum.md)
 
+**Köz Hazırlığı** sayfasında Güç araştırmasından sonra filtreyi, Metalürji sonrasında diğer hazırlıkları görebilirsin. Isıl astar için Metalürji, çapa için Elektronik gerekir. Üç koruma araştırması toplam 10 dakika sürer ve indirimsiz 340.000 FE tutar. Tek laboratuvarı 30 dakikalık Köz hesabına ayırmadan önce bunları bitirebilirsin.
+
+Dönüş stoğunu doğrulamak için Warp kararlılığını, sürücüyü kurmak için Gezegensel itkiyi araştır. **N → Sefer → Köz hazırlığı** takılı filtreyle yoğun gazda kaç saniyen kaldığını gösterir. Çantadaki yedek filtreler bu süreye eklenmez. Takılı korumaları ve malzemelerini kalkıştan hemen önce yeniden kontrol et.
+
 **İlk Köz seferinden önce** Güç araştırmasını bitir. Gemideki araştırma konsolunu veya numune tarayıcıyı aç. **Çevre** sekmesinden bir kömür bloğuyla karbon filtresini araştır. Filtreyi Curios → Solunum yuvasına tak. Yüksek bir iniş noktası seç ve alçak vadilerde filtre sayacını izle. Gölgede ısı yükün azalır ama ağır gaz kalır.
 
 **N → Sefer → Çevre** üzerinden anlık çekimini ve tehlikeleri gör. Solda giysinin birikmiş yükleri, sağda her gezegenin doğal çekimi var. Örnekte çapa sayesinde Köz’de %112 çekim hissediyorsun. Üstteki gemi konumu ile sahadaki konumun farklı olabilir.

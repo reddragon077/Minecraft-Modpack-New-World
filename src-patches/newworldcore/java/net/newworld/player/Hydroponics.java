@@ -126,6 +126,7 @@ final class Hydroponics extends SavedData {
                 var port=ShipPorts.existing(w,at);
                 if(port!=null){port.planted=false;port.changed();}
                 DeckLife.give(p,new ItemStack(crop.output()));DeckLife.give(p,new ItemStack(crop.input()));
+                Preflight.action(p,"galley_crop");
                 return "Hasat ve ekimlik çantana aktarıldı.";
             }
             long left=Math.max(0,plant.due-w.getGameTime());

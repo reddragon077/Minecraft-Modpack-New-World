@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Dönüşü de hesapla"
+    },
+    "description": {
+      "text": "Warp kararlılığı araştırmasını bitir. Önce gidişin 1.000 WE’sini karşıla. Ardından 7 inci daha ayır. Bunları çantanda taşı veya konsola yükle. Sandık ve ME sayılmaz. 7 inci için 14 ametist, 14 lapis ve 7 altın yeter. İnci enerji vermez, 300 WE üstünde üretime izin verir."
+    },
+    "icon": {
+      "id": "kubejs:warp_lens"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

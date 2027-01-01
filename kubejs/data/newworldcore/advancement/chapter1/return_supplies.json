@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Yola çıkmadan"
+    },
+    "description": {
+      "text": "Dönüş payı hazırken yanına ocaktan bir öğün al ve matarayı dört yuduma tamamla. N → Sefer → Köz hazırlığı ile son kez kontrol et. Görevler geçmişi, panel şu an üzerindekileri gösterir."
+    },
+    "icon": {
+      "id": "newworldcore:bridge_sandwich"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/return_stock"
+}

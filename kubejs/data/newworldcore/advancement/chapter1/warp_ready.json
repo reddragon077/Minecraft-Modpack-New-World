@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İki yön, tek depo"
+    },
+    "description": {
+      "text": "Yakıt Toplama’yı aç. Gemide 1.000 WE dolmasını ve dönüş payının korunmasını bekle. Köz’e inince toplamanın açık olduğunu kontrol et. Boş depodan yeniden 1.000 WE için 10 milyon FE üretmek gerekir. Ark reaktörü çalışabilir, Powah yedektir."
+    },
+    "icon": {
+      "id": "kubejs:warp_lens"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/drive_ready"
+}

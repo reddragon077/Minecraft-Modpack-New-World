@@ -117,6 +117,13 @@ public final class PlayerAlerts0720 {
         var f=Class.forName("net.newworld.core.ShipRoomRegistry").getDeclaredField("STATS");f.setAccessible(true);
         return ((Map<?,?>)f.get(null)).get(id+":"+type);
     }
+    static int engineStatus(String id,int travel){
+        try{
+            Object r=room(id,"ENGINE");
+            int[] modules=r!=null&&Boolean.TRUE.equals(call(r,"active"))?(int[])call(r,"modules"):null;
+            return drive(travel,modules);
+        }catch(Exception unavailable){return -1;}
+    }
     public static EnumMap<Kind,Integer> sample(Object manager,Object world,String id) {
         EnumMap<Kind,Integer> result=new EnumMap<>(Kind.class);
         for(Kind k:Kind.values())if(!k.discovery())result.put(k,-1);
@@ -125,10 +132,7 @@ public final class PlayerAlerts0720 {
             Object from=call(manager,"getCurrentExteriorDimension"),to=call(manager,"getDestinationExteriorDimension");
             if(from!=null && to!=null){
                 int travel=Objects.equals(from,to)?0:((Number)stat("net.drgmes.dwm.newworld.EngineTravelBalance","travelClass",from,to)).intValue();
-                Object r=room(id,"ENGINE");
-                // Inspect the same slots as the real flight gate, but don't invent missing modules from unknown telemetry.
-                int[] modules=r!=null&&Boolean.TRUE.equals(call(r,"active"))?(int[])call(r,"modules"):null;
-                result.put(Kind.DRIVE,drive(travel,modules));
+                result.put(Kind.DRIVE,engineStatus(id,travel));
             }
         }catch(Exception ignored){}
         try {

@@ -4,7 +4,7 @@
       "text": "Kayıp koordinatlar"
     },
     "description": {
-      "text": "İstasyon 11 ısı eğrisi, ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Köprüde Yakıt Toplama’yı aç. Her yönde 1.000 WE gerekir. Hedefte yeniden dolum için de 7 inci, reaktör yakıtı ve su götür."
+      "text": "İstasyon 11 ısı eğrisi, ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Önce Çevre araştırmalarını bitir. Hesap sürerken laboratuvar meşguldür. Bu sırada gemiyi şarj et, dönüş incilerini ve yemeği hazırla. Köz Hazırlığı sayfasına bak."
     },
     "icon": {
       "id": "kubejs:course_data"

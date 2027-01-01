@@ -2,7 +2,7 @@
 	filename: "27_orb"
 	group: "1BFE9E55342B4BB7"
 	id: "17FB26A09DC82B2C"
-	order_index: 25
+	order_index: 27
 	icon: { id: "powah:reactor_starter", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

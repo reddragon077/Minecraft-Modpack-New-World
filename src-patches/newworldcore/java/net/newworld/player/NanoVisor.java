@@ -235,7 +235,12 @@ public final class NanoVisor {
         String warn="";
         boolean meal=false;
         int tone=GOLD;
-        if(urgent){warn=pick("GEMİYE DÖN","RETURN TO SHIP")+"  "+clock;tone=HOT;}
+        if(p.isUnderWater() && p.getAirSupply()<p.getMaxAirSupply() && (!urgent || p.getAirSupply()<=100)){
+            int breath=Math.max(0,p.getAirSupply())*100/Math.max(1,p.getMaxAirSupply());
+            warn=pick("NEFES ","BREATH ")+breath+"%"+(breath<=35?pick("  YÜZEYE ÇIK","  SURFACE"):"");
+            tone=breath<=35?HOT:GOLD;
+        }
+        else if(urgent){warn=pick("GEMİYE DÖN","RETURN TO SHIP")+"  "+clock;tone=HOT;}
         else if(water<=15){warn=pick("SU İÇ","DRINK WATER")+"  "+ShipControls.DRINK.getTranslatedKeyMessage().getString();tone=HOT;}
         else if(toxin>=40||dust>=70){warn=toxin>=40?pick("ZEHİR ","TOXINS ")+toxin+"%":pick("TOZ ","DUST ")+dust+"%";tone=HOT;}
         else if(water<=35)warn=pick("SU AZALIYOR","LOW WATER")+"   "+water+"%";
@@ -253,7 +258,7 @@ public final class NanoVisor {
         }
         if(!warn.isEmpty()){
             y-=22;bezel(x,y,179,22,tone);
-            icon(tone==HOT?Icon.ALERT:water<=35?Icon.WATER:Icon.FOOD,x+7,y+4,14);
+            icon(tone==HOT?Icon.ALERT:p.isUnderWater()||water<=35?Icon.WATER:Icon.FOOD,x+7,y+4,14);
             draw(font.plainSubstrByWidth(warn,meal?126:149),x+25,y+7,tone);
             if(meal)g.renderItem(suggestion,x+153,y+3);
         }

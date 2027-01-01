@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Üçlü kontrol"
+    },
+    "description": {
+      "text": "Gemide astarı, çapayı ve en az 60 saniyelik yoğun gaz süresi kalan filtreyi aynı anda tak. N → Sefer → Köz hazırlığı anlık değerleri gösterir. Kirlenen giysini arındır. Bu hazırlıkları 30 dakikalık seyir hesabından önce yap."
+    },
+    "icon": {
+      "id": "newworldcore:carbon_filter"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/suit_air"
+}

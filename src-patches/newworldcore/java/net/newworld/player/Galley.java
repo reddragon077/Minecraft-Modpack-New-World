@@ -163,6 +163,7 @@ final class Galley {
             for(var stack:cut.rollResults(w.random,0,wrapper))DeckLife.give(p,stack.copy());
         }else DeckLife.give(p,output);
         for(var stack:returns)if(!stack.isEmpty())DeckLife.give(p,stack.copy());
+        if(e.own!=null && e.own.nutrition>0)Preflight.action(p,"galley_meal");
         return "Hazırlandı • "+cost+" FE";
     }
 

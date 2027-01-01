@@ -13,6 +13,16 @@ public final class ExpeditionStatusSmokeTest {
         } catch (IllegalArgumentException expected) {}
     }
     public static void main(String[] args) {
+        for(int[] c:new int[][]{
+                {0,0,0,14},{300,0,7,7},{313,687,7,0},{313,687,6,1},
+                {1000,0,1,6},{1000,0,7,0},{1000,700,0,0},{1600,0,2,2},{2000,0,0,0}}){
+            check(ExpeditionStatus.missingPearls(c[0],c[1],c[2])==c[3]);
+        }
+        for(int we=300;we<=1000;we++){
+            check(ExpeditionStatus.missingPearls(we,1000-we,0)==7);
+            check(ExpeditionStatus.missingPearls(we,1000-we,0,true)==0);
+            if(we<1000)check(ExpeditionStatus.missingPearls(we,999-we,0,true)==1);
+        }
         for (int flags=0;flags<8;flags++) {
             int max=ExpeditionStatus.capacity((flags&1)!=0,(flags&2)!=0,(flags&4)!=0);
             check(max==900+300*Integer.bitCount(flags));

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Temiz su"
+    },
+    "description": {
+      "text": "Güç araştırmasından sonra mutfak lavabosunu kur. Önce matarayı doldur. Bir kova su ve cam şişeyle lavaboda su şişesi hazırla. Kovayı geri alırsın."
+    },
+    "icon": {
+      "id": "newworldcore:galley_sink"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/galley_water"
+}

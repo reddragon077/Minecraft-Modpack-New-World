@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Tek çeşit yetmez"
+    },
+    "description": {
+      "text": "N → Sefer → Beslenme ekranında beş grubu da en az %60’a çıkar. %80’de ikinci kademe açılır. Eksik gruplar için farklı yemekler seç. Gemide tokken de eğilip sağ tıkla takviye yiyebilirsin. Dengeyi gemide kontrol et."
+    },
+    "icon": {
+      "id": "newworldcore:watch_stew"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/galley_meal"
+}

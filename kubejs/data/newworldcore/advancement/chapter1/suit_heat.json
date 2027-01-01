@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Isıyı kes"
+    },
+    "description": {
+      "text": "Çevre → Isıl astar. Bir Powah dielektrik macunu, 3 dk ve 90.000 FE. Astarı İklim yuvasına tak. İstasyon 11 ısı eğrisi astarın yerini tutmaz. Isı yükselirse gemiye çekil."
+    },
+    "icon": {
+      "id": "newworldcore:thermal_liner"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Sürücü gerçekten bağlı mı?"
+    },
+    "description": {
+      "text": "Gezegensel itki araştırmasından sonra sürücüyü üret. Çantada çalışmaz. Park hâlindeyken motor matrisinde Yükseltmeler → Gezegensel → boş yuva → Kalıcı işle. Etkin motoru Köz hazırlığı ekranından kontrol et."
+    },
+    "icon": {
+      "id": "newworldcore:engine_dimensional_drive"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/metals"
+}

@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.112.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.113.0
 
 [ME terminalinden 64 sandviç sipariş et](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Sefer ocağını ağa bağla, ürünlerle boş kapları ayrı yüzlerden topla.
 
@@ -44,7 +44,7 @@ Envanterdeki **FTB Quests** simgesinden **Gemi Tanıtımı** sayfasına gir. Kö
 
 **İkinci deri** görevinden sonra [klon güvertesinde yedek beden hazırlayabilirsin](docs/21_Tanik_Sefer.md#klon-ve-kurtarma). Ölürsen **N → Sefer → Kurtarma** son konumunu ve TARDIS ile dönüş maliyetini gösterir.
 
-Kitapta **34 sayfaya yayılan 243 görev** var. Bunların 95’i yan görev. İlk turdan sonra **Hayatta Kalma** ve **Overworld** ile devam et. Gezegenler, teknoloji ve büyü sayfaları sen ilerledikçe açılır.
+Kitapta **36 sayfaya yayılan 258 görev** var. Bunların 110’u yan görev. İlk dönüşünde [Gemi Mutfağı](docs/Gemi_Mutfagi.md) sayfasından ocağını al. **Hayatta Kalma** ve **Overworld** ile ilerlerken [Köz Hazırlığı](docs/20_Chapter_1_Kurtarma.md#köz-hazırlığı) sayfasında dönüşünü planla. Gezegenler, teknoloji ve büyü sayfaları sen ilerledikçe açılır.
 
 İlk saha gezisinde Tanık, terk edilmiş [İstasyon 11’den](docs/21_Tanik_Sefer.md#istasyon-11) gelen 11 saniyelik bir yayın yakalar. Zaman damgalarını çözerek ilk güç devresinin şemasını kurtar. Sonra pompa eviyle röleyi bul. Çarpma anını kaydeden iki saat niye anlaşamıyor? Cevabı geminin arşivinde ara ve On Bir Kuyusu’nda Köz için son ölçümü yap. Kalkıştan önce [matrisleri denetle](docs/Gemi_Donanimi.md#matris-bakımı).
 

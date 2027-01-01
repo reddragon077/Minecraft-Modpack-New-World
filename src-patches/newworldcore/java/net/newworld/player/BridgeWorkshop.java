@@ -22,6 +22,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import igentuman.mbtool.item.MultibuilderItem;
 import cy.jdkdigital.productivemetalworks.common.block.FoundryControllerBlock;
 import cy.jdkdigital.productivemetalworks.common.block.entity.FoundryControllerBlockEntity;
+import cy.jdkdigital.productivemetalworks.common.block.entity.CastingBlockEntity;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import static net.newworld.player.ChapterOne.*;
 
 /** The installed machinery is inspected in place. Normal use still opens the mod's menu. */
@@ -39,6 +41,14 @@ public final class BridgeWorkshop {
         BlockPos pos=e.getPos();
         String id=BuiltInRegistries.BLOCK.getKey(e.getLevel().getBlockState(pos).getBlock()).toString();
         if(e.getEntity().isShiftKeyDown()){
+            if(id.equals(PMW+"casting_table") && e.getItemStack().is(net.minecraft.world.item.Items.BUCKET)){
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                e.setCanceled(true);
+                if(e.getEntity() instanceof ServerPlayer p && p.mayBuild() && Expedition.aboard(p)
+                    && p.canInteractWithBlock(pos,0) && p.serverLevel().mayInteract(p,pos))
+                    p.displayClientMessage(Component.literal(flush(p,pos)),true);
+                return;
+            }
             if(!"mbtool:mbtool".equals(BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).toString()))return;
             boolean extend=id.equals(PMW+"black_foundry_controller");
             // Preserve the no-selection shortcut, but never hijack another schematic.
@@ -73,6 +83,20 @@ public final class BridgeWorkshop {
         if(state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
             return state.setValue(BlockStateProperties.HORIZONTAL_FACING,side);
         return state.hasProperty(BlockStateProperties.FACING)?state.setValue(BlockStateProperties.FACING,side):state;
+    }
+    // Discard traces only. Never remove a cast, a cooling pour or a finished product.
+    static String flush(ServerPlayer p,BlockPos pos){
+        if(!(p.serverLevel().getBlockEntity(pos) instanceof CastingBlockEntity table))return "Döküm masası yok.";
+        var tank=table.getFluidHandler();
+        int mb=tank.getFluidAmount();
+        if(table.isCooling() || mb>10)return "Döküm korunuyor. Yalnızca 1–10 mB kalıntı temizlenebilir.";
+        if(mb==0)return "Masa boş.";
+        var items=table.getItemHandler();
+        for(int i=0;i<items.getSlots();i++)if(!items.getStackInSlot(i).isEmpty())return "Önce ürünü al.";
+        if(tank.drain(mb,IFluidHandler.FluidAction.EXECUTE).isEmpty())return "Kalıntı boşaltılamadı.";
+        table.setChanged();
+        table.sync(p.serverLevel());
+        return mb+" mB kalıntı temizlendi.";
     }
     // Native Multi Builder Tool sends the minimum corner of the rotated preview.
     public record Result(boolean success,String message){}

@@ -83,6 +83,8 @@ final class Research {
         t.putString("study",node);
         t.putInt("work",0);
         t.putBoolean("paused",false);
+        if(node.equals("jump_calc"))
+            p.sendSystemMessage(Component.literal("§bTanık • Hesap sürerken N → Sefer → Köz hazırlığı ile dönüş incilerini, giysini ve kumanyanı kontrol et."));
         return status(p);
     }
     static String status(ServerPlayer p){

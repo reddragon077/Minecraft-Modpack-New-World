@@ -2,7 +2,7 @@
 	filename: "31_mystical"
 	group: "1FECE563BFE9DA5E"
 	id: "198F7485AE6B842C"
-	order_index: 30
+	order_index: 32
 	icon: { id: "mysticalagriculture:inferium_essence", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

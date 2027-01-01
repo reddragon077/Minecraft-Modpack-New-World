@@ -4,7 +4,7 @@
       "text": "Köz • Gemiyi indir"
     },
     "description": {
-      "text": "El frenini bırak. N → Sefer → Köz ile motoru çalıştır. İniş tamamlanınca yerel rota seçebilir veya Dış kapıdan in ile yüzeye geçebilirsin. Dönüş uçuşu için de enerji ayır."
+      "text": "El frenini bırak. N → Sefer → Köz ile motoru çalıştır. İniş tamamlanınca yerel rota seçebilir veya Dış kapıdan in ile yüzeye geçebilirsin. Dönüş uçuşu için de enerji ayır. Önce Yakıt Toplama’yı kontrol et ve gerekiyorsa dönüş incilerini yükle. Dönüş için N → Sefer → Overworld’e uç."
     },
     "icon": {
       "id": "newworldcore:engine_room_controller"

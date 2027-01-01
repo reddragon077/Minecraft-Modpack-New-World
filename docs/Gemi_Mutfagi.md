@@ -1,5 +1,7 @@
 # Gemi mutfağı ve hidroponik tarım
 
+İlk gezinde bir ekmek, bir pişmiş somon ve bir havuç ayır. Gemiye dönünce dolu matarayı eline al veya **Su** yuvasına tak. **N → Sefer → Beslenme / Matara** ile dört yuduma tamamla. Görev kitabında **Gemi Mutfağı → Eve dönünce** ödülünü bir kez alabilirsin. Ocağı gemiye yerleştir, sağ tıkla ve **Kumanya → Köprü Sandviçi → Hazırla** ile 450 FE harca. İlk pişirmeyi elle yap. Beş besin grubunu da %60’a getir.
+
 **Güç** araştırmasından sonra JEI'de **Sefer ocağı**, **Su arıtma evyesi**, **Hidroponik tepsi** ve **Fidanlık ışığı** tariflerini bulabilirsin. Geminde bu bloklar zaten varsa doğrudan sağ tıkla. Hazır yerleşim için bir test kopyasında [nw_food şemasını](../structures/nw_kit/README.md) kullan. Güncelleme kendi gemine oda eklemez.
 
 ## AE2 ile 64 sandviç
