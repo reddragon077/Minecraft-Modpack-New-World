@@ -4,7 +4,7 @@ Last synchronized 2027-01-01
 
 ## AE2 machine design • 1 January 2027
 
-Design every machine for AE2 automation. For item processing plan persistent machine inputs, outputs and returns accessible with the panel closed. Preserve research, FE, crop limits and actions that require a player. [Scope and proposed tests](conversations/2027-01-01_desktop_ae2_slots.md). The .106 JEI work did not add machine inventories.
+Use shared, persistent slots for item-processing machines. Separate outputs and container returns. ShipPorts in .107 supports AE2 via NeoForge sided item handlers. The [ME acceptance run](conversations/2027-01-01_desktop_machine_ae2.md) returned 64 sandwiches with the hob menu closed. Each hob runs one pinned recipe. Preserve research, FE reserves, the four-tray limit and owner confirmation for personal and navigation actions. Keep mining buffers separate. Laptop sync remains paused.
 
 ## Ship station JEI • 1 January 2027 • .106
 

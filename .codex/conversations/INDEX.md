@@ -4,7 +4,9 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
-- [2027-01-01 — desktop — AE2 machine inventories](2027-01-01_desktop_ae2_slots.md) — .106 inventory audit and design requirement. Implementation pending.
+- [2027-01-01 — desktop — ME automation](2027-01-01_desktop_machine_ae2.md) — .107 persistent machine inventories, ME order of 64, port, station and hydroponics checks.
+
+- [2027-01-01 — desktop — AE2 machine inventories](2027-01-01_desktop_ae2_slots.md) — .106 inventory audit and design requirement. Followed by .107.
 
 - [2027-01-01 — desktop — station JEI .106](2027-01-01_desktop_station_jei.md) — Recipe and uses pages for Tanık stations and tablet item lookup. Laptop sync paused.
 

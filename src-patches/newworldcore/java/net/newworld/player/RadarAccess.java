@@ -28,6 +28,24 @@ public final class RadarAccess {
             +"|"+Math.round(Math.sqrt(NavigationUpgradeRuntime.classificationSq(data)))
             +"|"+String.format(java.util.Locale.ROOT,"%.1f",speed)+"|"+NavigationUpgradeRuntime.efficiencyPercent(data);
     }
+    private static ShipPorts.Port port(Object player){
+        if(!(player instanceof ServerPlayer p)||p.isCreative())return null;
+        var access=OPEN.get(p.containerMenu);
+        return access==null?null:ShipPorts.existing(p.serverLevel(),access.hub==null?access.at:access.hub.getBlockPos());
+    }
+    public static Object stock(Object player,String id){
+        var port=port(player);
+        if(port==null)return null;
+        var stack=port.find(Galley.item(id).getItem());
+        if(stack.isEmpty())return null;
+        port.changed();return stack;
+    }
+    public static boolean receive(Object player,String id){
+        var port=port(player);
+        if(port==null)return false;
+        var d=new PortWork.Draft(port);
+        return d.put(Galley.item(id),false)&&d.commit();
+    }
     public static boolean dispatchCpuButton(Object data,Object player,int id){
         if(id>=710&&id<=724){
             if(!(player instanceof ServerPlayer p)||!p.isAlive()||!p.mayBuild()||p.isSpectator()||!Expedition.aboard(p))return false;

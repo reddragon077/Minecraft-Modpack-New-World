@@ -4,7 +4,8 @@ Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
 
-- [ ] 1 Ocak • [Makinelerde AE2 otomasyonu](../.codex/conversations/2027-01-01_desktop_ae2_slots.md). Eşya işleyen her makineyi kalıcı giriş, ürün ve gerekiyorsa iade yuvalarıyla tasarla. Önce sefer ocağında panel kapalıyken AE2 siparişiyle Köprü Sandviçi üretip ağa geri almayı doğrula. Evye ve dört tepsi sınırına uyan hidroponik tarım bunu izlesin. .106 sürümünde bu iş açık.
+- [x] 1 Ocak • .107 tek oyunculu [ME siparişi](Gemi_Mutfagi.md#ae2-ile-64-sandviç). Sefer ocağı paneli kapalıyken örüntü sağlayıcıdan gelen 64 set malzemeyi işledi. ME deposuna tam 64 Köprü Sandviçi döndü. 143 mutfak tarifi ayrıca makine yuvalarından geçti.
+- [~] 1 Ocak • [Makine otomasyonu ve test kapsamı](../.codex/conversations/2027-01-01_desktop_machine_ae2.md). Evye, tepsi, laboratuvar, arşiv, kişisel bakım, matrisler ve gemi sistemleri eşya aktarımına bağlı. İlk araştırma, rota ve kişisel işlemler oyuncu onayında. Eşli sunucuda eşzamanlı erişim, uçuş sırasında yükleme ve farklı örüntü zincirleri açık.
 
 - [~] 1 Ocak • .106 [JEI istasyonları](Gemi_Mutfagi.md#jei). Dokuz kategoride malzemeler, makineler, işlem süresi, enerji, ön koşullar ve sonuçlar listeleniyor. [Masaüstü denemesi](../.codex/conversations/2027-01-01_desktop_station_jei.md) tek oyunculu profilde yapıldı. Eşli oyun ve veri paketi yenileme testi açık.
 

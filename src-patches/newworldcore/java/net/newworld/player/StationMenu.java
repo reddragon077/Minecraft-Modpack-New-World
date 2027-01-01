@@ -15,14 +15,14 @@ import net.newworld.core.*;
 import net.newworld.navigation.*;
 import static net.newworld.player.ChapterOne.*;
 
-/** Server-owned, short-lived station. No world storage and no client-specified recipes. */
+/** The server owns the persistent tray. Menu selections belong to the current viewer. */
 public final class StationMenu extends AbstractContainerMenu {
     static final int LAB=0, ARCHIVE=1, SCAN=2, REFIT=3;
-    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4;
+    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4, IO=7;
     static final String[] NODES={"grid","metals","patterns","network","automation","synthesis"};
     static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi","Numune tarayıcı","Donanım tezgâhı"};
     final int kind;
-    final StationSlots tray=new StationSlots();
+    final StationSlots tray;
     CompoundTag view=new CompoundTag();
     private final ServerPlayer operator;
     private final ServerLevel level;
@@ -46,6 +46,7 @@ public final class StationMenu extends AbstractContainerMenu {
         this.center=center;
         operator=inv.player instanceof ServerPlayer p?p:null;
         level=operator==null?null:operator.serverLevel();
+        tray=operator==null?new StationSlots():ShipPorts.get(level,center).items;
         ship=operator==null?"":Expedition.owner(operator).getId();
         addSlot(new Slot(tray,0,236,64){
             public boolean mayPlace(ItemStack s){return accepts(s);}
@@ -70,12 +71,13 @@ public final class StationMenu extends AbstractContainerMenu {
         };
     }
     boolean hasCardSlot(){return kind==LAB || kind==REFIT;}
-    boolean accepts(ItemStack s){
+    boolean accepts(ItemStack s){return accepts(kind,s);}
+    static boolean accepts(int kind,ItemStack s){
         String id=key(s);
         if(kind==ARCHIVE)return id.startsWith("kubejs:infinity_") || id.equals("minecraft:paper")
                 || id.equals("minecraft:amethyst_shard") || id.equals("ae2:item_storage_cell_1k");
         boolean tool=id.startsWith("kubejs:expedition_");
-        if(kind==REFIT || tool)return hasCardSlot() && tool;
+        if(kind==REFIT || tool)return (kind==LAB||kind==REFIT) && tool;
         if(ProductionChamber.PRODUCTS.containsKey(id))return true;
         if(WarpFeed.accepts(id) || !Research.advanced(id).isEmpty())return true;
         return switch(id){
@@ -90,11 +92,11 @@ public final class StationMenu extends AbstractContainerMenu {
                 || player.level()!=level || !player.canInteractWithBlock(access,1.0)
                 || !RecoveryRooms.matches(level,access,center,kind) || !Expedition.aboard(operator))return false;
         var owner=Expedition.owner(operator);
-        return owner!=null && owner.getId().equals(ship);
+        return owner!=null && owner.getId().equals(ship) && ShipPorts.get(level,center).items==tray;
     }
     @Override public void removed(Player p){
         super.removed(p);
-        if(operator!=null)clearContainer(p,tray);
+        if(operator!=null)tray.setChanged();
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
         if(index<0 || index>=slots.size())return ItemStack.EMPTY;
@@ -126,6 +128,9 @@ public final class StationMenu extends AbstractContainerMenu {
         feedbackUntil=operator.tickCount+120;
         nextUpdate=0;
         try {
+            if(id==IO&&getCarried().isEmpty()){
+                PortMenu.open(operator,center,-1);return true;
+            }
             if(machines()==0){
                 finish("Kapıyı kapat. Bölmeyi ve makineleri kontrol et.");
             }else if(id==CHARGE && hasCardSlot()){

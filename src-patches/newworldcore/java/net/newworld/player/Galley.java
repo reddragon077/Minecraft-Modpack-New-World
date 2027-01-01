@@ -146,31 +146,11 @@ final class Galley {
         }
         if(e.own!=null&&!e.own.unlocked(p))return "Gerekli araştırma • "+e.own.gate();
         if(missing)return "Eksik malzemeleri çantana al. Alternatifleri JEI'de görebilirsin.";
-        var returns=new ArrayList<ItemStack>();
-        var handler=new ItemStackHandler(6);
-        var wrapper=new RecipeWrapper(handler);
-        if(r instanceof CookingPotRecipe pot){
-            for(int k=0;k<inputs;k++)handler.setStackInSlot(k,picked.get(k));
-            if(!pot.matches(wrapper,w))return "Malzemeler tencere tarifine uymuyor.";
-            output=pot.assemble(wrapper,w.registryAccess());
-        }else if(r instanceof CuttingBoardRecipe cut){
-            handler.setStackInSlot(0,picked.getFirst());
-            if(!cut.matches(new CuttingBoardRecipeInput(picked.getFirst(),picked.getLast()),w))return "Malzeme veya bıçak uygun değil.";
-        }else if(r instanceof CraftingRecipe craft){
-            var grid=new ArrayList<ItemStack>();int k=0;
-            for(var ingredient:r.getIngredients())grid.add(ingredient.isEmpty()?ItemStack.EMPTY:picked.get(k++));
-            int width=craft instanceof ShapedRecipe shape?shape.getWidth():Math.min(3,inputs);
-            while(grid.size()%width!=0)grid.add(ItemStack.EMPTY);
-            var input=CraftingInput.of(width,grid.size()/width,grid);
-            if(!craft.matches(input,w))return "Hazırlama tarifi değişti.";
-            output=craft.assemble(input,w.registryAccess());returns.addAll(craft.getRemainingItems(input));
-        }else if(r instanceof AbstractCookingRecipe oven){
-            var input=new SingleRecipeInput(picked.getFirst());
-            if(!oven.matches(input,w))return "Isıl işlem tarifi değişti.";
-            output=oven.assemble(input,w.registryAccess());
-        }else if(e.own==null)return "Bu tarif desteklenmiyor.";
-        if(output.isEmpty())return "Tarif çıktısı eksik.";
-        if(!(r instanceof CraftingRecipe))for(int i=0;i<inputs;i++)returns.add(picked.get(i).getCraftingRemainingItem());
+        var prepared=prepareBill(w,r,bill,picked,e);
+        if(prepared==null)return "Malzemeler canlı tarife uymuyor.";
+        output=prepared.output();
+        var returns=prepared.returns();
+        var wrapper=prepared.wrapper();
         v.putBoolean("can",true);
         if(!run)return "Hazır. Malzemeler çantandan alınır.";
         if(!DeckLife.pay(w,cost))return "Kullanılabilir FE yetersiz. Malzemeler korundu.";
@@ -184,5 +164,36 @@ final class Galley {
         }else DeckLife.give(p,output);
         for(var stack:returns)if(!stack.isEmpty())DeckLife.give(p,stack.copy());
         return "Hazırlandı • "+cost+" FE";
+    }
+
+    record Prepared(ItemStack output,List<ItemStack> returns,RecipeWrapper wrapper){}
+    static Prepared prepareBill(net.minecraft.server.level.ServerLevel w,Recipe<?> r,Bill bill,List<ItemStack> picked,Entry e){
+        var output=bill.output().copy();int inputs=bill.inputs();
+        var returns=new ArrayList<ItemStack>();
+        var handler=new ItemStackHandler(6);
+        var wrapper=new RecipeWrapper(handler);
+        if(r instanceof CookingPotRecipe pot){
+            for(int k=0;k<inputs;k++)handler.setStackInSlot(k,picked.get(k));
+            if(!pot.matches(wrapper,w))return null;
+            output=pot.assemble(wrapper,w.registryAccess());
+        }else if(r instanceof CuttingBoardRecipe cut){
+            handler.setStackInSlot(0,picked.getFirst());
+            if(!cut.matches(new CuttingBoardRecipeInput(picked.getFirst(),picked.getLast()),w))return null;
+        }else if(r instanceof CraftingRecipe craft){
+            var grid=new ArrayList<ItemStack>();int k=0;
+            for(var ingredient:r.getIngredients())grid.add(ingredient.isEmpty()?ItemStack.EMPTY:picked.get(k++));
+            int width=craft instanceof ShapedRecipe shape?shape.getWidth():Math.min(3,inputs);
+            while(grid.size()%width!=0)grid.add(ItemStack.EMPTY);
+            var input=CraftingInput.of(width,grid.size()/width,grid);
+            if(!craft.matches(input,w))return null;
+            output=craft.assemble(input,w.registryAccess());returns.addAll(craft.getRemainingItems(input));
+        }else if(r instanceof AbstractCookingRecipe oven){
+            var input=new SingleRecipeInput(picked.getFirst());
+            if(!oven.matches(input,w))return null;
+            output=oven.assemble(input,w.registryAccess());
+        }else if(e.own==null)return null;
+        if(output.isEmpty())return null;
+        if(!(r instanceof CraftingRecipe))for(int i=0;i<inputs;i++)returns.add(picked.get(i).getCraftingRemainingItem());
+        return new Prepared(output,returns,wrapper);
     }
 }

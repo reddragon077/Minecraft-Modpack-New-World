@@ -1,5 +1,11 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.107 • AE2 ile makine bağlantısı
+
+- Her ocağa tek tarif seç. Başka bir örüntü için önce girişleri boşalt. Ocağa bağlı sağlayıcıda seçili tarifin örüntüsünü tut.
+- Sahip çevrimdışıyken ve makine bölgesi çalışmıyorken yeni üretim bekler. İlk araştırma veya oyuncu onayı isteyen işlemleri AE2 üretim planına koyma.
+- Eşli oyun, ayrı sunucu ve üretim sürerken veri paketi yenileme doğrulanmadı. JEI yer imi uyarısı .107 testinde de görüldü.
+
 ## 0.5.106 • JEI istasyonları
 
 - [İstasyon kartları](Gemi_Mutfagi.md#jei) sabit temel maliyetleri gösterir. Kişisel beceri indirimleri ve mevcut FE/WE kuru istasyonda hesaplanır. Kartlar otomatik malzeme aktarmaz. Bir kartın görünmesi, araştırma koşulunu tamamladığın anlamına gelmez.

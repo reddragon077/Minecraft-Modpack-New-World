@@ -56,7 +56,7 @@ final class StationPages {
             String note=switch(e.tab()){
                 case 2 -> inputs.size()>bill.inputs()?"Her porsiyona bir kap":"Tencere • kap gerekmez";
                 case 4 -> outputs.stream().anyMatch(o->!o.hint().isEmpty())?"Bıçak −1 • oranlar üründe":"Bıçak −1 dayanıklılık";
-                default -> e.own()==GalleyFood.SOY?"Tepside çoğaltılabilir.":"Malzemeleri çantana al.";
+                default -> e.own()==GalleyFood.SOY?"Tepside çoğaltılabilir.":"Çanta veya G/Ç • AE2";
             };
             add(HOB,e.key().toString(),"Mutfak / "+GalleyPanel.TABS[e.tab()],inputs,outputs,"",fe(bill.cost()),NOW,
                 gate(e.own()==null?"":e.own().gate()),note);

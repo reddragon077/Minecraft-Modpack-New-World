@@ -37,6 +37,8 @@ public final class StationProtocol {
         e.registrar("1").playToClient(Snapshot.TYPE,Snapshot.CODEC,(s,ctx)->{
             if(ctx.player().containerMenu instanceof StationMenu m && m.containerId==s.window && s.view!=null)
                 m.view=s.view;
+            else if(ctx.player().containerMenu instanceof PortMenu port && port.containerId==s.window && s.view!=null)
+                port.status=s.view.getString("info");
         });
     }
 }

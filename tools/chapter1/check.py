@@ -520,6 +520,16 @@ def check_tablet(core):
             assert cls("player/"+name)
         assert b"addItemStacks" in cls("player/StationJei")
         assert b"bill" in cls("player/StationPages")
+        for name in ("ShipPorts","ShipPorts$Port","PortMenu","PortScreen","PortWork","PortWork$Draft"):
+            assert cls("player/"+name)
+        face=cls("player/ShipPorts$Port$Face")
+        for marker in (b"items/IItemHandler", b"insertItem", b"extractItem", b"isItemValid"):
+            assert marker in face,marker
+        for marker in (b"newworld_machine_io", b"RegisterCapabilitiesEvent", b"loadAllItems", b"saveAllItems"):
+            assert marker in cls("player/ShipPorts"),marker
+        assert b"prepareBill" in cls("player/PortWork")
+        assert b"ShipPorts" in cls("mixin/MachineRemovalMixin")
+        assert b"RadarAccess" in cls("mixin/RadarSupplyMixin")
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
         assert b"collected" in cls("mixin/CastingTableMixin")
         assert b"production_controller" not in cls("player/Research")

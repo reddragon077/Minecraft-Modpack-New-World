@@ -40,6 +40,18 @@ final class DeckLife {
     static void give(ServerPlayer p,ItemStack stack){
         if(!p.getInventory().add(stack))p.drop(stack,false);
     }
+    private static ItemStack supplied(ServerPlayer p,ShipPorts.Port port,Item item){
+        var s=port==null?ItemStack.EMPTY:port.find(item);
+        return s.isEmpty()?first(p,item):s;
+    }
+    private static boolean service(ServerPlayer p,ShipPorts.Port port,ItemStack s,Item empty,int cost){
+        if(port!=null&&s==port.find(s.getItem())){
+            var d=new PortWork.Draft(port);
+            return d.take(s.getItem())&&d.put(new ItemStack(empty),true)&&d.pay(p.serverLevel(),cost);
+        }
+        if(!pay(p.serverLevel(),cost))return false;
+        s.shrink(1);give(p,new ItemStack(empty));return true;
+    }
     static void lines(CompoundTag v,String title,String a,String b,String c,String button){
         v.putString("title",title);
         v.putString("a",a);
@@ -75,29 +87,32 @@ final class DeckLife {
             case "med_arm","med_chair" -> {
                 var seat=kind.equals("med_chair")?pos:pos.below(2);
                 boolean ok=is(w,seat,"med_chair") && w.isEmptyBlock(seat.above()) && is(w,seat.above(2),"med_arm");
-                var honey=first(p,Items.HONEY_BOTTLE);
+                var port=ShipPorts.existing(w,seat);
+                var honey=supplied(p,port,Items.HONEY_BOTTLE);
                 boolean hurt=p.getHealth()<p.getMaxHealth();
                 lines(v,"Revir  /  Doku onarımı","Sağlık   "+p.getHealth()+" / "+p.getMaxHealth()+"     Zırh   "+p.getArmorValue(),
                     !ok?"Koltuğun iki blok üstüne tedavi kolu tak.":hurt?"Doku hasarı var.":"Yaşam bulguları normal.",
                     "Bir bal şişesi ve "+HEAL_FE+" FE   ·   +4 sağlık",ok&&hurt&&!honey.isEmpty()?"Tedaviyi başlat":"");
                 if(!run)break;
                 if(!ok || !hurt || honey.isEmpty())return "Tedavi gerekmiyor veya malzeme eksik.";
-                if(!pay(w,HEAL_FE))return low;
-                honey.shrink(1);give(p,new ItemStack(Items.GLASS_BOTTLE));p.heal(4);return "Tedavi tamamlandı.";
+                if(!service(p,port,honey,Items.GLASS_BOTTLE,HEAL_FE))return "FE veya iade yeri gerekli.";
+                p.heal(4);return "Tedavi tamamlandı.";
             }
             case "rinse_column","rinse_jet" -> {
                 var state=Expedition.state(p);
                 int dust=state.getInt("suitDust");
                 boolean poison=p.hasEffect(MobEffects.POISON)||Atmosphere.load(state)>0;
-                var water=first(p,Items.WATER_BUCKET);
-                boolean ok=rinseReady(w,pos,kind);
+                var base=rinseBase(w,pos,kind);
+                var port=base==null?null:ShipPorts.existing(w,base);
+                var water=supplied(p,port,Items.WATER_BUCKET);
+                boolean ok=base!=null;
                 lines(v,"Arındırma  /  Giysi","Kir %"+dust+" • Zehir %"+state.getInt("surfaceToxin")+" • Toz %"+state.getInt("surfaceFallout"),
                     ok?"Toz ve zehri giderir. Doz korunur.":"İki sütun ve iki püskürtücüyü kontrol et.",
                     "Bir su kovası   ·   "+RINSE_FE+" FE",ok&&(dust>0||poison)&&!water.isEmpty()?"Arındır":"");
                 if(!run)break;
                 if(!ok || (dust==0&&!poison) || water.isEmpty())return "Sistem hazır değil veya giysi temiz.";
-                if(!pay(w,RINSE_FE))return low;
-                water.shrink(1);give(p,new ItemStack(Items.BUCKET));Atmosphere.clear(state);
+                if(!service(p,port,water,Items.BUCKET,RINSE_FE))return "FE veya iade yeri gerekli.";
+                Atmosphere.clear(state);
                 p.removeEffect(MobEffects.POISON);return "Giysi arındırıldı.";
             }
             case "bridge_brake" -> {
@@ -134,15 +149,15 @@ final class DeckLife {
         }
         return "";
     }
-    private static boolean rinseReady(ServerLevel w,BlockPos pos,String kind){
+    static BlockPos rinseBase(ServerLevel w,BlockPos pos,String kind){
         Direction d=w.getBlockState(pos).getValue(FRONT).getClockWise();
         for(int x=0;x<4;x++)for(int y=0;y<3;y++){
             if(kind.equals("rinse_jet")?(y!=2||x==0||x==3):(y==2||x==1||x==2))continue;
             BlockPos a=pos.relative(d,-x).below(y);
             if(is(w,a,"rinse_column") && is(w,a.above(),"rinse_column") &&
                is(w,a.relative(d,3),"rinse_column") && is(w,a.relative(d,3).above(),"rinse_column") &&
-               is(w,a.relative(d).above(2),"rinse_jet") && is(w,a.relative(d,2).above(2),"rinse_jet"))return true;
+               is(w,a.relative(d).above(2),"rinse_jet") && is(w,a.relative(d,2).above(2),"rinse_jet"))return a;
         }
-        return false;
+        return null;
     }
 }

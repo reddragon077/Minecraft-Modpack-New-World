@@ -152,7 +152,7 @@ public final class Auxiliary extends SavedData {
             if(d!=Device.SHIELD&&d!=Device.GRAVITY)return "Ark kademeleri araştırmayla açılır.";
             int n=d==Device.SHIELD?a.shieldCoils:a.gravityCoils;
             if(n>=3)return "Tüm bobinler takılı.";
-            if(!MachineParts.take(p,"warp_efficiency_coil"))return "Çantada verim bobini yok.";
+            if(!MachineParts.take(p,"warp_efficiency_coil"))return "Bobini G/Ç veya çantaya koy.";
             if(d==Device.SHIELD)a.shieldCoils++;else a.gravityCoils++;
             a.setDirty();return "Bobin kalıcı olarak işlendi.";
         }

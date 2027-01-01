@@ -4,7 +4,9 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.106.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.107.0
+
+[Order 64 sandwiches from the ME terminal](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Set a processing pattern for one bread, one cooked salmon and one carrot. Connect a Pattern Provider and an Import Bus to the hob. Sneak and right-click with an empty main hand to configure its six faces.
 
 [Galley and hydroponics (Turkish guide)](docs/Gemi_Mutfagi.md) · Use your ship's range for Farmer's Delight and Corn Delight recipes. Check a meal's effect before cooking. Choose from 13 crops across four active trays per ship.
 

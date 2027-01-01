@@ -61,11 +61,11 @@ final class Hydroponics extends SavedData {
         return root;
     }
     void release(BlockPos pos){if(beds.remove(pos)!=null)setDirty();}
-    private void clean(ServerLevel w){
+    void clean(ServerLevel w){
         if(beds.keySet().removeIf(pos->w.hasChunkAt(pos)&&(!is(w,pos,"grow_bed")||
                 w.getBlockState(pos).getValue(GROWTH)==0)))setDirty();
     }
-    private void reserve(ServerLevel w,BlockPos at,Crop crop,int stage){
+    void reserve(ServerLevel w,BlockPos at,Crop crop,int stage){
         long due=stage==3?0:w.getGameTime()+crop.interval();
         beds.put(at.immutable(),new Plant(crop,due));setDirty();
         if(stage!=3)w.scheduleTick(at,w.getBlockState(at).getBlock(),crop.interval());
@@ -96,7 +96,9 @@ final class Hydroponics extends SavedData {
         }
         if(w.setBlockAndUpdate(at,state.setValue(GROWTH,stage+1)))data.reserve(w,at,plant.crop,stage+1);
     }
-    private static boolean water(ItemStack stack){
+    Plant plant(BlockPos at){return beds.get(at);}
+    boolean full(){return beds.size()>=LIMIT;}
+    static boolean water(ItemStack stack){
         var potion=stack.get(DataComponents.POTION_CONTENTS);
         return stack.is(Items.POTION)&&potion!=null&&potion.is(Potions.WATER);
     }
@@ -115,10 +117,14 @@ final class Hydroponics extends SavedData {
         if(n>0){
             if(plant==null)return "Eski ekim için önce dolu bir tepsiyi hasat et.";
             if(n==3){
+                var automatic=ShipPorts.existing(w,at);
+                if(automatic!=null&&automatic.enabled&&automatic.planted)return "Otomatik hasat • G/Ç bölümünde ürün ve iade alanı aç.";
                 v.putBoolean("can",true);
                 if(!run)return "Bir ürün ve bir ekimlik hazır.";
                 if(!w.setBlockAndUpdate(at,w.getBlockState(at).setValue(GROWTH,0)))return "Hasat başarısız.";
                 data.release(at);
+                var port=ShipPorts.existing(w,at);
+                if(port!=null){port.planted=false;port.changed();}
                 DeckLife.give(p,new ItemStack(crop.output()));DeckLife.give(p,new ItemStack(crop.input()));
                 return "Hasat ve ekimlik çantana aktarıldı.";
             }
@@ -142,6 +148,8 @@ final class Hydroponics extends SavedData {
         if(!run)return "Ekim için hazır. Boş şişe çantana döner.";
         if(!w.setBlockAndUpdate(at,w.getBlockState(at).setValue(GROWTH,1)))return "Ekim başarısız.";
         data.reserve(w,at,crop,1);
+        var port=ShipPorts.existing(w,at);
+        if(port!=null){port.planted=false;port.changed();}
         seed.shrink(1);bottle.shrink(1);meal.shrink(1);
         DeckLife.give(p,new ItemStack(Items.GLASS_BOTTLE));
         return "Ekim tamamlandı.";

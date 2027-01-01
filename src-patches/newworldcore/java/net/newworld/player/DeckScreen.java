@@ -49,6 +49,8 @@ public class DeckScreen extends AbstractContainerScreen<DeckMenu>{
         super.init();
         if(machine!=null||helm!=null||galley!=null)return;
         add("×",258,9,25,b->onClose());
+        if(java.util.Set.of("galley_sink","med_arm","med_chair","rinse_column","rinse_jet").contains(menu.kind))
+            add("G/Ç",218,9,36,b->send(240));
         if(menu.kind.equals("list")){
             for(int i=0;i<4;i++){
                 int n=i;

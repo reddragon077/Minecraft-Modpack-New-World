@@ -267,6 +267,9 @@ public enum MatrixBank {
     // Installation is a menu operation only. The casing still persists the old per-address data.
     private record Socket(int row,int index){}
     private ItemStack material(ServerPlayer p,int row,int mk){
+        var port=MachineParts.supplies(p);
+        if(port!=null&&!port.station)for(int k=0;k<ShipPorts.INPUT;k++)
+            if(accepts(port.items.getItem(k),row,mk))return port.items.getItem(k);
         if(accepts(p.getMainHandItem(),row,mk))return p.getMainHandItem();
         for(var stack:p.getInventory().items)if(accepts(stack,row,mk))return stack;
         return ItemStack.EMPTY;
@@ -369,6 +372,7 @@ public enum MatrixBank {
             return "§eİşlem geri alındı.";
         }
         stack.shrink(1);
+        var source=MachineParts.supplies(p);if(source!=null)source.changed();
         p.getInventory().setChanged();
         int done=filled(w,i,mk);
         boolean full=done==b.n;

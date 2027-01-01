@@ -107,6 +107,10 @@ public final class DeckMenu extends AbstractContainerMenu {
         stops=world!=null&&kind.equals("list")?RoomStops.get(world).active(world):List.of();
         if(user!=null&&kind.equals("galley_hob"))Galley.catalogue(user,catalogue);
     }
+    ShipPorts.Port supplies(){
+        if(world==null||pos==null)return null;
+        return ShipPorts.existing(world,hub!=null?hub.getBlockPos():station!=null?station.getBlockPos():pos);
+    }
     boolean garden(){return kind.equals("grow_bed")||kind.equals("grow_lamp");}
     private BlockPos bed(){return kind.equals("grow_lamp")?pos.below(2):pos;}
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
@@ -136,6 +140,10 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
+        if(id==240&&getCarried().isEmpty()&&pos!=null){
+            PortMenu.open(user,garden()?bed():pos,kind.equals("galley_hob")?choice:-1);
+            return true;
+        }
         if(kind.equals("galley_hob")||garden()){
             int limit=garden()?Hydroponics.CROPS.size():Galley.BOOK.size();
             if(id>=Galley.SELECT&&id<Galley.SELECT+limit){

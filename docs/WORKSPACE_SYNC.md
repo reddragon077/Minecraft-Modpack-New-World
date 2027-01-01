@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Ship automation in 0.5.107.0
+
+Replace just NewWorldCore from .106 with the game closed. Back up worlds, schematics and both forks first. Keep the Minecraft, NeoForge, AE2 and DoctorWhoMod versions pinned. Inventories live in the ship dimension. Empty them before a downgrade. Use a disposable copy for the [ME terminal test](Gemi_Mutfagi.md#ae2-ile-64-sandviç). Laptop sync remains paused.
+
 ## JEI station pages in 0.5.106.0
 
 From .105 only NewWorldCore changes. Back up both forks, saves and schematics with the game closed. Replace the core, keep JEI enabled and verify the whole instance. Use the recipe key on Köprü Sandviçi and the uses key on Sefer ocağı. The station pages are read-only. Laptop sync remains paused.

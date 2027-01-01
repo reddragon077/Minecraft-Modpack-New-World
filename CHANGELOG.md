@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.107.0
+
+- [ME terminalinden 64 Köprü Sandviçi](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) sipariş edebilirsin. Boş ana elle Shift + sağ tık yaparak cihazın giriş, ürün ve iade yönlerini seç.
+- Evye, hidroponik tepsi ve araştırması açılmış işlemler panel kapalıyken çalışabilir. Arşiv, tedavi ve kalıcı yükseltmeler için oyuncu onayı gerekir.
+- Eşyalar paneli kapatınca cihazda kalır. .106 sürümünden geçerken yalnızca NewWorldCore değişir. Eski sürüme döneceksen makine yuvalarını önce boşalt.
+
 ## 1 Ocak 2027 · 0.5.106.0
 
 - [Gemi istasyonlarında JEI](docs/Gemi_Mutfagi.md#jei) dokuz sekmede 201 işlem gösteriyor. Üründen tarife **R**, istasyon veya malzemeden kullanımlara **U** ile geçebilirsin.

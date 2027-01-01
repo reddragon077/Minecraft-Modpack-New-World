@@ -6,6 +6,8 @@
   "mixins": [
     "FoundryPlanMixin",
     "CastingTableMixin",
+    "MachineRemovalMixin",
+    "RadarSupplyMixin",
     "VoyageBalanceMixin",
     "VoyageGateMixin",
     "WarpFeedMixin",

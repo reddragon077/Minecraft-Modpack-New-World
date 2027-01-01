@@ -64,7 +64,7 @@ final class GalleyPanel {
         v=menu.view;boolean garden=menu.garden();
         book=v.getList("book",Tag.TAG_STRING);
         ui.start(g,x,y,4,garden?"HİDROPONİK TARIM":"GEMİ MUTFAĞI",
-            garden?"Etkin tepsi   "+v.getInt("active")+" / "+Hydroponics.LIMIT:"Çantadan hazırlanır");
+            garden?"Etkin tepsi   "+v.getInt("active")+" / "+Hydroponics.LIMIT:"Çanta veya G/Ç • AE2");
         try{
             if(!v.contains("selected"))return;
             boolean growing=garden&&v.getInt("stage")>0;
@@ -104,8 +104,9 @@ final class GalleyPanel {
             ui.text(cost+" FE",455,85,66,GOLD);
             if(garden)bed(sel);else meal();
             int action=Galley.PREPARE+v.getInt("selected");
-            ui.button(224,236,300,24,garden?(growing?(v.getInt("stage")==3?"Hasat et":"Büyüyor"):"Ekim yap"):"Hazırla",
+            ui.button(224,236,143,24,garden?(growing?(v.getInt("stage")==3?"Hasat et":"Büyüyor"):"Ekim yap"):"Hazırla",
                 MINT,v.getBoolean("can")?()->send.accept(action):null);
+            ui.button(371,236,153,24,garden?"G/Ç • Otomasyon":"G/Ç • Bu tarifi seç",GOLD,()->send.accept(240));
             ui.text(v.getString("hint"),16,275,506,v.getBoolean("can")?MINT:GOLD);
         }finally{ui.end();}
     }

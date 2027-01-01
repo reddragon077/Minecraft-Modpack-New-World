@@ -120,9 +120,10 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             box(g,0,0,W,H,BG);
             box(g,0,0,W,30,DEEP);
             TabletHome.icon(g,11,6,menu.kind==ARCHIVE?3:6,tint);
-            txt(g,"TANIK    /    "+TITLES[menu.kind],37,11,180,INK);
+            txt(g,"TANIK    /    "+TITLES[menu.kind],37,11,159,INK);
             var v=menu.view;
             boolean online=v.getInt("machines")>0;
+            btn(g,"G/Ç",199,6,33,18,IO,online,false);
             box(g,237,12,5,5,online?MINT:CORAL);
             txt(g,v.isEmpty()?"Bağlanıyor":online?"Bağlı":"Çevrimdışı",247,11,71,online?MINT:SUB);
             btn(g,"Ana ekran",315,6,57,18,-1,true,false);
@@ -188,7 +189,7 @@ public final class StationScreen extends AbstractContainerScreen<StationMenu> {
             }
             String text=v.getString("status");
             if(preview)text="Tarif önizlemesi • Girdi yuvasında "+(index<RESEARCH.length?RESEARCH[index]:FieldGear.ALL[index-RESEARCH.length].label)+" malzemesi var.";
-            if(text.isBlank())text=online?"Malzemeyi yuvaya koy. Kapatınca eşyalar çantana döner.":"İstasyon bağlantısını kontrol et.";
+            if(text.isBlank())text=online?"Eşyalar cihazda kalır. G/Ç ile aktarımı ayarla.":"İstasyon bağlantısını kontrol et.";
             txt(g,text,13,234,377,online?INK:GOLD);
         }finally{g.pose().popPose();}
     }

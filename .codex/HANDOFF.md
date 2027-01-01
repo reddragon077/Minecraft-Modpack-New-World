@@ -1,10 +1,10 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • station JEI .106
+Updated 2027-01-01 • REDDRAGON07 • main • AE2 machine automation .107
 
 ## Machine automation
 
-The user wants every machine designed for AE2. [Inventory audit and first test](conversations/2027-01-01_desktop_ae2_slots.md). The .106 kitchen uses player inventory and the research tray is temporary. No machine conversion has shipped. The proposed first test is one sandwich ordered and returned through ME with all panels closed.
+[Machine test record](conversations/2027-01-01_desktop_machine_ae2.md) · [Player wiring guide](../docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç). ME ordered and received 64 Köprü Sandviçi through a processing pattern and an import bus with the hob menu closed. Shift + right-click with an empty main hand opens persistent slots and face controls. Owner must be online and the machine ticking. Repeat laboratory work requires the owner aboard. Preserve manual first research, service and navigation authorization. Check a provider chain for a vessel recipe on a disposable survival copy next. Dedicated server and concurrent players remain untested.
 
 ## Desktop player check
 
@@ -54,10 +54,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.106.0-alpha-station-jei.jar` (9108210 bytes) SHA-256 `5c3eb9d563d32ab64b852b6efebc5a6d2b5674ce0963d26f882ff25918df755d`
+- `NewWorldCore-1.21.1-NeoForge-0.5.107.0-alpha-machine-ports.jar` (9145794 bytes) SHA-256 `38e6fac9e991c82c5cb572cb9c9a76db933d8272108064105d0419e320f157dd`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Desktop .106 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-jei106-20270101-022948` includes 12 saves, 31 schematics and both previous JARs. The single-player JEI test covered 201 operations, 16 catalyst links, 143 prepared dishes and R/U in the station panels. See the [test record](conversations/2027-01-01_desktop_station_jei.md) for remaining limits and the existing AE2 Useful Utilities bookmark warning. Laptop sync remains paused.
+Desktop .107 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auto107-20270101-120549` contains 12 saves, 31 schematics and both previous JARs. Rechecked 5,404 unchanged files against the backup. The owner's ship layout is untouched. See [ME tests](conversations/2027-01-01_desktop_machine_ae2.md) and [JEI](conversations/2027-01-01_desktop_station_jei.md). Laptop sync remains paused.
 
 Previous desktop .105 installation verified on NeoForge 21.1.268. The full profile check passed after CurseForge indexed all four additions, with 320 pinned add-ons and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-galley105-20270101-000041` contains 12 saves, 31 schematics and both custom JARs from .104. Upgrade NewWorldCore and the four new pins together. DoctorWhoMod is unchanged. See [profile verification](conversations/2027-01-01_desktop_galley.md) and [the original .95 migration](conversations/2026-12-31_desktop_bridge.md).
 

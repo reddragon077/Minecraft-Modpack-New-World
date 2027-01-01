@@ -33,7 +33,7 @@ JEI’de `@scguns` aramasıyla antralit cevherinin kullanım alanlarına bak. Me
 
 Envanterde **Tanık • Gemi tableti** adlı mavi ekranlı tableti bul. CelesTech’in Holotablet’i ayrı bir eşya. Tanık’ı eline alıp havaya sağ tıkla. Sekiz simge gemi panelini, seferleri, taramayı, keşifleri, seyri, madenciliği, beceri günlüğünü ve acil dönüş kontrollerini açar. Sağ kenardaki kareye basarak ana ekrana dön. Ana ekrandaki aynı tuş tableti kapatır. N ve F6 çalışmaya devam eder. FTB kısayollarına normal envanterden ulaşabilirsin. Oda ve matris ekranlarında başlığı kapatmamak için gizlenirler.
 
-Alttaki üç oda kartına dokununca kullanım ipucu görünür. İşlem yapmak için kendi geminde ilgili duvar paneline veya merkez konsola yaklaş. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Kapatınca istasyondaki eşyalar sana döner. Çantanda yer yoksa yere düşebilecek eşyaları kontrol et.
+Alttaki üç oda kartına dokununca kullanım ipucu görünür. İşlem yapmak için kendi geminde ilgili duvar paneline veya merkez konsola yaklaş. Ekranda bir eşya taşıyorsan önce bir yuvaya bırak. Shift + tık uygun yuvaya aktarır. Paneli kapatınca eşyalar istasyonda kalır. [G/Ç panelinden](Gemi_Mutfagi.md#ae2-ile-64-sandviç) yan bağlantıları düzenleyebilir, otomatik üretimi duraklatabilirsin.
 
 Eski mürettebat gemiye döndüğünde boş bir çanta yuvasına bir kez tablet alır. Yedeğini yapmak için çalışma masasında üst sıraya bakır külçesi, ince cam, bakır külçesi diz. Ortaya pusula, iki yanına kızıltaş, alt ortasına bir bakır külçesi daha koy.
 

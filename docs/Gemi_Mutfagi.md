@@ -2,9 +2,34 @@
 
 **Güç** araştırmasından sonra JEI'de **Sefer ocağı**, **Su arıtma evyesi**, **Hidroponik tepsi** ve **Fidanlık ışığı** tariflerini bulabilirsin. Geminde bu bloklar zaten varsa doğrudan sağ tıkla. Hazır yerleşim için bir test kopyasında [nw_food şemasını](../structures/nw_kit/README.md) kullan. Güncelleme kendi gemine oda eklemez.
 
-## JEI
+## AE2 ile 64 sandviç
 
-**.106 sürümünde AE2 bağlantısı** henüz yok. Sefer ocağı, evye ve hidroponik tepsi malzemeleri çantandan alır. Hazırladığın yemek, topladığın hasat ve boş kaplar çantana döner. Tepsideki bitkiyi olgunlaşınca panelden hasat edersin. JEI simgeleri tarifi gösterir. Bu üç bloğa doğrudan eşya aktaramazsın.
+**Boş ana elle Shift + sağ tık** makinenin G/Ç panelini açar. Eşyalar panel kapanınca cihazda kalır. Ocağın normal **Hazırla** düğmesi çantanı kullanmaya devam eder.
+
+1. Gemide **Sefer ocağı → Kumanya → Köprü Sandviçi → G/Ç • Bu tarifi seç** yolunu izle. Başlıkta sandviçin adını ve **Oto açık** durumunu kontrol et. Her ocak aynı anda bir tarif uygular. Tarifi değiştirmeden önce girişleri boşalt.
+2. Çalışan ME ağına üretim işlemcisi ve boş depolama alanı bağla. **Pattern Provider** bloğunu ocağın bir yüzüne, **Import Bus** parçasını başka bir yüzüne koy. İkisini de aynı ağa bağla. Testte 4k üretim deposu ve 4k eşya hücresi kullandık.
+3. **Processing Pattern** olarak tek porsiyon kodla. Girdiler birer ekmek, pişmiş somon ve havuç. Çıktı bir Köprü Sandviçi. Örüntüyü sağlayıcıya yerleştir.
+4. Ağa her malzemeden 64 adet koy. Ocağı kapatmadan panelden çık. ME terminalinde sandviçi seç, miktarı **64** yap ve üretim planını onayla. Ocak toplam **28.800 FE** harcar. AE2 kendi ağından ayrıca güç çeker.
+
+| Üretim planı | Ürünler ME deposunda | Ocağın G/Ç paneli |
+|---|---|---|
+| [![64 sandviçlik plan](gorseller/tanik/ae2-plan.png)](gorseller/tanik/ae2-plan.png) | [![ME terminalinde 64 sandviç](gorseller/tanik/ae2-teslim.png)](gorseller/tanik/ae2-teslim.png) | [![Girdi, ürün, iade ve yönler](gorseller/tanik/ae2-gc.png)](gorseller/tanik/ae2-gc.png) |
+
+### Bağlantı ve bekleme durumları
+
+Her yüz başlangıçta hem giriş hem çıkışa açıktır. Yön düğmesine tıklayarak **giriş ve çıkış → giriş → ürün → iade → kapalı** arasında geç. Üzerine gelince seçili modu görürsün. Sadece ürün almak istiyorsan Import Bus yüzünü **Ürün** yap ve boş kaplar için başka bir yüze **İade** bağlantısı kur. Girdi yuvalarını dışarıdan çekemezsin. **Durdu** işlemi bekletir, aktarımı kapatmak için ilgili yüzü de kapat.
+
+Gemi sahibi çevrimiçiyken ve makinenin bulunduğu bölge çalışırken üretim sürer. Malzeme, FE veya çıkış yeri eksikse panelin durum satırına bak. Otomasyon yeni bölge yüklemez. Kesim bıçağı dayanıklılık kaybederek iadeye gelir. Şansa bağlı yan ürünleri AE2 örüntüsünde zorunlu çıktı olarak belirtme.
+
+| Cihaz | Ağın yapabildiği iş |
+|---|---|
+| Evye | Bir su kovası ve cam şişeden 100 FE ile su şişesi üretir. Boş kovayı iadeye yollar. Eksik matara önce dolar. |
+| Tepsi | Ekimlik, su şişesi ve kemik tozu ver. İki blok yukarıda ışık ve arada hava olmalı. Ekimde şişe, hasatta ekimlik iadeye gider. Gemide en fazla dört ekim etkin olur. Elle ekilen ürünü panelden topla. |
+| Laboratuvar ve başlıkları | Sahibi gemideyken açılmış baskılar, WE beslemesi ve doğru kartla alet yükseltmesi yapılabilir. İlk araştırmayı oyuncu başlatır. Normal istasyon ekranından çıkınca otomatik işlem devam eder. |
+| Arşiv, revir, arındırma | Malzemeyi ağ sağlar. Rota, analiz, tedavi ve yıkamayı ilgili panelde sen başlatırsın. Şişe ve kovayı iade yüzünden al. |
+| FE, Warp, motor, radar, kazı, kalkan ve yer çekimi | Kasaya uygun modülleri gönder. Kurulumu cihaz panelinden onayla. Madenlerin mevcut AE ve Replication tamponları ayrı çalışır. Yakıtsız Ark reaktörüne eşya beslemesi gerekmez. |
+
+## JEI
 
 **Köprü Sandviçi** üzerinde **R** tuşuna bas. Soldaki ocak simgesi hangi cihazı kullanacağını gösterir. Kartın üst kısmında mutfak sekmesini, alt kısmında enerji tüketimini, süreyi ve varsa ön koşulu görürsün. Tarifin malzemelerinden birinin üzerinde **R** ile o malzemenin yapılışına geçebilirsin.
 

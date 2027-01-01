@@ -4,7 +4,9 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.106.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.107.0
+
+[ME terminalinden 64 sandviç sipariş et](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Sefer ocağını ağa bağla, ürünlerle boş kapları ayrı yüzlerden topla.
 
 [Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) · Sefer ocağında bir öğün seç, yemeden önce besin etkilerini gör. Geminin dört etkin tepsisinde 13 üründen dilediğini yetiştir.
 
