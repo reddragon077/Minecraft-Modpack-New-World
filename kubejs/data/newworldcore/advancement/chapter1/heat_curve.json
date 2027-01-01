@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "S4 • Isı eğrisi"
+    },
+    "description": {
+      "text": "Laboratuvar → İst. 11. Bir cam, 5 dk ve 200.000 FE. Isıl astar daha hızlı dengelenir. Çalışan filtre toksin yükünü azaltır. Tanık artık Köz rotasını hesaplayabilir."
+    },
+    "icon": {
+      "id": "minecraft:glass"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/well_trace"
+}

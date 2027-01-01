@@ -2,7 +2,7 @@
 	filename: "24_replication"
 	group: "1BFE9E55342B4BB7"
 	id: "11C10FB81C126356"
-	order_index: 17
+	order_index: 18
 	icon: { id: "kubejs:pattern_board", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

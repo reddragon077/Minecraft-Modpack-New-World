@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Sessiz Röle"
+    },
+    "description": {
+      "text": "İlk inişten en az 208 blok uzaklaş. İstasyon 11’de Sessiz Röle izini ölçüp yapıyı aç. Sigortayı tak. Plakadaki iki değeri ibrenin sıfırına göre düzelt. İki makarayı da kaydet."
+    },
+    "icon": {
+      "id": "minecraft:note_block"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/echo_data"
+}

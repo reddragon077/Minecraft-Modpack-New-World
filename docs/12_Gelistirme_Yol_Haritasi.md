@@ -2,10 +2,17 @@
 
 Son kayıt 1 Ocak 2027
 
+## Yeryüzü • On bir saniye önce
+
+- [x] 1 Ocak • .112 [İstasyon 11](21_Tanik_Sefer.md#on-bir-saniye-önce). Test kopyasında üç yapının paneli hayatta kalma modunda açıldı. Pompa, çift makara, saat eşlemesi ve kesintisiz 11 saniyelik ölçüm geçti. Değişmiş zemine kurulum engellendi. Kayıt yeniden açıldığında kanıtlar, boş çekmeceler ve devam eden Köz hesabı korundu.
+- [x] 1 Ocak • .112 [Laboratuvar](20_Chapter_1_Kurtarma.md#araştırma-konsolu). Dört incelemenin girdi ve tamamlanma kontrolleri hızlandırılmış testte geçti. S4 öncesinde seyir kartı tüketilmedi. S4 sonrasında hesap başladı. [Test koşulları](../.codex/conversations/2027-01-01_desktop_ruins.md).
+- [x] .112 Doğal arazide üç konumda 36 örneğin 22’sinde alan bulundu. Aynı yoncalı çayırdaki 12 deneme, modlu bitki desteğiyle 0’dan 11’e çıktı. Her yapının güney merdiveni ve oymalı tüf paneli doğrulandı. 17 × 15 toprak zeminlerle de üç saha ve Köz hesabına kadar olan adımlar geçti.
+- [~] Başlangıçtan Köz uçuşuna kadar yardımsız sefer dengesi, araştırmaların tam süreleri ve koruyucu donanımın arazi ölçümleri açık. Aşama 12’nin çok oyunculu kabulü sürüyor.
+
 ## Gemi donanımı
 
 - [x] 1 Ocak • .111 [ME ve araştırma](../.codex/conversations/2027-01-01_desktop_diagnostics.md). Güç kapalıyken laboratuvar kasası JEI, tezgâh, ME üretim ve örüntü terminalinde kilitliydi. Kayıtlı örüntüyle verilen sipariş girdilere dokunmadı. Güç açılınca aynı ağ sekiz kasa üretti. Makine kaynaklı siparişler ve işlem örüntüleri bu denetimin dışında.
-- [x] 1 Ocak • .111 [İstasyon 11](21_Tanik_Sefer.md#istasyon-11). Kopya dünyada açık hava ölçümleri, sinyal, panelden yanlış ve doğru sıra, gemiye dönüş ve 120 saniyelik Güç araştırmasından dört kart doğrulandı. Araziyi değiştirmeyen bir yayın noktası kullanılıyor. Sekiz blok öteden kayıt reddi, açık alanda yeniden ölçüm, tavan altından seçim ve yeniden ölçüm reddi de geçti. Fiziksel harabe planı açık.
+- [x] 1 Ocak • .111 [İstasyon 11](21_Tanik_Sefer.md#istasyon-11). Kopya dünyada açık hava ölçümleri, sinyal, panelden yanlış ve doğru sıra, gemiye dönüş ve 120 saniyelik Güç araştırmasından dört kart doğrulandı. Araziyi değiştirmeyen bir yayın noktası kullanılıyor. Sekiz blok öteden kayıt reddi, açık alanda yeniden ölçüm, tavan altından seçim ve yeniden ölçüm reddi de geçti. Bu ön kaydı .112’deki saha adımları izliyor.
 - [x] 1 Ocak • .111 [Döküm](08_Production_Chamber.md). Hazırlanmış testte Metalürji kapalıyken Multi Builder kurulumu reddetti, açıkken kurdu. 4.000 mB lav, ham demir ve kalıpla bir külçe alındı. Masada kalıp kaldı ve döküm görevi tamamlandı.
 
 - [x] 1 Ocak • .110 [Klon ve kurtarma](21_Tanik_Sefer.md#klon-ve-kurtarma). Kopya dünyada güvertede hazırlanan NeoSync yedeğiyle ölümden dönüş, Köz’de son konuma ücretli uçuş ve işaretli eşyayı toplama doğrulandı. Gemi Tanıtımı’nda üç yan görev var. İlk çıkışa ölüm şartı eklenmedi.
@@ -81,7 +88,7 @@ Son kayıt 1 Ocak 2027
 Chapter 1 oyuncu geri bildirimi. Numaralı aşamaların kabul durumu aynı kaldı.
 
 - [x] Aletin kendi plan listesine [Gemi Dökümhanesi](08_Production_Chamber.md) eklendi. Metalürji kilidi ve dört yön masaüstündeki ayrı test dünyasında denendi.
-- [x] 33 sayfada 235 görev var. 169 eşya görevi, 66 eylem görevi ve 23 ek malzeme bağlantısı doğrulandı. Çalışma masasının görev simgesi JEI tarifini açtı.
+- [x] .112 ile 34 sayfada 243 görev var. 169 eşya görevi, 74 eylem görevi ve 27 ek malzeme bağlantısı doğrulandı. Çalışma masasının görev simgesi JEI tarifini açtı.
 - [x] [Madde Özleri](20_Chapter_1_Kurtarma.md) isteğe bağlı teknoloji dalı. İlk madencinin çıkışı, 64 üretim kaydı, sekiz madde değeri ve dokuz kademenin tarif zinciri denetlendi.
 - [ ] Laptopta kaydın kopyasıyla eski görev ilerlemesini kontrol et. Metalürji açıldığında elindeki yedi parçayla reaktör odasında kur ve külçe dök. Köz sonrası tam bir üretim çevrimini gerçek enerji bütçesiyle gözle. [Test kaydı](../.codex/conversations/2026-12-29_desktop_essence.md)
 

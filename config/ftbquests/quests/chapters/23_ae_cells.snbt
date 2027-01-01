@@ -2,7 +2,7 @@
 	filename: "23_ae_cells"
 	group: "1BFE9E55342B4BB7"
 	id: "1FB7295359901A93"
-	order_index: 16
+	order_index: 17
 	icon: { id: "ae2:quartz_glass", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

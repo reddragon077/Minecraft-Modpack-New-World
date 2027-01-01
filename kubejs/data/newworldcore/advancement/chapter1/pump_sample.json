@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "İkinci kupa"
+    },
+    "description": {
+      "text": "N → Sefer → İstasyon 11. Yeryüzü’nde ilk inişten 112 blok ötede düz bir açıklıkta izi ölç. Konumu kontrol et ve yapıyı ortaya çıkar. Oymalı tüf paneline yaklaş. Sarnıcı ayır, tortuyu boşalt, suyu kaynat. Çekmeceyi açmayı unutma."
+    },
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/echo_data"
+}

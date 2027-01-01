@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.112.0
+
+- [İstasyon 11](docs/21_Tanik_Sefer.md#on-bir-saniye-önce) sayfasındaki sekiz görevle pompa evini, röleyi ve kuyuyu keşfet. Mevcut dünyada önce ölç, konumu kontrol et ve kurulumu onayla.
+- Dört inceleme için laboratuvar veya numune tarayıcıda **İst. 11** sekmesini aç. Makaraları seyir arşivinde eşle. S4, yeni Köz hesapları için gerekli. Başlamış hesaplar devam eder.
+- Pompa evinde S1 ile mataranı doldurabilirsin. S4, takılı ısıl astarın toparlanmasını hızlandırır ve çalışan filtrenin zehir yükünü azaltmasına yardım eder.
+
 ## 1 Ocak 2027 · 0.5.111.0
 
 - Yeryüzü’ndeki ilk gezide **Ön yankı** görevini aç. [İstasyon 11](docs/21_Tanik_Sefer.md#istasyon-11) yayınındaki üç kaydı sıralayıp ilk güç devresinin şemasını kurtar. Laboratuvarı açmış mürettebat mevcut erişimini korur.

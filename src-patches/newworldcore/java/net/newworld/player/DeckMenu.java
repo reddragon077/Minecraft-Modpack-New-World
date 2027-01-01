@@ -99,7 +99,7 @@ public final class DeckMenu extends AbstractContainerMenu {
         this.kind=kind;this.pos=pos;
         user=inv.player instanceof ServerPlayer p?p:null;
         world=user==null?null:user.serverLevel();
-        echo=world!=null&&kind.equals("echo")?new EchoSurvey():null;
+        echo=world!=null&&kind.equals("echo")?new EchoSurvey(user,pos):null;
         recovery=world!=null&&(kind.equals("recovery")||kind.equals("helm"))?new CloneRecovery.Route():null;
         helm=world!=null&&kind.equals("helm")?new Helm(user):null;
         hub=world!=null&&(kind.equals("aux")||kind.equals("mine"))?ShipMachine.find(world,pos):null;
@@ -149,7 +149,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int id){
         if(user==null||!allowed(p))return false;
         if(echo!=null){
-            if(id<1||id>4||!getCarried().isEmpty())return false;
+            if(id<1||id>24||!getCarried().isEmpty())return false;
             respond(echo.receive(user,id));
             return true;
         }
@@ -219,6 +219,7 @@ public final class DeckMenu extends AbstractContainerMenu {
     }
     @Override public void broadcastChanges(){
         super.broadcastChanges();
+        if(echo!=null&&user.containerMenu==this&&stillValid(user))echo.update(user);
         if(user==null||user.containerMenu!=this||refresh>world.getGameTime()||!stillValid(user))return;
         refresh=world.getGameTime()+10;
         var v=new CompoundTag();

@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 public final class StationJeiAudit {
     private StationJeiAudit(){}
     private static final Map<String,Integer> EXPECTED=Map.of(
-        "galley",143,"water",2,"hydroponics",13,"research",16,"refit",12,
+        "galley",143,"water",2,"hydroponics",13,"research",20,"refit",12,
         "archive",7,"warp_feed",6,"treatment",1,"rinse",1);
 
     public static int verify(IJeiRuntime jei){

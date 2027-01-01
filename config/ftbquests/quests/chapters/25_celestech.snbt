@@ -2,7 +2,7 @@
 	filename: "25_celestech"
 	group: "1BFE9E55342B4BB7"
 	id: "1B28F49D02F78529"
-	order_index: 19
+	order_index: 20
 	icon: { id: "celestech:holotablet", count: 1 }
 	hide_quest_details_until_startable: true
 	hide_quest_until_deps_complete: true

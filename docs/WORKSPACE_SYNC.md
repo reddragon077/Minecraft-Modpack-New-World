@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Station 11 fieldwork in 0.5.112.0
+
+Laptop sync remains paused. Keep the core, chapter order, both languages and advancement tree together. Follow [Kurulum](Kurulum.md). The shared site positions and drawers are saved in the Overworld. Keep each world's own data when upgrading. Never copy the test save over an existing world.
+
 ## Diagnostics and Station 11 in 0.5.111.0
 
 Keep laptop sync paused. When requested, use the [upgrade list](Kurulum.md) for the two chapter files, two language files and two advancement files with the locked core. The first research order needs the field record. On board, players with console, lab or grid progress receive the record automatically. Preserve saves and hand-built decks.

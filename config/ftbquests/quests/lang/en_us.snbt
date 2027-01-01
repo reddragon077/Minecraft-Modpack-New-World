@@ -86,6 +86,12 @@
 	quest.1E10F67F8B323E9F.title: "Köprünün yanı"
 	quest.1E10F67F8B323E9F.quest_subtitle: "Tanık • Köprünün yanı"
 	quest.1E10F67F8B323E9F.quest_desc: [ "Bakım fıçısından aldığın araştırma konsolunu köprüye komşu ara kat odasına yerleştir. Dürbün gerekmiyor. Sağ tıkla." ]
+	quest.15ADD45D802C2506.title: "İkinci kupa"
+	quest.15ADD45D802C2506.quest_subtitle: "Tanık • İkinci kupa"
+	quest.15ADD45D802C2506.quest_desc: [ "N → Sefer → İstasyon 11. Yeryüzü’nde ilk inişten 112 blok ötede düz bir açıklıkta izi ölç. Konumu kontrol et ve yapıyı ortaya çıkar. Oymalı tüf paneline yaklaş. Sarnıcı ayır, tortuyu boşalt, suyu kaynat. Çekmeceyi açmayı unutma." ]
+	quest.17C819282AF4E06A.title: "Sessiz Röle"
+	quest.17C819282AF4E06A.quest_subtitle: "Tanık • Sessiz Röle"
+	quest.17C819282AF4E06A.quest_desc: [ "İlk inişten en az 208 blok uzaklaş. İstasyon 11’de Sessiz Röle izini ölçüp yapıyı aç. Sigortayı tak. Plakadaki iki değeri ibrenin sıfırına göre düzelt. İki makarayı da kaydet." ]
 	quest.12C267AFB02AAEDB.title: "İlk kayıt"
 	quest.12C267AFB02AAEDB.quest_subtitle: "Tanık • İlk kayıt"
 	quest.12C267AFB02AAEDB.quest_desc: [ "Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
@@ -104,6 +110,12 @@
 	quest.1ED74ADFDB0BA002.title: "Işığı yakala"
 	quest.1ED74ADFDB0BA002.quest_subtitle: "Yan görev • İlk üç ekran gemide hazır. Yeni bir duvar için ekran camı üret."
 	quest.1ED74ADFDB0BA002.quest_desc: [ "Camları yan yana diz. Alt sıranın ortasını tek bir kontrol paneline ayır. Ekranı 3 × 2 boyutundan 11 × 8 boyutuna kadar genişletebilirsin. Genişlik tek sayı olmalı." ]
+	quest.1BDC057161300076.title: "S1 • Arıtma"
+	quest.1BDC057161300076.quest_subtitle: "Tanık • S1 • Arıtma"
+	quest.1BDC057161300076.quest_desc: [ "Laboratuvarda İst. 11 sekmesini seç. Bir kömürle arıtmayı incele. 2 dk ve 25.000 FE. Artık pompa evinde matarayı doldurabilirsin.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.18B442B987F16B34.title: "S2 • İki saat"
+	quest.18B442B987F16B34.quest_subtitle: "Tanık • S2 • İki saat"
+	quest.18B442B987F16B34.quest_desc: [ "Laboratuvar → İst. 11. Bir kâğıt, 3 dk ve 75.000 FE. Arşivde yaşayan iki farklı saatin aynı kesintisini bul.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.12FDE0BABE81277A.title: "Saha notları • L2"
 	quest.12FDE0BABE81277A.quest_subtitle: "Uzak sinyal yapı tipini tek başına kanıtlamıyor."
 	quest.12FDE0BABE81277A.quest_desc: [ "Radarda aday bul. Yapıya 48 blok yaklaş. Tarama → Yapı taraması yap. Seyir arşivinde Kayıtlar’dan aynı hedefi seç. Girdi’ye kâğıt koy. Analiz et’e bas. 2.000 FE gerekir." ]
@@ -116,6 +128,9 @@
 	quest.19265429DF96EFB6.title: "Seyir hattı"
 	quest.19265429DF96EFB6.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.19265429DF96EFB6.quest_desc: [ "Bir seyir paneli üret. Keşiflerden bir hedef seçince yönünü duvarda izle. Terminale yüklü adımın WE maliyeti gösterilir." ]
+	quest.1E98FC46FC6CAD64.title: "Kesinti çizgisi"
+	quest.1E98FC46FC6CAD64.quest_subtitle: "Tanık • Kesinti çizgisi"
+	quest.1E98FC46FC6CAD64.quest_desc: [ "Seyir arşivinde İst. 11’i aç. A ve B’de aynı anda elektrik kesilmiş. B’nin saatini A’ya göre düzelt. İbrenin sıfırıyla karıştırma." ]
 	quest.1B5DDF8D8AFFD0C5.title: "Derin analiz • L3"
 	quest.1B5DDF8D8AFFD0C5.quest_subtitle: "Ametist, işaretin son yankısını ayırdı."
 	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Kayıtlar’da aynı L2 yapısını seç. Kâğıdın yerine ametist parçası koyup Analiz et’e bas. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
@@ -167,6 +182,9 @@
 	quest.1A77CD63DFC36F0E.title: "Yalıtım"
 	quest.1A77CD63DFC36F0E.quest_subtitle: "Tek yığında 4 adet"
 	quest.1A77CD63DFC36F0E.quest_desc: [ "Dielektrik macun hazırla. İlk reaktör gemide kurulu, bu parçaları onun dağıtım hattı için kullan." ]
+	quest.1C97525329D5BA92.title: "S3 • Gaz sondası"
+	quest.1C97525329D5BA92.quest_subtitle: "Tanık • S3 • Gaz sondası"
+	quest.1C97525329D5BA92.quest_desc: [ "Laboratuvarda İst. 11’i seç. Bir bakır külçesiyle sondayı incele. 3 dk ve 50.000 FE. Bu, normal güç kartı baskısından ayrı bir işlem.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.142F938FFE643E60.title: "Kızıltaş"
 	quest.142F938FFE643E60.quest_subtitle: "Tanık • Kızıltaş"
 	quest.142F938FFE643E60.quest_desc: [ "Kazmanı güç devresiyle geliştir. Kızıltaşı örüntü ve elektronik için sakla." ]
@@ -182,6 +200,9 @@
 	quest.1B48C2D4A91D175A.title: "İlk dal"
 	quest.1B48C2D4A91D175A.quest_subtitle: "Bir adet edin"
 	quest.1B48C2D4A91D175A.quest_desc: [ "Başlangıç kablosu yap. Kurulu reaktörden güç alan kabloya bir dal ekle. FE depolarının çalışmasını kesmeden bir makine besle." ]
+	quest.1D5D5B01D35A24FB.title: "On Bir Kuyusu"
+	quest.1D5D5B01D35A24FB.quest_subtitle: "Tanık • On Bir Kuyusu"
+	quest.1D5D5B01D35A24FB.quest_desc: [ "İlk inişten en az 384 blok ötede İstasyon 11’den kuyu izini ölç ve aç. Havayı dışarı ver. 3 sn sonra ölçümü başlat. 11 sn boyunca paneli açık tut. İlk yükselişte sondayı çekme." ]
 	quest.1CEE170C8AF64218.title: "Keskin frekans"
 	quest.1CEE170C8AF64218.quest_subtitle: "Sinyalde iki ayrı saat darbesi var."
 	quest.1CEE170C8AF64218.quest_desc: [ "Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır." ]
@@ -197,6 +218,9 @@
 	quest.1E0A2B754CAE2031.title: "Yükleme halkası"
 	quest.1E0A2B754CAE2031.quest_subtitle: "Enerjiyi bir malzemenin içine yönlendir."
 	quest.1E0A2B754CAE2031.quest_desc: [ "Bir güç devresiyle Energizing Orb yap ve FE verdiğin Energizing Rod ile eşleştir. Alt güvertedeki tek reaktör yeterli." ]
+	quest.10C16308F7428C94.title: "S4 • Isı eğrisi"
+	quest.10C16308F7428C94.quest_subtitle: "Tanık • S4 • Isı eğrisi"
+	quest.10C16308F7428C94.quest_desc: [ "Laboratuvar → İst. 11. Bir cam, 5 dk ve 200.000 FE. Isıl astar daha hızlı dengelenir. Çalışan filtre toksin yükünü azaltır. Tanık artık Köz rotasını hesaplayabilir.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.17845B17FBA8F07A.title: "İlk bağlantı"
 	quest.17845B17FBA8F07A.quest_subtitle: "Karşılaştırıcının çıkışında eski bir çağrı işareti belirdi."
 	quest.17845B17FBA8F07A.quest_desc: [ "Üç taş, üç kızıltaş meşalesi ve kuvarsla karşılaştırıcı üret. Demir, kızıltaş ve bakırla Ship Computer Link yap." ]
@@ -370,7 +394,7 @@
 	quest.165B906B241D7226.quest_desc: [ "Paket açıcıyı hedef makineye bağla. Dolu paketin üretime tek seferde gittiğini izle." ]
 	quest.1280693D22621067.title: "Kayıp koordinatlar"
 	quest.1280693D22621067.quest_subtitle: "Tanık • Kayıp koordinatlar"
-	quest.1280693D22621067.quest_desc: [ "ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Köprüde Yakıt Toplama’yı aç. Her yönde 1.000 WE gerekir. Hedefte yeniden dolum için de 7 inci, reaktör yakıtı ve su götür." ]
+	quest.1280693D22621067.quest_desc: [ "İstasyon 11 ısı eğrisi, ME terminali, ayrıştırıcı, ilk gemi kazımı ve L2 analizinden sonra hasarlı seyir kartını araştırma konsoluna ver. 30 dakika ve 3 milyon FE. Köprüde Yakıt Toplama’yı aç. Her yönde 1.000 WE gerekir. Hedefte yeniden dolum için de 7 inci, reaktör yakıtı ve su götür." ]
 	quest.15340869A5472360.title: "Köz • Sıçrama Çipi"
 	quest.15340869A5472360.quest_subtitle: "Kaydın ilk karesi bir mahkûm listesi. Son satırda iki kez aynı ad yazıyor."
 	quest.15340869A5472360.quest_desc: [ "Enerjili çelik, iki mantık işlemcisi, Fluix, faz kristali, örüntü ve otomasyon kartları, onarılmış seyir kartı. Çalışma masasında Köz için çipi programla. Seyir arşivi bu hesabı kalıcı olarak saklayacak." ]
@@ -714,6 +738,7 @@
 	chapter.1E8AA937B4414FF6.title: "Gemi Donanımı"
 	chapter.1110A865696DB577.title: "İlk Sinyal"
 	chapter.132688FB55D5C966.title: "İlk uçuş"
+	chapter.11421BD4182C0773.title: "İstasyon 11"
 	chapter.1B4BA8D9CC248FE9.title: "Köz"
 	chapter.15FB7D470C19FCF2.title: "Kırağı"
 	chapter.1426CCAD723D18A6.title: "Arşiv"

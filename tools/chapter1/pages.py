@@ -8,6 +8,7 @@ PAGES = [
     ("04_rooms", "", "Gemi Donanımı", "key,capsule metals,refit bus node service"),
     ("05_signal", "", "İlk Sinyal", "automation factory,synthesis end"),
     ("06_motor", "", "İlk uçuş", "stability propulsion drive_install jump_calc"),
+    ("07_station", "", "İstasyon 11", "pump_sample,relay_tapes water_loop,two_clocks gas_probe,time_shift well_trace heat_curve"),
     ("11_koz", "worlds", "Köz", "alloy_koz route_koz arrived_koz sample_koz"),
     ("12_kiragi", "worlds", "Kırağı", "alloy_kiragi route_kiragi arrived_kiragi sample_kiragi"),
     ("13_arsiv", "worlds", "Arşiv", "alloy_arsiv route_arsiv arrived_arsiv sample_arsiv"),

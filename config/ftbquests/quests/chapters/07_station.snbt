@@ -1,0 +1,23 @@
+{
+	filename: "07_station"
+	group: ""
+	id: "11421BD4182C0773"
+	order_index: 7
+	icon: { id: "minecraft:water_bucket", count: 1 }
+	hide_quest_details_until_startable: true
+	hide_quest_until_deps_complete: true
+	hide_quest_until_deps_visible: true
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	quest_links: [  ]
+	quests: [
+		{ id: "15ADD45D802C2506", x: -1.75d, y: -0.875d, icon: { id: "minecraft:water_bucket", count: 1 }, tasks: [ { type: "advancement", id: "1A5AB46785C40724", advancement: "newworldcore:chapter1/pump_sample" } ], dependencies: [ "1266E5884CDCB250" ], shape: "diamond" }
+		{ id: "17C819282AF4E06A", x: -1.75d, y: 0.875d, icon: { id: "minecraft:note_block", count: 1 }, tasks: [ { type: "advancement", id: "1D6D0036881F5A00", advancement: "newworldcore:chapter1/relay_tapes" } ], dependencies: [ "1266E5884CDCB250" ], shape: "diamond" }
+		{ id: "1BDC057161300076", x: 0.0d, y: -0.875d, icon: { id: "minecraft:coal", count: 1 }, tasks: [ { type: "advancement", id: "152AC5CA32BA6974", advancement: "newworldcore:chapter1/water_loop" }, { type: "item", id: "189EE5CDA2F3399A", item: { id: "minecraft:coal", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "123A8098D99CAF1A", "15ADD45D802C2506" ], shape: "diamond" }
+		{ id: "18B442B987F16B34", x: 0.0d, y: 0.875d, icon: { id: "minecraft:paper", count: 1 }, tasks: [ { type: "advancement", id: "10738C2D916EBDBB", advancement: "newworldcore:chapter1/two_clocks" }, { type: "item", id: "1E3928992C7BC5F2", item: { id: "minecraft:paper", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "123A8098D99CAF1A", "17C819282AF4E06A" ], shape: "diamond" }
+		{ id: "1E98FC46FC6CAD64", x: 1.75d, y: 0.875d, icon: { id: "minecraft:clock", count: 1 }, tasks: [ { type: "advancement", id: "1C3B1CF7DDCA5CFB", advancement: "newworldcore:chapter1/time_shift" } ], dependencies: [ "18B442B987F16B34", "13D157F6B18A09CA" ], shape: "diamond" }
+		{ id: "1C97525329D5BA92", x: 1.75d, y: -0.875d, icon: { id: "minecraft:copper_ingot", count: 1 }, tasks: [ { type: "advancement", id: "170D1CA8AF11C392", advancement: "newworldcore:chapter1/gas_probe" }, { type: "item", id: "1D9D412A51FEDAAE", item: { id: "minecraft:copper_ingot", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1BDC057161300076", "18B442B987F16B34", "14172ECFF6E3EA34", "1AC5EDEB920B0912" ], shape: "diamond" }
+		{ id: "1D5D5B01D35A24FB", x: 3.5d, y: 0.0d, icon: { id: "minecraft:iron_bars", count: 1 }, tasks: [ { type: "advancement", id: "150F7DF6F8C0207E", advancement: "newworldcore:chapter1/well_trace" } ], dependencies: [ "1E98FC46FC6CAD64", "1C97525329D5BA92" ], shape: "diamond" }
+		{ id: "10C16308F7428C94", x: 5.25d, y: 0.0d, icon: { id: "minecraft:glass", count: 1 }, tasks: [ { type: "advancement", id: "161CD690D5FADC60", advancement: "newworldcore:chapter1/heat_curve" }, { type: "item", id: "1011EDDBBBF7FCF0", item: { id: "minecraft:glass", count: 1 }, consume_items: false, optional_task: true } ], dependencies: [ "1D5D5B01D35A24FB" ], shape: "diamond" }
+	]
+}

@@ -70,13 +70,14 @@ final class Research {
     static int indexOfInput(String id){return BY_INPUT.getOrDefault(id,-1);}
     static Study find(String key){
         for(var s:ALL)if(s.node.equals(key))return s;
+        for(var s:FieldStudies.ALL)if(s.node.equals(key))return s;
         return null;
     }
     static String begin(ServerPlayer p,StationSlots tray,String node){
         var t=state(p);
         if(!t.getString("study").isEmpty())return status(p);
         Study s=find(node);
-        if(s==null || entry(p,node)==null || !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(s.id())))return "Araştırma verisi eksik.";
+        if(s==null || entry(p,node)==null || s.count>0 && !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(s.id())))return "Araştırma verisi eksik.";
         if(!tray.output().isEmpty() || tray.input().isEmpty())return "Girdi ve çıktı yuvalarını kontrol et.";
         tray.input().shrink(1);
         t.putString("study",node);
@@ -114,9 +115,9 @@ final class Research {
         if(i+1<s.seconds)return;
         t.remove("study");t.remove("work");
         award(p,s.node);
-        give(p,s.id(),s.count);
+        if(s.count>0)give(p,s.id(),s.count);
         ResearchStages.sync(p);
-        p.sendSystemMessage(Component.literal("§aTanık • "+s.label+" tamamlandı. Ürün çantana aktarıldı."));
+        p.sendSystemMessage(Component.literal("§aTanık • "+s.label+(s.count>0?" tamamlandı. Ürün çantana aktarıldı.":" tamamlandı. İnceleme arşive işlendi.")));
     }
     static String advanced(String id){
         int i=indexOfInput(id);
@@ -139,6 +140,7 @@ final class Research {
         };
         if(node.equals("jump_calc") && (!done(p,"map") || !done(p,"patterns") || !done(p,"mined") || !done(p,"recycle") || !done(p,"terminal")))
             return "L2, örüntü, kazım, ME terminali ve ayrıştırıcı kontrolü gerekli.";
+        if(node.equals("jump_calc")&&!FieldStudies.canCalculate(p))return "İstasyon 11 • Önce S4 ısı eğrisini çıkar.";
         if(!done(p,node))return begin(p,tray,node);
         Study s=find(node);
         var ship=owner(p);

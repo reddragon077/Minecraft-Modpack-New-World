@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "On Bir Kuyusu"
+    },
+    "description": {
+      "text": "İlk inişten en az 384 blok ötede İstasyon 11’den kuyu izini ölç ve aç. Havayı dışarı ver. 3 sn sonra ölçümü başlat. 11 sn boyunca paneli açık tut. İlk yükselişte sondayı çekme."
+    },
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/time_shift"
+}

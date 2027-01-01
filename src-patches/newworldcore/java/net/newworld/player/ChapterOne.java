@@ -118,6 +118,14 @@ public final class ChapterOne {
         if (e.getHand()!=InteractionHand.MAIN_HAND || e.getEntity().isShiftKeyDown()
                 || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE) return;
         String block=BuiltInRegistries.BLOCK.getKey(e.getLevel().getBlockState(e.getPos()).getBlock()).toString();
+        if(e.getLevel().getBlockState(e.getPos()).is(FieldSites.PANEL)
+                && e.getEntity() instanceof ServerPlayer user && user.canInteractWithBlock(e.getPos(),0)
+                && done(user,"echo_data")&&FieldSites.at(user,e.getPos())>=0&&!user.isSpectator()){
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            e.setCanceled(true);
+            DeckMenu.open(user,e.getPos(),"echo");
+            return;
+        }
         if (!LAB.equals(block) && !ARCHIVE.equals(block)) return;
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);

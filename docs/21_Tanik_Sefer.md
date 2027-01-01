@@ -68,6 +68,32 @@ Tanık, 96 blok ölçümünden sonra geride bıraktığın yolda bir sinyal yaka
 
 Önceden konsol, laboratuvar ya da Güç görevini bitirdiysen kendi gemine döndüğünde bu kayıt tamamlanır.
 
+#### On bir saniye önce
+
+Sinyali çözdükten sonra Yeryüzü’nde **N → Sefer → İstasyon 11 / Saha** üç konum gösterir. Mesafeyi Tanık’ın kaydettiği ilk inişten ölçersin. Sonra gemiyi başka yere taşıyabilirsin. Önceden sinyali çözmüşsen ilk kez paneli açarken gemiyi Yeryüzü’nde tut.
+
+1. Bir saha seç. Düz ve açık bir yere çık. **İzi ölç** önce baktığın yönde, sonra çevrende boş bir yer arar. Uzaklık koşulu yapı merkezine uygulanır. Sahalar arasında en az 64 blok bırak.
+2. Koordinatı kontrol et. **Yapıyı ortaya çıkar** kalıcı bir yapı kurar. Oyun çevrende daha önce yüklenmiş arazide çalışır. Bir şey engellerse alandan uzaklaşarak yeniden ölç. Yapılar dünyada birer kez kurulur.
+
+   Düz bir alan bulamazsan doğu-batı yönünde 17, kuzey-güney yönünde 15 blokluk açık bir toprak zemin hazırla. Merkezinin 15 blok güneyinde dur, kuzeye bak ve yeniden ölç. Zemin ile ayakların arasındaki yükseklik farkını küçük tut. Çevrede ağaç, hayvan ve eşya olmasın.
+
+3. Güney girişinden içeri gir. Çift mavi çizgiyi ara. Ortadaki oymalı tüf tuğlasına sağ tıkla veya beş blok yakınında tabletini aç. Paneli kırarsan aynı koordinata aynı bloğu geri koy.
+4. Kanıt Tanık’a kaydolur. Malzemeleri ayrıca **Çekmeceyi aç** ile al. Çekmece dünya başına bir kez açılır. Araştırma için gereken malzemeleri başka yerden de sağlayabilirsin.
+
+| Dere Pompa Evi | Sessiz Röle | On Bir Kuyusu |
+|---|---|---|
+| [![Ahşap pompa evinin güney girişi](gorseller/tanik/istasyon-11-dere.png)](gorseller/tanik/istasyon-11-dere.png) | [![Taş binanın çatısındaki röle anteni](gorseller/tanik/istasyon-11-role.png)](gorseller/tanik/istasyon-11-role.png) | [![Turuncu işaretli kuyu ve iki havalandırma bacası](gorseller/tanik/istasyon-11-kuyu.png)](gorseller/tanik/istasyon-11-kuyu.png) |
+
+[![Dere Pompa Evi’nde Tanık’ın vana ve su arıtma paneli](gorseller/tanik/istasyon-11-pompa.png)](gorseller/tanik/istasyon-11-pompa.png)
+
+| Saha | En az | İpucu | Çekmece |
+|---|---:|---|---|
+| Dere Pompa Evi | 112 blok | Çentikli dere hattı bulanık. Vanaları değiştirirsen tortuyu tekrar boşalt. Kaynatırken paneli 3 saniye açık tut. | Matara, kömür, 2 ip, 2 ekmek |
+| Sessiz Röle | 208 blok | Sigortayı tak, plakayı oku. İbredeki sıfırla plakadaki sıfır aynı yerde mi? Bir makara dolunca diğeri için ibreyi çevir. | 2 kâğıt, 2 kızıltaş, 4 meşale |
+| On Bir Kuyusu | 384 blok | Sondayı ve saat eşlemesini tamamla. Hava dışarı akarken 3 saniye bekle. Ölçümün 11 saniyesinde de panelin yanında kal. | Cam, beyaz yün, 2 meşale |
+
+Pompa ve röleyi istediğin sırayla çöz. [Laboratuvarın İst. 11 sekmesinde](20_Chapter_1_Kurtarma.md#araştırma-konsolu) S1 ve S2’yi incele. **Seyir arşivi → İst. 11** ekranında kesinti anlarını eşle. İlk dökümden sonra S3’ü tamamla. Kuyu ölçümünü gemiye götür ve S4’ü incele. Köz hesabının diğer şartları da geçerli.
+
 **N → Sefer → Çevre** ekranından [gezegen çekimini, tehlikeleri ve korunma yollarını](Gezegen_Kosullari.md) izle. Köz uçuşundan önce laboratuvarda karbon filtresi, ısıl astar ve çekim çapası hazırlayabilirsin.
 
 **Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.

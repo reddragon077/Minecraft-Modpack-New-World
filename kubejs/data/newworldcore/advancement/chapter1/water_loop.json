@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "S1 • Arıtma"
+    },
+    "description": {
+      "text": "Laboratuvarda İst. 11 sekmesini seç. Bir kömürle arıtmayı incele. 2 dk ve 25.000 FE. Artık pompa evinde matarayı doldurabilirsin."
+    },
+    "icon": {
+      "id": "minecraft:coal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

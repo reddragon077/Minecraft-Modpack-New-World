@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "S2 • İki saat"
+    },
+    "description": {
+      "text": "Laboratuvar → İst. 11. Bir kâğıt, 3 dk ve 75.000 FE. Arşivde yaşayan iki farklı saatin aynı kesintisini bul."
+    },
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/grid"
+}

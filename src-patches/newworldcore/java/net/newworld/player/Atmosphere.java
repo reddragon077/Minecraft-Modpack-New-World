@@ -60,6 +60,9 @@ final class Atmosphere {
         var c=sample(p,i,shield);
         var gear=i==0?FieldGear.Kit.EMPTY:FieldGear.read(p);
         int heat=temperature(old,c.heat(),gear.climate(),home);
+        // Calibration improves recovery with a fitted liner. It cannot replace any equipment.
+        if(gear.climate()&&heat!=0&&ChapterOne.done(p,"heat_curve"))
+            heat-=Integer.signum(heat)*Math.min(2,Math.abs(heat));
         int dirty=0;
         if(c.gas()!=0){
             if(p.tickCount%40==0)p.serverLevel().sendParticles(c.gas()==3?ParticleTypes.CLOUD:ParticleTypes.SPORE_BLOSSOM_AIR,
@@ -68,6 +71,7 @@ final class Atmosphere {
         }
         boolean filtered=filter(gear,c.gas());
         if(c.gas()!=0&&gear.left()==0&&filtered)p.sendSystemMessage(Component.literal("§eTanık • Filtre tükendi. Temiz bölgeye geç veya kartuşu değiştir."));
+        if(filtered&&ChapterOne.done(p,"heat_curve"))toxin=Math.max(0,toxin-1);
         toxin=Math.clamp(toxin+(c.gas()!=0&&!filtered?c.gas()==2?4:3:home? -6:-2),0,100);
         var manager=IRadiationManager.INSTANCE;
         if(c.radiation()>0&&manager.isRadiationEnabled()){

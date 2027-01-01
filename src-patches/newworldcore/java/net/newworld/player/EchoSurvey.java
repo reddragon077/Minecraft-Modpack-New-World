@@ -7,8 +7,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import static net.newworld.player.ChapterOne.*;
 
-/** A local receiver for the buried station. Never place blocks or request a distant chunk. */
+/** The first echo is a local signal. Only a decoded, confirmed field survey can place a site. */
 final class EchoSurvey {
+    private final FieldWork field;
+    EchoSurvey(ServerPlayer p,BlockPos pos){field=new FieldWork(p,pos);}
+    void update(ServerPlayer p){field.tick(p);}
     private static final String MARK="echo11Site", ORDER="echo11Order", STEP="echo11Step";
     private static final int[][] SHUFFLES={{1,0,2},{2,1,0},{2,0,1},{0,2,1},{1,2,0}};
     private static boolean surface(ServerPlayer p){
@@ -73,7 +76,8 @@ final class EchoSurvey {
         v.putBoolean("decoded",done(p,"echo_data"));
         v.putBoolean("horizon",done(p,"horizon"));
         v.putBoolean("pack",done(p,"field_pack"));
-        if(!v.getBoolean("horizon")||v.getBoolean("decoded"))return;
+        if(v.getBoolean("decoded")){field.snapshot(p,v);return;}
+        if(!v.getBoolean("horizon"))return;
         v.putBoolean("tune",canTune(p));
         if(!t.contains(MARK))return;
         var q=BlockPos.of(t.getLong(MARK));
@@ -86,7 +90,7 @@ final class EchoSurvey {
     }
     String receive(ServerPlayer p,int id){
         var t=Expedition.state(p);
-        if(done(p,"echo_data"))return "Kayıt zaten arşivde.";
+        if(done(p,"echo_data"))return field.receive(p,id);
         if(!done(p,"horizon")||!surface(p))return "Ufuk kaydını tamamla ve açık havaya çık.";
         if(id==4){
             if(!canTune(p))return "Yeniden ölçmek için dış kapıdan 96 blok uzaklaş.";
@@ -103,6 +107,7 @@ final class EchoSurvey {
             t.putInt(STEP,step+1);
             return step==0?"Kapı kapandı. İçeride biri kaldı.":"Hava akışı durdu. Son izi dinle.";
         }
+        FieldSites.get(p).origin(p);
         award(p,"echo_data");
         if(!done(p,"echo_data"))return "Arşive erişilemiyor. Son kaydı tekrar dene.";
         t.remove(MARK);t.remove(ORDER);t.remove(STEP);

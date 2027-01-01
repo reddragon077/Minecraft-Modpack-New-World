@@ -18,7 +18,7 @@ import static net.newworld.player.ChapterOne.*;
 /** The server owns the persistent tray. Menu selections belong to the current viewer. */
 public final class StationMenu extends AbstractContainerMenu {
     static final int LAB=0, ARCHIVE=1, SCAN=2, REFIT=3;
-    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4, IO=7;
+    static final int APPLY=0, CHARGE=1, PREV=2, NEXT=3, SELECT=4, IO=7, FIELD=8, ALIGN=12;
     static final String[] NODES={"grid","metals","patterns","network","automation","synthesis"};
     static final String[] TITLES={"Saha laboratuvarı","Seyir arşivi","Numune tarayıcı","Donanım tezgâhı"};
     final int kind;
@@ -71,7 +71,9 @@ public final class StationMenu extends AbstractContainerMenu {
         };
     }
     boolean hasCardSlot(){return kind==LAB || kind==REFIT;}
-    boolean accepts(ItemStack s){return accepts(kind,s);}
+    boolean accepts(ItemStack s){
+        return accepts(kind,s)||((kind==LAB||kind==SCAN)&&FieldStudies.accepts(key(s)));
+    }
     static boolean accepts(int kind,ItemStack s){
         String id=key(s);
         if(kind==ARCHIVE)return id.startsWith("kubejs:infinity_") || id.equals("minecraft:paper")
@@ -133,6 +135,16 @@ public final class StationMenu extends AbstractContainerMenu {
             }
             if(machines()==0){
                 finish("Kapıyı kapat. Bölmeyi ve makineleri kontrol et.");
+            }else if((kind==LAB||kind==SCAN) && id>=FIELD && id<ALIGN && getCarried().isEmpty()){
+                finish(FieldStudies.begin(operator,tray,id-FIELD));
+            }else if(kind==ARCHIVE && id>=ALIGN && id<=ALIGN+2 && getCarried().isEmpty()){
+                if(!done(operator,"two_clocks")||!done(operator,"relay_tapes"))finish("Önce S2 İki saat incelemesini bitir.");
+                else if(done(operator,"time_shift"))finish("Su devresi, çarpmadan 11 saniye önce açılmış.");
+                else if(id!=ALIGN+1)finish("Kesintiler örtüşmedi. B’nin saatini A’ya göre geriye al.");
+                else {
+                    award(operator,"time_shift");
+                    finish("B • −11 sn. Çarpmadan önce biri su devresini açmış.");
+                }
             }else if(id==CHARGE && hasCardSlot()){
                 finish(ExpeditionKit.charge(operator));
             }else if(id==APPLY){
@@ -217,6 +229,10 @@ public final class StationMenu extends AbstractContainerMenu {
         }
         for(String node:NODES)data.putBoolean(node,done(operator,node));
         if(kind==ARCHIVE)archive(data);
+        if(kind==LAB||kind==SCAN||kind==ARCHIVE){
+            for(var s:FieldStudies.ALL)data.putBoolean(s.node(),done(operator,s.node()));
+            data.putBoolean("time_shift",done(operator,"time_shift"));
+        }
         if(kind!=ARCHIVE){
             data.putInt("studyRate",CrewSkills.efficiency(operator,"kiln","casting"));
             data.putInt("press",CrewSkills.efficiency(operator,"press","yield"));

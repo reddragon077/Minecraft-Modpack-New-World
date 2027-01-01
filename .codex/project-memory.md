@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## Station 11 fieldwork • 1 January 2027
+
+[.112 desktop test](conversations/2027-01-01_desktop_ruins.md) · [Station 11 guide](../docs/21_Tanik_Sefer.md#on-bir-saniye-önce). After the receiver puzzle, open N → Sefer → İstasyon 11 on Yeryüzü. The three structures need explicit confirmation. Their locations and drawers belong to the world. Keep the evidence personal. Research S1–S4 through İst. 11 and align the clocks in the archive. New Köz calculations need the heat curve. Check the pacing on an unassisted survival trip next. Laptop sync paused.
+
 ## Matrix diagnostics and Station 11 • 1 January 2027
 
 [.111 desktop test](conversations/2027-01-01_desktop_diagnostics.md) · [Station 11](../docs/21_Tanik_Sefer.md#istasyon-11) · [Maintenance](../docs/Gemi_Donanimi.md#matris-bakımı). New lab access needs the surface signal after 96 blocks, glass and working Powah. Preserve previous study progress. Check ME research restrictions on player orders and keep the 240-tick engine test temporary. The original layout stays intact. Laptop sync paused.

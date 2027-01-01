@@ -92,7 +92,7 @@ Yeniden açıp ana ağa güç verdiğimizde aynı işlemci işi 60 ekmek ve 60 p
 | Sefer ocağı | 143 | Kumanya, ocak, tencere, hazırlık ve kesim. Alternatifler aynı yuvada döner. Bıçağın dayanıklılık kaybı ve yan ürün şansı simgenin üzerinde görünür. |
 | Hidroponik tarım | 13 | Ürün ve geri alınan ekimlik. Havuç gibi kendi ekilen ürünlerde sağdaki iki adetten biri sonraki ekim içindir. |
 | Su arıtma evyesi | 2 | Matara dolumu ve su şişesi. Evye önce takılı veya eldeki eksik matarayı doldurur. |
-| Saha laboratuvarı | 16 | Numune, ilk araştırma süresi ve temel FE maliyeti. Anında tekrar üretim mümkünse fiyatı alttadır. |
+| Saha laboratuvarı | 20 | Dört İstasyon 11 incelemesi, numune, ilk araştırma süresi ve temel FE maliyeti. Anında tekrar üretim mümkünse fiyatı alttadır. |
 | Donanım tezgâhı | 12 | Dört sefer aleti için üçer kademe. Önceki alet ve kart gerekir. |
 | Seyir arşivi | 7 | L2, L3 ve beş gezegene rota açma. Çipin kullanımı ile uçuş ayrı işlemlerdir. |
 | WE beslemesi | 6 | Beş katalizörün sağladığı üretim hakkı ve 10 WE yedek dönüşümü. FE maliyeti matrisin birim fiyatına bağlıdır. |

@@ -2,7 +2,9 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.111.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.112.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+
+**.111 → .112** Oyun kapalıyken dünyaları ve profili yedekle. Yalnız kilitteki .112 NewWorldCore JAR’ını kullan. Aynı sürümden `config/ftbquests/quests/chapters/`, `config/ftbquests/quests/lang/` ve `kubejs/data/newworldcore/advancement/chapter1/` dosyalarını güncelle. Yeni dünya gerekmez. İstasyon 11 yapıları, dünya içinde konumu kontrol edip onayladığında kurulur. Başlamış Köz hesabı sürer. Daha önce bitirdiysen tekrar açman gerekmez.
 
 **.110 → .111** Oyunu kapatıp profili yedekle. Eski NewWorldCore'u mods dışına taşı. Kilitteki tek .111 sürümünü kur. Aynı sürümden `config/ftbquests/quests/` içindeki `chapters/02_overworld.snbt`, `chapters/03_ship.snbt`, `lang/en_us.snbt` ve `lang/tr_tr.snbt` dosyalarını al. `kubejs/data/newworldcore/advancement/chapter1/` içinde `horizon.json` dosyasını yenile, `echo_data.json` dosyasını ekle. Eski gemide konsolu veya Güç araştırmasını zaten açtıysan güverteye döndüğünde Tanık kaydı tamamlar. Yeni dünya gerekmez. Daha eski sürümlerden geçerken alttaki adımların verilerini de güncel paketten al ve yalnız son JAR'ı kur.
 

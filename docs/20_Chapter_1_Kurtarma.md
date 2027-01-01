@@ -14,6 +14,10 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 
 **Güç** sonrasında [iki ayrı makine](../structures/nw_lab/README.md) kurabilirsin. Numune tarayıcı araştırma ve baskı işlerini, donanım tezgâhı sefer aletlerini ve zırh şarjını yönetir. Tek konsol iki işi de yapmaya devam eder.
 
+[![Saha laboratuvarında dört araştırma, girdiler ve kalan süre](gorseller/tanik/istasyon-11-laboratuvar.png)](gorseller/tanik/istasyon-11-laboratuvar.png)
+
+**İstasyon 11** için laboratuvar veya numune tarayıcı üst satırından **İst. 11** sekmesini aç. Malzemeyi Girdi’ye koy, incelemeyi seç ve **İncele** düğmesine bas. Normal sekmede bakır hâlâ güç kartı basar. Dört inceleme bilgi olarak kaydedilir. Kuyudan önce [seyir arşivinde saatleri eşle](21_Tanik_Sefer.md#on-bir-saniye-önce).
+
 **ME ile üretim.** Örneğin laboratuvar kasasını üretmek için önce Güç araştırmasını bitir. Ardından JEI’de tarifi görebilir, ME terminalinde üretebilir ve örüntüsünü kaydedebilirsin. Eski bir örüntüyle sipariş verdiğinde Tanık kilitli parçayı bildirirse ilgili araştırmayı tamamlayıp siparişi yeniden ver. Bu kontrol, oyuncunun başlattığı siparişin ara üretimlerini de kapsar.
 
 **İlk sinyal** için CelesTech'in beş yan görevini atlayabilirsin. Yapı analizi, sentez, ayrıştırıcı, Replicator, ME Drive, ME Terminal, Pity Machine Frame ve FE Node Module görevlerinden sonra seyir arşivinde 1k ME hücreni doğrula. Hücre sende kalır.
@@ -32,7 +36,11 @@ Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli 
 | Elektronik | İlk döküm ve ME terminalinden sonra Logic Processor | 10 dk | 500.000 |
 | Kararlılık | Faz kristali | 15 dk | 1.000.000 |
 | Gezegensel motor | Warp merceği | 20 dk | 2.000.000 |
-| Köz hesabı | Sürücü, L2, kazım ve cihaz kontrollerinden sonra hasarlı seyir kartı | 30 dk | 3.000.000 |
+| S1 • Arıtma | Güç ve pompa örneğinden sonra kömür | 2 dk | 25.000 |
+| S2 • İki saat | Güç ve iki makaradan sonra kâğıt | 3 dk | 75.000 |
+| S3 • Gaz sondası | S1, S2, metalürji ve ilk dökümden sonra bakır külçesi | 3 dk | 50.000 |
+| S4 • Isı eğrisi | Saat eşlemesi ve kuyu ölçümünden sonra cam | 5 dk | 200.000 |
+| Köz hesabı | S4, sürücü, L2, kazım ve cihaz kontrollerinden sonra hasarlı seyir kartı | 30 dk | 3.000.000 |
 | Sentez | Elektronik, örüntü ve kazımdan sonra Fluix Crystal | 15 dk | 1.000.000 |
 
 Köz’e kadar gerekli araştırmalar toplam **98 dakika** sürer. İstersen ilk iniş için [karbon filtresi, ısıl astar ve çekim çapasını](Gezegen_Kosullari.md) toplam 10 dakikada ayrıca araştır. Bu sırada keşif yap, kalıpları hazırla ve reaktörü besle. Güç devresiyle ilk kazmanı yükselt. Kızıltaş topla. Fırınlar külçe vermez. İlk demir, bakır ve altını PMW’de dök. Kuvars için kum, cam ve ametistten yaptığın kuvars numunesini yüksek fırında pişirebilirsin.

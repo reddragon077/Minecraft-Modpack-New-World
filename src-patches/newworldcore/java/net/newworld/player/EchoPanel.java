@@ -12,17 +12,12 @@ final class EchoPanel {
 
     static void render(Tanik ui,GuiGraphics g,int x,int y,CompoundTag v,IntConsumer send){
         boolean solved=v.getBoolean("decoded"),near=v.getBoolean("near");
-        ui.start(g,x,y,4,"İSTASYON 11   /   ÖN YANKI",solved?"Veri arşivlendi":near?"Alıcı eşlendi":"Sinyal arama");
+        if(solved){FieldPanel.render(ui,g,x,y,v,send);return;}
+        ui.start(g,x,y,4,"İSTASYON 11   /   ÖN YANKI",near?"Alıcı eşlendi":"Sinyal arama");
         try{
             ui.starfield(15,45,510,53);
             ui.text("YERYÜZÜ    /    TERK EDİLMİŞ ARAŞTIRMA İSTASYONU",28,56,481,MINT);
-            ui.text(solved?"Tanık   /   Henüz almadığın nefesi nasıl kaydetmiş olabilirler?":
-                    "Tanık   /   İstasyon gömülmüş. Alıcısı son 11 saniyeyi tekrarlıyor.",28,77,486,INK);
-            if(solved){
-                ui.empty(15,118,510,4,"Güç devresi şeması kurtarıldı","Cam üret ve Powah reaktörünü çalıştır. Gemiye dön.");
-                ui.mid("Araştırma konsolu   /   Odun kömürü   /   2 dk   /   25.000 FE",15,236,510,MINT);
-                return;
-            }
+            ui.text("Tanık   /   İstasyon gömülmüş. Alıcısı son 11 saniyeyi tekrarlıyor.",28,77,486,INK);
             if(!v.getBoolean("horizon")){
                 ui.empty(15,117,510,4,"Ufuk kaydı gerekiyor",v.getBoolean("pack")?
                         "Açık havada kapıdan önce 32, sonra 96 blok uzaklaş.":"Hayatta Kalma sayfasındaki saha çantasını tamamla.");

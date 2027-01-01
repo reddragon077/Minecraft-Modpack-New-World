@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "Kesinti çizgisi"
+    },
+    "description": {
+      "text": "Seyir arşivinde İst. 11’i aç. A ve B’de aynı anda elektrik kesilmiş. B’nin saatini A’ya göre düzelt. İbrenin sıfırıyla karıştırma."
+    },
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/two_clocks"
+}

@@ -94,7 +94,7 @@ final class StationPages {
                 case "density" -> "Enerjili çelik üretimi";
                 case "stability" -> "Önce elektronik";
                 case "propulsion" -> "Önce Warp kararlılığı";
-                case "jump_calc" -> "Sürücü, L2, örüntü, kazı, ayrıştırıcı ve terminal";
+                case "jump_calc" -> "S4, sürücü, L2, örüntü, kazı, ayrıştırıcı ve terminal";
                 default -> throw new IllegalArgumentException(s.node());
             };
             var alternatives=s.inputs().stream().map(Galley::item).filter(stack->!stack.isEmpty()).toList();
@@ -103,6 +103,13 @@ final class StationPages {
             add(STUDY,s.node(),"Ar-Ge / "+s.label(),List.of(input),
                 List.of(new Slot(Galley.item(s.id()).copyWithCount(s.count()),"İlk araştırma • beceri indirimi öncesi")),
                 "","İlk "+fe(s.fe()),minutes(s.seconds()/60),need,repeat);
+        }
+        String[] effects={"Pompa\ndolumu","Saat\neşleme","Gaz\nölçümü","Köz\nhesabı"};
+        for(int i=0;i<FieldStudies.ALL.size();i++){
+            var s=FieldStudies.ALL.get(i);
+            add(STUDY,s.node(),"İst. 11 / S"+(i+1)+" "+s.label(),List.of(slot(FieldStudies.INPUT[i])),
+                List.of(),effects[i],fe(s.fe()),minutes(s.seconds()/60),gate(FieldStudies.NEED[i]),
+                "İst. 11 sekmesi • Tek sefer");
         }
         for(String tool:ExpeditionKit.TOOLS)for(int i=0;i<ExpeditionKit.CARDS.length;i++){
             String base=ExpeditionKit.TOOL+tool+"_";

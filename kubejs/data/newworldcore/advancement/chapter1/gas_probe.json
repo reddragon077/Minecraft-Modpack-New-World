@@ -1,0 +1,23 @@
+{
+  "display": {
+    "title": {
+      "text": "S3 • Gaz sondası"
+    },
+    "description": {
+      "text": "Laboratuvarda İst. 11’i seç. Bir bakır külçesiyle sondayı incele. 3 dk ve 50.000 FE. Bu, normal güç kartı baskısından ayrı bir işlem."
+    },
+    "icon": {
+      "id": "minecraft:copper_ingot"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "verified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "newworldcore:chapter1/water_loop"
+}

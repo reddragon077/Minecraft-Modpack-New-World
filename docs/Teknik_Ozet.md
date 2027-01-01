@@ -2,7 +2,9 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Keşif ve gemi sistemleri 0.5.111.0
+## Keşif ve gemi sistemleri 0.5.112.0
+
+[İstasyon 11](21_Tanik_Sefer.md#on-bir-saniye-önce) ölçüm ve kurulumda yalnızca yüklü alanlara bakar. Yeryüzü kaydındaki `newworld_station11` ilk referans noktasını, üç panelin konumunu ve çekmeceleri saklar. Bulgular ve araştırmalar kişiye aittir. Saha arayüzünü kapattığında yalnızca devam eden kaynatma veya havalandırma ölçümü sıfırlanır.
 
 [Sefer](21_Tanik_Sefer.md) kapasitesi 15, 20, 25 ve 30 dakika. Tam dolum 60 saniye, Hızlı dolum ile 30 saniye.
 
@@ -12,9 +14,9 @@ Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.111.0-alpha-diagnostics` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.112.0-alpha-fieldwork` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
-| FTB Quests ve JEI | 33 sayfa, 235 görev. 169 eşya ve 66 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
+| FTB Quests ve JEI | 34 sayfa, 243 görev. 169 eşya ve 74 eylem hedefi. Ek 27 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |
 | JEI ve EMI | Ana tarif görüntüleyici JEI. EMI eklentileri kurulu, Reliable EMI kapalı. |
 

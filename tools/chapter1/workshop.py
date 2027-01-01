@@ -5,6 +5,8 @@ from rooms import encode
 
 # Actual ingredients only. Inspecting installed devices never requires carrying them.
 GUIDES = {
+    "water_loop":["minecraft:coal"], "two_clocks":["minecraft:paper"],
+    "gas_probe":["minecraft:copper_ingot"], "heat_curve":["minecraft:glass"],
     "lab":["minecraft:charcoal"], "grid":["minecraft:charcoal"],
     "patterns":["minecraft:redstone"], "network":["powah:steel_energized"],
     "density":["powah:dielectric_casing"], "stability":["kubejs:phase_crystal"],

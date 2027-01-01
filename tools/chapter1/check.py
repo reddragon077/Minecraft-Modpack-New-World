@@ -92,6 +92,20 @@ def check():
     assert deps["trail"]=={"field_pack"} and deps["horizon"]=={"trail"}
     assert deps["echo_data"]=={"horizon"} and deps["console"]=={"power","echo_data","glass"}
     assert "echo_data" not in OPTIONAL and uid("echo_data") in pages["02_overworld"]
+    # Every field step is server evidence. The two lead sites remain independent.
+    dependencies={k:set(parents.split()) for k,parents,*_ in ROWS}
+    required={
+        "pump_sample":{"echo_data"}, "relay_tapes":{"echo_data"},
+        "water_loop":{"grid","pump_sample"}, "two_clocks":{"grid","relay_tapes"},
+        "gas_probe":{"water_loop","two_clocks","metals","casting"},
+        "time_shift":{"two_clocks","archive_room"},
+        "well_trace":{"gas_probe","time_shift"}, "heat_curve":{"well_trace"},
+    }
+    for key,parents in required.items():
+        assert key not in OPTIONAL and dependencies[key]==parents,key
+        assert uid(key) in pages["07_station"] and f'advancement: "{NS+key}"' in pages["07_station"]
+    assert "heat_curve" in dependencies["jump_calc"]
+    assert uid("jump_calc")=="1280693D22621067" and uid("task.jump_calc")=="12B67B78C6C8C574"
     assert {p.stem for p in ADV.glob("*.json")}=={node(r[0]) for r in ROWS}
     for k, parents, x,y, icon, title, log, helptext, reward in ROWS:
         assert not set(parents.split())-keys and (x,y) not in rows
@@ -541,6 +555,11 @@ def check_tablet(core):
         assert b"ShipConstruction" in cls("mixin/ArsPaymentMixin")
         assert b"collected" in cls("mixin/CastingTableMixin")
         assert b"echo_data" in cls("player/ShipConstruction") and b"echo_data" in cls("player/EchoSurvey")
+        assert b"FieldPanel" in cls("player/EchoPanel") and b"FieldWork" in cls("player/EchoSurvey")
+        assert b"newworld_station11" in cls("player/FieldSites") and b"mayInteract" in cls("player/FieldSites")
+        for cl in ("Research","StationMenu","StationPages","StationScreen"):
+            assert b"FieldStudies" in cls("player/"+cl),cl
+        assert b"canCalculate" in cls("player/Research")
         assert b"EchoPanel" in cls("player/HelmPanel") and b"sinyal" in cls("player/PlayerShipScreen")
         assert b"MatrixService" in cls("player/Voyage") and b"MatrixService" in cls("player/DeckMenu")
         mixins=json.loads(jar.read("newworldcore.mixins.json"))["mixins"]
