@@ -204,6 +204,8 @@ try {
     $smokeClasspath = $smokeRoot + [IO.Path]::PathSeparator + $smokeCompileClasspath
     & $java -classpath $smokeClasspath net.newworld.player.SurfaceRulesSmokeTest
     if ($LASTEXITCODE -ne 0) { throw "surface rules smoke test failed with exit code $LASTEXITCODE" }
+    & $java -classpath $smokeClasspath net.newworld.player.ExpeditionStatusSmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "expedition status smoke test failed with exit code $LASTEXITCODE" }
     & $java -classpath $smokeClasspath net.newworld.player.ProvisionRulesSmokeTest
     if ($LASTEXITCODE -ne 0) { throw "provisions smoke test failed with exit code $LASTEXITCODE" }
     $configRoot = Join-Path $repoRoot 'config\newworldcore'

@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## Expeditions • 1 January 2027
+
+[Desktop .109](conversations/2027-01-01_desktop_expedition.md) • Start at 900 seconds. Existing pulse, air and tank each add 300 up to 1800. Preserve existing seconds, skills and the 60-second minimum for landing. Empty to full takes 60 seconds or 30 with charge regardless of tier. Planet and nutrition costs still apply. Update the Sefer definitions with the JAR on both endpoints. Laptop remains paused. Stage 12 is partial. The legacy room menu test is separate from player-facing panel acceptance.
+
 ## Tanık • 1 January 2027
 
 [Field checks](conversations/2027-01-01_desktop_alerts.md) • .108 preserves alert deduplication within a login even when the client player changes. Clear stale views on dimension change. Keep the old tick timestamps and epoch records readable without changing discovery IDs, source, labels or saves. The sole eight-minute stationary run was on .107. Test the walking route separately. Stage 12 remains partial.

@@ -25,17 +25,32 @@ Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı 
 
 ## Su ne kadar dayanır?
 
-| Ortam | Dakikada su kaybı | 8 dakikada kayıp |
-| --- | ---: | ---: |
-| Yeryüzü, Yarık veya etkin kalkan | 4 | 32 |
-| Köz | 8 | 64 |
-| Köz, ısıl astarla | 5 | 40 |
-| Kırağı | 3 | 24 |
-| Arşiv ve Yankı | 5 | 40 |
+| Ortam | Dakikada su kaybı | 15 dakika için su | 30 dakika için su |
+| --- | ---: | ---: | ---: |
+| Yeryüzü, Yarık veya etkin kalkan | 4 | 60 | 120 |
+| Köz | 8 | 120 | 240 |
+| Köz, ısıl astarla | 5 | 75 | 150 |
+| Kırağı | 3 | 45 | 90 |
+| Arşiv ve Yankı | 5 | 75 | 150 |
+
+Tablo koşmadan ve besin etkileri olmadan geçirdiğin süreyi gösterir. 100 puanı aşan satırlarda yola dolu bir matarayla çık. Örneğin Yeryüzü’nde yarım saat kalabilmek için tam depoya ek olarak en az 20 puan su içmen gerekir.
 
 Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. Sıfırda soğutma sistemi her saniye bir saniye ek yaşam desteği harcar. Su kaybı doğrudan can götürmez. Gemide su ve besin kaybı durur. Matarayı doldurmakla içmek ayrı işlemlerdir.
 
+### Yeryüzü’nde 15 ve 30 dakika
+
+İki seferde de 100 su ve her besin grubunda 50 puanla başladık. Gökyüzü açık bir platformda, koşmadan ve yemek yemeden bekledik. Minecraft’ın tik hızlandırmasını kullandık. Tablodaki süreler oyun süresidir.
+
+| Yaşam desteği | Matara kullanımı | Dönüşte su | Dönüşte her besin grubu |
+| --- | --- | ---: | ---: |
+| 15 dakika | İçmedik | 40 | 30 |
+| 30 dakika | Su 35’e indikçe içtik, toplam üç yudum | 36 | 10 |
+
+İkinci seferde su tüketimi **124 puan** oldu. Dört puanlık fark mineral eksikliğinden geldi. Yemek yemeyince 18 dakika 45 saniyede mineral 25’e iniyor ve su kaybı artıyor. 30 dakikalık bir rota için yanına yemek ve dolu matara al. Son dakika ve son 15 saniye uyarıları iki seferde de geldi. Her iki seferde de sayaç sıfıra indiğinde gemiye döndük.
+
 ### Bir sandviçle sekiz dakika
+
+Bu ölçüm .107 sürümündeki sekiz dakikalık seferden kalma. .109 ile [başlangıç süresi 15 dakikaya çıktı](21_Tanik_Sefer.md).
 
 [ME ağından çıkan](Gemi_Mutfagi.md#hammaddeden-tek-sipariş) bir Köprü Sandviçi ile suyun 100, beş besin değerin 50 ve beslenme sayacın sıfırken yola hazırlandığını düşün. Gemide yediğin ilk sandviç Denge I sağlar. Sahada bonus 90. saniyede biter. Yaşam desteğinin süresi ayrı işler.
 

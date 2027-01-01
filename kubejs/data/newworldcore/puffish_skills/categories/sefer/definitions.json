@@ -1,7 +1,7 @@
 {
   "pulse": {
     "title": "Nabız",
-    "description": "Yaşam desteğine 1 dakika ekler.",
+    "description": "Yaşam desteğine 5 dakika ekler. Kapasite 20 dakikaya çıkar.",
     "icon": {
       "type": "item",
       "data": {
@@ -19,7 +19,7 @@
   },
   "air": {
     "title": "Çift filtre",
-    "description": "Sahada 2 dakika daha kalabilirsin.",
+    "description": "Yaşam desteğine 5 dakika ekler. Kapasite 25 dakikaya çıkar.",
     "icon": {
       "type": "item",
       "data": {
@@ -37,7 +37,7 @@
   },
   "tank": {
     "title": "Kapalı devre",
-    "description": "Sahada 3 dakika daha kalabilirsin.",
+    "description": "Yaşam desteğine 5 dakika ekler. En yüksek kapasite 30 dakikadır.",
     "icon": {
       "type": "item",
       "data": {
@@ -55,7 +55,7 @@
   },
   "charge": {
     "title": "Hızlı dolum",
-    "description": "Gemide yaşam desteği iki kat hızlı dolar.",
+    "description": "Gemide tam dolum süresini 60 saniyeden 30 saniyeye indirir.",
     "icon": {
       "type": "item",
       "data": {

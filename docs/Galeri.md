@@ -26,9 +26,9 @@ Ortadaki konsolun önünden ayrılmadan önce envanterden görev kitabını aç.
 |:---:|:---:|
 | [![Çalışma masasını isteyen görev ve ödülü](gorseller/essence/ellerim-biliyor.png)](gorseller/essence/ellerim-biliyor.png) | [![Dört tahta ile çalışma masası yapımı](gorseller/essence/tarif.png)](gorseller/essence/tarif.png) |
 
-## Dışarıda sekiz dakika
+## İlk keşif için on beş dakika
 
-Tanık tabletini havaya sağ tıklayarak aç. **Sefer** ekranından kalan süreyi takip et. Süren biterse gemi seni geri çeker. İlk puanını **Nabız** için harcamak sonraki sefere bir dakika ekler.
+Tanık tabletini havaya sağ tıklayarak aç. **Sefer** ekranından kalan süreyi takip et. Süren biterse gemi seni geri çeker. **Nabız** ile kapasiten 20 dakikaya çıkar. **Çift filtre** ve **Kapalı devre** de beşer dakika ekler.
 
 | Tanık ana ekranı | Sefer ve yaşam desteği |
 |:---:|:---:|

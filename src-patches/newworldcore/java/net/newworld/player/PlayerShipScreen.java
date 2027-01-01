@@ -283,7 +283,11 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         put(g,time(s.air())+" / "+time(s.capacity()),36,119,s.air()<60?GOLD:LIGHT,196);
         rect(g,36,134,200,4,0xff35505d);
         rect(g,36,134,s.air()*200/s.capacity(),4,s.air()<60?GOLD:TEAL);
-        put(g,s.home()?pick("Gemide  /  Saniyeler yenilenir","Aboard  /  Recharging"):pick("Sahada  /  Süre bitince dönüş","Outside  /  Auto-return"),36,146,MUTED,201);
+        String support=s.home() ? (s.air()<s.capacity() ? pick("Gemide  /  Doluyor","Aboard  /  Recharging")
+                : s.capacity()<ExpeditionStatus.MAX ? pick("Sefer becerisi  /  +5 dk","Expedition skill  /  +5 min")
+                : pick("Tam dolu  /  En üst kademe","Full  /  Maximum tier"))
+                : pick("Sahada  /  Süre bitince dönüş","Outside  /  Auto-return");
+        put(g,support,36,146,MUTED,201);
         boolean training=s.home() && s.induction()>0;
         boolean ready=s.air()>=60 && (!training || s.replay());
         button(g,36,163,200,26,training && !s.replay()?pick("Tanıtım • Kapı kilitli","Induction in progress"):s.home()?(ready?pick("Dış kapıdan in","Land outside"):pick("1 dk dolum gerekli","Charge to 1 min")):pick("Gemiye dön","Return to ship"),

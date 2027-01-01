@@ -27,10 +27,10 @@ emit(CAT+"/category",{"title":"Sefer • Kayıp Mürettebat","unlocked_by_defaul
     "icon":icon("compass"), "background":{"texture":"minecraft:textures/block/deepslate_tiles.png",
                                           "width":16,"height":16,"position":"tile"}})
 tree=[
- ("pulse","Nabız","Yaşam desteğine 1 dakika ekler.","clock",0,0,None),
- ("air","Çift filtre","Sahada 2 dakika daha kalabilirsin.","glass_bottle",-50,-36,"pulse"),
- ("tank","Kapalı devre","Sahada 3 dakika daha kalabilirsin.","bucket",-100,-72,"air"),
- ("charge","Hızlı dolum","Gemide yaşam desteği iki kat hızlı dolar.","redstone",50,-36,"pulse"),
+ ("pulse","Nabız","Yaşam desteğine 5 dakika ekler. Kapasite 20 dakikaya çıkar.","clock",0,0,None),
+ ("air","Çift filtre","Yaşam desteğine 5 dakika ekler. Kapasite 25 dakikaya çıkar.","glass_bottle",-50,-36,"pulse"),
+ ("tank","Kapalı devre","Yaşam desteğine 5 dakika ekler. En yüksek kapasite 30 dakikadır.","bucket",-100,-72,"air"),
+ ("charge","Hızlı dolum","Gemide tam dolum süresini 60 saniyeden 30 saniyeye indirir.","redstone",50,-36,"pulse"),
  ("field","Jeofizik","Numune için gereken uzaklığı 96 bloktan 48 bloğa indirir.","spyglass",100,-72,"charge"),
  ("focus","Odak","Sahada son 60 saniye karanlıkta görürsün.","glow_berries",0,52,"pulse"),
  ("echo","Yankı okuması","Bir numune alırken ikinci bir örnek saklarsın.","amethyst_shard",0,104,"focus")

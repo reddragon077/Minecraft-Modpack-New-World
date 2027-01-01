@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Expeditions in 0.5.109.0
+
+From .108, close Minecraft and back up the instance, including the old skill definitions. Replace NewWorldCore and copy `kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json` together. Update the server and client together because the timer uses new bit widths. Existing saves keep remaining seconds and skill IDs. Check F6 and N → Sefer aboard. Laptop sync remains paused.
+
 ## Ship alerts in 0.5.108.0
 
 From .107, back up both project JARs, worlds and schematics with Minecraft closed. Replace only NewWorldCore and verify its hash against the lock. Test one field discovery and the return aboard in a separate copy. Keep the current DoctorWhoMod and ship layout. Laptop sync remains paused.

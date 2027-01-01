@@ -2,6 +2,12 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.109.0
+
+- [İlk keşif](docs/21_Tanik_Sefer.md) artık 15 dakika. Nabız, Çift filtre ve Kapalı devre ile destek kapasitesi 20, 25 ve 30 dakikaya çıkıyor.
+- Gemide tam dolum tüm kademelerde bir dakika sürüyor. Hızlı dolum bunu 30 saniyeye indiriyor. Eski kayıtlarda beceriler ve kalan saniyeler korunuyor.
+- N → Sefer ekranı dolumu ve son kademeyi gösteriyor. Uzun rotalarda [su ihtiyacını](docs/Nano_Vizor.md#su-ne-kadar-dayanır) hesaba kat. Gezegenlerin koşulları ve otomatik dönüş kuralları aynı.
+
 ## 1 Ocak 2027 · 0.5.108.0
 
 - Tanık, gemiye döndüğünde daha önce gördüğün keşif ve motor uyarılarını yeniden duyurmaz. Aynı oturumda geçmişi korur. Oyundan çıkınca yeni bir oturum başlar.

@@ -45,7 +45,15 @@ Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. 
 
 **Sefer** uçuşları, dönüşü ve numune almayı yönetir. **Acil dönüş** ayrı bir kurtarma sistemidir. Pusulayı kaybedersen normal pusula ve bakır külçesini birleştir. Gemi paneli eşyasız da çalışır. Yedek komutlar `/sefer`, `/sefer inis`, `/sefer don`, `/sefer beceri` ve araştırma özeti için `/nw1`.
 
-**Yüzeyde 8 dakika** ile başlarsın. Gemi dışında her 20 sunucu tikinde en az bir saniyelik destek harcarsın. Yüksek ısı, soğuk, zehir veya ışınım tozu tüketimi hızlandırabilir. 60 ve 15 saniyelik destek kaldığında uyarı gelir. Çevrimdışıyken sayaç durur. Gemide her saniye 8 saniye geri kazanırsın. Menüden iniş için en az 60 saniyelik yük gerekir. Kapı önü engelliyse otomatik dönüş tekrar denenir. Ayrı Emergency panelinin 30 dakikalık kurtarma beklemesi kullanılmaz.
+**İlk keşif için 15 dakikalık yaşam desteğin var.** F6 → Sefer yolunda Nabız, Çift filtre ve Kapalı devre ile beşer dakika kazanırsın. Sıcak, soğuk, zehir, ışınım tozu ve susuzluk bu süreyi kısaltabilir. [Su ve matara hesabı](Nano_Vizor.md#su-ne-kadar-dayanır)
+
+| Başlangıç | Üç beceri açıkken |
+|---|---|
+| [![İlk seferde 15 dakika](gorseller/essence/sefer.png)](gorseller/essence/sefer.png) | [![Kapalı devre ile 30 dakika](gorseller/tanik/sefer-30.png)](gorseller/tanik/sefer-30.png) |
+
+Gemi dışında her 20 sunucu tikinde en az bir saniyelik destek harcarsın. Çevrimdışıyken sayaç durur. Tanık 60 ve 15 saniye kala uyarır. Süre bittiğinde gemi seni geri çeker. Kapı önü engelliyse tekrar dener. Bu işlem Acil dönüş panelindeki 30 dakikalık beklemeyi başlatmaz.
+
+Gemide sıfırdan tam dolum her kademede **60 saniye**, Hızlı dolum ile **30 saniye** sürer. İniş için bir dakikalık yük yeter. Eski kayıtta kalan saniyelerin korunur. Gemide yeni kapasiteye kadar dolarsın.
 
 ## Mürettebat becerileri
 
@@ -66,9 +74,9 @@ Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End
 
 | Dal | İlk düğüm | Sonraki düğüm |
 |---|---|---|
-| Merkez | Nabız ile 1 dakika kazan | Üç dal açılır |
-| Sol | Çift filtre ile 2 dakika kazan | Kapalı devre ile 3 dakika daha kazan. Toplam 14 dakika |
-| Sağ | Hızlı dolum ile saniyede 16 saniye doldur | Jeofizik ile gerekli uzaklığı 48 bloğa indir |
+| Merkez | Nabız ile 15 dakikadan 20 dakikaya çık | Üç dal açılır |
+| Sol | Çift filtre ile 25 dakikaya çık | Kapalı devre ile 30 dakikaya ulaş |
+| Sağ | Hızlı dolum ile 30 saniyede tam doluma ulaş | Jeofizik ile gerekli uzaklığı 48 bloğa indir |
 | Alt | Odak ile son dakikada gece görüşü kazan | Yankı okuması ile bir işlemde iki numune al |
 
 ## İlk sıçrama hesabı

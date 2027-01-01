@@ -1,5 +1,31 @@
 # Tanık • Gemi uyarıları
 
+## 1 Ocak 2027 • Motor matrisi ve sıçrama enerjisi
+
+[.109 test koşulları](../.codex/conversations/2027-01-01_desktop_expedition.md) • Tek oyunculu test dünyasının ayrı kopyalarını kullandık.
+
+| Tablet kapalıyken | N → Özet → Uyarı geçmişi |
+|---|---|
+| [![Motor matrisi bağlantısı kesilince gelen uyarı](gorseller/tanik/motor-matrisi-uyari.png)](gorseller/tanik/motor-matrisi-uyari.png) | [![Sıçrama enerjisi uyarısı ve kritik duruma geçiş](gorseller/tanik/we-uyari.png)](gorseller/tanik/we-uyari.png) |
+
+Motor matrisini eski oda menüsünün sunucu işlemiyle ayırdık. 15.39.30’da tek uyarı geldi. Tekrar tara ve bütünleştir işlemlerinden sonra 15.39.40’ta aynı tür için çözüm kaydı oluştu. Geçmişte sıra numaraları 4 ve 5’ti. Yeryüzü’ne çıkıp gemiye döndüğümüzde geçmiş değişmedi. Yeni panelde doğrudan bir kapatma düğmesi yok.
+
+1.000 WE kapasitede, test aracı geminin tüketim işlevini kullanarak depoyu 300’den 190’a, sonra 40’a indirdi. 15.43.45’te uyarı, 15.43.53’te kritik bildirim geldi. Tablet iki kaydı ayrı gösterdi. 40 WE’de beklerken yeni bir düşük enerji kaydı oluşmadı. İlk yüklemede matris bilgileri gelmeden görülen geçici veri uyarıları ayrı olaylar.
+
+Ayrı bir denemede yakıt toplama kapalıyken depo 35 WE’de kaldı. Yakıt toplamayı açınca 45 WE’ye çıktı. Eşik üstündeki davranışı görmek için test kopyasında depoyu 300 WE’ye tamamladık. Geçmişe kritik olaydan sonra tek çözüm kaydı geldi. Bu deney doğal dolumun tamamlanma süresini ölçmüyor.
+
+## 1 Ocak 2027 • Tampon doluyken kazı
+
+[![Depo ve kazı uyarılarının ayrı ayrı çözüldüğü tablet geçmişi](gorseller/tanik/tampon-kazi.png)](gorseller/tanik/tampon-kazi.png)
+
+- 205/256 türde uyarı, 256/256 türde kritik uyarı geldi. Dolu depoya aynı türden bir eşya daha eklenebildi. Yeni tür eklenemedi.
+- Test aracı Köz’de bir demir cevheri ve bilinen ham demir kaydı hazırladı. El freni çekiliyken kazıyı açtık. Makine yeni türü sığdıramadığı için **BUFFER_FULL** verdi. Cevher yerinde kaldı, kazı ve ham demir sayaçları sıfırdı.
+- Tampondan 70 türü çıkarınca makine kendiliğinden devam etti. Makine tek cevheri kazdı ve depoya bir ham demir aktardı. Son durum 188/256 tür ve **COMPLETED**. Hem doluluk hem kazı engeli için ayrı çözüm kaydı oluştu.
+
+## 1 Ocak 2027 • Menzil
+
+Köz’de gemiden 240 blok uzakta geçmiş okunabildi. [5.206 blokta bağlantı kesildi](gorseller/tanik/menzil-5206.png) ve tablet eski olayları gizledi. Gemiye dönünce aynı sıra numaralarıyla aynı kayıtlar geri geldi. Önceki uyarılar tekrarlanmadı. Dünyadan çıkıp aynı kayda yeniden girdiğimizde önceki on olay temizlendi. Yalnız süren eksik uçuş motoru uyarısı 1 numaralı yeni kayıt olarak göründü.
+
 ## 1 Ocak 2027 • Yeryüzü
 
 .107 sürümünde tek bir eksik motor olayı gemide, yüzeye inince ve otomatik dönüşte toplam üç kez göründü. Aynı keşif de dönüşte yeniden duyuruldu. .108, oturum sürerken oyuncu veya boyut değişse de gösterilen uyarıların sıra numarasını ve bekleme süresini korur. Bağlantı değiştiğinde geçmiş sıfırlanır.
@@ -14,7 +40,7 @@ Arayüz ölçeği 2 ve 3’te son görülme süresi 8 saniyeden 25 saniyeye iler
 
 [Dönüşte uyarı geçmişi](gorseller/tanik/sefer-gecmis.png) • [Çinko yatağı](gorseller/tanik/sefer-cinko.png) • [Madencilik paneli](gorseller/tanik/sefer-rezerv.png)
 
-[Deney koşulları](../.codex/conversations/2027-01-01_desktop_alerts.md) • [Sekiz dakikalık önceki sefer](Nano_Vizor.md#bir-sandviçle-sekiz-dakika). Düşük WE, tamponun dolması, menzil, yetki, gerçek yeniden giriş ve eşli oyun hâlâ açık.
+[Deney koşulları](../.codex/conversations/2027-01-01_desktop_alerts.md) • [Sekiz dakikalık önceki sefer](Nano_Vizor.md#bir-sandviçle-sekiz-dakika). Bu .108 denemesi düşük WE, tampon, menzil, yetki, yeniden giriş ve eşli oyunu kapsamıyordu.
 
 ## Önceki kabul • .72.1
 
@@ -39,8 +65,8 @@ Düşük FE/geçmiş/çözülme ekran kanıtıyla; HUD bildirimi ve GUI yeniden 
 ## Kalan genişletilmiş kontrol
 
 1. Diğer uyarı türleri için doğal oyun durumunda Overview/History eşleşmesini karşılaştır; kabul edilen temel FE/HUD/reopen kontrolünü sırf bu liste için tekrarlama.
-2. Kontrollü bir Matrix kapatma/açma işlemini normal terminalinden yap; dünya bloklarını kırmak gerekmez. GUI kapalıyken küçük uyarı, geçmişte olay ve düzeltince RESOLVED beklenir. Aynı durumda beklemek spam üretmemeli. Test sonunda önceki terminal ayarını geri getir.
+2. Oyuncunun erişebildiği bir bakım işlemi olduğunda matris bağlantısını arayüzden kontrol et. Dünyada blok kırma. GUI kapalıyken küçük uyarı, geçmişte olay ve düzeltince RESOLVED beklenir. Aynı durumda beklemek spam üretmemeli. Test sonunda önceki terminal ayarını geri getir.
 3. WE/Collection eşiğini doğal oyun durumu oluştuğunda fiziksel terminalle karşılaştır. Denemek için dünyayı/enerjiyi zorla değiştirme veya buffer doldurma gerekmez; oluşmayan durumları henüz test edilmedi diye bırak. Drive eksikliği yalnız mevcut uçuş hedefinin dimension gereksiniminde görünür; bu test için uçuş başlatmak gerekmez.
-4. Menzil dışına çıkınca geçmiş ayrıntıları gizlenmeli, bağlantı döndüğünde aynı geminin geçmişi gelmeli ve eski olay yeniden bildirilmemeli. Gerçek çıkış/girişte oturum geçmişi sıfırlanır.
+4. Ölüm ve yeniden doğuşta aynı bağlantının geçmişini koruduğunu sına. Yeniden giriş ve menzil denemeleri tek oyuncuda geçti.
 
 Bu kontrollerin tümü otomatik test geçişiyle oyun içinde geçti sayılmaz. Çok oyunculu, mod-protection etkileşimi, diğer HUD uyarı türleri ve gecikme/yük ölçümü ayrıca bekleniyor. Ekran ve ilgili log zamanı birlikte kaydedilir.

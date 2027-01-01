@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • Yeryüzü sortie and alert session .108
+Updated 2027-01-01 • REDDRAGON07 • main • Expeditions and Stage 12 .109
+
+[Desktop test](conversations/2027-01-01_desktop_expedition.md) · [Life support](../docs/21_Tanik_Sefer.md). 15 → 20 → 25 → 30 minutes via the same three Sefer skills. One minute to refill or 30 seconds with charge. Keep saved seconds, environmental costs, ship layout and skill IDs. Pair NewWorldCore with the same revision of Sefer definitions. Do not sync the laptop until requested.
 
 ## Yeryüzü and Stage 12
 
@@ -60,10 +62,12 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.108.0-alpha-alert-session.jar` (9146619 bytes) SHA-256 `b3220fde9ba22450e0442955fa0db12debc33f29a62e7d2c0b6d60541c406304`
+- `NewWorldCore-1.21.1-NeoForge-0.5.109.0-alpha-expedition.jar` (9147116 bytes) SHA-256 `4f88feded7964d0df645e04cee33f2109877ccef194d1e4217f84e438f6a29ff`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Desktop .108 verified with the strict profile check on NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-alerts108-20270101-151851` holds 12 worlds, 31 schematics and both .107-era project JARs. Only NewWorldCore was replaced. Rechecked the other 5,404 hashes. The laptop remains paused.
+Desktop .109 verified with the strict profile check on NeoForge 21.1.268. 320 pins, 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-support109-20270101-155718` verified 5,406 files including 12 saves and 31 personal WorldEdit schematics. Only NewWorldCore and `kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json` changed. All other 5,404 hashes matched. Full 15 and 30 minute stationary runs, recall, both refill rates, engine matrix offline and recovery, low WE, blocked extraction, range loss and session restart were observed on copies. Check the [fixture limits](conversations/2027-01-01_desktop_expedition.md). Laptop remains paused.
+
+Previous desktop .108 verified with the strict profile check on NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-alerts108-20270101-151851` holds 12 worlds, 31 schematics and both .107-era project JARs. Only NewWorldCore was replaced. Rechecked the other 5,404 hashes. The laptop remains paused.
 
 Previous desktop .107 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auto107-20270101-120549` contains 12 saves, 31 schematics and both previous JARs. Rechecked 5,404 unchanged files against the backup. The owner's ship layout is untouched. See [ME tests](conversations/2027-01-01_desktop_machine_ae2.md) and [JEI](conversations/2027-01-01_desktop_station_jei.md). Laptop sync remains paused.
 
@@ -195,7 +199,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable single-player copy. Use a normal Matrix terminal to observe one offline and restored cycle. Compare the closed-tablet notice to the history entry. Then check the first Yeryüzü route through the exterior door, 32 and 96 block milestones, first study and first lava pour. Keep the laptop paused and leave the player's layouts alone.
+Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable single-player copy. Check that respawn within one connection preserves the alert history. Exercise the real drive gate. Leave matrix maintenance through the new player panel and multiplayer as separate checks. Then check the first Yeryüzü route through the exterior door, 32 and 96 block milestones, first study and first lava pour. Keep the laptop paused and leave the player's layouts alone.
 
 ## Remaining desktop checks
 

@@ -2,7 +2,9 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Tanık bildirimleri ve otomasyon 0.5.108.0
+## Keşif ve gemi sistemleri 0.5.109.0
+
+[Sefer](21_Tanik_Sefer.md) kapasitesi 15, 20, 25 ve 30 dakika. Tam dolum 60 saniye, Hızlı dolum ile 30 saniye.
 
 [Aynı oturumda boyut değiştirme](18_Ship_Alerts_Runtime_Kabul.md) önceki uyarıları yeniden oynatmaz. Keşif defteri, oyun zamanı tutan eski kayıtları ve gerçek zamanla kaydedilen saha taramalarını destekler. Sunucu ikinci grupta son görülmeden beri geçen saniyeleri yollar. Dünya kayıt biçimi değişmedi.
 
@@ -10,7 +12,7 @@ Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.108.0-alpha-alert-session` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.109.0-alpha-expedition` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |

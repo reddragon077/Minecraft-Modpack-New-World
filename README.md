@@ -4,7 +4,7 @@
 
 **Türkçe** · [**English**](README_EN.md)
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.108.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Türkçe · Alpha 0.5.109.0
 
 [ME terminalinden 64 sandviç sipariş et](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Sefer ocağını ağa bağla, ürünlerle boş kapları ayrı yüzlerden topla.
 
@@ -32,7 +32,7 @@ Köprü asansörüyle iki kat in. [Güç, Warp ve motor matrislerinde](docs/Gemi
 
 > Ses seni adınla çağırmayı deniyor. Ekranda bir boşluk kalıyor.
 
-**Adını hatırlamıyorsun. Üzerindeki zırhı çıkaramıyorsun. Dışarıda sekiz dakikan var.**
+**Adını hatırlamıyorsun. Üzerindeki zırhı çıkaramıyorsun. İlk keşif için on beş dakikan var.**
 
 New World, üssünü de yanında götürdüğün bir bilimkurgu ve otomasyon paketi. İlk seferinde birkaç kütükle gemiye dönüyorsun. Birkaç sefer sonra gemiyi radarda bulduğun maden yatağının üzerine getiriyor, çıkardığın metali gemide döküyor ve başka bir gezegene gidecek motoru yapıyorsun.
 
@@ -50,16 +50,16 @@ Kitapta **33 sayfaya yayılan 231 görev** var. Bunların 90’ı yan görev. İ
 |:---:|:---:|
 | [![Görev ayrıntısında çalışma masası simgesi ve iki ekmek ödülü](docs/gorseller/essence/ellerim-biliyor.png)](docs/gorseller/essence/ellerim-biliyor.png) | [![JEI’de dört tahtadan çalışma masası tarifi](docs/gorseller/essence/tarif.png)](docs/gorseller/essence/tarif.png) |
 
-## Sekiz dakikaya ne sığdırırsın?
+## İlk on beş dakikada ne keşfedersin?
 
-Tanık tabletini eline alıp havaya sağ tıkla. **N → Sefer** ile yaşam desteğini kontrol et. Yüzeyde süre dolunca gemi seni geri çeker. İçeride geçirdiğin her saniye, bir sonraki keşif için sekiz saniye kazandırır.
+Tanık tabletini eline alıp havaya sağ tıkla. **N → Sefer** ile yaşam desteğini kontrol et. Yüzeyde süre dolunca gemi seni geri çeker. Gemide tam dolum bir dakika sürer. **Hızlı dolum** ile bu süre 30 saniyeye iner.
 
 ![Tanık tabletinde Sefer, Tarama, Keşifler ve Seyir dahil sekiz araç ve altlarında gemi sistemlerinin kısayolları](docs/gorseller/essence/tanik.png)
 
 - **Yüzeyde** bir yapıyı veya cevher yatağını tara. Konumu keşiflerine kaydet. İlk sıçrama çipinden önce de gezegen içinde geminle yolculuk edebilirsin.
 - **Gemide** araştırmayı başlat ve malzeme toplamaya dön. Metalürji için analiz ettiğin yataktan ham metal getir. Araştırma üç dakika sürer ve beceri indirimi olmadan 50.000 FE harcar.
 - **Atölyede** yedi parçayı üretip [Gemi Dökümhanesi’ni](docs/08_Production_Chamber.md) kur. İlk inişe kadar yeni oda açılmadığı için makineleri elindeki alana sığdır.
-- **F6** ile altı beceri ağacını aç. İlk Sefer puanını **Nabız** için harcarsan dışarıda bir dakika daha kalabilirsin. [Puan kazanma yolları](docs/21_Tanik_Sefer.md#mürettebat-becerileri)
+- **F6** ile altı beceri ağacını aç. Sefer ağacında **Nabız**, **Çift filtre** ve **Kapalı devre** ile kapasiten 20, 25 ve 30 dakikaya çıkar. Isı, gaz, radyasyon ve susuzluk bu süreyi kısaltabilir. [Puan kazanma yolları](docs/21_Tanik_Sefer.md#mürettebat-becerileri)
 
 **Gemide ne kadar yerin var?** İlk araştırmayı tek konsolda yap. Güç araştırmasından sonra istersen [numune tarayıcı ve donanım tezgâhı](structures/nw_lab/README.md) kur. Her biri 3 × 2 blok tabana ve iki blok yüksekliğe sığar.
 

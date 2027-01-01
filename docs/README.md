@@ -4,7 +4,7 @@ Bu klasör ürün vizyonu ile uygulama durumunu birbirinden ayırır. Eski konu�
 
 [Kurulum](Kurulum.md) · [Oyun içi galeri](Galeri.md) · [Teknik özet](Teknik_Ozet.md) · [English guide](../README_EN.md)
 
-1 Ocak 2027 • 0.5.108.0 • [Gemi mutfağı](Gemi_Mutfagi.md) • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
+1 Ocak 2027 • 0.5.109.0 • [Gemi mutfağı](Gemi_Mutfagi.md) • [Tanık • Sefer](21_Tanik_Sefer.md) • [01 • Kurtarma](20_Chapter_1_Kurtarma.md) · [Oyuncu paneli](19_Oyuncu_Rehberi.md) · [Değişiklikler](../CHANGELOG.md)
 
 [Gemi donanımı](Gemi_Donanimi.md) · [8 şema ve oda ulaşımı](../structures/nw_deck/README.md)
 

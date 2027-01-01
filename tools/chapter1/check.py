@@ -24,6 +24,10 @@ def crew_pages(items=None):
         skills=data("skills")
         defs=data("definitions")
         links=data("connections")["normal"]["bidirectional"]
+        if page=="sefer":
+            assert ["pulse","air"] in links and ["air","tank"] in links
+            for key,minutes in zip(("pulse","air","tank"),(20,25,30)):
+                assert "5 dakika ekler" in defs[key]["description"] and f" {minutes} dakika" in defs[key]["description"]
         category=data("category")
         assert category["unlocked_by_default"] and category["title"]
         assert len(skills)==7 and set(skills)==set(defs)

@@ -209,7 +209,7 @@ public final class Expedition {
     }
     private static void activate(CompoundTag t) {
         t.putString("mode","crew");
-        t.putInt("air",480);
+        t.putInt("air",ExpeditionStatus.INITIAL);
     }
     @SubscribeEvent
     public static void compass(PlayerInteractEvent.RightClickItem e) {
@@ -229,7 +229,7 @@ public final class Expedition {
         return CrewSkills.has(p,"sefer",name);
     }
     private static int capacity(ServerPlayer p) {
-        return 480+(learned(p,"pulse")?60:0)+(learned(p,"air")?120:0)+(learned(p,"tank")?180:0);
+        return ExpeditionStatus.capacity(learned(p,"pulse"), learned(p,"air"), learned(p,"tank"));
     }
     private static String clock(int time) {return String.format(Locale.ROOT,"%d:%02d",time/60,time%60);}
     static boolean aboard(ServerPlayer p) {
@@ -304,7 +304,7 @@ public final class Expedition {
                 award(p,"return_home");
             }
             if (air==max) {BridgeFeed.environment(p);return;}
-            air=Math.min(max,air+(learned(p,"charge")?16:8));
+            air=ExpeditionStatus.recharge(air,max,learned(p,"charge"));
         } else {
             t.putBoolean("away",true);
             int before=air;

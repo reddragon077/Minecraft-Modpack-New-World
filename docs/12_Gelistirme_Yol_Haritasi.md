@@ -4,6 +4,8 @@ Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
 
+- [x] 1 Ocak • .109 [Sefer kapasitesi](21_Tanik_Sefer.md). Başlangıç 15 dakika. Nabız, Çift filtre ve Kapalı devre beşer dakika ekliyor. 15, 20, 25 ve 30 dakika tablet verisiyle doğrulandı. Gemide tam dolum 60 saniye, Hızlı dolum ile 30 saniye. [Tam süre denemesi](Nano_Vizor.md#yeryüzünde-15-ve-30-dakika) hızlandırılmış tek oyunculu Yeryüzü kopyasında geçti. Koşu dengesi açık.
+
 - [x] 1 Ocak • .107 [ME kesinti deneyi](../.codex/conversations/2027-01-01_desktop_me_restart.md). Dördüncü sandviçte ana ağ durdu. Kayıt tekrar açılınca aynı iş 64 sandviç, 64 şişe ve 64 kovayla bitti. Dört tohum korundu. Tepsi ağları bağımsız çalıştı.
 - [~] 1 Ocak • .107 [Sekiz dakikalık Yeryüzü seferi](Nano_Vizor.md#bir-sandviçle-sekiz-dakika). Bir sandviçle Denge I, su ve besin kaybı, 60 ve 15 saniye uyarıları, otomatik dönüş ve gemide dolum doğrulandı. Sabit platformda ölçüldü. Yürüyüş ve koşu sırasında matara ve rota dengesi açık.
 
@@ -312,12 +314,15 @@ Beacon iptal edildi. .71.2 chunk kontrol hatası .71.3 ile onarıldı; ayrı Tel
 Düşük FE, geçmiş, çözülme, HUD ve GUI yeniden açma temel kabulü geçti. [Toplu kabul](18_Ship_Alerts_Runtime_Kabul.md).
 
 - [~] Düşük Warp Energy
+- [x] .109 tek oyunculu kopyada 190/1.000 WE uyarısı ve 40/1.000 WE kritik bildirimi hem HUD hem geçmişte doğrulandı. İkinci kopyada yakıt toplama 35 WE’yi 45’e yükseltti. Depo test için 300 WE’ye tamamlanınca uyarı çözüldü.
 - [~] Düşük FE ve diğer tüm Overview uyarılarının ortak geçmiş/HUD kapsamı
-- [~] Collection Buffer yüksek/full (tür slotu doluluğu ve gerçek BUFFER_FULL ayrı)
+- [x] .109 kopyasında [tampon testi](18_Ship_Alerts_Runtime_Kabul.md). 205 ve 256 tür uyarıları, mevcut türü kabul, yeni türü bekletme, gerçek BUFFER_FULL ve yer açınca tek çıkarım ile iki çözüm kaydı doğrulandı.
 - [~] Engine/Matrix
+- [x] .109 [Denetleyici testi](18_Ship_Alerts_Runtime_Kabul.md). Kopya gemide motor matrisini ayırınca tek uyarı, tekrar bütünleştirince tek çözüm kaydı. Eski menünün sunucu işlemi kullanıldı. Yeni panelde elle kapatma sınanmadı.
 - [~] Eksik drive (mevcut gemi uçuş hedefi gereksinimi)
 - [x] .108 [Tek oyunculu saha denemesi](18_Ship_Alerts_Runtime_Kabul.md). İki yapı ve bir yatak için tür başına tek HUD bildirimi görüldü. İkinci taramalar ve gemiye dönüş aynı keşifleri tekrarlamadı. Geçmişte iki ayrı bilgi satırı kaldı.
-- [~] Analiz yükseltme ayrımı ve yeni bağlantıda sıfırlama otomatik testten geçti. Bu iki durumu ayrıca oyun içinde kontrol et.
+- [x] .109 Köz’de 5.206 blokta geçmiş gizlendi. Gemiye dönünce eski sıra numaraları korundu. Yeniden girişte geçmiş temizlendi.
+- [~] Analiz yükseltme ayrımı otomatik testten geçti. Oyun içinde ayrıca kontrol et.
 - [x] Player GUI temel FE/geçmiş/çözülme ve GUI yeniden açılışı kabulü (diğer türler, bağlantı/çıkış kenarları açık)
 - [x] Küçük HUD bildiriminin temel görünümü (vanilla action-bar; kullanıcı onayı)
 - [~] Tüm uyarı türleri, tekrar sınırları, bağlantı/çıkış, çok oyunculu/koruma/yük oyun kabulü
@@ -409,7 +414,7 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. **Aşama 12** • Kopya gemide bir matrisi kendi terminalinden kapatıp aç. Tablet kapalıyken uyarıyı, geçmişte tek olay ve çözümü karşılaştır. Düşük WE, dolu tür yuvaları ile gerçek çıkarım engeli, menzil, ölüm ve yeni oturum ayrı kontroller. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
+1. **Aşama 12** • Kopya gemide ölüm ve yeniden doğuş sonrasında aynı oturumun geçmişini karşılaştır. Gerçek uçuş hedefinde eksik motor uyarısını doğrula. Oyuncu panelinden matris bakımı, yetki ve eşli oyun açık. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
 2. **Yeryüzü** • [İlk saha gezisini](21_Tanik_Sefer.md#ilk-saha-gezisi) normal kapıdan oyna. Kütükle dön, saha çantasını tamamla, 32 ve 96 blok görevlerini sırayla aç. Araştırma öncesi ve sonrasında JEI, çalışma masası ve ME örüntülerini karşılaştır. Productive Metalworks ile ilk külçeyi lavdan dök.
 3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
 4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.

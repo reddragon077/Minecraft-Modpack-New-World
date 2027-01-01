@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.108.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.109.0
 
 [Order 64 sandwiches from the ME terminal](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Set a processing pattern for one bread, one cooked salmon and one carrot. Connect a Pattern Provider and an Import Bus to the hob. Sneak and right-click with an empty main hand to configure its six faces.
 
@@ -32,7 +32,7 @@ Take the bridge lift down two floors on a new ship. The [matrix tablet](docs/Gem
 
 > A voice tries to call you by name. The screen draws a blank.
 
-**You wake up on a ship with no memory, a suit of Quantum armor you can’t take off, and eight minutes of life support outside.**
+**You wake up on a ship with no memory, a suit of Quantum armor you can’t take off, and fifteen minutes of life support outside.**
 
 New World is a sci-fi survival and automation modpack where your base travels with you. On your first trip out, a few logs are worth bringing home. Later, you can fly the ship to a deposit you surveyed, mine it from the bridge, and cast the metal on the deck below. When you finally leave the Overworld, the workshop you built comes with you.
 
@@ -58,7 +58,7 @@ In **Ellerim biliyor** (“My hands remember”), the task is to make a crafting
 |:---:|:---:|
 | [![Crafting table task on the left and bread reward on the right](docs/gorseller/essence/ellerim-biliyor.png)](docs/gorseller/essence/ellerim-biliyor.png) | [![JEI shows four planks arranged in a square](docs/gorseller/essence/tarif.png)](docs/gorseller/essence/tarif.png) |
 
-## Eight minutes outside
+## Your first fifteen minutes outside
 
 Right-click the air with the **Tanık** tablet to open the ship’s tools. Use **Tarama** (Survey) near a structure or ore deposit to save a field record. You can already move the ship between locations on the same planet before you craft a jump chip.
 
@@ -66,12 +66,12 @@ Right-click the air with the **Tanık** tablet to open the ship’s tools. Use *
 |:---:|:---:|
 | [![Tablet home screen with eight tools and three station shortcuts](docs/gorseller/essence/tanik.png)](docs/gorseller/essence/tanik.png) | [![Expedition screen showing the time available outside](docs/gorseller/essence/sefer.png)](docs/gorseller/essence/sefer.png) |
 
-When the timer runs out, the ship recalls you. At the starting recharge rate, **one minute aboard restores all eight minutes**. You can use that minute to unload, check the radar, or start a research project.
+When the timer runs out, the ship recalls you. **One minute aboard restores a full charge** at every tier. Hızlı dolum (Fast recharge) cuts that to 30 seconds. Use that time to unload, check the radar, or start a research project.
 
 <details>
 <summary><strong>F6 · How to stay outside longer</strong></summary>
 
-There are 42 skills across six trees. In the Expedition tree, spend your first point on **Nabız** (Pulse) for an extra minute. You can eventually reach 14 minutes outside. The other trees cover movement, mining, exploration, health, and engineering.
+There are 42 skills across six trees. In the Expedition tree, **Nabız** (Pulse), **Çift filtre** (Dual filter) and **Kapalı devre** (Closed circuit) raise capacity to 20, 25 and 30 minutes. Heat, gas, radiation and dehydration can shorten an expedition. The other trees cover movement, mining, exploration, health, and engineering.
 
 | Crew log · How to earn points | Skills · Where to spend them |
 |:---:|:---:|

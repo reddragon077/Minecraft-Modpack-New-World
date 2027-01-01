@@ -2,9 +2,9 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.108.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.109.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
 
-**.105, .106 veya .107 → .108** Oyun kapalıyken profilini yedekle. Eski NewWorldCore dosyasını mods dışına al ve yerine kilitteki tek .108 JAR dosyasını koy. Ek mod veya yeni dünya gerekmiyor. [JEI denemesi](Gemi_Mutfagi.md#jei) için Köprü Sandviçi üzerinde **R** tuşuna bas.
+**.105–.108 → .109** Oyun kapalıyken profilini yedekle. Eski NewWorldCore dosyasını mods dışına al ve yerine kilitteki tek .109 JAR dosyasını koy. Aynı sürümden `kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json` dosyasını da al. F6 beceri açıklamaları bu dosyadan gelir. Ek mod veya yeni dünya gerekmiyor. [JEI denemesi](Gemi_Mutfagi.md#jei) için Köprü Sandviçi üzerinde **R** tuşuna bas.
 
 .104 ve öncesinden geçerken oyun kapalıyken yedek al. NewWorldCore JAR dosyasını yenile ve [kilitteki](../pack-lock.json) dört yeni dosyayı aynı güncellemede kur. [Gemi mutfağı](Gemi_Mutfagi.md) için Farmer's Delight 1.3.4, Corn Delight 1.2.10, Mysterious Mountain Lib 1.2.15 ve Storage Delight 26.09.17 pakete eklendi. Önceki NewWorldCore kopyasını mods klasörü dışında tut. .104'ten geçerken DoctorWhoMod değişmez. Mürettebat kaydın varsa gemine dön ve **Curios → Su** yuvasını kontrol et. Mevcut besin değerlerini ve bonuslarını **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında görebilirsin. [Nano vizör](Nano_Vizor.md) için ek kaynak paketi gerekmez.
 

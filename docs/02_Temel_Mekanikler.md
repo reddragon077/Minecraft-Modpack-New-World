@@ -20,7 +20,7 @@ Güncel sürüm NewWorldCore `0.5.84.0-alpha-industry` • 28 Aralık 2026 • [
 | Replikasyon | Alpha | Doğal kaynak bilgisi, Matter değerleri ve tarama kısıtları |
 | Warp/engine | Deneysel | Oda bileşenleri, Engine Matrix ve DoctorWhoMod seyahat bağlantıları |
 | Araştırma | Chapter 1 | Altı laboratuvar işlemi, FIELD yapıları için L2 ve L3, FTB Quests ile 213 başarım |
-| [Sefer](21_Tanik_Sefer.md) | Alpha | Kendi köpründe uyanış, 8–14 dakika saha süresi, altı sayfada 42 beceri, 5 kalıcı rota |
+| [Sefer](21_Tanik_Sefer.md) | Alpha | Kendi köpründe uyanış, 15–30 dakika saha süresi, altı sayfada 42 beceri, 5 kalıcı rota |
 | Production Chamber | Chapter 1 | ARS dökümhanesi veya elle inşa edilen oda, 11 metal, üç kademe |
 | Genetik | Tasarım | Oynanabilir uygulama henüz tamamlanmadı |
 
