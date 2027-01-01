@@ -188,8 +188,20 @@ public final class PlayerAlerts0720 {
         if(!match.matches())return -1;
         try{return slots(Integer.parseInt(match.group(1)),Integer.parseInt(match.group(2)));}catch(NumberFormatException e){return -1;}
     }
+    // The server can replace the player on respawn. Keep the sequence on the
+    // network listener so it has the same lifetime as the client's watermark.
+    static ServerState session(Object p){
+        Object key=p;
+        try {
+            Object listener=field(p,"connection");
+            if(listener!=null)key=listener;
+        } catch(Exception ignored) {
+            // On a missing or inaccessible listener, keep the original player scope.
+        }
+        return SERVER.computeIfAbsent(key,k->new ServerState());
+    }
     public static void request(Object p){
-        ServerState state=SERVER.computeIfAbsent(p,k->new ServerState());long now=System.nanoTime();
+        ServerState state=session(p);long now=System.nanoTime();
         if(now-state.requested<refreshTicks()*50_000_000L)return;state.requested=now;
         try {
             var link=PlayerShipLink0680.resolve(p);String id=link.ship()==null?"":link.ship().id();
@@ -262,13 +274,20 @@ public final class PlayerAlerts0720 {
     public static synchronized Snapshot clientSnapshot(){return client;}
     public static synchronized void resetClient(){client=null;incoming=null;requested=received=watermark=lastNotice=0;notices.clear();shown.clear();shownSeverity.clear();lastShip="";detailScreen=null;page=0;}
     public static synchronized boolean fresh(long now){return client!=null&&now-received<=client.stale*50_000_000L;}
+    // A dimension change can replace both LocalPlayer and ClientLevel. Discard
+    // stale screen and packet data, keeping the sequence and cooldowns for this login.
+    static synchronized void context(Object c,Object l,Object p){
+        if(c!=connection)resetClient();
+        else if(l!=level||p!=player){
+            client=null;incoming=null;requested=received=0;notices.clear();detailScreen=null;page=0;
+        }
+        connection=c;level=l;player=p;
+    }
     /** Hooked into the existing client post-tick subscriber, including ticks outside the screen. */
     public static synchronized void tick(){
         try {
             Object mc=stat("net.minecraft.client.Minecraft","getInstance"),c=clientConnection(mc),l=field(mc,"level"),p=field(mc,"player");
-            if(c!=connection||p!=player){resetClient();connection=c;player=p;}
-            else if(l!=level){client=null;incoming=null;requested=received=0;notices.clear();detailScreen=null;page=0;}
-            level=l;
+            context(c,l,p);
             if(c==null||l==null||p==null)return;
             long now=System.nanoTime();int ticks=client==null?refreshTicks():client.refresh;
             if(now-requested>=ticks*50_000_000L){requested=now;PlayerGeologicalSurveyGui0620.sendSurveyMode(MODE);}

@@ -54,6 +54,7 @@ public final class PlayerDiscoveries0650 {
     private static final Map<Object, String> SERVER_SHIPS = java.util.Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Object, Boolean> SERVER_FAVORITES = java.util.Collections.synchronizedMap(new WeakHashMap<>());
     private static boolean receiving;
+    private static long snapshotNanos;
     private static int expected;
     private static int total;
     private static Builder builder;
@@ -146,7 +147,8 @@ public final class PlayerDiscoveries0650 {
             int synced = snapshot.size();
             send(player, SNAPSHOT_BEGIN_BASE + synced);
             send(player, FIELD_TOTAL); send(player, totalRecords);
-            for (Object record : snapshot) sendRecord(player, record);
+            long nowMillis = System.currentTimeMillis();
+            for (Object record : snapshot) sendRecord(player, record, nowMillis);
             send(player, SNAPSHOT_END);
             System.out.println("[NewWorld Player Discoveries] synced=" + synced + " total=" + totalRecords
                     + " perCategory=" + perCategoryLimit + " favoritesOnly=" + favoritesOnly + " ship=" + shipId);
@@ -206,7 +208,7 @@ public final class PlayerDiscoveries0650 {
         return !picker || enabled && action == 0 && isFavorite(record);
     }
 
-    private static void sendRecord(Object player, Object record) throws Exception {
+    private static void sendRecord(Object player, Object record, long nowMillis) throws Exception {
         int analysis = intField(record, "analysisLevel");
         String kind = stringField(record, "kind");
         String exactLabel = stringField(record, "label");
@@ -229,7 +231,7 @@ public final class PlayerDiscoveries0650 {
         int measured = "GEOLOGY".equalsIgnoreCase(kind) ? DepositRuntime.remaining(player, record) : -1;
         sendInt(player, FIELD_RESERVE, measured >= 0 ? measured : intField(record, "reserve"));
         sendInt(player, FIELD_ANALYSIS, analysis);
-        sendInt(player, FIELD_LAST_SEEN, saturatingInt(lastSeen(record)));
+        sendInt(player, FIELD_LAST_SEEN, encodeLastSeen(lastSeen(record), nowMillis));
         int flags = (booleanField(record, "favorite") ? 1 : 0) | (booleanField(record, "visited") ? 2 : 0);
         sendInt(player, FIELD_FLAGS, flags | (measured >= 0 ? 4 : 0));
         send(player, RECORD_END);
@@ -262,6 +264,7 @@ public final class PlayerDiscoveries0650 {
         if (acceptActionStatus(code)) return true;
         if (code >= SNAPSHOT_BEGIN_BASE && code <= SNAPSHOT_BEGIN_MAX) {
             CLIENT.clear();
+            snapshotNanos = System.nanoTime();
             expected = code - SNAPSHOT_BEGIN_BASE;
             total = expected;
             receiving = true;
@@ -799,6 +802,7 @@ public final class PlayerDiscoveries0650 {
     }
 
     private static String clientLastSeenLabel(DiscoveryView discovery) {
+        if (discovery.lastSeen < 0) return lastSeenLabel(discovery, 0L);
         try {
             Object minecraft = Class.forName("net.minecraft.client.Minecraft").getMethod("getInstance").invoke(null);
             Object player = field(minecraft, "player");
@@ -810,8 +814,11 @@ public final class PlayerDiscoveries0650 {
     }
 
     public static String lastSeenLabel(DiscoveryView discovery, long now) {
-        if (discovery == null || discovery.lastSeen <= 0) return "LAST SEEN UNKNOWN";
-        long seconds = Math.max(0L, now - discovery.lastSeen) / 20L;
+        if (discovery == null || discovery.lastSeen == 0 || discovery.lastSeen == Integer.MAX_VALUE)
+            return "LAST SEEN UNKNOWN";
+        long seconds = discovery.lastSeen < 0
+                ? -1L - discovery.lastSeen + Math.max(0L, System.nanoTime() - snapshotNanos) / 1_000_000_000L
+                : Math.max(0L, now - discovery.lastSeen) / 20L;
         if (seconds < 60L) return "LAST SEEN " + seconds + "s AGO";
         long minutes = seconds / 60L;
         if (minutes < 60L) return "LAST SEEN " + minutes + "m AGO";
@@ -855,9 +862,15 @@ public final class PlayerDiscoveries0650 {
         } catch (Throwable ignored) { return 0L; }
     }
 
-    private static int saturatingInt(long value) {
-        return value <= Integer.MIN_VALUE ? Integer.MIN_VALUE
-                : (value >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) value);
+    // The original radar used world ticks. Field and waypoint timestamps are Unix
+    // milliseconds. Send their age as -(seconds+1), leaving zero for unknown and
+    // positive values for ticks. This avoids truncation and client clock skew.
+    static int encodeLastSeen(long seen, long nowMillis) {
+        if (seen <= 0) return 0;
+        if (seen < Integer.MAX_VALUE) return (int) seen;
+        if (seen < 1_000_000_000_000L) return 0;
+        long age = Math.max(0L, nowMillis - seen) / 1000L;
+        return (int) (-1L - Math.min(Integer.MAX_VALUE, age));
     }
 
     private static Object invokeStatic(String owner, String name, Object... args) throws Exception {

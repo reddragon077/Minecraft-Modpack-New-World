@@ -1,10 +1,14 @@
 # New World current handoff
 
-Updated 2027-01-01 • REDDRAGON07 • main • AE2 machine automation .107
+Updated 2027-01-01 • REDDRAGON07 • main • Yeryüzü sortie and alert session .108
+
+## Yeryüzü and Stage 12
+
+[Check record](conversations/2027-01-01_desktop_alerts.md) · [Alert evidence](../docs/18_Ship_Alerts_Runtime_Kabul.md) · [Full timer](../docs/Nano_Vizor.md#bir-sandviçle-sekiz-dakika). The eight-minute stationary survival run on .107 returned the player automatically. It exposed replayed warnings on dimension changes. Keep the same alert sequence for one network connection and reset it on real logout. Timestamps in legacy game ticks and newer epoch milliseconds coexist in the saved records. Use server-computed elapsed time for the latter. No migration. Stage 12 is partial.
 
 ## Machine automation
 
-[Raw ingredient test](conversations/2027-01-01_desktop_me_harvest.md) · [Five patterns](../docs/Gemi_Mutfagi.md#hammaddeden-tek-sipariş). Two independent jobs delivered 64 sandwiches each with four trays and three hobs. The last also returned all 64 bottles and 64 buckets to ME. Keep the four seed loops isolated and filter bottles. Delayed crop chat warnings remain. Next, check one power interruption and reload with survival grid power in a disposable copy.
+[Raw ingredient test](conversations/2027-01-01_desktop_me_harvest.md) · [Five patterns](../docs/Gemi_Mutfagi.md#hammaddeden-tek-sipariş). Two independent jobs delivered 64 sandwiches each with four trays and three hobs. The last also returned all 64 bottles and 64 buckets to ME. Keep the four seed loops isolated and filter bottles. Delayed crop chat warnings remain. The [power interruption and reload](conversations/2027-01-01_desktop_me_restart.md) also passed on .107. Keep the seed loops independently powered.
 
 [Machine test record](conversations/2027-01-01_desktop_machine_ae2.md) · [Player wiring guide](../docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç). ME ordered and received 64 Köprü Sandviçi through a processing pattern and an import bus with the hob menu closed. Shift + right-click with an empty main hand opens persistent slots and face controls. Owner must be online and the machine ticking. Repeat laboratory work requires the owner aboard. Preserve manual first research, service and navigation authorization. Dedicated server and concurrent players remain untested.
 
@@ -56,10 +60,12 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.107.0-alpha-machine-ports.jar` (9145794 bytes) SHA-256 `38e6fac9e991c82c5cb572cb9c9a76db933d8272108064105d0419e320f157dd`
+- `NewWorldCore-1.21.1-NeoForge-0.5.108.0-alpha-alert-session.jar` (9146619 bytes) SHA-256 `b3220fde9ba22450e0442955fa0db12debc33f29a62e7d2c0b6d60541c406304`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
 
-Desktop .107 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auto107-20270101-120549` contains 12 saves, 31 schematics and both previous JARs. Rechecked 5,404 unchanged files against the backup. The owner's ship layout is untouched. See [ME tests](conversations/2027-01-01_desktop_machine_ae2.md) and [JEI](conversations/2027-01-01_desktop_station_jei.md). Laptop sync remains paused.
+Desktop .108 verified with the strict profile check on NeoForge 21.1.268, 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-alerts108-20270101-151851` holds 12 worlds, 31 schematics and both .107-era project JARs. Only NewWorldCore was replaced. Rechecked the other 5,404 hashes. The laptop remains paused.
+
+Previous desktop .107 installed and verified on NeoForge 21.1.268 with 320 pins and 312 active JARs. Only NewWorldCore changed. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-auto107-20270101-120549` contains 12 saves, 31 schematics and both previous JARs. Rechecked 5,404 unchanged files against the backup. The owner's ship layout is untouched. See [ME tests](conversations/2027-01-01_desktop_machine_ae2.md) and [JEI](conversations/2027-01-01_desktop_station_jei.md). Laptop sync remains paused.
 
 Previous desktop .105 installation verified on NeoForge 21.1.268. The full profile check passed after CurseForge indexed all four additions, with 320 pinned add-ons and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-galley105-20270101-000041` contains 12 saves, 31 schematics and both custom JARs from .104. Upgrade NewWorldCore and the four new pins together. DoctorWhoMod is unchanged. See [profile verification](conversations/2027-01-01_desktop_galley.md) and [the original .95 migration](conversations/2026-12-31_desktop_bridge.md).
 
@@ -169,8 +175,8 @@ Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-voyage-20261229-002
 - Mining basic status/scan/extraction, resource counts, confirmed STOP, same-area persistence and physical restart accepted. Counts are mined blocks, not drops or deposit remaining.
 - Emergency .71.4 normal portal arrival **inside main entrance**, successful 30-real-minute cooldown, countdown and world re-entry persistence accepted by user/screenshots/log. Beacon is canceled; separate Teleporter Room destination superseded. No automatic cooldown reset.
 - Ship Alerts .72.1 **basic FE/history/recovery accepted** by screenshot: FE LOW and telemetry/matrix warnings appear RESOLVED, 0 ACTIVE / 0 UNKNOWN, history pagination. User subsequently confirmed HUD notification and GUI close/reopen were fixed. Do not request these basic tests again.
-- Current build passed 18 smoke suites plus the Doctor engine fixture. Stage 12 discovery alert tests cover deduplication and grouping. Actual HUD presentation, full-buffer and drive warnings, logout, multiplayer/protection and load acceptance remain open.
-- New geological placement and per-world reserve tracking only apply to fresh terrain. The last block and BUFFER_FULL were tested in a staged integrated server world. The two GUI views remain open.
+- Stage 12 field notices and history passed in a single-player cross-dimensional run. The critical drive alert appeared once. Low WE, full-buffer behavior in the HUD, controlled matrix changes, logout, multiplayer, protection and load acceptance remain open.
+- New geological placement and per-world reserve tracking only apply to fresh terrain. The last block and BUFFER_FULL were tested in a staged integrated server world. The two tablet views agree on a full zinc deposit with a staged mining area. Depleted and unmeasured views remain open.
 - The Chapter 1 tree and production chambers passed the staged tests above. Test multiplayer, longer survival balance and portal FPS separately.
 
 ## Behavior to preserve
@@ -188,5 +194,9 @@ Historical JAR backups remain under runtime backups/custom-mods, including pre-u
 See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.md. Acceptance scope is in docs/15–18 and the canonical roadmap docs/12.
 
 ## Next executable step
+
+Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable single-player copy. Use a normal Matrix terminal to observe one offline and restored cycle. Compare the closed-tablet notice to the history entry. Then check the first Yeryüzü route through the exterior door, 32 and 96 block milestones, first study and first lava pour. Keep the laptop paused and leave the player's layouts alone.
+
+## Remaining desktop checks
 
 In the bridge test world on desktop, try opening the new instrument tabs at the player's preferred GUI scale. Let the player lay out the decks. In a disposable ship test S1 during travel and critical energy, S2 on arrival, the F3 brake panel and a custom S6 name after reload. Keep separate station inventory and room-travel menus intact. Check refit costs with real survival inventory on a disposable ship. Follow the [Essence test](conversations/2026-12-29_desktop_essence.md) in a disposable copy. Check actual quest progress, JEI, the foundry preview, placement, first pour and first full-power extractor cycle. Preserve the portal cap of 6 and exterior entrance. Use the [sync instructions](../docs/WORKSPACE_SYNC.md) and current [laptop checklist](LAPTOP_RESUME_PROMPT.md).

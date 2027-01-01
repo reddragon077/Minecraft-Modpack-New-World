@@ -2,6 +2,13 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 1 Ocak 2027 · 0.5.108.0
+
+- Tanık, gemiye döndüğünde daha önce gördüğün keşif ve motor uyarılarını yeniden duyurmaz. Aynı oturumda geçmişi korur. Oyundan çıkınca yeni bir oturum başlar.
+- Keşif defterinde sahada bulduğun yatağın son görülme süresi artık ilerler. Tanık tabletinde Türkçe yatak adları ve rezerv bilgileri görünür.
+- [ME kesinti kılavuzuna](docs/Gemi_Mutfagi.md#sipariş-sırasında-elektrik-kesilirse) ve [sekiz dakikalık Yeryüzü denemesine](docs/Nano_Vizor.md#bir-sandviçle-sekiz-dakika) oyun içindeki ölçümleri ekledik.
+- .107 kuruluysa yalnızca NewWorldCore güncellenir. [Kurulum](docs/Kurulum.md)
+
 ## 1 Ocak 2027 · 0.5.107.0
 
 - [ME terminalinden 64 Köprü Sandviçi](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) sipariş edebilirsin. Boş ana elle Shift + sağ tık yaparak cihazın giriş, ürün ve iade yönlerini seç.

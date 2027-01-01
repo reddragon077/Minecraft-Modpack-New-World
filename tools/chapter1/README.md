@@ -71,6 +71,14 @@ Use a fresh ship copy and the [five processing patterns](../../docs/Gemi_Mutfagi
 2. Request 64 sandwiches once. Reject a simulated plan. Keep the owner online and the ship loaded. Observe each tray every server tick and count mature to empty transitions. Sample ME stock and CPU status every 100 ticks. Stock must never exceed total harvests. Allow at least 48 minutes at 20 TPS. A disposable integrated server can sprint after the CPU starts. Do not change growth delays, inject products or advance the clock by skipping ticks.
 3. Require 64 delivered on both sides, 64 fresh harvests, one seed in each tray input, empty devices otherwise, 64 empty buckets and 64 empty glass bottles in ME, no residual ingredients and an idle CPU. For this isolated layout expect 64 charges apiece of 100, 150 and 450 FE and 192 charges of 300 FE across cooking and two growth stages. Count the actual successful ship debits independently from ongoing ship loads.
 
+### Cut power and resume the order
+
+Repeat the raw stock setup in a disposable copy. Run as the survival owner. Power the main grid with three coal-fed vibration chambers. Use one chamber and a cell per seed loop. Keep ship FE and the four loops available. Once there is one harvest per tray, record the crafting link ID, grid stock, CPU stock and outstanding items. Close the terminal and disconnect the three main generators. Keep the drive, cables, controller and CPU in place.
+
+Wait for zero stored power and an inactive terminal for at least 100 ticks. Save, stop the integrated server and open a copy of that save. Compare the tray stages and inventories before restoring power. Reconnect the generators, wait for the CPU to rejoin and compare the link and all three counts per item. Ignore apparent empty stock while the drive is offline. Complete the raw stock checks above without sending another request.
+
+For an instrumented client emitting the test-only `CHAIN` events and successful `KITCHEN_FEE` debits, run `python -B tools/chapter1/check_me_restart.py before.log after.log`. The checker reads those two logs locally. It expects the four-sandwich checkpoint, one plan, matching powered snapshots, the server's final inventory checks and client receipt. The regular modpack does not emit these markers. Keep probes, logs and world copies out of the distribution.
+
 ## Audit a live registry
 
 `ChapterAudit.java` is a development helper. Compile it with Java 21 in a NeoForge 21.1.268 test harness, adding the package declaration for the harness as needed. After the server and datapacks are ready in a disposable world, call `ChapterAudit.export(server, Path.of("audit"))` on the server thread. This returns the number of sampled shaped recipes which resolve to their own ID. Keep the helper, client harness and exports out of the player profile.

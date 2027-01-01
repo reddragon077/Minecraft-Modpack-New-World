@@ -33,7 +33,7 @@ Gemi sahibi çevrimiçiyken ve makinenin bulunduğu bölge çalışırken üreti
 
 ## Hammaddeden tek sipariş
 
-ME terminalinde **64 Köprü Sandviçi** iste. Ağda ekmek, pişmiş somon, havuç, su şişesi ve sandviç stoku sıfırken de üretim planı çıkmalı. Testte 4k üretim işlemcisi, 4k eşya hücresi, ME denetleyicisi, üç Sefer ocağı, bir evye ve dört ışıklı tepsi kullandık. AE ağlarını test için yaratıcı enerji hücreleriyle besledik. Cihazlar enerjiyi geminin FE deposundan çekti.
+ME terminalinde **64 Köprü Sandviçi** iste. Ağda ekmek, pişmiş somon, havuç, su şişesi ve sandviç stoku sıfırken de üretim planı çıkmalı. Testte 4k üretim işlemcisi, 4k eşya hücresi, ME denetleyicisi, üç Sefer ocağı, bir evye ve dört ışıklı tepsi kullandık. İlk iki denemede AE ağlarını yaratıcı enerji hücreleriyle besledik. Kesinti testinde kömür kullandık. Cihazlar enerjiyi geminin FE deposundan çekti.
 
 **Ana depoya koy** — 192 buğday, 64 çiğ somon, 64 su kovası, 64 boş cam şişe ve 64 kemik tozu. Her tepsinin girişine bir havuç koy. Bu dört havuç ekimlik olarak tepsilerde dönecek.
 
@@ -72,6 +72,14 @@ Tek siparişte ana ağa **64 sandviç, 64 boş cam şişe ve 64 boş kova** dön
 | [![Ham malzemeler](gorseller/tanik/ae2-ham-stok.png)](gorseller/tanik/ae2-ham-stok.png) | [![ME planı](gorseller/tanik/ae2-ham-plan.png)](gorseller/tanik/ae2-ham-plan.png) | [![Sandviç, şişe ve kovalar](gorseller/tanik/ae2-ham-teslim.png)](gorseller/tanik/ae2-ham-teslim.png) |
 
 **Süreyi havuç belirliyor.** Dört tepside 16 tur gerekir. Havuç üç dakikada büyür. Test dünyasında ilk 300 sunucu adımından sonra Minecraft’ın hızlandırmasını kullandık. Teslimi 58.700 adımda doğruladık. Bu, normal hızda yaklaşık **48 dakika 55 saniye** eder. AE2 Crafting Time hasatlar arasında “Havuç is delayed” uyarısı verebilir. Testte 15 kez çıktı ve sipariş devam etti. Sonraki hasat gelmezse ışığı, ekimliği, suyu, kemik tozunu ve FE’yi kontrol et.
+
+### Sipariş sırasında elektrik kesilirse
+
+Önce ana ME ağının gücünü geri getir. Terminal açılınca üretim işlemcisini kontrol et. Ağ yeniden bağlanırken depodaki ürün sayısı kısa süreliğine sıfır görünebilir. Mevcut iş sürüyorsa ikinci sipariş verme. Havuç bekliyorsa dört ekimlik hattının gücünü ve tepsilerin ışığını da kontrol et.
+
+Hayatta kalma denemesinde ana ağı üç **Vibration Chamber** ile, dört ekimlik hattının her birini de kendi jeneratörü ve enerji hücresiyle besledik. Ana ağ 4 sandviçten sonra kapandı. Geminin FE deposu ve ekimlik hatları çalışmaya devam etti. Dünyayı bu halde kaydettik.
+
+Yeniden açıp ana ağa güç verdiğimizde aynı işlemci işi 60 ekmek ve 60 pişmiş somonla devam etti. Sonuç yine 64 sandviç, 64 boş şişe, 64 kova ve tepsi başına bir ekimlik oldu. [Deneme kaydı](../.codex/conversations/2027-01-01_desktop_me_restart.md) bu kesintinin sınırlarını açıklıyor.
 
 ## JEI
 

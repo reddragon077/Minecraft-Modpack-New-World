@@ -4,6 +4,9 @@ Son kayıt 1 Ocak 2027
 
 ## Gemi donanımı
 
+- [x] 1 Ocak • .107 [ME kesinti deneyi](../.codex/conversations/2027-01-01_desktop_me_restart.md). Dördüncü sandviçte ana ağ durdu. Kayıt tekrar açılınca aynı iş 64 sandviç, 64 şişe ve 64 kovayla bitti. Dört tohum korundu. Tepsi ağları bağımsız çalıştı.
+- [~] 1 Ocak • .107 [Sekiz dakikalık Yeryüzü seferi](Nano_Vizor.md#bir-sandviçle-sekiz-dakika). Bir sandviçle Denge I, su ve besin kaybı, 60 ve 15 saniye uyarıları, otomatik dönüş ve gemide dolum doğrulandı. Sabit platformda ölçüldü. Yürüyüş ve koşu sırasında matara ve rota dengesi açık.
+
 - [x] 1 Ocak • .107 [Hammaddeden tek sipariş](Gemi_Mutfagi.md#hammaddeden-tek-sipariş). İki bağımsız denemede 64’er sandviç teslim edildi. Dört tepsinin her biri 16 hasat yaptı. İkinci denemede boş şişeler de kovalarla birlikte ME ağına döndü. [Gecikme uyarıları ve ölçümler](../.codex/conversations/2027-01-01_desktop_me_harvest.md).
 
 - [x] 1 Ocak • .107 tek oyunculu [ME siparişi](Gemi_Mutfagi.md#ae2-ile-64-sandviç). Sefer ocağı paneli kapalıyken örüntü sağlayıcıdan gelen 64 set malzemeyi işledi. ME deposuna tam 64 Köprü Sandviçi döndü. 143 mutfak tarifi ayrıca makine yuvalarından geçti.
@@ -313,7 +316,8 @@ Düşük FE, geçmiş, çözülme, HUD ve GUI yeniden açma temel kabulü geçti
 - [~] Collection Buffer yüksek/full (tür slotu doluluğu ve gerçek BUFFER_FULL ayrı)
 - [~] Engine/Matrix
 - [~] Eksik drive (mevcut gemi uçuş hedefi gereksinimi)
-- [~] Yeni yapı ve yataklar için toplu keşif uyarısı, tekrar ve analiz yükseltme ayrımı otomatik testten geçti. Gerçek HUD kontrolü açık.
+- [x] .108 [Tek oyunculu saha denemesi](18_Ship_Alerts_Runtime_Kabul.md). İki yapı ve bir yatak için tür başına tek HUD bildirimi görüldü. İkinci taramalar ve gemiye dönüş aynı keşifleri tekrarlamadı. Geçmişte iki ayrı bilgi satırı kaldı.
+- [~] Analiz yükseltme ayrımı ve yeni bağlantıda sıfırlama otomatik testten geçti. Bu iki durumu ayrıca oyun içinde kontrol et.
 - [x] Player GUI temel FE/geçmiş/çözülme ve GUI yeniden açılışı kabulü (diğer türler, bağlantı/çıkış kenarları açık)
 - [x] Küçük HUD bildiriminin temel görünümü (vanilla action-bar; kullanıcı onayı)
 - [~] Tüm uyarı türleri, tekrar sınırları, bağlantı/çıkış, çok oyunculu/koruma/yük oyun kabulü
@@ -346,9 +350,9 @@ Altı parçalı demir yatağında 1.333 blok, ilk çıkarım sonrası 1.332, tek
 - [x] Navigation → Deposit hedefi
 - [x] TARDIS → Deposit bölgesine seyahat
 - [x] Mining Module çıkarımında son demir bloğu, 256 dolu tür yuvasında yerinde kaldı. Bir yuva açılınca tek çıkarım, 5.000 FE ve rezerv 1 → 0. Sonraki tick tekrar tüketmedi. Test için sıra, örüntü ve tampon hazırlandı.
-- [~] Mining GUI → seçili yatakta gerçek kalan yüzde ve sayı. Eksik ölçümde UNMEASURED. Görsel kontrol açık.
+- [~] [Seçili çinko yatağı](../.codex/conversations/2027-01-01_desktop_alerts.md) için Keşifler 781, Madencilik %100 ve 781/781 gösterdi. Ölçek 2 ve 3 denendi. Test aracı kazı bölgesini eşledi. Gerçek uçuşla varıştan sonraki görünüm ve eksik ölçüm açık.
 - [x] Boyut, aile, merkez ve blok konumları ile kalıcı tükenme defteri. Kayıt yeniden açıldı.
-- [~] Seçili yatak için sunucu Mining özetinde DEPLETED 0% doğrulandı. Discoveries ve Mining görüntü kontrolü açık.
+- [~] Seçili yatak için sunucu Mining özetinde DEPLETED 0% doğrulandı. Tükenen yatağın Keşifler ve Madencilik ekranları açık.
 
 1 Eylül 2026 oyun testiyle `URANINITE-RICH DEPOSIT` için şu zincir doğrulandı:
 
@@ -405,6 +409,7 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. Oyuncunun yeni önceliklerine göre JEI, mod sayfaları, ücretli ARS, döküm ve mevcut reaktörü doğrula. Masaüstünde gemiye gir. FE, Motor ve Warp matrislerinde modül listesini aç. Tablet → Sefer, sağ kenardaki dönüş tuşu, F6 ve gemi turunu kontrol et. Mevcut odaları sökmeden her iki erişim noktasını dene. Saha kaydıyla analiz, bir baskı ve bir döküm yap.
-2. İlk saha keşfinin tek HUD bildirimi ve seçili yataktaki Mining yüzdesini farklı GUI ölçeklerinde kontrol et. Acil dönüşte ek izin ve ölüm senaryolarını takip et.
-3. Çok oyunculu, koruma ve portal FPS denemelerini ayrı tut. Kabul edilmiş temel akışları yeniden başlatma.
+1. **Aşama 12** • Kopya gemide bir matrisi kendi terminalinden kapatıp aç. Tablet kapalıyken uyarıyı, geçmişte tek olay ve çözümü karşılaştır. Düşük WE, dolu tür yuvaları ile gerçek çıkarım engeli, menzil, ölüm ve yeni oturum ayrı kontroller. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
+2. **Yeryüzü** • [İlk saha gezisini](21_Tanik_Sefer.md#ilk-saha-gezisi) normal kapıdan oyna. Kütükle dön, saha çantasını tamamla, 32 ve 96 blok görevlerini sırayla aç. Araştırma öncesi ve sonrasında JEI, çalışma masası ve ME örüntülerini karşılaştır. Productive Metalworks ile ilk külçeyi lavdan dök.
+3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
+4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.

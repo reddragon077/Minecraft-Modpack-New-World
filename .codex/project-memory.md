@@ -2,7 +2,13 @@
 
 Last synchronized 2027-01-01
 
+## Tanık • 1 January 2027
+
+[Field checks](conversations/2027-01-01_desktop_alerts.md) • .108 preserves alert deduplication within a login even when the client player changes. Clear stale views on dimension change. Keep the old tick timestamps and epoch records readable without changing discovery IDs, source, labels or saves. The sole eight-minute stationary run was on .107. Test the walking route separately. Stage 12 remains partial.
+
 ## AE2 machine design • 1 January 2027
+
+[ME recovery](conversations/2027-01-01_desktop_me_restart.md) • With the four returns independently powered, losing the main grid after four deliveries and restarting the game preserved the crafting link. Wait for the drive to come online before reading stock. Do not resubmit the order on an empty read.
 
 [Raw ingredient acceptance](conversations/2027-01-01_desktop_me_harvest.md) on .107 used a real five-pattern ME order in two fresh copies. Keep one seed carrot per tray in an independent return loop. Only the product face supplies edible carrots. Filter lamp-top returns to empty glass for the main network. At 20 TPS allow about 49 minutes for 64 sandwiches starting with four seeds. AE2 Crafting Time can warn during normal crop growth.
 

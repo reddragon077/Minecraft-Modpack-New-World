@@ -35,6 +35,14 @@ Sahada pusulanın altındaki süre bitince gemi seni geri çeker. Gemiyle aynı 
 
 Koşmak dakikalık kayba 2 puan ekler. Su 35 ve 15'e indiğinde Tanık uyarır. Sıfırda soğutma sistemi her saniye bir saniye ek yaşam desteği harcar. Su kaybı doğrudan can götürmez. Gemide su ve besin kaybı durur. Matarayı doldurmakla içmek ayrı işlemlerdir.
 
+### Bir sandviçle sekiz dakika
+
+[ME ağından çıkan](Gemi_Mutfagi.md#hammaddeden-tek-sipariş) bir Köprü Sandviçi ile suyun 100, beş besin değerin 50 ve beslenme sayacın sıfırken yola hazırlandığını düşün. Gemide yediğin ilk sandviç Denge I sağlar. Sahada bonus 90. saniyede biter. Yaşam desteğinin süresi ayrı işler.
+
+Yeryüzü denemesinde güvenli bir platformda hareketsiz durduk. Koşmadık, matara kullanmadık. Bir dakika kala su 73, son 15 saniyede 70, otomatik dönüşte 69 oldu. Gemide su tüketimi ve besin kaybı durdu. Su göstergesindeki eksik puanları mataranla tamamlayabilirsin.
+
+[![Dönüşe 15 saniye kala Tanık vizörü ve yüzde 70 su](gorseller/tanik/sefer-donus.png)](gorseller/tanik/sefer-donus.png)
+
 ## Dengeli beslenme
 
 **N → Sefer → Beslenme / Matara → Besin etkileri** sayfasında en düşük puanlı gruba bak. Beş grup da 60'a ulaştığında Denge I, 80'e ulaştığında Denge II başlar. Denge II sütunu toplam bonusu gösterir. Kademeler birbirine eklenmez.

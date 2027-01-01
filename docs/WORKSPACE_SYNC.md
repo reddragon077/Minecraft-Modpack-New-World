@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Ship alerts in 0.5.108.0
+
+From .107, back up both project JARs, worlds and schematics with Minecraft closed. Replace only NewWorldCore and verify its hash against the lock. Test one field discovery and the return aboard in a separate copy. Keep the current DoctorWhoMod and ship layout. Laptop sync remains paused.
+
 ## Ship automation in 0.5.107.0
 
 Replace just NewWorldCore from .106 with the game closed. Back up worlds, schematics and both forks first. Keep the Minecraft, NeoForge, AE2 and DoctorWhoMod versions pinned. Inventories live in the ship dimension. Empty them before a downgrade. Use a disposable copy for the [ME terminal test](Gemi_Mutfagi.md#ae2-ile-64-sandviç). Laptop sync remains paused.

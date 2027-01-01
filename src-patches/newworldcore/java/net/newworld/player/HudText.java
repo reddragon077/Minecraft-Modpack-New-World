@@ -155,6 +155,32 @@ final class HudText {
             GEOLOGICAL ANOMALY=JEOLOJİK ANOMALİ
             METALLIC ANOMALY=METAL İZİ
             RESOURCE-RICH DEPOSIT=ZENGİN MADEN YATAĞI
+            ZINC-RICH DEPOSIT=ÇİNKO YATAĞI
+            PLATINUM-RICH DEPOSIT=PLATİN YATAĞI
+            LEAD-RICH DEPOSIT=KURŞUN YATAĞI
+            CERTUS QUARTZ DEPOSIT=CERTUS KUVARS YATAĞI
+            FLUORITE-RICH DEPOSIT=FLORİT YATAĞI
+            SILVER-RICH DEPOSIT=GÜMÜŞ YATAĞI
+            ALUMINUM-RICH DEPOSIT=ALÜMİNYUM YATAĞI
+            NICKEL-RICH DEPOSIT=NİKEL YATAĞI
+            URANINITE-RICH DEPOSIT=URANİNİT YATAĞI
+            URANIUM-RICH DEPOSIT=URANYUM YATAĞI
+            IRON-RICH DEPOSIT=DEMİR YATAĞI
+            COPPER-RICH DEPOSIT=BAKIR YATAĞI
+            GOLD-RICH DEPOSIT=ALTIN YATAĞI
+            TIN-RICH DEPOSIT=KALAY YATAĞI
+            LAPIS-RICH DEPOSIT=LAPİS YATAĞI
+            CARBON-RICH DEPOSIT=KARBON YATAĞI
+            OSMIUM-RICH DEPOSIT=OSMİYUM YATAĞI
+            REDSTONE-RICH DEPOSIT=KIZILTAŞ YATAĞI
+            DIAMOND-RICH DEPOSIT=ELMAS YATAĞI
+            EMERALD-RICH DEPOSIT=ZÜMRÜT YATAĞI
+            DEPOSIT=YATAK
+            MASSIVE=BÜYÜK YATAK
+            MOTHERLODE=ANA DAMAR
+            RESERVE UNMEASURED=REZERV ÖLÇÜLMEDİ
+            UNMEASURED=ÖLÇÜLMEDİ
+            LAST SCAN CH=SON TARAMA BÖLGESİ
             unknown signal=belirsiz sinyal
             metallic signature=metal izi
             resource-rich signature=yoğun maden izi
@@ -309,6 +335,7 @@ final class HudText {
                 return "SON GÖRÜLME " + time.group(1) + " " + unit + " ÖNCE";
             }
         }
+        if (value.contains("% / ")) value = value.replace(" OF ", " / ");
         String exact=TR.get(value);
         return exact!=null ? exact : PHRASE.matcher(value).replaceAll(m->TR.get(m.group()));
     }

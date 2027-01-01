@@ -1,9 +1,11 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.107.0-alpha-machine-ports",
+  "version": "0.5.108.0-alpha-alert-session",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Report the age of real-time field discoveries without truncating timestamps and localize deposit labels in Turkish.",
+    "Keep ship alert sequences and cooldowns through dimension changes during one connection.",
     "Persist ship machine inventories and expose sided production, returns and supply slots to AE2.",
     "Show Tanik station inputs, catalysts, outputs, operating costs, duration and prerequisites in JEI.",
     "Cook registered Farmer's Delight, Corn Delight and ship meals in the galley. Share four active hydroponic trays per ship.",

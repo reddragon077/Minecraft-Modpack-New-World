@@ -63,6 +63,14 @@ public final class PlayerDiscoveries0650SmokeTest {
         }
         accept(PlayerDiscoveries0650.STATUS_ROUTE_OK);
         favoritesChecks();
+        accept(PlayerDiscoveries0650.SNAPSHOT_BEGIN_BASE + 1);
+        accept(PlayerDiscoveries0650.RECORD_BEGIN);
+        number(PlayerDiscoveries0650.FIELD_LAST_SEEN, -66);
+        accept(PlayerDiscoveries0650.RECORD_END);
+        accept(PlayerDiscoveries0650.SNAPSHOT_END);
+        expectText("wall clock age", PlayerDiscoveries0650.lastSeenLabel(
+                PlayerDiscoveries0650.clientEntries().getFirst(), 987654321L), "LAST SEEN 1m AGO");
+        PlayerDiscoveries0650.resetClientLink();
         System.out.println("Player Discoveries snapshot smoke test passed.");
     }
 

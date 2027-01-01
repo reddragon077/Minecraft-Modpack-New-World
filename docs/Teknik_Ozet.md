@@ -2,13 +2,15 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Makine otomasyonu ve JEI 0.5.107.0
+## Tanık bildirimleri ve otomasyon 0.5.108.0
+
+[Aynı oturumda boyut değiştirme](18_Ship_Alerts_Runtime_Kabul.md) önceki uyarıları yeniden oynatmaz. Keşif defteri, oyun zamanı tutan eski kayıtları ve gerçek zamanla kaydedilen saha taramalarını destekler. Sunucu ikinci grupta son görülmeden beri geçen saniyeleri yollar. Dünya kayıt biçimi değişmedi.
 
 Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü. [Sürüm kilidinde](../pack-lock.json) CurseForge üzerinden gelen 311 modun 310'u etkin. Beş kaynak paketi ve dört shader paketiyle toplam 320 CurseForge kaydı var. NewWorldCore ve DoctorWhoMod ile 312 etkin JAR kullanılıyor.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.107.0-alpha-machine-ports` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.108.0-alpha-alert-session` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 33 sayfa, 231 görev. 169 eşya ve 62 eylem hedefi. Ek 23 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |

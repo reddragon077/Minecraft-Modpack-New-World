@@ -30,7 +30,7 @@ Teknik komutlar ve güvenlik sınırları [`docs/WORKSPACE_SYNC.md`](docs/WORKSP
 
 ## Mevcut geliştirme kapısı
 
-[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) için NewWorldCore `0.5.107.0-alpha-machine-ports` ile dört yeni CurseForge dosyası birlikte gerekir. [Ayrıntılı geçiş adımları](docs/Kurulum.md) ve [güncel doğrulama kaydı](.codex/HANDOFF.md) bilgisayar değişiminde önceliklidir.
+[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) için NewWorldCore `0.5.108.0-alpha-alert-session` kullan. .105 öncesinden geçiyorsan dört ek CurseForge dosyasını da kur. [Ayrıntılı geçiş adımları](docs/Kurulum.md) ve [güncel doğrulama kaydı](.codex/HANDOFF.md) bilgisayar değişiminde önceliklidir.
 
 Toplam 320 CurseForge öğesi var. 311 modun 310'u etkin. Beş kaynak paketi, dört shader paketi ve repodaki iki özel fork ayrıca kullanılmaktadır.
 
