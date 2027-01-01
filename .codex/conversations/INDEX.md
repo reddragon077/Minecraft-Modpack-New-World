@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-01 — desktop — AE2 machine inventories](2027-01-01_desktop_ae2_slots.md) — .106 inventory audit and design requirement. Implementation pending.
+
 - [2027-01-01 — desktop — station JEI .106](2027-01-01_desktop_station_jei.md) — Recipe and uses pages for Tanık stations and tablet item lookup. Laptop sync paused.
 
 - [2027-01-01 — desktop — galley .105](2027-01-01_desktop_galley.md) — Ship cooking, four active hydroponic trays and four new CurseForge pins. Laptop sync remains paused.

@@ -2,6 +2,10 @@
 
 Updated 2027-01-01 • REDDRAGON07 • main • station JEI .106
 
+## Machine automation
+
+The user wants every machine designed for AE2. [Inventory audit and first test](conversations/2027-01-01_desktop_ae2_slots.md). The .106 kitchen uses player inventory and the research tray is temporary. No machine conversion has shipped. The proposed first test is one sandwich ordered and returned through ME with all panels closed.
+
 ## Desktop player check
 
 [.106 test record](conversations/2027-01-01_desktop_station_jei.md) · [JEI station cards](../docs/Gemi_Mutfagi.md#jei). Check R on Köprü Sandviçi, U on the hob, R on a planted crop and the research cost before and after a study. Keep the ship layout unchanged. Use a test copy. Laptop sync remains paused.

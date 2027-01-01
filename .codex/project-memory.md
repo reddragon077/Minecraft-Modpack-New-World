@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-01
 
+## AE2 machine design • 1 January 2027
+
+Design every machine for AE2 automation. For item processing plan persistent machine inputs, outputs and returns accessible with the panel closed. Preserve research, FE, crop limits and actions that require a player. [Scope and proposed tests](conversations/2027-01-01_desktop_ae2_slots.md). The .106 JEI work did not add machine inventories.
+
 ## Ship station JEI • 1 January 2027 • .106
 
 [Record](conversations/2027-01-01_desktop_station_jei.md) · [Guide](../docs/Gemi_Mutfagi.md#jei). Use the real JEI recipe and catalyst views for ship operations. R shows a product, U shows uses of ingredients and stations. The layouts are read-only, with server checks in the existing panels. Keep grade, quantity, FE, remainders and prerequisites aligned with server actions. Phase crystal switches to WE after stability. Keep laptop sync paused.

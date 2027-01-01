@@ -4,6 +4,8 @@
 
 ## JEI
 
+**.106 sürümünde AE2 bağlantısı** henüz yok. Sefer ocağı, evye ve hidroponik tepsi malzemeleri çantandan alır. Hazırladığın yemek, topladığın hasat ve boş kaplar çantana döner. Tepsideki bitkiyi olgunlaşınca panelden hasat edersin. JEI simgeleri tarifi gösterir. Bu üç bloğa doğrudan eşya aktaramazsın.
+
 **Köprü Sandviçi** üzerinde **R** tuşuna bas. Soldaki ocak simgesi hangi cihazı kullanacağını gösterir. Kartın üst kısmında mutfak sekmesini, alt kısmında enerji tüketimini, süreyi ve varsa ön koşulu görürsün. Tarifin malzemelerinden birinin üzerinde **R** ile o malzemenin yapılışına geçebilirsin.
 
 **U** ile bir istasyonun işlemlerini veya malzemenin kullanım alanlarını aç. Örneğin **Fidanlık ışığı** üzerinden hidroponik ürünlere, mısır üzerinden hem ekim hem mutfak işlemlerine ulaşabilirsin. Birden çok sekme varsa üstteki makine simgesini seç. Tuşları değiştirdiysen JEI ayarındaki tarif ve kullanım tuşları geçerlidir.
