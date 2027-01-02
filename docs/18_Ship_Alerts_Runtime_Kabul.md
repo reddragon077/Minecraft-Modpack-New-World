@@ -22,7 +22,7 @@ Sahip izleyici moduna geçince hem denetleyici hem servis paneli kapalı kaldı.
 |---|---|
 | [![Motor matrisinin kesintisi ve çözümü](gorseller/tanik/iki-oyuncu-motor.png)](gorseller/tanik/iki-oyuncu-motor.png) | [![Hedef için eksik sürücü uyarısı ve çözümü](gorseller/tanik/iki-oyuncu-surucu.png)](gorseller/tanik/iki-oyuncu-surucu.png) |
 
-Bu deneme tek bilgisayarda, oyunun yerleşik sunucusunda yapıldı. Ortak mürettebat yetkileriyle tek gemide başlama ve bağımsız sunucu kabulü açık.
+Bu deneme tek bilgisayarda, oyunun yerleşik sunucusunda yapıldı. Bağımsız sunucu kabulü açık. Mürettebat sistemi ve rol adları planlanmıyor.
 
 ## 1 Ocak 2027 • .111 hedef, bakım ve analiz
 
@@ -108,7 +108,7 @@ Düşük FE/geçmiş/çözülme ekran kanıtıyla; HUD bildirimi ve GUI yeniden 
 ## Kalan genişletilmiş kontrol
 
 1. Diğer uyarı türleri için doğal oyun durumunda Overview/History eşleşmesini karşılaştır; kabul edilen temel FE/HUD/reopen kontrolünü sırf bu liste için tekrarlama.
-2. Aynı motor denemelerini bağımsız sunucuda tekrarla. Ziyaretçiyi gemi sahibinden ve ileride davet edilecek mürettebattan ayrı değerlendir.
+2. Aynı motor denemelerini bağımsız sunucuda tekrarla. Gemi sahibi, ziyaretçi ve izleyici erişimini kontrol et.
 3. WE ve toplama eşiğini doğal oyun koşullarında fiziksel terminalle karşılaştır. .111 denemesinde gerçekten uçulmadı. Çalışan sürücüyle tam uçuşu ve yakıtı ayrıca ölç.
 4. [.110 tek oyuncu denemesinde](../.codex/conversations/2027-01-01_desktop_clone.md) aynı bağlantı ve önceki uyarı hem NeoSync klonuna geçiş hem klonsuz yeniden doğuş sonrasında korundu. .109 yeniden giriş ve menzil denemeleri de geçti. Eşli oyun açık.
 

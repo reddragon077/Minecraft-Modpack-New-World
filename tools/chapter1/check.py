@@ -90,7 +90,6 @@ def check():
         for key,(name,x,y) in layout():
             if name==page:
                 assert key in OPTIONAL and f'advancement: "{NS+key}"' in pages[page],key
-                assert not json.loads((ADV/(node(key)+".json")).read_bytes())["display"]["show_toast"]
     assert deps["galley_water"]==deps["galley_open"]==deps["med_scan"]==deps["rinse_check"]=={"suit"}
     assert deps["med_heal"]=={"med_scan"} and deps["rinse_suit"]=={"rinse_check"}
     assert deps["galley_meal"]=={"galley_open"} and deps["galley_balance"]=={"galley_meal"}
@@ -128,6 +127,7 @@ def check():
         rows.add((x,y))
         keys.add(k)
         adv=json.loads((ADV/(node(k)+".json")).read_bytes())
+        assert adv["display"]["show_toast"] is False and adv["display"]["announce_to_chat"] is False, k
         if k in QUANTITIES:
             assert adv["criteria"]["verified"]["conditions"]["items"][0]["count"]=={"min":QUANTITIES[k]}
         assert adv["display"]["icon"]["id"]==full(icon.lstrip("!"))
@@ -349,7 +349,14 @@ def audit(folder):
          "redstone amethyst_shard glass sand lapis_lazuli quartz_ore obsidian diamond raw_iron raw_copper raw_gold "
          "glass_pane bucket lava_bucket stone smooth_stone furnace chest crafting_table piston book string "
          "observer comparator redstone_block blast_furnace hopper iron_trapdoor wheat_seeds bone_meal").split()}
-    got.update({"mbtool:mbtool","kubejs:salvage","kubejs:damaged_nav","replication:memory_chip",
+    # Lost locker parts must be craftable before the first pour, even without ingots.
+    recovery="newworldcore:echo/salvage_recovery"
+    assert all(recovery not in ids for ids in gates.values())
+    assert {"newworldcore:echo/starter_controller","newworldcore:echo/starter_coil"}<=gates["metals"]
+    assert by_type[recovery]=="kubejs:shaped"
+    slots="raw_iron raw_copper raw_iron glass redstone glass raw_iron raw_copper raw_iron"
+    assert (recovery,"crafting",["minecraft:"+s for s in slots.split()]) in recipes["kubejs:salvage"]
+    got.update({"mbtool:mbtool","kubejs:damaged_nav","replication:memory_chip",
                 "productivemetalworks:ingot_cast","kubejs:research_console","kubejs:archive_console"})
     for retired in ("kubejs:production_controller","kubejs:foundry_panel"):
         assert not recipes.get(retired) and retired not in str(ROWS)
@@ -371,7 +378,7 @@ def audit(folder):
     def need(*outputs):
         resolve()
         assert not set(outputs)-got, sorted(set(outputs)-got)
-    need("minecraft:torch","minecraft:barrel","productivemetalworks:fire_clay")
+    need("minecraft:torch","minecraft:barrel","productivemetalworks:fire_clay","kubejs:salvage")
     assert any(t=="smelting" for _,t,_ in recipes["productivemetalworks:fire_brick"])
     got.update({"kubejs:grid_board","productivemetalworks:fire_brick","kubejs:metal_die"})
     need(*("productivemetalworks:"+s for s in ("black_foundry_controller black_foundry_drain black_foundry_tank "

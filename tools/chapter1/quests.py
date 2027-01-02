@@ -31,7 +31,7 @@ ROWS = [
 ("stash","stone",1,4,"barrel","Sana ayrılmış yer","Etiketin yazısı silinmiş. İlk harf senin mi?","Altı tahta ve iki ahşap basamakla fıçı yap. İçine yedeklerini koy. Bir sonraki sayfa Overworld. Orada ilk izi ara.",""),
 ("field_pack","tool light stash",1,5,"!minecraft:bundle","Dışarıdan gelen ses","Kendi sesin sandın. Kayıt, senden bir saniye önce nefes aldı.","Kazma, meşale ve fıçı kayıtları tamam. Overworld sayfasını aç. Kapıdan 32 blok ötede ilk izi dinle. Dönüş için Sefer ekranını kullan.",""),
 ("trail","field_pack",1,6,"!minecraft:oak_sapling","Bir • Kapı gözden kaybolunca","İlk kez arkanı döndüğünde kapı görünmüyor. Pusula hâlâ aynı yeri gösteriyor.","Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle.",""),
-("horizon","trail",1,7,"!spyglass","İki • Ufuk","Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında.","Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. Tanık gömülü bir istasyonun izini yakalayınca N → Sefer → İstasyon 11’i aç.",""),
+("horizon","trail",1,7,"!spyglass","İki • Ufuk","Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında.","Geminin dış kapısından yatayda 96 blok uzaklaş. Suda yüzüyorsan kıyıya çık. Gökyüzünü doğrudan görebildiğin bir yerde bir saniye bekle. Tanık sinyali yakalayınca N → Sefer → İstasyon 11’i aç.",""),
 ("echo_data","horizon",1,8,"!minecraft:amethyst_shard","Üç • Ön yankı","İstasyon 11 terk edilmiş. Alıcısı hâlâ senin nefesini kaydediyor.","Yeryüzü’nde N → Sefer → İstasyon 11’e bak. Mavi izlere yaklaş. Açık havada işaretin 5 blok yakınında üç kaydı en eskiden en yeniye doğru seç. Yanlış sırada kayıtlar başa döner. Ulaşamazsan kapıdan en az 96 blok uzakta başka bir açık alanda yeniden ölç. Veri Tanık’ta kalır. Cam ve çalışan Powah ile ilk araştırmayı açar.",""),
 ("iron","horizon",2,0,"iron_ingot","Sinyalin kaynağı","Gövdeyi tutan eski bir perçinin bileşimi tanıdık.","Demir erit. Kızıltaş, altın ve elmas için demir kazma ayır. Ham metallerden birer örnek sakla.","raw_iron 2"),
 ("copper","horizon",2,-1,"copper_ingot","İletken damar","Bakır, ana devrenin ilk katmanını oluşturacak.","Bakır erit. Laboratuvar, dürbün ve kablolar için bir düzine külçe iyi bir başlangıç.","glass 4"),
@@ -158,9 +158,10 @@ def generate():
             "trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":item}]}}
         if key in QUANTITIES:
             criterion["conditions"]["items"][0]["count"]={"min":QUANTITIES[key]}
+        # FTB Quests announces these same objectives. Keep vanilla evidence silent.
         display={"title":{"text":title},"description":{"text":hint},"icon":{"id":item},
                  "frame":"challenge" if key=="end" else "goal" if server else "task",
-                 "announce_to_chat":False,"show_toast":server and filename not in {"00_bridge","01_galley","01_care","08_preflight"},"hidden":False}
+                 "announce_to_chat":False,"show_toast":False,"hidden":False}
         adv={"display":display,"criteria":{"verified":criterion}}
         if deps:
             adv["parent"]=NS+node(deps[0])

@@ -4,14 +4,14 @@
       "text": "Cevherin hafızası"
     },
     "description": {
-      "text": "Radarla bir yatak bul. Yakınında N → Tarama ile jeolojik kayıt oluştur. Eşleşen ham metali konsolda 3 dakika ve 50.000 FE ile araştır. Elindeki Sefer kazmasını güç devresiyle yükseltebilirsin. Konsolda Çevre → Isıl astar artık kullanılabilir."
+      "text": "Radarla bir demir veya bakır yatağı bul. Yatağın yatayda 48 blok yakınına gel ve N → Tarama ile jeolojik kaydı doğrula. Güç devresiyle Sefer kazmanı yükseltebilirsin. Yatakla eşleşen ham metalden iki tane ayır. Birini konsolda araştır (3 dakika, 50.000 FE), diğerini ilk döküm için sakla. Konsolda Çevre → Isıl astar artık kullanılabilir."
     },
     "icon": {
       "id": "kubejs:metal_die"
     },
     "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": true,
+    "show_toast": false,
     "hidden": false
   },
   "criteria": {

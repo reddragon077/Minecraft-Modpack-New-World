@@ -32,6 +32,10 @@ ServerEvents.recipes(event => {
   craft('quantum',k+'quantum_catalyst',[' S ','FEF',' S '],{S:'mekanism:alloy_atomic',F:a+'engineering_processor',E:k+'sample_yarik'})
   craft('nav_backup',k+'damaged_nav',[' T ','PAP',' T '],{T:a+'logic_processor',P:m+'paper',A:k+'automation_board'})
   craft('salvage',k+'salvage',[' I ','GRG',' I '],{I:m+'iron_ingot',G:m+'glass',R:m+'redstone'})
+  // A lost locker part must be replaceable before the first ingot. Both
+  // foundry components still require the Metallurgy study.
+  craft('salvage_recovery',k+'salvage',['ICI','GRG','ICI'],
+    {I:m+'raw_iron',C:m+'raw_copper',G:m+'glass',R:m+'redstone'})
   // Dry-start path. Recovery parts replace the metal bucket and blast furnace only here.
   const fire='productivemetalworks:fire_brick'
   craft('starter_coil','productivemetalworks:liquid_heating_coil',['CCC','CSC','BBB'],{C:m+'cobblestone',B:fire,S:k+'salvage'})

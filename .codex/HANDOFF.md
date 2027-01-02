@@ -1,8 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-02 • REDDRAGON07 • main • Two local clients .114 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • Earth field run .114 • Stage 12 partial
 
-[Two-client test](conversations/2027-01-02_desktop_two_players.md) · [Runtime evidence](../docs/18_Ship_Alerts_Runtime_Kabul.md). Two desktop clients on an isolated integrated server confirmed owner-only motor maintenance and separate alert histories. The second player started with another ship and the unfinished tour recalled them there. A visitor is not an invited crew member. Keep single-ship co-op open. No new JAR, world migration or laptop change.
+[Earth field run](conversations/2027-01-02_desktop_field.md) · [First pour](../docs/08_Production_Chamber.md). No crew system, invitations or naming. Keep the current [owner and visitor rules](conversations/2027-01-02_desktop_two_players.md). Tested the first door, signal, Power, local flight and iron survey, then used the same world's backup for Metallurgy and the first pours. Ship the updated quest languages, advancements and echo.js together. No new JAR. Laptop paused.
 
 [.114 test record](conversations/2027-01-02_desktop_lifedeck.md) · [Deck guide](../docs/Gemi_Mutfagi.md). On new stock bridges the hob, sink, infirmary and rinse cabin are installed at Y 124. N → Sefer → Kask completes İkinci deri and unlocks manual use. The water reward now gives one honey bottle. Keep the .113 reward ID, previous interiors, research durations and original tour route. Wait for the player's final layout before adding tour stops. Laptop paused.
 
@@ -223,9 +223,9 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-In a fresh save, try the starter stations after İkinci deri. After the player finishes the interior, add the three stops to the tour and update the directions. Keep the [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) open for unaided meal planning, all three environmental studies, first jump latency and the return trip.
+Reproduce the dug-out landing at (218,10,90) on a disposable copy. The ship door stayed at (216,67,88). Check for a safe floor near door height before using the deep shaft. Keep the full [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) open. Continue the .114 test save from the first pours to ME and electronics, three environmental studies, Köz and return. Add the three life deck tour stops only after the player finishes the interior.
 
-Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable dedicated server when available. Repeat the permission checks and compare both histories. Before implementing shared play, define how a second player joins the first ship before automatic provisioning, who may service it and who receives its alerts. On a fresh solo ship follow the exterior door, 32 and 96 blocks, Station 11, Power, deposit analysis, Metallurgy and first pour without supplied flags or material. Keep the laptop paused.
+Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable dedicated server when available. Repeat existing permission checks and compare both histories. Keep the laptop paused.
 
 ## Remaining desktop checks
 

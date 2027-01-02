@@ -97,10 +97,10 @@
 	quest.157C719682AD3E4E.quest_desc: [ "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle." ]
 	quest.14936037F6234838.title: "Acil durum deposu"
 	quest.14936037F6234838.quest_subtitle: "Tanık • Acil durum deposu"
-	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç. Varsayılan konum X −4 Y 124 Z −21. Kurulum aletini, tek kalıbı ve Memory Chip’i sakla. Araştırma ve seyir konsollarını ara kata yerleştir." ]
+	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç (X −4 Y 124 Z −21). Yapı aletini, kalıbı, iki bakım parçasını ve Memory Chip’i gemide bırak. Araştırma ve seyir konsollarını ara kata yerleştir. Bakım parçasını kaybedersen dört ham demir, iki ham bakır, iki cam ve bir kızıltaşla yenileyebilirsin." ]
 	quest.1B837BA1E6F24B8F.title: "İki • Ufuk"
 	quest.1B837BA1E6F24B8F.quest_subtitle: "Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında."
-	quest.1B837BA1E6F24B8F.quest_desc: [ "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. Tanık gömülü bir istasyonun izini yakalayınca N → Sefer → İstasyon 11’i aç." ]
+	quest.1B837BA1E6F24B8F.quest_desc: [ "Geminin dış kapısından yatayda 96 blok uzaklaş. Suda yüzüyorsan kıyıya çık. Gökyüzünü doğrudan görebildiğin bir yerde bir saniye bekle. Tanık sinyali yakalayınca N → Sefer → İstasyon 11’i aç." ]
 	quest.1B5E3243B905F392.title: "Karanlıktan çıkış"
 	quest.1B5E3243B905F392.quest_subtitle: "Tanık • Karanlıktan çıkış"
 	quest.1B5E3243B905F392.quest_desc: [ "Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et." ]
@@ -130,7 +130,7 @@
 	quest.13D157F6B18A09CA.quest_desc: [ "Depodaki seyir arşivini araştırma masasının yanına yerleştir. Kayıtlar sekmesinden Tarama ile yerinde incelediğin bir yapıyı seç." ]
 	quest.1AC5EDEB920B0912.title: "Cevherin hafızası"
 	quest.1AC5EDEB920B0912.quest_subtitle: "Tanık • Cevherin hafızası"
-	quest.1AC5EDEB920B0912.quest_desc: [ "Radarla bir yatak bul. Yakınında N → Tarama ile jeolojik kayıt oluştur. Eşleşen ham metali konsolda 3 dakika ve 50.000 FE ile araştır. Elindeki Sefer kazmasını güç devresiyle yükseltebilirsin. Konsolda Çevre → Isıl astar artık kullanılabilir." ]
+	quest.1AC5EDEB920B0912.quest_desc: [ "Radarla bir demir veya bakır yatağı bul. Yatağın yatayda 48 blok yakınına gel ve N → Tarama ile jeolojik kaydı doğrula. Güç devresiyle Sefer kazmanı yükseltebilirsin. Yatakla eşleşen ham metalden iki tane ayır. Birini konsolda araştır (3 dakika, 50.000 FE), diğerini ilk döküm için sakla. Konsolda Çevre → Isıl astar artık kullanılabilir." ]
 	quest.1CA17462817660D7.title: "Başlık değişimi"
 	quest.1CA17462817660D7.quest_subtitle: "Yan görev • Sapın içindeki kılcal kanallar yeniden parlıyor."
 	quest.1CA17462817660D7.quest_desc: [ "Laboratuvarda Girdi’ye sefer aletini, Kart’a bir güç devresi koy. Yükselt’e basıp Ürün’ü al. Demir başlık açılır. Sonraki seviyelerde ME bağlantı kartı ve sentez kartı gerekir. Kazma, balta, kürek ve kılıcı ayrı ayrı yükseltebilirsin." ]
@@ -157,7 +157,7 @@
 	quest.1D07E15D5063B861.quest_desc: [ "Bir yedek gemi durum paneli üret. Alt orta yuvaya tak ve yanlarını eşit sayıda camla doldur. Üstüne tam bir sıra daha ekle. FE, WE ve motor durumunu karşılaştır." ]
 	quest.147B56C5FFBBD1AC.title: "Isıya dayanıklı harç"
 	quest.147B56C5FFBBD1AC.quest_subtitle: "Bir adet edin"
-	quest.147B56C5FFBBD1AC.quest_desc: [ "Kıyıdan kil ve kum topla. Beş kil topuyla dört kumu dama düzeninde birleştir. Seri üretim için birkaç parti hazırla." ]
+	quest.147B56C5FFBBD1AC.quest_desc: [ "Kıyıda 14 kil bloğu kaz. 55 kil topu ve 44 kumla 11 parti harç yap. Her partide dört köşeye ve merkeze kil topu, kalan yerlere kum koy. Tankın camı için ayrıca bir kum ayır. Dalışta vizördeki nefesi izle." ]
 	quest.19265429DF96EFB6.title: "Seyir hattı"
 	quest.19265429DF96EFB6.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.19265429DF96EFB6.quest_desc: [ "Bir seyir paneli üret. Keşiflerden bir hedef seçince yönünü duvarda izle. Terminale yüklü adımın WE maliyeti gösterilir." ]
@@ -181,7 +181,7 @@
 	quest.1B5DDF8D8AFFD0C5.quest_desc: [ "Kayıtlar’da aynı L2 yapısını seç. Kâğıdın yerine ametist parçası koyup Analiz et’e bas. 6.000 FE harcanır. Analiz yükselir, uçuş başlamaz." ]
 	quest.130D953E454C42E8.title: "Su buharı kesilene kadar"
 	quest.130D953E454C42E8.quest_subtitle: "Tek yığında 8 adet"
-	quest.130D953E454C42E8.quest_desc: [ "Harçları fırınla. Tuğlaları hemen blok yapma. Kontrolcü, tahliye ve tank için tekli tuğla gerekiyor." ]
+	quest.130D953E454C42E8.quest_desc: [ "İlk kurulum için 41 ateş tuğlası pişir. 37 tanesini tekli bırak. Kalan dördünü 2×2 dizerek dört siyah ateş tuğlası bloğu yap. Birini kullan, üçünü yükseltmeye sakla." ]
 	quest.1B595593AF81B891.title: "Gece vardiyası"
 	quest.1B595593AF81B891.quest_subtitle: "Yan görev • Tek yığında 2 adet"
 	quest.1B595593AF81B891.quest_desc: [ "İki şerit aydınlatma bloğu edin. Işığı uzatmak için ilk parçanın yan yüzüne ikinciyi yerleştir." ]
@@ -202,7 +202,7 @@
 	quest.1FC27EEA41B3DD9A.quest_desc: [ "Camı sekiz ateş tuğlasıyla çevrele. Siyah tank lav içindir. Erimiş cevher haznede kalacak." ]
 	quest.18583F66BDED232B.title: "Sıcak taban"
 	quest.18583F66BDED232B.quest_subtitle: "Tanık • Sıcak taban"
-	quest.18583F66BDED232B.quest_desc: [ "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Boş kovayı yüzeyde lavla doldur." ]
+	quest.18583F66BDED232B.quest_desc: [ "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Kovayı doldurmak için lavın kaynağına sağ tıkla. Akan lav kovaya girmez." ]
 	quest.1AEB0B39745138A1.title: "Kazı vardiyası"
 	quest.1AEB0B39745138A1.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.1AEB0B39745138A1.quest_desc: [ "Kazı paneli üret. El frenini çek, madencilik terminalinden kazıyı başlat. Ekrandaki sayılar bu sahada çıkarılan blokları gösterir. Freni bıraktığında kazı durur." ]
@@ -223,7 +223,7 @@
 	quest.1C9439AC73E9B8DA.quest_desc: [ "Depodaki külçe kalıbını döküm masasına koy. Kalıbı kaybettiysen sekiz tuğla ve bir kil topuyla yenileyebilirsin." ]
 	quest.14172ECFF6E3EA34.title: "İlk külçe"
 	quest.14172ECFF6E3EA34.quest_subtitle: "Tanık • İlk külçe"
-	quest.14172ECFF6E3EA34.quest_desc: [ "Siyah kontrolcüyü açıp hazneye ham demir koy. Tankta lav ve musluğun altındaki masada külçe kalıbı olsun. Demir eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır. Hazneye her yuvada tek parça olacak şekilde yükle. Kalan metali de dök. Masada çok az yabancı sıvı kalırsa boş kovayla eğilerek sağ tıkla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.14172ECFF6E3EA34.quest_desc: [ "Tanka lav doldur. Musluğun altındaki masaya külçe kalıbını yerleştir. Siyah kontrolcüye ham bakır veya ham demir koy. Metal eriyince musluğu aç. Soğuyan külçeyi almak için döküm masasına boş elle sağ tıkla. Kalıp masada kalır. Hazneye her yuvada tek parça olacak şekilde yükle. Kalan metali de dök. Masada çok az yabancı sıvı kalırsa boş kovayla eğilerek sağ tıkla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.169436D4A52D740D.title: "Demir dökümü"
 	quest.169436D4A52D740D.quest_subtitle: "Tanık • Demir dökümü"
 	quest.169436D4A52D740D.quest_desc: [ "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez." ]

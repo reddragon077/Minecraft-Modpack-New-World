@@ -4,7 +4,9 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
-- [2027-01-02 — desktop — Two local players](2027-01-02_desktop_two_players.md) — .114 motor service permissions and separate histories on an integrated server. Shared crew start and dedicated server remain open.
+- [2027-01-02 — desktop — Earth field run](2027-01-02_desktop_field.md) — .114 Survival route, research, recovery recipe and quest notifications. Crew and naming dropped.
+
+- [2027-01-02 — desktop — Two local players](2027-01-02_desktop_two_players.md) — .114 motor service permissions and separate histories on an integrated server. Dedicated check open.
 
 - [2027-01-02 — desktop — Life deck](2027-01-02_desktop_lifedeck.md) — .114 starter kitchen, infirmary and decontamination on new bridges. Basic operation follows the suit lesson. Final walkthrough deferred to the layout pass.
 

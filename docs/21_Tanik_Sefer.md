@@ -57,7 +57,7 @@ Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 
 
 ![Dalış denemesinde 14 dakika 49 saniye sefer süresine rağmen %29 kalan nefes](gorseller/tanik/dalis-nefesi.png)
 
-Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle.
+Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle. Mesafeyi geçmene rağmen görev ilerlemezse kıyıya çık ve üstü açık bir yerde dur.
 
 ### İstasyon 11
 
@@ -71,6 +71,12 @@ Tanık, 96 blok ölçümünden sonra geride bıraktığın yolda bir sinyal yaka
 - Şema artık Tanık’ta. Cam üret, Powah Starter’ı çalıştır ve ara kattaki araştırma konsoluna bir odun kömürü koy. Güç araştırması temel maliyetle iki dakika ve 25.000 FE karşılığında dört kart verir. Konsolu kapatabilirsin.
 
 Önceden konsol, laboratuvar ya da Güç görevini bitirdiysen kendi gemine döndüğünde bu kayıt tamamlanır.
+
+**İlk metal için** radarda bir demir veya bakır yatağı seç. Seyir ekranındaki **Yataklar** sekmesinden rota oluştur. Yatağın yatayda 48 blok yakınına gelince gemiden çıkıp **N → Tarama** ile jeolojik kaydı doğrula. Kapının önünü sağlam bırak. Çıkışın altını kazarsan sonraki iniş kuyunun dibinde olabilir. Yatağın türüne uyan ham metalden birini araştırmaya, birini [ilk döküme](08_Production_Chamber.md) ayır.
+
+| [İlk çıkış](gorseller/tanik/saha-door.png) | [İstasyon 11 sinyali](gorseller/tanik/saha-echo.png) | [Demir yatağı](gorseller/tanik/saha-vein.png) |
+|---|---|---|
+| ![Kapı açık, 14 dakika 57 saniye kaldı](gorseller/tanik/saha-door.png) | ![Sinyal çözüldü](gorseller/tanik/saha-echo.png) | ![Yatağın bulunduğu saha](gorseller/tanik/saha-vein.png) |
 
 #### On bir saniye önce
 

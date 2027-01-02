@@ -2,6 +2,15 @@
 
 Reaktör odasında malzemelerini hazırladığın yedi parçayı Multi Builder Tool bir araya getirir. Gerektiğinde elle de kurabilirsin. Önce [Metalürji](20_Chapter_1_Kurtarma.md) araştırmasını tamamla.
 
+## İlk döküm için malzemeler
+
+- Bir demir veya bakır yatağını yerinde doğrula. Eşleşen ham metalin birini Metalürjiye ver. Bir tane de eritmek için ayır.
+- **14 kil bloğu ve 45 kum** topla. 55 kil topu ve 44 kumla 11 parti harç yap. Çıkan 44 ateş kilinin 41’ini pişir. Kalan bir kumu tank için cama dönüştür. Güç araştırmasından önce cam yaparken bir tane fazladan da pişirebilirsin.
+- **37 ateş tuğlasını** tekli tut. Kontrolcü, tank ve tahliyeye sekizer, masaya yedi, musluğa ve ısıtıcıya üçer tane gider. Diğer dört tuğlayı 2×2 diz. Çıkan dört siyah ateş tuğlası bloğundan birini kurulumda kullan ve üçünü sakla.
+- Isıtıcı için beş kırık taş, yakıt için bir kova lav getir. Fıçıdaki iki bakım parçasının birini ısıtıcıya, birini kontrolcüye ayır.
+
+**Kayıp parçalar.** Yapı aletini, kalıbı ve bakım parçalarını lav ararken gemide bırak. Kovayı lavın kaynağından doldur. Bakım parçasını kaybettiysen çalışma masasında dört köşeye ham demir, üst ve alt ortaya ham bakır, sağa ve sola cam, merkeze kızıltaş koy. Bir bakım parçası çıkar. Bu yedek tarif ilk külçeden önce de çalışır. Kontrolcü ve ısıtıcı için yine Metalürji gerekir. Yapı aletini kaybettiysen aşağıdaki şemayı elle kurabilirsin.
+
 ## Kurulum ve yükseltme
 
 1. Bakım fıçısından aleti, iki bakım parçasını ve külçe kalıbını al. Aşağıdaki yedi bloğu üret. Tümü ana envanterde ya da hızlı erişim çubuğunda olmalı.
@@ -33,10 +42,16 @@ Aşağıdaki çizimde her harf bir blok, nokta boşluktur. İki katın ortası a
 
 1. JEI’de `@productivemetalworks` ara. Kil ve kumdan Fire Clay yapıp pişir. Siyah kontrolcünün ortasına bir bakım parçası koy. İkinci parçayı bobine ayır.
 2. Bobinin üstündeki hücreyi boş bırak. Hazne tanınınca tanka lav doldur. Fıçıdaki **Ingot Cast** kalıbını musluğun altındaki masaya yerleştir. Kaybedersen sekiz tuğla ve bir kil topuyla yenileyebilirsin.
-3. **Black Foundry Controller** bloğuna sağ tıklayıp hazneye ham demir koy. Metalin erimesini bekle. Bu işlemde lav kullanılır. Gemiden ayrıca FE çekilmez.
+3. **Black Foundry Controller** bloğuna sağ tıklayıp hazneye ham demir veya ham bakır koy. Metalin erimesini bekle. Bu işlemde lav kullanılır. Gemiden ayrıca FE çekilmez.
 4. Musluğu aç. Külçe tamamen soğuduğunda **masaya boş elle sağ tıkla**. İlk külçe görevini bu işlem tamamlar. Kalıp masada kalır. Kalan sıvı için musluğu tekrar aç.
 
 [![Reaktör odasındaki küçük dökümhane](gorseller/essence/dokumhane.png)](Galeri.md)
+
+**İlk dökümde ne görmelisin?** Önce tanka lav ver. Kontrolcüde ham metal simgesi kaybolup soldaki haznede sıvı göründüğünde musluğu aç. Masada “Soğutma” yazarken bekle. İlk külçeyi aldıktan sonra musluğu tekrar aç. Bir ham demirden iki demir külçesi, bir ham bakırdan iki bakır külçesi alabilirsin. İlk seferde iki metal için de aynı lav kovası yetti.
+
+| Kalıpta soğuyan 90 mB demir | Külçeyi aldıktan sonra açılan görevler |
+|---|---|
+| [![Soğutma sırasında döküm masası](gorseller/tanik/saha-flowing.png)](gorseller/tanik/saha-flowing.png) | [![İlk külçe ve Demir dökümü](gorseller/tanik/saha-first.png)](gorseller/tanik/saha-first.png) |
 
 **Görev ilerlemiyorsa** kendi geminde olduğunu, Metalürji araştırmasını, haznenin duvarlarını ve musluğun tahliyeye bağlı olduğunu kontrol et. Masa doğrudan musluğun altında olmalı. Yalnızca kalıbı almak veya çantanda külçe taşımak sayılmaz. Farklı metallerin sıcaklıklarını ve verimlerini JEI’den kontrol edebilirsin.
 

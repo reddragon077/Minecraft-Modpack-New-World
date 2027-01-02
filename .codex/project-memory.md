@@ -2,9 +2,13 @@
 
 Last synchronized 2027-01-02
 
+## Earth field run • 2 January 2027
+
+[Field record](conversations/2027-01-02_desktop_field.md). The player declined a crew system and naming. Do not add invitations, roles, naming prompts or a shared start. Preserve existing permissions. Keep Stage 12 dedicated checks separate. For .114 distribute the chapter advancements and quest languages together with `kubejs/server_scripts/echo.js`. Keep the expedition timer and research costs unchanged. Laptop paused.
+
 ## Local two-player test • 2 January 2027
 
-[.114 test record](conversations/2027-01-02_desktop_two_players.md). The second player received a separate ship. The unfinished tour recalled them to it. In an assisted visit, both motor panels refused a non-owner and a spectator. The owner's warning and recovery stayed on the owner's connection. Preserve this boundary when designing invited crew access. Dedicated-server acceptance and a shared start remain open. No runtime changes. Laptop paused.
+[.114 test record](conversations/2027-01-02_desktop_two_players.md). The second player received a separate ship. The unfinished tour recalled them to it. In an assisted visit, both motor panels refused a non-owner and a spectator. The owner's warning and recovery stayed on the owner's connection. Dedicated-server acceptance remains open.
 
 ## Life deck • 2 January 2027
 

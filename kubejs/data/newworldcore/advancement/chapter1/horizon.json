@@ -4,14 +4,14 @@
       "text": "İki • Ufuk"
     },
     "description": {
-      "text": "Açık gökyüzünün altında gemiden yatayda 96 blok uzaklaş. Kısa bir süre bekle. Tanık gömülü bir istasyonun izini yakalayınca N → Sefer → İstasyon 11’i aç."
+      "text": "Geminin dış kapısından yatayda 96 blok uzaklaş. Suda yüzüyorsan kıyıya çık. Gökyüzünü doğrudan görebildiğin bir yerde bir saniye bekle. Tanık sinyali yakalayınca N → Sefer → İstasyon 11’i aç."
     },
     "icon": {
       "id": "minecraft:spyglass"
     },
     "frame": "goal",
     "announce_to_chat": false,
-    "show_toast": true,
+    "show_toast": false,
     "hidden": false
   },
   "criteria": {

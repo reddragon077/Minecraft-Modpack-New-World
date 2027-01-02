@@ -4,7 +4,7 @@
       "text": "Sıcak taban"
     },
     "description": {
-      "text": "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Boş kovayı yüzeyde lavla doldur."
+      "text": "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Kovayı doldurmak için lavın kaynağına sağ tıkla. Akan lav kovaya girmez."
     },
     "icon": {
       "id": "productivemetalworks:liquid_heating_coil"

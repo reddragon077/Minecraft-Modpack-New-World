@@ -2,6 +2,12 @@
 
 Son kayıt 2 Ocak 2027
 
+## Yeryüzü • İlk döküm
+
+- [x] .114 [Normal hayatta kalma denemesi](../.codex/conversations/2027-01-02_desktop_field.md). Gemi turu, kütükle dönüş, saha çantası, 32 ve 96 blok, İstasyon 11 sinyali, Güç, yerel uçuş ve L3 demir yatağı doğrulandı. Aynı dünyanın otomatik yedeğinden Metalürji, yedi parçanın üretimi, aletle kurulum ve [lavla demir ve bakır dökümü](08_Production_Chamber.md) tamamlandı. Hazır malzeme ve görev verilmedi.
+- [x] Kayıp bakım parçası ham metallerle üretilebiliyor. Yedi görev açıklaması güncellendi. FTB görevlerinin aynı başlıklı ikinci bildirimleri kapatıldı.
+- [~] Lavda ölümden sonra yedek kullanıldı. Kesintisiz tek kayıt kabulü ve İstasyon 11'in üç saha bulmacası açık. Dış kapının altı oyulunca güvenli iniş araması 57 blok aşağıya indi. Bu konumu ayrı bir kopyada yeniden dene.
+
 ## Yeryüzü • Yaşam güvertesi
 
 - [x] .114 ile yeni gemide [mutfak, revir ve arındırma](Gemi_Mutfagi.md) hazır. İkinci deri görevi temel kullanımı açar. Yeni cihaz üretimi ve otomatik pişirme Güç araştırmasında kalır.
@@ -85,7 +91,7 @@ Son kayıt 2 Ocak 2027
 
 - [x] Tanık ve mevcut `dwm:tardis_ars_destroyer` oda geri alma bloğuyla adlandırma, açma ve kapatma. Ayrı geçit bloğu iptal. Normal işlem için tablet elde olmamalı. Test kopyasında panelden Türkçe ad kaydedildi ve kapalı durum korundu.
 - [x] Tablet onayından önce mesafe ve maliyet gösterimi. Başlangıç dengesi 300 + 25 × mesafe FE ve 5 + yukarı yuvarlanan (mesafe / 8) WE. ME kartı %10, sentez %25 indirim sağlar. Acil rezerv korunur. Aynı konumda başka blok varsa eski kayıt çalışmaz.
-- [ ] Gerçek oda ekleme ve geri alma döngüsünü eski bir dünya kopyasında sına. Uzun mesafe, yüklü olmayan oda ve ortak mürettebat erişimini yeniden değerlendir.
+- [ ] Gerçek oda ekleme ve geri alma döngüsünü eski bir dünya kopyasında sına. Uzun mesafeyi ve yüklü olmayan odayı yeniden değerlendir.
 
 ## Yaşam güvertesi taslağı • 30 Aralık • .87
 
@@ -340,7 +346,7 @@ Beacon iptal edildi. .71.2 chunk kontrol hatası .71.3 ile onarıldı; ayrı Tel
 ## Aşama 12 — Ship Alerts
 
 - [x] 2 Ocak • .114 [Yerel iki oyunculu test](18_Ship_Alerts_Runtime_Kabul.md). Motor denetleyicisi ve servis istasyonu sahibine açıldı. Ziyaretçi ve izleyici erişemedi. İlk geminin motor kesintisi ve ikinci geminin eksik sürücü uyarısı kendi tabletlerine düştü. Her tablette ilgili uyarı için tek çözüm kaydı görüldü.
-- [ ] Bağımsız sunucuda izinleri doğrula. Yeni gelen oyuncuya ayrı gemi kuruluyor. Tek gemide davetli mürettebat akışı ayrıca tasarlanacak.
+- [ ] Bağımsız sunucuda mevcut sahip ve ziyaretçi izinlerini doğrula. Yeni gelen oyuncuya ayrı gemi kuruluyor. 2 Ocak kararıyla mürettebat sistemi, davet ve rol adları kapsam dışında.
 
 Düşük FE, geçmiş, çözülme, HUD ve GUI yeniden açma temel kabulü geçti. [Toplu kabul](18_Ship_Alerts_Runtime_Kabul.md).
 
@@ -448,7 +454,7 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. **Aşama 12** • İki istemciyle yerel test geçti. Bağımsız sunucu ve tek gemide davetli mürettebat açık. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
-2. **Yeryüzü** • [İlk saha gezisini](21_Tanik_Sefer.md#ilk-saha-gezisi) normal kapıdan oyna. Kütükle dön, saha çantasını tamamla, 32 ve 96 blok görevlerini sırayla aç. İstasyon 11, Güç, yatak analizi, Metalürji ve ilk lav dökümünü hazır malzeme veya görev vermeden tek kayıtta oyna.
+1. **Aşama 12** • İki istemciyle yerel test geçti. Bağımsız sunucu testi uygun ortamda yapılacak. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
+2. **Yeryüzü** • Kapının yanındaki derin kuyuya inişi incele. İkinci tohumdaki kesintisiz denemede [ilk saha gezisinden](21_Tanik_Sefer.md#ilk-saha-gezisi) döküme kadar yedeksiz ilerlemeyi kontrol et. Mevcut test kaydında ilk külçeden devam et.
 3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
 4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.
