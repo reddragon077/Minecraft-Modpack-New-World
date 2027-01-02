@@ -26,6 +26,8 @@ Gözünü açtığında gemi seni mürettebattan biri sayıyor. Sen ise köprüd
 
 Bir araştırma çalışırken araziye çıkabilirsin. Enerji saniyelik çekilir. Bağlantı ya da güç yetmezse sayaç durur. Süre aktif oyun süresidir. Araştırma sırasında paneli kapatabilirsin. İlk ürün çantana gelir. Sonraki baskılar için girdi ve FE gerekir.
 
+**Örüntü bitti ama görev hâlâ kilitli mi?** Metalürjiden sonra ilk dökümü beklemeden bir kızıltaşla araştırmaya başlayabilirsin. Beş dakika sonra dört kart gelir. Birini Köz çipine ayır. Görev kitabı önce **İlk külçe**, ardından demir ve **Kızıltaş** adımlarını bekler. İlk demir külçeni masadan alıp birkaç saniye bekle. Daha önce topladığın kızıltaş ve bitirdiğin araştırma da sayılır.
+
 Tablo temel enerji maliyetlerini gösterir. Mühendislik ağacındaki **Verimli araştırma** tüketimi %10, **Düşük tüketim** toplam %20 azaltır. Örneğin Metalürji 50.000 yerine sırasıyla 45.000 veya 40.000 FE harcar. Çalışma süresi ve tekrar baskı maliyeti değişmez.
 
 | Konu | Girdi | Süre | Toplam FE |
@@ -53,7 +55,11 @@ Köz’e kadar dokuz ana araştırma 98 dakika ve 7.075.000 FE, İstasyon 11’i
 
 ### Küreye güç verme
 
-Dökümden sonra **üç dielektrik kasa** hazırla. Birini küreye, birini başlangıç çubuğuna tak. Üçüncüyü araştırma konsoluna ayır. Isıl astar için bir dielektrik macun sakla. Karbon filtresi için gereken dokuz kömürü fırın yakıtından ayrı tut.
+İlk dökümden sonra ayırdığın lav kovasını, iki kil topunu ve üç kömürü çalışma masasında birleştir. Dökümhanenin tankındaki lav bu tarifte kullanılamaz.
+
+**24 macunla iki parti çubuk üret.** İlkinde orta sıraya üç demir parmaklık, kalan altı yuvaya macun koy. İkincisinde parmaklıkları orta sütuna diz. Sekiz yatay ve sekiz dikey çubuk çıkar. Kalan 12 macunu sakla.
+
+**Üç dielektrik kasa** için 12 demir külçesi, altı yatay ve altı dikey çubuk ayır. Her kasanın dört köşesine demir koy. Üst ve alt sıranın ortasına yatay, kalan iki yana dikey çubuk yerleştir. Ortayı boş bırak. Kasaların birini küreye, birini başlangıç çubuğuna tak. Üçüncüyü araştırma konsoluna ayır. Isıl astar için bir dielektrik macun sakla. Karbon filtresi için gereken dokuz kömürü fırın yakıtından ayrı tut.
 
 Powah çubuğu boşken geminin FE deposu dolu görünüyorsa reaktör odasındaki **X 9 Y 110 Z −29** düğümünün yönünü kontrol et. Giriş modunda reaktör gemiyi besler. Ark reaktöründen güç çekmek için düğümü çıkışa al ve kabloyu çubuğun tabanına bağla. Panelin önünü kablo kapatıyorsa kabloyu söküp ayardan sonra geri tak. Gemiyi bu hattan yeniden beslemek istediğinde giriş moduna dön. Küreye bir demir ve bir altın koy, işlem bitince iki enerjili çeliği al. Biri ME araştırmasına, diğeri baskı makinesine gider.
 

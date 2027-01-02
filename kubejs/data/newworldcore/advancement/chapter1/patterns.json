@@ -4,7 +4,7 @@
       "text": "Maddeyi tanı"
     },
     "description": {
-      "text": "Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla."
+      "text": "Metalürjiden sonra araştırma konsoluna bir kızıltaş ver. Örüntü araştırması 5 dakika sürer ve temel maliyeti 100.000 FE’dir. Gemiden çıkabilirsin. Dört karttan birini Köz çipi için sakla. Erken bitirdiysen ilk demir külçeni döküp Kızıltaş görevini aç. Araştırmayı tekrarlaman gerekmez."
     },
     "icon": {
       "id": "kubejs:pattern_board"

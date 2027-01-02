@@ -157,7 +157,7 @@
 	quest.1D07E15D5063B861.quest_desc: [ "Bir yedek gemi durum paneli üret. Alt orta yuvaya tak ve yanlarını eşit sayıda camla doldur. Üstüne tam bir sıra daha ekle. FE, WE ve motor durumunu karşılaştır." ]
 	quest.147B56C5FFBBD1AC.title: "Isıya dayanıklı harç"
 	quest.147B56C5FFBBD1AC.quest_subtitle: "Bir adet edin"
-	quest.147B56C5FFBBD1AC.quest_desc: [ "Kıyıda 14 kil bloğu kaz. 55 kil topu ve 44 kumla 11 parti harç yap. Her partide dört köşeye ve merkeze kil topu, kalan yerlere kum koy. Tankın camı için ayrıca bir kum ayır. Dalışta vizördeki nefesi izle." ]
+	quest.147B56C5FFBBD1AC.quest_desc: [ "İlk döküm için 14 kil bloğu yeter. Powah macununa da kil kalsın diye 15 blok kaz. 55 kil topu ve 44 kumla 11 parti harç yap. Köşelere ve merkeze kil, aralara kum koy. Tankın camı için bir kum, macun için iki kil topu ayır. Dalışta nefesini izle." ]
 	quest.19265429DF96EFB6.title: "Seyir hattı"
 	quest.19265429DF96EFB6.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.19265429DF96EFB6.quest_desc: [ "Bir seyir paneli üret. Keşiflerden bir hedef seçince yönünü duvarda izle. Terminale yüklü adımın WE maliyeti gösterilir." ]
@@ -202,7 +202,7 @@
 	quest.1FC27EEA41B3DD9A.quest_desc: [ "Camı sekiz ateş tuğlasıyla çevrele. Siyah tank lav içindir. Erimiş cevher haznede kalacak." ]
 	quest.18583F66BDED232B.title: "Sıcak taban"
 	quest.18583F66BDED232B.quest_subtitle: "Tanık • Sıcak taban"
-	quest.18583F66BDED232B.quest_desc: [ "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Kovayı doldurmak için lavın kaynağına sağ tıkla. Akan lav kovaya girmez." ]
+	quest.18583F66BDED232B.quest_desc: [ "İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Yanına iki boş kova al. Lav gölünde iki ayrı kaynak bloğuna sağ tıkla. Bir kovayı tanka boşalt, diğerini Powah macunu için sakla. Akan lav kovaya girmez." ]
 	quest.1AEB0B39745138A1.title: "Kazı vardiyası"
 	quest.1AEB0B39745138A1.quest_subtitle: "Yan görev • Bir adet edin"
 	quest.1AEB0B39745138A1.quest_desc: [ "Kazı paneli üret. El frenini çek, madencilik terminalinden kazıyı başlat. Ekrandaki sayılar bu sahada çıkarılan blokları gösterir. Freni bıraktığında kazı durur." ]
@@ -268,7 +268,7 @@
 	quest.1A8B291899C200FF.quest_desc: [ "İki bakır ve bir ametist parçasıyla dürbün yap. Uzakta gördüğün yapıyı incele. Sahada N → Tarama ile yapıyı kayda geçir." ]
 	quest.108396A033DB7890.title: "Maddeyi tanı"
 	quest.108396A033DB7890.quest_subtitle: "Tanık • Maddeyi tanı"
-	quest.108396A033DB7890.quest_desc: [ "Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.108396A033DB7890.quest_desc: [ "Metalürjiden sonra araştırma konsoluna bir kızıltaş ver. Örüntü araştırması 5 dakika sürer ve temel maliyeti 100.000 FE’dir. Gemiden çıkabilirsin. Dört karttan birini Köz çipi için sakla. Erken bitirdiysen ilk demir külçeni döküp Kızıltaş görevini aç. Araştırmayı tekrarlaman gerekmez.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1E0A2B754CAE2031.title: "Yükleme halkası"
 	quest.1E0A2B754CAE2031.quest_subtitle: "Enerjiyi bir malzemenin içine yönlendir."
 	quest.1E0A2B754CAE2031.quest_desc: [ "Dört cam, bir dielektrik kasa, iki yatay yalıtım çubuğu, bir kızıltaş ve bir güç devresiyle Energizing Orb yap. Küreyi reaktörün yanına yerleştir. FE kablosu enerji çubuğuna bağlanır." ]

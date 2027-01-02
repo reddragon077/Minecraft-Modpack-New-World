@@ -2,13 +2,20 @@
 
 Son kayıt 2 Ocak 2027
 
+## İlk döküm ve Powah • .117
+
+- [x] [İkinci dünyada](../.codex/conversations/2027-01-02_desktop_pour.md) normal hızda üçüncü lav seferi yaklaşık 12 dk 8 sn sürdü. İki kovayla gemiye dönüldü. İlki döküm tankını besledi, ikincisiyle 24 dielektrik macun üretildi. Yatay ve dikey yalıtım çubuklarından sekizer tane hazırlandı.
+- [x] İlk demiri masadan alınca döküm görevi tamamlandı. Daha önce alınan kızıltaş ve dışarıdayken biten Örüntü araştırması da sayıldı. Bakır döküldü. Sonraki oturumda [kalıptaki 10 mB kalıntı](08_Production_Chamber.md) boş kovayla temizlendi ve aynı kalıpla dört demir daha döküldü.
+- [x] Tek oyunculu [kayıt denetimi](../tools/chapter1/README.md) 51 görevi doğruladı. Dört kayıt ön koşul bekliyor. Uyuşmazlık yok. Kişisel dünyalar açılmadı.
+- [~] Üç kasa, küre ve enerji çubuğu için demir ile altın topla. Aynı kayıtta Elektronik, koruma, dönüş erzağı ve Köz yolculuğu bekliyor. Aşama 12’nin bağımsız sunucu kontrolü açık.
+
 ## İlk iniş ve yeni dünya • .117
 
 - [x] [Kontrollü uçuşta](../.codex/conversations/2027-01-02_desktop_approach.md) daha önce üretilmemiş Köz bölgesine aynı gemi ve koordinatlarla varış kaydı 34,95 sn’den 22,94 sn’ye indi. İnişten sonra geçici yüklü bölge sayısı sıfıra düştü. Bu tek ölçüm yalnızca ilk uçuşu kapsıyor.
 - [x] Yeni Normal hayatta kalma kaydında ilk öğün, su, revir, arındırma, dış görev izni, ilk dönüş ve yankı verisi doğrulandı. [Sandviç hazırlama](Gemi_Mutfagi.md) için gerçek oyun ekranı eklendi.
 - [x] Gemide ölümden sonra Tanık doğru katı ve konumu bildirdi. Aynı kayıtta eşyalar geri alındı. İsimsiz Scarlet Persecutor için gemi içi engeli yüklemede ve sekiz koşulda denendi.
 - [x] Metalürji kaldığı yerden tamamlandı. 41 ateş tuğlasıyla yedi parça üretildi. Yapı aleti kurdu ve külçe kalıbı masaya takıldı. Kayıttaki 24 görev Minecraft ve FTB tarafında karşılaştırıldı.
-- [~] Aynı kayıtta ilk döküm, elektronik, dönüş erzağı, koruma ve Köz uçuşuna kadar doğal ilerleyiş sürüyor. Ayrı uçuş denemesi bu zinciri tamamlamıyor. Araştırma ve sefer süreleri sabit. Aşama 12’nin bağımsız sunucu kontrolü açık.
+- [~] İlk döküm yukarıdaki denemede tamamlandı. Elektronik, dönüş erzağı, koruma ve Köz uçuşuna kadar doğal ilerleyiş sürüyor. Ayrı uçuş denemesi bu zinciri tamamlamıyor. Araştırma ve sefer süreleri sabit. Aşama 12’nin bağımsız sunucu kontrolü açık.
 
 ## İlk sıçrama • Köz
 

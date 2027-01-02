@@ -1,5 +1,21 @@
 # Chapter 1 development
 
+## Compare a solo Survival save with the quest book
+
+Wait for the last turn-in to sync, then save and quit. Run this read-only check on a disposable solo test world from the same pack revision as the checkout.
+
+```powershell
+python -B -X utf8 tools/chapter1/check_progress.py "<world-directory>" --require metals kiln pmw_cast casting iron copper red patterns
+```
+
+The checker expects one advancement file and one matching personal FTB Quests file in the pinned save format. It checks the main task ID, required quantity, task completion and quest completion against the Minecraft advancement. It ignores optional JEI links and reward claims. A partial stack by itself is not a completion.
+
+- `WAIT` means the player earned the advancement while a parent quest is still locked or unfinished. For example, a redstone pickup before the first iron ingot can be stored for later.
+- `FAIL` reports a mismatch. Check the prerequisites and allow the server a few seconds to apply saved evidence before investigating.
+- `--require` fails the run for any named objective that has not passed, including a waiting or unstarted step. Without this option the check only reports discrepancies in existing progress. A clean comparison alone does not demonstrate a complete playthrough.
+
+Run `python -B -X utf8 tools/chapter1/test_progress.py` for synthetic checks without a world.
+
 ## Ship surfaces (.99)
 
 The PowerShell build runs `ShipFinishes.java` on the JDK after `hardware.py`. Only the resulting PNG files go into the resource tree. Keep `finishes.py` in sync with both material lists. It checks image dimensions and the 17 source sprites for each finish. The generator verifies adjoining pixels before packaging.

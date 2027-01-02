@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## First pour • 2 January 2027
+
+[Voyager116](conversations/2027-01-02_desktop_pour.md) reached Powah paste and both dielectric rod orientations at Normal difficulty. The first iron pickup let prior redstone and Patterns count. The 10 mB residue cleared with a bucket and the mold survived. The second seed is still in progress. Resume from the barrels for iron, gold and three casings. Preserve the first sandwich for return_supplies and one paste for protection. The read-only solo check matched 51 objectives, four waiting, zero mismatches. Desktop .117 received two quest language files and three advancement descriptions. Build and timers unchanged. Stage 12 partial, laptop paused.
+
 ## First approach • 2 January 2027
 
 [.117 record](conversations/2027-01-02_desktop_approach.md). Keep the fresh Voyager116 progression and the controlled cold-flight comparison separate. One short preparation per player and departure chunk when ready, then cover the DWM structure scan on accepted flight. No permanent chunk loader, no change to WE costs, timers or quest IDs. The first meal, death recovery, Metallurgy and foundry assembly passed in the fresh interior. The Cursed Mark expiry summon is now filtered by entity ID, name and interior. Fuel and first pour remain open. Carry the Multi Builder Tool once after field_pack for the locker task. Keep the same world for the rest of the first jump. Stage 12 remains partial, no crew or naming. Laptop work paused.

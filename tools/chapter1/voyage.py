@@ -20,7 +20,7 @@ def revise(rows,optional):
     step("archive_room","grid","!kubejs:archive_console","Seyir arşivi","Depodaki seyir arşivini araştırma masasının yanına yerleştir. Kayıtlar sekmesinden Tarama ile yerinde incelediğin bir yapıyı seç.")
     step("metals","grid power","!kubejs:metal_die","Cevherin hafızası","Radarla bir demir veya bakır yatağı bul. Yatağın yatayda 48 blok yakınına gel ve N → Tarama ile jeolojik kaydı doğrula. Güç devresiyle Sefer kazmanı yükseltebilirsin. Yatakla eşleşen ham metalden iki tane ayır. Birini konsolda araştır (3 dakika, 50.000 FE), diğerini ilk döküm için sakla.")
     step("pmw_control","refractory","productivemetalworks:black_foundry_controller","Ergitme gözü","Bakım parçalarından birini sekiz ateş tuğlasıyla çevrele. Bu sayede ilk kontrolcü için külçe gerekmez.")
-    step("pmw_base","refractory","productivemetalworks:liquid_heating_coil","Sıcak taban","İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Kovayı doldurmak için lavın kaynağına sağ tıkla. Akan lav kovaya girmez.")
+    step("pmw_base","refractory","productivemetalworks:liquid_heating_coil","Sıcak taban","İkinci bakım parçası, beş kırık taş ve üç ateş tuğlasıyla ısıtıcı yap. Isıtıcıyı gemide bırak. Yanına iki boş kova al. Lav gölünde iki ayrı kaynak bloğuna sağ tıkla. Bir kovayı tanka boşalt, diğerini Powah macunu için sakla. Akan lav kovaya girmez.")
     step("pmw_out","pmw_tank","productivemetalworks:black_foundry_drain","Tahliye","Siyah tahliyeyi hazırla. Bobin, kontrolcü ve diğer parçalar kurulum için çantanda kalsın.")
     step("pmw_tap","pmw_out","productivemetalworks:foundry_tap","Akış denetimi","Bir musluk üret. Kurulum aleti bunu tahliyenin kuzey yüzüne takacak.")
     step("pmw_table","pmw_tap","productivemetalworks:casting_table","Döküm masası","Bir döküm masası üret. Küvet blok döker. İlk külçe için masaya ve bakım deposundaki kalıba ihtiyacın var.")
@@ -32,7 +32,7 @@ def revise(rows,optional):
     step("red","iron","redstone","Kızıltaş","Kazmanı güç devresiyle geliştir. Kızıltaşı örüntü ve elektronik için sakla.")
     step("density","hotsteel","!powah:dielectric_casing","Enerjiyi yoğunlaştır","Enerjili çeliği aldıktan sonra ayırdığın dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE karşılığında iki faz kristali alırsın. Birini Warp kararlılığına, diğerini Köz çipine sakla.")
     step("network","metals density","!kubejs:network_board","ME bağlantısı","Yoğunlaştırma bitince bir enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE karşılığında altı ME kartı alırsın. Kurulu ME ağını kullan. Kartları baskı makinesi, kalıplar ve Certus kristalleri için sakla.")
-    step("patterns","metals red","!kubejs:pattern_board","Maddeyi tanı","Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla.")
+    step("patterns","metals red","!kubejs:pattern_board","Maddeyi tanı","Metalürjiden sonra araştırma konsoluna bir kızıltaş ver. Örüntü araştırması 5 dakika sürer ve temel maliyeti 100.000 FE’dir. Gemiden çıkabilirsin. Dört karttan birini Köz çipi için sakla. Erken bitirdiysen ilk demir külçeni döküp Kızıltaş görevini aç. Araştırmayı tekrarlaman gerekmez.")
     uses=[
         ("ae_feed","network","ae2:energy_acceptor","ME beslemesini denetle","X 13 Y 125 Z 0 konumundaki enerji kabulcüsünü kontrol et."),
         ("ae_wire","ae_feed","ae2:fluix_glass_cable","ME hattını izle","Kabulcünün hemen yanındaki hazır ME kablosunu incele."),

@@ -5,9 +5,11 @@ Reaktör odasında malzemelerini hazırladığın yedi parçayı Multi Builder T
 ## İlk döküm için malzemeler
 
 - Bir demir veya bakır yatağını yerinde doğrula. Eşleşen ham metalin birini Metalürjiye ver. Bir tane de eritmek için ayır.
-- **14 kil bloğu ve 45 kum** topla. Metalürji bitmeden harcı dizersen sonuç yuvası boş kalır. 55 kil topu ve 44 kumla 11 parti harç yap. Çıkan 44 ateş kilinin 41’ini pişir. Kalan bir kumu tank için cama dönüştür. Güç araştırmasından önce cam yaparken bir tane fazladan da pişirebilirsin.
+- **15 kil bloğu ve 45 kum** topla. Sadece döküm için 14 kil bloğu yeter ama 56 kil topunun 55’i harca gider. Fazladan bir blok kazarsan [Powah macunu](20_Chapter_1_Kurtarma.md#küreye-güç-verme) için iki kil topu ayırabilirsin. Metalürji bitince 55 kil topu ve 44 kumla 11 parti harç yap. Çıkan 44 ateş kilinin 41’ini pişir. Kalan bir kumu tank için cama dönüştür.
 - **37 ateş tuğlasını** tekli tut. Kontrolcü, tank ve tahliyeye sekizer, masaya yedi, musluğa ve ısıtıcıya üçer tane gider. Diğer dört tuğlayı 2×2 diz. Çıkan dört siyah ateş tuğlası bloğundan birini kurulumda kullan ve üçünü sakla.
-- Isıtıcı için beş kırık taş, yakıt için bir kova lav getir. Fıçıdaki iki bakım parçasının birini ısıtıcıya, birini kontrolcüye ayır.
+- Isıtıcı için beş kırık taş getir. Fıçıdaki iki bakım parçasının birini ısıtıcıya, birini kontrolcüye ayır.
+
+**Lav seferine çıkmadan önce** iki boş kova al. Su altında nefesin, vizördeki sefer süresinden önce tükenebilir. Derin bir mağarada lav bulursan sağlam bir zeminde durup iki ayrı kaynak bloğundan lav al. İlk kovayı yakıt tankına boşalt. İkinci kovayı Powah için gemide sakla. Lav ararken [Örüntü araştırmasını](20_Chapter_1_Kurtarma.md#araştırma-konsolu) da yürütebilirsin.
 
 **Kayıp parçalar.** Yapı aletini, kalıbı ve bakım parçalarını lav ararken gemide bırak. Kovayı lavın kaynağından doldur. Bakım parçasını kaybettiysen çalışma masasında dört köşeye ham demir, üst ve alt ortaya ham bakır, sağa ve sola cam, merkeze kızıltaş koy. Bir bakım parçası çıkar. Bu yedek tarif ilk külçeden önce de çalışır. Kontrolcü ve ısıtıcı için yine Metalürji gerekir. Yapı aletini kaybettiysen aşağıdaki şemayı elle kurabilirsin.
 
@@ -52,6 +54,12 @@ Aşağıdaki çizimde her harf bir blok, nokta boşluktur. İki katın ortası a
 | Kalıpta soğuyan 90 mB demir | Külçeyi aldıktan sonra açılan görevler |
 |---|---|
 | [![Soğutma sırasında döküm masası](gorseller/tanik/saha-flowing.png)](gorseller/tanik/saha-flowing.png) | [![İlk külçe ve Demir dökümü](gorseller/tanik/saha-first.png)](gorseller/tanik/saha-first.png) |
+
+**Masada kırmızı bir sıvı kaldıysa** üstteki bilgi kutusunu oku. Örneğin aşağıdaki masada 10 mB et sıvısı demirin akmasını engelliyor. Soğutma bittikten sonra varsa ürünü al. **Boş kovayla eğilip masaya sağ tıkla.** Bu işlem yalnızca 1–10 mB kalıntıyı temizler. Kalıp yerinde kalır. Temizlik mesajından sonra musluğu yeniden aç.
+
+| Dökümü engelleyen 10 mB kalıntı | Temizlikten sonra aynı kalıp |
+|---|---|
+| [![Masada 10 mB et sıvısı](gorseller/tanik/dokum-kalinti.png)](gorseller/tanik/dokum-kalinti.png) | [![Boş kovayla temizlenmiş masa](gorseller/tanik/dokum-temiz.png)](gorseller/tanik/dokum-temiz.png) |
 
 **Görev ilerlemiyorsa** kendi geminde olduğunu, Metalürji araştırmasını, haznenin duvarlarını ve musluğun tahliyeye bağlı olduğunu kontrol et. Masa doğrudan musluğun altında olmalı. Yalnızca kalıbı almak veya çantanda külçe taşımak sayılmaz. Farklı metallerin sıcaklıklarını ve verimlerini JEI’den kontrol edebilirsin.
 
