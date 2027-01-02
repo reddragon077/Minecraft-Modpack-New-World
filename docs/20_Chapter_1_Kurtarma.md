@@ -53,13 +53,33 @@ Köz’e kadar dokuz ana araştırma 98 dakika ve 7.075.000 FE, İstasyon 11’i
 
 ### Küreye güç verme
 
+Dökümden sonra **üç dielektrik kasa** hazırla. Birini küreye, birini başlangıç çubuğuna tak. Üçüncüyü araştırma konsoluna ayır. Isıl astar için bir dielektrik macun sakla. Karbon filtresi için gereken dokuz kömürü fırın yakıtından ayrı tut.
+
 Powah çubuğu boşken geminin FE deposu dolu görünüyorsa reaktör odasındaki **X 9 Y 110 Z −29** düğümünün yönünü kontrol et. Giriş modunda reaktör gemiyi besler. Ark reaktöründen güç çekmek için düğümü çıkışa al ve kabloyu çubuğun tabanına bağla. Panelin önünü kablo kapatıyorsa kabloyu söküp ayardan sonra geri tak. Gemiyi bu hattan yeniden beslemek istediğinde giriş moduna dön. Küreye bir demir ve bir altın koy, işlem bitince iki enerjili çeliği al. Biri ME araştırmasına, diğeri baskı makinesine gider.
+
+### İlk mantık işlemcisi
+
+1. **Önce kasayı, sonra çeliği ver.** Enerjili çeliği çantana aldığında Yoğunlaştırma açılır. Bir kasayla 8 dakikada iki faz kristali, ardından bir çelikle 5 dakikada altı ME kartı al. Kristallerden biri Warp kararlılığına, diğeri Köz çipine gider.
+2. **Baskı makinesini kur.** Inscriber için dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı koy. Ortadaki ikinci enerjili çeliğin iki yanına piston yerleştir. Makineyi FE hattına bağla.
+3. **Silikonu hazırla.** İki kuvars, iki ametist parçası ve bir ME kartından dört Certus kristali çıkar. İki kristali kalıpsız Inscriber’ın orta yuvasında öğüt. Tozu fırında silikona dönüştür.
+4. **Kalıpları ayır.** Göktaşından bulamadığın her kalıp için üç demir ve bir ME kartı gerekir. Merkeze mantık kalıbı için altın, silikon kalıbı için silikon koy. Her kalıpla aynı malzemeden bir tane daha bas. Kalıpları sakla.
+5. **Son baskıyı al.** Kalıbı çıkardıktan sonra üste basılı mantık devresini, ortaya kızıltaşı ve alta basılı silikonu yerleştir. Köprüdeki ME terminalini açıp ilk dökümü tamamladıysan işlemciyi Elektronik araştırmasına ver. On dakika sonra altı otomasyon kartı alırsın. [Çekim çapası](Gezegen_Kosullari.md) için bir pusula ayır.
+
+| Certus'u öğüt | Mantık işlemcisini al |
+| --- | --- |
+| ![Baskı makinesinden çıkan dört Certus tozu](gorseller/tanik/ilk-certus-115.png) | ![Son baskıda üretilen beş mantık işlemcisi](gorseller/tanik/ilk-islemci-115.png) |
+
+Görüntüler toplu üretimden. Elektronik için **bir** işlemci yeterli. Araştırmayı başlattıktan sonra konsoldan ayrılabilir, bu sırada pusula ve kömür bloğu hazırlayabilirsin.
 
 ## Köz hazırlığı
 
 Görev kitabındaki **Köz Hazırlığı** sayfası araştırmaların ilerledikçe açılır. Önce [filtre, astar ve çapayı](Gezegen_Kosullari.md) incele. 30 dakikalık hesap sürerken [ocakta](Gemi_Mutfagi.md) bir yedek öğün hazırla, matarayı doldur ve dönüş incilerini ayır. Bu yan görevler ana yolu kilitlemez.
 
 **N → Sefer → Köz hazırlığı** güncel durumu gösterir. Sürücüyü işlediğinde motorun etkin olduğunu doğrula. Bir görev tamamlandıktan sonra ekipmanını çıkarırsan veya inci harcarsan panel tekrar eksik gösterir. Dolu depo yalnızca gidişi karşılar. Dönüş için önceden yüklediğin inci kredisi ve çantandaki inciler sayılır. ME ağı ve sandıklar hesaba girmez. Her yönde 1.000 WE gerekir. İnişte Yakıt Toplama’yı kontrol et. Boş depoyu yeniden doldurmak temel verimde 10 milyon FE harcar.
+
+**Üçlü kontrol** için parçaları gemide Curios'a tak. Karbon filtresini **Solunum**, ısıl astarı **İklim**, çekim çapasını **Saha** yuvasına yerleştir. Tam karbon filtresi Köz'de yoğun gazda bir dakika dayanır. Yedek filtre al.
+
+![Üç koruma takılıyken 300 WE ve 14 eksik inci gösteren hazırlık ekranı](gorseller/tanik/koz-koruma-115.png)
 
 ![Köz uçuşunda dolu deponun yanında eksik olan 7 inci ve tükenmiş filtre](gorseller/tanik/koz-hazirlik.png)
 

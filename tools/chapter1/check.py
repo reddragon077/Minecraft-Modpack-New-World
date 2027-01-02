@@ -387,15 +387,34 @@ def audit(folder):
     need(*fittings)
     need("powah:dielectric_casing","powah:energizing_orb","powah:energizing_rod_starter","powah:energy_cable_starter",
          "minecraft:ender_pearl","newworldcore:engine_stabilizer","replication:raw_replica","replication:replica_ingot")
-    assert any(t=="powah:energizing" for _,t,_ in recipes["powah:steel_energized"])
+    # The first production line must work before Electronics, even with no meteorite.
+    # Verify the actual grids taught in the book, not a later machine with the same output.
+    def early_grid(output, stage, slots):
+        rid="newworldcore:chapter1/"+output.replace(":","/")
+        assert rid in gates[stage] and all(rid not in ids for other,ids in gates.items() if other!=stage), rid
+        expected=[full(it) if it!="_" else "_" for it in slots.split()]
+        assert (rid,"crafting",expected) in recipes[output],(output,recipes[output])
+    early_grid("powah:energizing_orb","grid",
+               "glass powah:dielectric_casing glass powah:dielectric_rod_horizontal redstone powah:dielectric_rod_horizontal glass kubejs:grid_board glass")
+    early_grid("ae2:inscriber","network",
+               "iron_ingot copper_ingot iron_ingot piston powah:steel_energized piston iron_ingot kubejs:network_board iron_ingot")
+    early_grid("ae2:certus_quartz_crystal","network",
+               "_ quartz _ amethyst_shard kubejs:network_board amethyst_shard _ quartz _")
+    for press,center in [("logic_processor_press","gold_ingot"),("silicon_press","ae2:silicon")]:
+        early_grid("ae2:"+press,"network",f"_ iron_ingot _ iron_ingot {center} iron_ingot _ kubejs:network_board _")
+    assert ("newworldcore:chapter1/quartz","blasting",["kubejs:quartz_sample"]) in recipes["minecraft:quartz"]
+    assert any(rid=="powah:energizing/energized_steel" and t=="powah:energizing"
+               for rid,t,_ in recipes["powah:steel_energized"])
     got.update({"powah:steel_energized","kubejs:network_board","kubejs:pattern_board","kubejs:phase_crystal"})
     need("ae2:inscriber","ae2:certus_quartz_crystal","ae2:charger","ae2:logic_processor_press")
     for out,kind in [("charged_certus_quartz_crystal","charger"),("certus_quartz_dust","inscriber"),
-                     ("fluix_crystal","transform"),("silicon","smelting"),("logic_processor","inscriber")]:
+                     ("fluix_crystal","transform"),("silicon","smelting"),("printed_silicon","inscriber"),
+                     ("printed_logic_processor","inscriber"),("logic_processor","inscriber")]:
         assert any(t==("ae2:"+kind if kind!="smelting" else kind) for _,t,_ in recipes["ae2:"+out]),out
-    got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon","ae2:logic_processor",
-                "kubejs:automation_board","kubejs:drive_key"})
-    need("ae2:silicon_press","newworldcore:engine_dimensional_drive")
+    got.update({"ae2:certus_quartz_dust","ae2:fluix_crystal","ae2:fluix_dust","ae2:silicon"})
+    need("ae2:silicon_press")
+    got.update({"ae2:logic_processor","kubejs:automation_board","kubejs:drive_key"})
+    need("newworldcore:engine_dimensional_drive")
     assert "kubejs:infinity_1" not in got
     got.add("kubejs:course_data")
     for tier,(world,stage) in enumerate(zip(("koz","kiragi","arsiv","yarik","yanki"),[
@@ -585,6 +604,8 @@ def check_tablet(core):
         for cl in ("Research","StationMenu","StationPages","StationScreen"):
             assert b"FieldStudies" in cls("player/"+cl),cl
         assert b"canCalculate" in cls("player/Research")
+        assert b"player/Doorway" in cls("player/Expedition")
+        assert b"landingPad" in cls("player/Voyage")
         assert b"EchoPanel" in cls("player/HelmPanel") and b"sinyal" in cls("player/PlayerShipScreen")
         assert b"MatrixService" in cls("player/Voyage") and b"MatrixService" in cls("player/DeckMenu")
         mixins=json.loads(jar.read("newworldcore.mixins.json"))["mixins"]

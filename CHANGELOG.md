@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 2 Ocak 2027 · 0.5.115.0
+
+- [Sefer](docs/21_Tanik_Sefer.md) artık kazıdan sonra kapının yakınında, en fazla bir blok yükseklik farkıyla çıkış bulur. Güvenli zemin yoksa gemide kalırsın.
+- Powah ve AE2 görevleri ilk üç kasanın, iki enerjili çeliğin ve ME kartlarının nerede kullanılacağını açıklıyor. Kitapta [ilk işlemcinin baskı sırası](docs/20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi) ve güç bağlantısının yönü de var. Görev ilerlemesi, ödüller ve süreler korundu.
+
 ## 2 Ocak 2027 · 0.5.114.0
 
 - Yeni gemilerin ara katına mutfak, revir ve arındırma kabini kuruldu. İkinci deri görevinde kaskını inceleyince üçü de açılır. Ek ocak üretimi ve otomatik pişirme için Güç araştırması sürüyor.

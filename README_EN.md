@@ -4,7 +4,7 @@
 
 [**Türkçe**](README.md) · **English**
 
-**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.114.0
+**Minecraft Java 1.21.1** · NeoForge 21.1.268 · Java 21 · Single-player alpha 0.5.115.0
 
 [Order 64 sandwiches from the ME terminal](docs/Gemi_Mutfagi.md#ae2-ile-64-sandviç) · Set a processing pattern for one bread, one cooked salmon and one carrot. Connect a Pattern Provider and an Import Bus to the hob. Sneak and right-click with an empty main hand to configure its six faces.
 

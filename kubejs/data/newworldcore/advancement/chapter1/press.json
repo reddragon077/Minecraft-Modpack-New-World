@@ -4,7 +4,7 @@
       "text": "Baskı makinesi"
     },
     "description": {
-      "text": "ME kartı, piston, bakır, demir ve enerjili çelikle Inscriber yap. Baskı kalıpları için göktaşı ara veya ME kartı kullan."
+      "text": "Kalan enerjili çeliği ortaya, iki pistonu yanlarına koy. Dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı yerleştir. Inscriber’ı FE hattına bağla. Kalıpları göktaşında bulabilir veya üretebilirsin."
     },
     "icon": {
       "id": "ae2:inscriber"

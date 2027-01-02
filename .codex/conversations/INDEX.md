@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-02 — desktop — Doorway and electronics](2027-01-02_desktop_doorway.md) — .115 door height, Powah and ME, AE2 press and field protection.
+
 - [2027-01-02 — desktop — Earth field run](2027-01-02_desktop_field.md) — .114 Survival route, research, recovery recipe and quest notifications. Crew and naming dropped.
 
 - [2027-01-02 — desktop — Two local players](2027-01-02_desktop_two_players.md) — .114 motor service permissions and separate histories on an integrated server. Dedicated check open.

@@ -79,7 +79,7 @@ public final class Voyage {
         int cost=sameSector(ship.getCurrentExteriorDimension(),w.dimension())?1000:2500;
         if(WarpEnergySystem.getEnergy(ship.getWorld())<cost)return cost+" WE gerekli. "+WarpFeed.status(ship.getWorld());
         // Keep coordinates close so even a basic range coil can select the first safe landing.
-        BlockPos at=surface(w,old,true);
+        BlockPos at=landingPad(w,old);
         if(at==null)return "Güvenli zemin yok. Yerel uçuşla başka bir bölge dene.";
         return depart(p,ship,w,at,r==null?"Overworld":r.name());
     }

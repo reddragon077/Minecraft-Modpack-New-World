@@ -24,7 +24,7 @@ def lessons(step,by):
     by["metals"][7]+=" Konsolda Çevre → Isıl astar artık kullanılabilir."
     by["automation"][7]+=" Bitince Çevre → Çapa’yı incele."
     by["casting"][7]+=" Hazneye her yuvada tek parça olacak şekilde yükle. Kalan metali de dök. Masada çok az yabancı sıvı kalırsa boş kovayla eğilerek sağ tıkla."
-    by["rod"][7]+=" Gemide X 9 Y 110 Z −29 enerji düğümünü Çıkış’a getirip çubuğu besle. İlk deneme için küreye birer demir ve altın koy."
+    by["rod"][7]+=" Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön."
     task("suit_air","grid","carbon_filter","Nefes payı",
          "Araştırma konsolu → Çevre → Karbon. Bir kömür bloğu, 2 dk ve 50.000 FE. Filtreyi Curios → Solunum’a tak. Köz’de Y 68 ve altında tam karbon filtresi yaklaşık 60 saniye dayanır. Bu süre sefer sayacından bağımsızdır. Yedek taşı.")
     task("suit_heat","metals","thermal_liner","Isıyı kes",

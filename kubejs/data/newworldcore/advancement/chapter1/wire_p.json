@@ -4,7 +4,7 @@
       "text": "İlk dal"
     },
     "description": {
-      "text": "Başlangıç kablosu yap. Kurulu reaktörden güç alan kabloya bir dal ekle. FE depolarının çalışmasını kesmeden bir makine besle."
+      "text": "Başlangıç kablosu üret. Powah reaktörünün yanındaki hattan enerji çubuğuna dal çek. Reaktör durduysa gemiden güç almak için Kıvılcım görevindeki düğümü kullan."
     },
     "icon": {
       "id": "powah:energy_cable_starter"

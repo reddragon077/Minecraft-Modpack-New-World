@@ -72,7 +72,9 @@ Tanık, 96 blok ölçümünden sonra geride bıraktığın yolda bir sinyal yaka
 
 Önceden konsol, laboratuvar ya da Güç görevini bitirdiysen kendi gemine döndüğünde bu kayıt tamamlanır.
 
-**İlk metal için** radarda bir demir veya bakır yatağı seç. Seyir ekranındaki **Yataklar** sekmesinden rota oluştur. Yatağın yatayda 48 blok yakınına gelince gemiden çıkıp **N → Tarama** ile jeolojik kaydı doğrula. Kapının önünü sağlam bırak. Çıkışın altını kazarsan sonraki iniş kuyunun dibinde olabilir. Yatağın türüne uyan ham metalden birini araştırmaya, birini [ilk döküme](08_Production_Chamber.md) ayır.
+**İlk metal için** radarda bir demir veya bakır yatağı seç. Seyir ekranındaki **Yataklar** sekmesinden rota oluştur. Yatağın yatayda 48 blok yakınına gelince gemiden çıkıp **N → Tarama** ile jeolojik kaydı doğrula. Yatağın türüne uyan ham metalden birini araştırmaya, birini [ilk döküme](08_Production_Chamber.md) ayır.
+
+**Kazıdan sonra dışarı çıkarken** Tanık önce kapıyla aynı yükseklikte kuru ve sağlam bir zemin arar. Gerekirse bir blok yukarıyı ve aşağıyı kontrol eder. Kapının çevresindeki 7 × 7 alanda yeterli boşluk yoksa gemide kalırsın. Seyir panelinden başka bir iniş noktası seç. Kapıyı kazı çukurundan birkaç blok uzağa park etmek dönüşte yürümeyi kolaylaştırır.
 
 | [İlk çıkış](gorseller/tanik/saha-door.png) | [İstasyon 11 sinyali](gorseller/tanik/saha-echo.png) | [Demir yatağı](gorseller/tanik/saha-vein.png) |
 |---|---|---|

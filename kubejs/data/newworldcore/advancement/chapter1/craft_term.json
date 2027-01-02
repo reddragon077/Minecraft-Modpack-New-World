@@ -4,7 +4,7 @@
       "text": "Çalışma masası ağda"
     },
     "description": {
-      "text": "ME üretim terminali yap. Elindeki üretim masasından bir tarifi ağa taşı. Yanlışlıkla ağdaki tüm stoğu kullanma."
+      "text": "Köprüdeki terminal ana görevler için yeterli. İstersen atölyeye ikinci bir ME üretim terminali yap. Ağa bağlayıp malzemeleri terminalden alarak bir tarif dene."
     },
     "icon": {
       "id": "ae2:crafting_terminal"

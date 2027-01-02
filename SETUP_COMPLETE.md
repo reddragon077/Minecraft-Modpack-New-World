@@ -30,7 +30,7 @@ Teknik komutlar ve güvenlik sınırları [`docs/WORKSPACE_SYNC.md`](docs/WORKSP
 
 ## Mevcut geliştirme kapısı
 
-[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) için NewWorldCore `0.5.114.0-alpha-lifedeck` kullan. İstasyon 11, Gemi Mutfağı ve Köz Hazırlığı için görev sayfalarını ve ilerleme kayıtlarını aynı sürümden kur. Klon güvertesi için [görev ve NeoSync dosyalarını](docs/Kurulum.md), Sefer için [beceri açıklamalarını](kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json) da aynı sürümden al. .105 öncesinden geçiyorsan dört ek CurseForge dosyasını da kur. [Ayrıntılı geçiş adımları](docs/Kurulum.md) ve [güncel doğrulama kaydı](.codex/HANDOFF.md) bilgisayar değişiminde önceliklidir.
+[Gemi mutfağı ve hidroponik tarım](docs/Gemi_Mutfagi.md) için NewWorldCore `0.5.115.0-alpha-doorway` kullan. İstasyon 11, Gemi Mutfağı ve Köz Hazırlığı için görev sayfalarını ve ilerleme kayıtlarını aynı sürümden kur. Klon güvertesi için [görev ve NeoSync dosyalarını](docs/Kurulum.md), Sefer için [beceri açıklamalarını](kubejs/data/newworldcore/puffish_skills/categories/sefer/definitions.json) da aynı sürümden al. .105 öncesinden geçiyorsan dört ek CurseForge dosyasını da kur. [Ayrıntılı geçiş adımları](docs/Kurulum.md) ve [güncel doğrulama kaydı](.codex/HANDOFF.md) bilgisayar değişiminde önceliklidir.
 
 Toplam 320 CurseForge öğesi var. 311 modun 310'u etkin. Beş kaynak paketi, dört shader paketi ve repodaki iki özel fork ayrıca kullanılmaktadır.
 

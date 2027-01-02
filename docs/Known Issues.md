@@ -11,7 +11,7 @@
 - [İstasyon kartları](Gemi_Mutfagi.md#jei) sabit temel maliyetleri gösterir. Kişisel beceri indirimleri ve mevcut FE/WE kuru istasyonda hesaplanır. Kartlar otomatik malzeme aktarmaz. Bir kartın görünmesi, araştırma koşulunu tamamladığın anlamına gelmez.
 - Çok oyunculu sunucu ve oyun sırasında veri paketi yenileme ayrıca sınanacak.
 - .111 tek oyunculu testinde gemi yüklenirken kısa süre **Motor matrisi bilinmiyor** göründü. Gemi verileri gelince uyarı kendiliğinden kayboldu. Devam ederse [kasayı denetle](Gemi_Donanimi.md#matris-bakımı).
-- .105, .106 ve .111 testlerinde AE2 Useful Utilities, JEI yer imleri için `BookmarkOverlayMixin` uyumsuzluğu bildirdi. İstasyon tarifleri açıldı. Bu eklentinin yer imi davranışı doğrulanmadı.
+- .105, .106, .111 ve .115 testlerinde AE2 Useful Utilities, JEI yer imleri için `BookmarkOverlayMixin` uyumsuzluğu bildirdi. İstasyon tarifleri açıldı. Bu eklentinin yer imi davranışı doğrulanmadı.
 
 ## 0.5.105 • Mutfak ve hidroponik tarım
 

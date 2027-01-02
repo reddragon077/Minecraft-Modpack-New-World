@@ -235,7 +235,7 @@
 	quest.19B3F8BE4E9E3962.quest_desc: [ "PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez." ]
 	quest.1A77CD63DFC36F0E.title: "Yalıtım"
 	quest.1A77CD63DFC36F0E.quest_subtitle: "Tek yığında 4 adet"
-	quest.1A77CD63DFC36F0E.quest_desc: [ "Dielektrik macun hazırla. İlk reaktör gemide kurulu, bu parçaları onun dağıtım hattı için kullan." ]
+	quest.1A77CD63DFC36F0E.quest_desc: [ "Üç kömür, iki kil topu ve bir lav kovasıyla 24 dielektrik macun hazırla. Birini ısıl astar için ayır. Döküm tankına verdiğin lavı bu tarifte kullanamazsın." ]
 	quest.1C97525329D5BA92.title: "S3 • Gaz sondası"
 	quest.1C97525329D5BA92.quest_subtitle: "Tanık • S3 • Gaz sondası"
 	quest.1C97525329D5BA92.quest_desc: [ "Laboratuvarda İst. 11’i seç. Bir bakır külçesiyle sondayı incele. 3 dk ve 50.000 FE. Bu, normal güç kartı baskısından ayrı bir işlem.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
@@ -250,10 +250,10 @@
 	quest.1915356E35628E1D.quest_desc: [ "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir. İki kapasitör incisine ek olarak gidişe 7, dönüşe 7 inci ayır. 16 inci için toplam 32 ametist, 32 lapis ve 16 altın gerekir." ]
 	quest.1A0BC46D0B0D9568.title: "Sızdırmaz gövde"
 	quest.1A0BC46D0B0D9568.quest_subtitle: "Bir adet edin"
-	quest.1A0BC46D0B0D9568.quest_desc: [ "Macunla yalıtım çubuklarını üret, ardından dielektrik kasayı birleştir. Çubuk yönü için JEI’deki tarife bak." ]
+	quest.1A0BC46D0B0D9568.quest_desc: [ "İlk hat için üç dielektrik kasa hazırla. Biri küreye, biri enerji çubuğuna, biri Yoğunlaştırma araştırmasına gidecek. Yatay ve dikey yalıtım çubuklarını çalışma masasında birbirine çevirebilirsin." ]
 	quest.1B48C2D4A91D175A.title: "İlk dal"
 	quest.1B48C2D4A91D175A.quest_subtitle: "Bir adet edin"
-	quest.1B48C2D4A91D175A.quest_desc: [ "Başlangıç kablosu yap. Kurulu reaktörden güç alan kabloya bir dal ekle. FE depolarının çalışmasını kesmeden bir makine besle." ]
+	quest.1B48C2D4A91D175A.quest_desc: [ "Başlangıç kablosu üret. Powah reaktörünün yanındaki hattan enerji çubuğuna dal çek. Reaktör durduysa gemiden güç almak için Kıvılcım görevindeki düğümü kullan." ]
 	quest.1D5D5B01D35A24FB.title: "On Bir Kuyusu"
 	quest.1D5D5B01D35A24FB.quest_subtitle: "Tanık • On Bir Kuyusu"
 	quest.1D5D5B01D35A24FB.quest_desc: [ "İlk inişten en az 384 blok ötede İstasyon 11’den kuyu izini ölç ve aç. Havayı dışarı ver. 3 sn sonra ölçümü başlat. 11 sn boyunca paneli açık tut. İlk yükselişte sondayı çekme." ]
@@ -271,7 +271,7 @@
 	quest.108396A033DB7890.quest_desc: [ "Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1E0A2B754CAE2031.title: "Yükleme halkası"
 	quest.1E0A2B754CAE2031.quest_subtitle: "Enerjiyi bir malzemenin içine yönlendir."
-	quest.1E0A2B754CAE2031.quest_desc: [ "Bir güç devresiyle Energizing Orb yap ve FE verdiğin Energizing Rod ile eşleştir. Alt güvertedeki tek reaktör yeterli." ]
+	quest.1E0A2B754CAE2031.quest_desc: [ "Dört cam, bir dielektrik kasa, iki yatay yalıtım çubuğu, bir kızıltaş ve bir güç devresiyle Energizing Orb yap. Küreyi reaktörün yanına yerleştir. FE kablosu enerji çubuğuna bağlanır." ]
 	quest.10C16308F7428C94.title: "S4 • Isı eğrisi"
 	quest.10C16308F7428C94.quest_subtitle: "Tanık • S4 • Isı eğrisi"
 	quest.10C16308F7428C94.quest_desc: [ "Laboratuvar → İst. 11. Bir cam, 5 dk ve 200.000 FE. Isıl astar daha hızlı dengelenir. Çalışan filtre toksin yükünü azaltır. Tanık artık Köz rotasını hesaplayabilir.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
@@ -286,7 +286,7 @@
 	quest.1A32435BD56DF7AD.quest_desc: [ "Bakım fıçısındaki tek boş Memory Chip’i al. İlk tarama için kullan." ]
 	quest.1DB8C1C55324B4C9.title: "Kıvılcım"
 	quest.1DB8C1C55324B4C9.quest_subtitle: "Tanık • İsteğe bağlı deney"
-	quest.1DB8C1C55324B4C9.quest_desc: [ "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle. Gemide X 9 Y 110 Z −29 enerji düğümünü Çıkış’a getirip çubuğu besle. İlk deneme için küreye birer demir ve altın koy." ]
+	quest.1DB8C1C55324B4C9.quest_desc: [ "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle. Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön." ]
 	quest.193922366B7E8DAB.title: "Yedek kapsül • isteğe bağlı"
 	quest.193922366B7E8DAB.quest_subtitle: "Yan görev • Kayıp bir gövde için eski imalat planı."
 	quest.193922366B7E8DAB.quest_desc: [ "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma." ]
@@ -295,16 +295,16 @@
 	quest.1E4E4B18BACF6A84.quest_desc: [ "X −13 Y 125 Z 1 konumundaki Chip Storage’ı aç. Depodan aldığın ilk çipi içine yerleştir. Kurulu bloğa sağ tıkla." ]
 	quest.10A8496747BAFC71.title: "Aynı anda iki metal"
 	quest.10A8496747BAFC71.quest_subtitle: "Bir adet edin"
-	quest.10A8496747BAFC71.quest_desc: [ "Enerji verilen çubukların menzilindeki küreye demir ve altın bırak. Dönüşüm bitene kadar küreyi boşaltma." ]
+	quest.10A8496747BAFC71.quest_desc: [ "Küreye bir demir ve bir altın külçesi koy. Dönüşüm bitince iki enerjili çeliği al. Birini ME araştırmasına, diğerini baskı makinesine ayır." ]
 	quest.109E18ADEBAC4284.title: "İlk örüntü"
 	quest.109E18ADEBAC4284.quest_subtitle: "Tanık • İlk örüntü"
 	quest.109E18ADEBAC4284.quest_desc: [ "X −13 Y 125 Z −1 konumundaki tanımlama odasını aç. Ham demir veya bakırı örüntü tamamlanana kadar okut. Kurulu bloğa sağ tıkla." ]
 	quest.129705421B05A1DD.title: "Enerjiyi yoğunlaştır"
 	quest.129705421B05A1DD.quest_subtitle: "Tanık • Enerjiyi yoğunlaştır"
-	quest.129705421B05A1DD.quest_desc: [ "Dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE. Faz kristallerini hem Warp hem seyir hesabı için sakla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.129705421B05A1DD.quest_desc: [ "Enerjili çeliği aldıktan sonra ayırdığın dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE karşılığında iki faz kristali alırsın. Birini Warp kararlılığına, diğerini Köz çipine sakla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.1CFCDA5AF31F3D89.title: "ME bağlantısı"
 	quest.1CFCDA5AF31F3D89.quest_subtitle: "Tanık • ME bağlantısı"
-	quest.1CFCDA5AF31F3D89.quest_desc: [ "Powah küresinde demir ve altını enerjilendir. Enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.1CFCDA5AF31F3D89.quest_desc: [ "Yoğunlaştırma bitince bir enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE karşılığında altı ME kartı alırsın. Kurulu ME ağını kullan. Kartları baskı makinesi, kalıplar ve Certus kristalleri için sakla.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.105197D17E5C9515.title: "Kayıt doğrulama"
 	quest.105197D17E5C9515.quest_subtitle: "Tanık • Kayıt doğrulama"
 	quest.105197D17E5C9515.quest_desc: [ "Köprüdeki Replication terminalini aç. Analiz ettiğin ham metalin listede olduğunu doğrula. Kurulu bloğa sağ tıkla." ]
@@ -313,7 +313,7 @@
 	quest.1D76032351F6EAA6.quest_desc: [ "Charger yap ve FE bağla. Pusulayı şarj edip göktaşı bul. Certus için alternatif olarak kuvars, ametist ve ME kartı kullanabilirsin." ]
 	quest.12388CECF32BF75B.title: "Baskı makinesi"
 	quest.12388CECF32BF75B.quest_subtitle: "Tanık • Baskı makinesi"
-	quest.12388CECF32BF75B.quest_desc: [ "ME kartı, piston, bakır, demir ve enerjili çelikle Inscriber yap. Baskı kalıpları için göktaşı ara veya ME kartı kullan." ]
+	quest.12388CECF32BF75B.quest_desc: [ "Kalan enerjili çeliği ortaya, iki pistonu yanlarına koy. Dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı yerleştir. Inscriber’ı FE hattına bağla. Kalıpları göktaşında bulabilir veya üretebilirsin." ]
 	quest.1E76EA4EE6EF589F.title: "ME beslemesini denetle"
 	quest.1E76EA4EE6EF589F.quest_subtitle: "Tanık • ME beslemesini denetle"
 	quest.1E76EA4EE6EF589F.quest_desc: [ "X 13 Y 125 Z 0 konumundaki enerji kabulcüsünü kontrol et. Kurulu bloğa sağ tıkla." ]
@@ -325,7 +325,7 @@
 	quest.14D831797004B1A2.quest_desc: [ "Yüklenmiş Certus, kızıltaş ve Nether kuvarsını aynı suya at. Kristallerden birkaçını kablo ve sentez için sakla." ]
 	quest.146C09E28DCC8039.title: "Kristal külü"
 	quest.146C09E28DCC8039.quest_subtitle: "Bir adet edin"
-	quest.146C09E28DCC8039.quest_desc: [ "Inscriber içinde kuvarsı toza çevir. JEI’de silikonun eritme tarifini aç ve uygun tozu fırınla. Bir kısmını cam için sakla." ]
+	quest.146C09E28DCC8039.quest_desc: [ "İki kuvars, iki ametist parçası ve bir ME kartıyla dört Certus kristali üretebilirsin. Boş Inscriber’ın ortasına Certus kristali koy. Çıkan tozu fırında silikona dönüştür. Kalıbı da üreteceksen en az iki silikon hazırla." ]
 	quest.1EF0DEC7233CA81A.title: "ME hattını izle"
 	quest.1EF0DEC7233CA81A.quest_subtitle: "Tanık • ME hattını izle"
 	quest.1EF0DEC7233CA81A.quest_desc: [ "Kabulcünün hemen yanındaki hazır ME kablosunu incele. Kurulu bloğa sağ tıkla." ]
@@ -340,10 +340,10 @@
 	quest.1B2C67AB604040D2.quest_desc: [ "X −13 Y 125 Z 0 konumundaki ayrıştırıcıyı aç. Ucuz bir ham maddeyle dene. Çoğaltıcıyı daha sonra ekleyeceksin. Kurulu bloğa sağ tıkla." ]
 	quest.1AA74E528697541D.title: "Kalıbın izi"
 	quest.1AA74E528697541D.quest_subtitle: "Bir adet edin"
-	quest.1AA74E528697541D.quest_desc: [ "Silikon kalıbı ve silikonu Inscriber’a koy. Çıkan baskıyı ayır. İşlemciyi kapatırken kalıbı çıkarman gerekecek." ]
+	quest.1AA74E528697541D.quest_desc: [ "Silikon kalıbın yoksa üç demir, bir silikon ve bir ME kartıyla yap. Kalıbı Inscriber’ın üst yuvasına, bir silikonu ortaya koy. Basılı silikonu al. Kalıbı çıkarıp sonraki baskılara sakla." ]
 	quest.14D1D6A74F960371.title: "Mantık katmanı"
 	quest.14D1D6A74F960371.quest_subtitle: "Yazıcıda iki yüzü iletken bir devre belirdi."
-	quest.14D1D6A74F960371.quest_desc: [ "Logic Press ile altını, Silicon Press ile silikonu bas. Üstte basılı mantık, ortada kızıltaş, altta basılı silikon. Birden fazla üret." ]
+	quest.14D1D6A74F960371.quest_desc: [ "Mantık kalıbın yoksa üç demir, bir altın ve bir ME kartıyla yap. Bu kalıpla bir altın bas. Kalıbı çıkar. Üste basılı mantık devresini, ortaya kızıltaşı, alta basılı silikonu yerleştir. İlk işlemciyi Elektronik için ayır." ]
 	quest.17683C43C7975892.title: "Ağı kullan"
 	quest.17683C43C7975892.quest_subtitle: "Tanık • Ağı kullan"
 	quest.17683C43C7975892.quest_desc: [ "Köprüde X 13 Y 129 Z ±2 konumundaki ME üretim terminalini aç. Bir eşya depola ve geri al. Kurulu bloğa sağ tıkla." ]
@@ -355,13 +355,13 @@
 	quest.1F6FACEAE97F07A7.quest_desc: [ "ME Network Analyser üret. Depolama ve terminalden sonra kanalları kontrol et. Sky Dust için göktaşı malzemesini işle." ]
 	quest.186B99531D38D7BD.title: "Elektronik"
 	quest.186B99531D38D7BD.quest_subtitle: "Tanık • Elektronik"
-	quest.186B99531D38D7BD.quest_desc: [ "Logic Processor ile laboratuvarda 10 dakika ve 500.000 FE süren elektronik araştırmasını başlat. Bitince Çevre → Çapa’yı incele.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
+	quest.186B99531D38D7BD.quest_desc: [ "İlk külçeyi döküp köprüdeki ME terminalini açtıktan sonra laboratuvara bir Logic Processor ver. 10 dakika ve 500.000 FE karşılığında altı otomasyon kartı alırsın. Bitince Çevre → Çapa’yı incele.", "Tarif için eşya simgesine tıkla. Ek simgeler bilgi amaçlıdır ve malzeme tüketmez." ]
 	quest.14AEDC8680407586.title: "Veri henüz kutusuz"
 	quest.14AEDC8680407586.quest_subtitle: "Bir adet edin"
 	quest.14AEDC8680407586.quest_desc: [ "Dört Certus kristali, dört kızıltaş ve mantık işlemcisini birleştir. Bileşeni gövdeye takmadan önce çantana al." ]
 	quest.16F1E1F8B3BD7D82.title: "Çalışma masası ağda"
 	quest.16F1E1F8B3BD7D82.quest_subtitle: "Yan görev • Bir adet edin"
-	quest.16F1E1F8B3BD7D82.quest_desc: [ "ME üretim terminali yap. Elindeki üretim masasından bir tarifi ağa taşı. Yanlışlıkla ağdaki tüm stoğu kullanma." ]
+	quest.16F1E1F8B3BD7D82.quest_desc: [ "Köprüdeki terminal ana görevler için yeterli. İstersen atölyeye ikinci bir ME üretim terminali yap. Ağa bağlayıp malzemeleri terminalden alarak bir tarif dene." ]
 	quest.1B995FDFCA3115FB.title: "İlk veri hücresi"
 	quest.1B995FDFCA3115FB.quest_subtitle: "Bu hücre günlüklerin taşınabilir bir kopyasını tutabilir."
 	quest.1B995FDFCA3115FB.quest_desc: [ "1k ME Item Storage Cell yap, sürücüde bir eşya depola ve geri al. Finalde aynı hücreyi arşive göstereceksin. Sıvı hücresi çalışmaz." ]

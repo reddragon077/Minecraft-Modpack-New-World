@@ -4,7 +4,7 @@
       "text": "ME bağlantısı"
     },
     "description": {
-      "text": "Powah küresinde demir ve altını enerjilendir. Enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE."
+      "text": "Yoğunlaştırma bitince bir enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE karşılığında altı ME kartı alırsın. Kurulu ME ağını kullan. Kartları baskı makinesi, kalıplar ve Certus kristalleri için sakla."
     },
     "icon": {
       "id": "kubejs:network_board"

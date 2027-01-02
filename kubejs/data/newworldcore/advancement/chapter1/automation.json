@@ -4,7 +4,7 @@
       "text": "Elektronik"
     },
     "description": {
-      "text": "Logic Processor ile laboratuvarda 10 dakika ve 500.000 FE süren elektronik araştırmasını başlat. Bitince Çevre → Çapa’yı incele."
+      "text": "İlk külçeyi döküp köprüdeki ME terminalini açtıktan sonra laboratuvara bir Logic Processor ver. 10 dakika ve 500.000 FE karşılığında altı otomasyon kartı alırsın. Bitince Çevre → Çapa’yı incele."
     },
     "icon": {
       "id": "kubejs:automation_board"

@@ -2,11 +2,18 @@
 
 Son kayıt 2 Ocak 2027
 
+## Yeryüzü • Gemi kapısı ve elektronik
+
+- [x] [.115 saha kaydı](../.codex/conversations/2027-01-02_desktop_doorway.md). Aynı kapıda .114 çıkışı 57 blok aşağı gönderdi. .115 ile iki kez kapı seviyesine çıkıldı ve gemiye dönüldü. Kullanılabilir zemin yoksa sefer başlamıyor. Yeraltındaki kapılar yüzeye taşınmıyor.
+- [x] Örüntü ve kurulu döküm düzeneği ilk test kaydında denendi. İkinci bir hayatta kalma kaydında Powah küresi, Yoğunlaştırma, ME ağı, dört kurulu ağ bileşeni, [ilk işlemci](20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi) ve Elektronik doğrulandı. 14 görev ipucu güncellendi. Süreler aynı kaldı.
+- [x] Üç koruma gerçek sürelerinde üretildi. Kayıt yeniden açılınca Curios üzerinden takıldı. Üç parça görevi ve Üçlü Kontrol tamamlandı. [Köz hazırlık ekranı](gorseller/tanik/koz-koruma-115.png) yoğun gazda 60 saniye gösterdi.
+- [~] İki kayıt ayrı ilerledi. Kesintisiz başlangıç, Köz'e gidiş dönüş ve bağımsız sunucuda Aşama 12 kabulü açık.
+
 ## Yeryüzü • İlk döküm
 
 - [x] .114 [Normal hayatta kalma denemesi](../.codex/conversations/2027-01-02_desktop_field.md). Gemi turu, kütükle dönüş, saha çantası, 32 ve 96 blok, İstasyon 11 sinyali, Güç, yerel uçuş ve L3 demir yatağı doğrulandı. Aynı dünyanın otomatik yedeğinden Metalürji, yedi parçanın üretimi, aletle kurulum ve [lavla demir ve bakır dökümü](08_Production_Chamber.md) tamamlandı. Hazır malzeme ve görev verilmedi.
 - [x] Kayıp bakım parçası ham metallerle üretilebiliyor. Yedi görev açıklaması güncellendi. FTB görevlerinin aynı başlıklı ikinci bildirimleri kapatıldı.
-- [~] Lavda ölümden sonra yedek kullanıldı. Kesintisiz tek kayıt kabulü ve İstasyon 11'in üç saha bulmacası açık. Dış kapının altı oyulunca güvenli iniş araması 57 blok aşağıya indi. Bu konumu ayrı bir kopyada yeniden dene.
+- [~] Lavda ölümden sonra yedek kullanıldı. Kesintisiz tek kayıt kabulü ve İstasyon 11'in üç saha bulmacası açık. Kapı altındaki kuyu .115 ile yeniden denendi.
 
 ## Yeryüzü • Yaşam güvertesi
 
@@ -102,7 +109,7 @@ Son kayıt 2 Ocak 2027
 - [x] [İngilizce tanıtım ve kurulum](../README_EN.md) Türkçe ekranlardaki görev, araştırma ve uçuş adımlarını açıklıyor.
 - [x] Chapter 1 için görev kitabı, laboratuvar, döküm ve ilk uçuş [galeride](Galeri.md). [Kurulum rehberi](Kurulum.md) hazır.
 - [x] Yeni bakım fıçısında araştırma ve seyir için iki konsol var. Yedi parçalı PMW planı ve ilk külçe görevi aynı görev kimliklerini kullanıyor.
-- [ ] Eski kaydın bir kopyasında kurulu hazneyi aç, ilk külçeyi masadan al ve Elektronik için ME terminali koşulunu doğrula. Numaralı aşamaların kabul durumu aynı. [Test kaydı](../.codex/conversations/2026-12-29_desktop_casting.md)
+- [x] Mevcut kayıtların kopyalarında kurulu hazneyi çalıştırıp masadan külçe aldık. ME terminali açılmış kayıtta Elektronik de tamamlandı. [İlk hedef](../.codex/conversations/2026-12-29_desktop_casting.md) · [.115 denemesi](../.codex/conversations/2027-01-02_desktop_doorway.md)
 
 ## Gemi Dökümhanesi ve madde özleri • 29 Aralık • .86
 
@@ -455,6 +462,6 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 ## Şu anki çalışma kapısı
 
 1. **Aşama 12** • İki istemciyle yerel test geçti. Bağımsız sunucu testi uygun ortamda yapılacak. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
-2. **Yeryüzü** • Kapının yanındaki derin kuyuya inişi incele. İkinci tohumdaki kesintisiz denemede [ilk saha gezisinden](21_Tanik_Sefer.md#ilk-saha-gezisi) döküme kadar yedeksiz ilerlemeyi kontrol et. Mevcut test kaydında ilk külçeden devam et.
+2. **Yeryüzü** • [İlk saha gezisinden](21_Tanik_Sefer.md#ilk-saha-gezisi) döküme kadar yedeksiz ilerlemeyi ayrı bir tohumda kontrol et. Mevcut elektronik kaydında sırada Warp kararlılığı var. İki kaydın sürelerini tek oyun gibi toplama.
 3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
 4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.

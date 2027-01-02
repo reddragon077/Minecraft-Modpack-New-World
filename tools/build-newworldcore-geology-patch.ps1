@@ -202,6 +202,8 @@ try {
     & $javac --release 21 -encoding UTF-8 -classpath $smokeCompileClasspath -d $smokeRoot $smokeSources
     if ($LASTEXITCODE -ne 0) { throw "smoke-test javac failed with exit code $LASTEXITCODE" }
     $smokeClasspath = $smokeRoot + [IO.Path]::PathSeparator + $smokeCompileClasspath
+    & $java -classpath $smokeClasspath net.newworld.player.DoorwaySmokeTest
+    if ($LASTEXITCODE -ne 0) { throw "doorway smoke test failed with exit code $LASTEXITCODE" }
     & $java -classpath $smokeClasspath net.newworld.player.SurfaceRulesSmokeTest
     if ($LASTEXITCODE -ne 0) { throw "surface rules smoke test failed with exit code $LASTEXITCODE" }
     & $java -classpath $smokeClasspath net.newworld.player.ExpeditionStatusSmokeTest

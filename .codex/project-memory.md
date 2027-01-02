@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## Doorway and electronics • 2 January 2027
+
+[.115 test record](conversations/2027-01-02_desktop_doorway.md). Separate the local door exit from terrain search during a flight. A mined column is never a reason to drop the player into a shaft. Keep the current floor checks and the one-block vertical bound. Distribute the new core with the 16 quest text files. Field114B and Bench115 are independent assisted Survival checkpoints. Preserve real research times and the no-crew decision. Do not touch the laptop.
+
 ## Earth field run • 2 January 2027
 
 [Field record](conversations/2027-01-02_desktop_field.md). The player declined a crew system and naming. Do not add invitations, roles, naming prompts or a shared start. Preserve existing permissions. Keep Stage 12 dedicated checks separate. For .114 distribute the chapter advancements and quest languages together with `kubejs/server_scripts/echo.js`. Keep the expedition timer and research costs unchanged. Laptop paused.

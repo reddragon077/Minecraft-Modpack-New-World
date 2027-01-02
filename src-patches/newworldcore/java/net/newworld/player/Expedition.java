@@ -90,7 +90,8 @@ public final class Expedition {
         }
         return base;
     }
-    static BlockPos surface(ServerLevel w, BlockPos base,boolean pad) {
+    // Only a ship in transit may search the heightmap or build a raft.
+    static BlockPos landingPad(ServerLevel w, BlockPos base) {
         // Avoid generating dozens of distant chunks on first entry into an ocean.
         for(int i=0;i<32;i++) {
             double r=i<16?i:Math.sqrt(i-15)*22;
@@ -99,27 +100,25 @@ public final class Expedition {
             // getHeight alone may return the minimum build height in a cold dimension.
             w.getChunk(x>>4,z>>4);
             var pos=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,new BlockPos(x,0,z));
-            if (!safe(w,pos) || (pad && pos.distSqr(base)>160*160)) continue;
-            if (pad && (!w.isEmptyBlock(pos) || !w.isEmptyBlock(pos.above()) || !w.isEmptyBlock(pos.above(2))
-                    || !safe(w,pos.relative(Direction.NORTH)))) continue;
+            if (!safe(w,pos) || pos.distSqr(base)>160*160) continue;
+            if (!w.isEmptyBlock(pos) || !w.isEmptyBlock(pos.above()) || !w.isEmptyBlock(pos.above(2))
+                    || !safe(w,pos.relative(Direction.NORTH))) continue;
             return pos;
         }
         // Dense canopy, snow or ocean spawn. Place a small landing raft in clear air only.
-        if (pad || ROUTES.stream().anyMatch(r -> r.world().equals(w.dimension()))) {
-            for(int i=0;i<12;i++) {
-                w.getChunk((base.getX()+i*3)>>4,base.getZ()>>4);
-                var at=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,base.offset(i*3,0,0)).above();
-                if (w.isOutsideBuildHeight(at.below()) || !w.getWorldBorder().isWithinBounds(at.offset(1,0,1))
-                        || !w.getWorldBorder().isWithinBounds(at.offset(-1,0,-1))) continue;
-                if (w.isOutsideBuildHeight(at.above(3)) || !w.getWorldBorder().isWithinBounds(at)) continue;
-                boolean empty=true;
-                for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,2,1)))
-                    if (!w.isEmptyBlock(b)) { empty=false;break; }
-                if (!empty) continue;
-                for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,-1,1)))
-                    w.setBlock(b.immutable(),net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(),3);
-                return at;
-            }
+        for(int i=0;i<12;i++) {
+            w.getChunk((base.getX()+i*3)>>4,base.getZ()>>4);
+            var at=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,base.offset(i*3,0,0)).above();
+            if (w.isOutsideBuildHeight(at.below()) || !w.getWorldBorder().isWithinBounds(at.offset(1,0,1))
+                    || !w.getWorldBorder().isWithinBounds(at.offset(-1,0,-1))) continue;
+            if (w.isOutsideBuildHeight(at.above(3)) || !w.getWorldBorder().isWithinBounds(at)) continue;
+            boolean empty=true;
+            for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,2,1)))
+                if (!w.isEmptyBlock(b)) { empty=false;break; }
+            if (!empty) continue;
+            for (var b:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,-1,1)))
+                w.setBlock(b.immutable(),net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState(),3);
+            return at;
         }
         return null;
     }
@@ -159,7 +158,7 @@ public final class Expedition {
         var ship=owner(p);
         if (ship==null && !t.contains("pad") && p.serverLevel()==p.server.overworld()) {
             var w=p.serverLevel();
-            var at=surface(w,p.blockPosition().offset(4,0,4),true);
+            var at=landingPad(w,p.blockPosition().offset(4,0,4));
             if (at==null) {t.putString("mode","legacy");say(p,"Güvenli iniş alanı yok. Açık araziye geç, /sefer basla.");return;}
             var capsule=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("dwm:tardis_exterior_capsule"));
             var block=capsule.defaultBlockState();
@@ -368,10 +367,13 @@ public final class Expedition {
         if(r!=null && !open(p,r))return "Bu dış kapı için rota henüz açılmadı.";
         BlockPos base=ship.getCurrentExteriorPosition();
         if (base==null) return "İniş sinyali alınamadı.";
-        BlockPos at=base.relative(ship.getCurrentExteriorFacing(),2);
-        if (!safe(w,at)) at=base.relative(ship.getCurrentExteriorFacing());
-        if (at==null || !safe(w,at)) at=surface(w,base.offset(2,0,2),false);
-        if (at==null) return "Bu konumda güvenli iniş yüzeyi yok.";
+        Direction facing=ship.getCurrentExteriorFacing();
+        if (facing==null || !facing.getAxis().isHorizontal()) return "Kapı yönü okunamadı.";
+        BlockPos at=Doorway.find((forward,side,dy)->{
+            BlockPos pos=base.relative(facing,forward).relative(facing.getClockWise(),side).above(dy);
+            return safe(w,pos)?pos:null;
+        });
+        if (at==null) return "Kapının yakınında güvenli zemin yok. Gemiyi başka bir noktaya taşı.";
         if (!move(p,w,at,0)) return "Geçiş engellendi. Araçtan in, kapıyı kontrol et.";
         var t=state(p);
         t.putBoolean("away",true);

@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-02 • REDDRAGON07 • main • Earth field run .114 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • Doorway .115 • Stage 12 partial
+
+[Doorway and electronics](conversations/2027-01-02_desktop_doorway.md) · [First processor](../docs/20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi). Two separate Survival checkpoints. Exit now stays within one level of the exterior door or refuses the trip. Keep .115 with the two quest translations and 14 advancement descriptions. No crew or naming. Laptop paused.
 
 [Earth field run](conversations/2027-01-02_desktop_field.md) · [First pour](../docs/08_Production_Chamber.md). No crew system, invitations or naming. Keep the current [owner and visitor rules](conversations/2027-01-02_desktop_two_players.md). Tested the first door, signal, Power, local flight and iron survey, then used the same world's backup for Metallurgy and the first pours. Ship the updated quest languages, advancements and echo.js together. No new JAR. Laptop paused.
 
@@ -76,8 +78,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.114.0-alpha-lifedeck.jar` (9219563 bytes) SHA-256 `4dfb45c5682c8725b084279d8f8085ba3052770cadfad9465bef0c589168a36b`
+- `NewWorldCore-1.21.1-NeoForge-0.5.115.0-alpha-doorway.jar` (9222307 bytes) SHA-256 `4800a38daeee4b979bf010d039f43d59f1465f7c53e7e38a53064f18291243d6`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
+
+Desktop .115 passed strict verification on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-door115-20270102-125148` verified 5,421 files. After replacing the core and 16 text files, all 5,403 hashes across 12 saves and 31 schematics matched. No test save or driver was installed.
 
 Desktop .114 passed strict verification after CurseForge indexing on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-life114-20270102-023040` verified 5,448 files. All 5,403 personal file hashes across 12 saves and 31 schematics matched after installation. Fresh Survival and the copied .113 save passed the targeted checks.
 
@@ -223,7 +227,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Reproduce the dug-out landing at (218,10,90) on a disposable copy. The ship door stayed at (216,67,88). Check for a safe floor near door height before using the deep shaft. Keep the full [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) open. Continue the .114 test save from the first pours to ME and electronics, three environmental studies, Köz and return. Add the three life deck tour stops only after the player finishes the interior.
+Continue Bench115 in the isolated desktop profile. Save one phase crystal for the chip and use the other for Warp stability. Three protections are equipped. Get the drive, chip, ship meal and 14 pearls for the current 300 WE and zero credit, then verify flight and return on the same ship. Keep the full [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) open. Add the three life deck tour stops only after the player finishes the interior.
 
 Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable dedicated server when available. Repeat existing permission checks and compare both histories. Keep the laptop paused.
 

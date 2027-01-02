@@ -30,8 +30,8 @@ def revise(rows,optional):
     for key,label in [("iron","Demir"),("copper","Bakır"),("gold","Altın")]:
         step(key,"casting","minecraft:"+key+"_ingot",label+" dökümü","PMW haznesinde ham metali erit. Musluktan kalıba dök ve soğumuş külçeyi al. Fırın ve yüksek fırın külçe üretmez.")
     step("red","iron","redstone","Kızıltaş","Kazmanı güç devresiyle geliştir. Kızıltaşı örüntü ve elektronik için sakla.")
-    step("density","hotsteel","!powah:dielectric_casing","Enerjiyi yoğunlaştır","Dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE. Faz kristallerini hem Warp hem seyir hesabı için sakla.")
-    step("network","metals density","!kubejs:network_board","ME bağlantısı","Powah küresinde demir ve altını enerjilendir. Enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE.")
+    step("density","hotsteel","!powah:dielectric_casing","Enerjiyi yoğunlaştır","Enerjili çeliği aldıktan sonra ayırdığın dielektrik kasayı araştırma konsoluna ver. 8 dakika ve 250.000 FE karşılığında iki faz kristali alırsın. Birini Warp kararlılığına, diğerini Köz çipine sakla.")
+    step("network","metals density","!kubejs:network_board","ME bağlantısı","Yoğunlaştırma bitince bir enerjili çeliği laboratuvara ver. 5 dakika ve 150.000 FE karşılığında altı ME kartı alırsın. Kurulu ME ağını kullan. Kartları baskı makinesi, kalıplar ve Certus kristalleri için sakla.")
     step("patterns","metals red","!kubejs:pattern_board","Maddeyi tanı","Kızıltaş ile 5 dakika ve 100.000 FE süren örüntü araştırmasını başlat. İlk örüntü kartını Köz çipi için sakla.")
     uses=[
         ("ae_feed","network","ae2:energy_acceptor","ME beslemesini denetle","X 13 Y 125 Z 0 konumundaki enerji kabulcüsünü kontrol et."),
@@ -47,8 +47,8 @@ def revise(rows,optional):
     for k,d,item,title,text in uses:step(k,d,"!"+item,title,text+" Kurulu bloğa sağ tıkla.")
     step("chip","patterns","replication:memory_chip","İlk bellek","Bakım fıçısındaki tek boş Memory Chip’i al. İlk tarama için kullan.")
     step("replica","patterns orb","replication:replica_ingot","Örüntü malzemesi","Raw Replica ve kızıltaşı Powah küresinde işle. İkinci çipi gerektiğinde kendin üretebilirsin.")
-    step("press","network","ae2:inscriber","Baskı makinesi","ME kartı, piston, bakır, demir ve enerjili çelikle Inscriber yap. Baskı kalıpları için göktaşı ara veya ME kartı kullan.")
-    step("automation","casting logic terminal","!kubejs:automation_board","Elektronik","Logic Processor ile laboratuvarda 10 dakika ve 500.000 FE süren elektronik araştırmasını başlat.")
+    step("press","network","ae2:inscriber","Baskı makinesi","Kalan enerjili çeliği ortaya, iki pistonu yanlarına koy. Dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı yerleştir. Inscriber’ı FE hattına bağla. Kalıpları göktaşında bulabilir veya üretebilirsin.")
+    step("automation","casting logic terminal","!kubejs:automation_board","Elektronik","İlk külçeyi döküp köprüdeki ME terminalini açtıktan sonra laboratuvara bir Logic Processor ver. 10 dakika ve 500.000 FE karşılığında altı otomasyon kartı alırsın.")
     step("stability","automation density","!kubejs:warp_lens","Dalgalanmayı bastır","Faz kristali ile Warp kararlılığını araştır. 15 dakika ve 1 milyon FE. 300 WE üzerindeki her 100 WE için aynı Girdi yuvasına bir Ender incisi yükle.")
     step("propulsion","stability","!kubejs:drive_key","Gezegensel itki","Warp merceğini laboratuvara koy. 20 dakika ve 2 milyon FE. Depo küçükse reaktörü çalışır bırak.")
     step("drive_install","propulsion fluix","newworldcore:engine_dimensional_drive","Gezegensel sürücü","Anahtar, enerjili çelik, işlemci, Fluix ve stabilizatörle sürücüyü üret. İnişten sonra motor kasasına sağ tıkla. Yükseltmeler → Gezegensel satırındaki boş yuvayı seç ve Kalıcı işle’ye bas. Sürücü çantandan alınır. Genel bakışta etkin olduğunu doğrula. Eski gemilerde sürücüyü motor odasına yerleştir, tara ve bütünleştir. Aktif sürücü olmadan uçuş başlamaz.")
