@@ -2,7 +2,7 @@
 
 [Oyuncu tanıtımı](../README.md) · [Kurulum](Kurulum.md) · [Belge haritası](README.md) · [Geliştirme sırası](12_Gelistirme_Yol_Haritasi.md)
 
-## Keşif ve gemi sistemleri 0.5.116.0
+## Keşif ve gemi sistemleri 0.5.117.0
 
 **Dönüş enerjisi.** [Köz hazırlığı](11_Warp.md#enerji-ve-stabilizasyon) geminin mevcut WE değerini, harcanmamış inci kredisini ve çantadaki incileri ayrı gösterir. Tahmin, çeviricinin saniyelik üst sınırını kullanır. 300 WE öncesi ve sonrası için gereken çevrimler ayrı ayrı yukarı yuvarlanır. Uçuş, motor beklemesi ve gemi içinin yüklenmediği süre bu hesaba girmez.
 
@@ -18,7 +18,7 @@ Minecraft Java 1.21.1 ve NeoForge 21.1.268 üzerinde çalışan alpha sürümü.
 
 | Bileşen | Paketteki rolü |
 |---|---|
-| NewWorldCore `0.5.116.0-alpha-roundtrip` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
+| NewWorldCore `0.5.117.0-alpha-approach` | Tanık, görev ilerlemesi, araştırma, keşifler, gemi ağı ve istasyonlar |
 | DoctorWhoMod `1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge` | Gemi içi, dış kapı, hareket, motor ve gezegen yolculuğu |
 | FTB Quests ve JEI | 37 sayfa, 261 görev. 169 eşya ve 92 eylem hedefi. Ek 53 tarif bağlantısı isteğe bağlıdır. |
 | KubeJS ve AStages | Tarifler, malzeme dönüşümleri ve araştırmaya bağlı açılımlar |

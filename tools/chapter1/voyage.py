@@ -12,7 +12,7 @@ def revise(rows,optional):
             by[key]=[key,deps,100+len(by),101,item,title,"Tanık • "+title,hint,""]
     def gate(key,deps):
         by[key][1]=deps
-    step("locker","field_pack","mbtool:mbtool","Acil durum deposu","Ara kattaki bakım fıçısını aç (X −4 Y 124 Z −21). Yapı aletini, kalıbı, iki bakım parçasını ve Memory Chip’i gemide bırak. Araştırma ve seyir konsollarını ara kata yerleştir. Bakım parçasını kaybedersen dört ham demir, iki ham bakır, iki cam ve bir kızıltaşla yenileyebilirsin.")
+    step("locker","field_pack","mbtool:mbtool","Acil durum deposu","Ara kattaki bakım fıçısını aç (X −4 Y 124 Z −21). Saha çantan hazır olunca Multi Builder Tool’u çantana al. Görev tamamlanınca aleti fıçıya geri koy. Kalıp, iki bakım parçası ve Memory Chip de gemide kalsın. Araştırma ve seyir konsollarını ara kata yerleştir. Bakım parçasını kaybedersen dört ham demir, iki ham bakır, iki cam ve bir kızıltaşla yenileyebilirsin.")
     step("power","locker","!powah:reactor_starter","Karanlıktan çıkış","Alt katta X 0 Z −29 ark reaktörü yakıtsız çalışır. Ana FE matrisinden gemi ve makineleri birlikte besler. Araştırmalarla 2.000’den en fazla 100.000 FE/t üretime çıkar. Ek üretim için X 7 Y 110 Z −27 konumundaki Powah Starter’a depodan aldığın uraninit, kömür, kızıltaş ve suyu ver. Çalışırken enerjiyi kontrol et.")
     step("console","power echo_data glass","!kubejs:research_console","Köprünün yanı","Bakım fıçısından aldığın araştırma konsolunu köprüye komşu ara kat odasına yerleştir. Dürbün gerekmiyor. Sağ tıkla.")
     step("lab","console","!kubejs:research_console","İlk kayıt","Panelin Girdi yuvasına odun kömürü koy. Çalışma sürerken kapanabilir. Tek bir araştırma çalışır. Güç kesilirse ilerleme korunur.")

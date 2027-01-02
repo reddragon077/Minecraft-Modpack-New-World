@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## First approach • 2 January 2027
+
+[.117 record](conversations/2027-01-02_desktop_approach.md). Keep the fresh Voyager116 progression and the controlled cold-flight comparison separate. One short preparation per player and departure chunk when ready, then cover the DWM structure scan on accepted flight. No permanent chunk loader, no change to WE costs, timers or quest IDs. The first meal, death recovery, Metallurgy and foundry assembly passed in the fresh interior. The Cursed Mark expiry summon is now filtered by entity ID, name and interior. Fuel and first pour remain open. Carry the Multi Builder Tool once after field_pack for the locker task. Keep the same world for the rest of the first jump. Stage 12 remains partial, no crew or naming. Laptop work paused.
+
 ## Warp and Köz • 2 January 2027
 
 [.116 test record](conversations/2027-01-02_desktop_roundtrip.md). Preserve active study times of 15, 20 and 30 minutes. Only the WE display and guidance changed. Base production is 1 WE/s when active. In an older ship, interact with the existing Replication terminal, pipe and tank before diagnosing a stalled book. The drive and chip are one-time steps. The first Köz sample needs open sky and the correct horizontal distance. The same ship returned to Earth using 1,000 WE and retained the sample. Profile the first unexplored landing separately. Keep the independent new-seed run and dedicated server acceptance open. Laptop paused.

@@ -5,7 +5,7 @@ Reaktör odasında malzemelerini hazırladığın yedi parçayı Multi Builder T
 ## İlk döküm için malzemeler
 
 - Bir demir veya bakır yatağını yerinde doğrula. Eşleşen ham metalin birini Metalürjiye ver. Bir tane de eritmek için ayır.
-- **14 kil bloğu ve 45 kum** topla. 55 kil topu ve 44 kumla 11 parti harç yap. Çıkan 44 ateş kilinin 41’ini pişir. Kalan bir kumu tank için cama dönüştür. Güç araştırmasından önce cam yaparken bir tane fazladan da pişirebilirsin.
+- **14 kil bloğu ve 45 kum** topla. Metalürji bitmeden harcı dizersen sonuç yuvası boş kalır. 55 kil topu ve 44 kumla 11 parti harç yap. Çıkan 44 ateş kilinin 41’ini pişir. Kalan bir kumu tank için cama dönüştür. Güç araştırmasından önce cam yaparken bir tane fazladan da pişirebilirsin.
 - **37 ateş tuğlasını** tekli tut. Kontrolcü, tank ve tahliyeye sekizer, masaya yedi, musluğa ve ısıtıcıya üçer tane gider. Diğer dört tuğlayı 2×2 diz. Çıkan dört siyah ateş tuğlası bloğundan birini kurulumda kullan ve üçünü sakla.
 - Isıtıcı için beş kırık taş, yakıt için bir kova lav getir. Fıçıdaki iki bakım parçasının birini ısıtıcıya, birini kontrolcüye ayır.
 

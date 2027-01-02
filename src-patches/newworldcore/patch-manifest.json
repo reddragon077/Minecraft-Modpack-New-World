@@ -1,9 +1,12 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.116.0-alpha-roundtrip",
+  "version": "0.5.117.0-alpha-approach",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Block unnamed Scarlet Persecutors summoned or reloaded inside a TARDIS when Cursed Mark expires. Preserve encounters on planetary surfaces.",
+    "Report engine cooldown on the preflight button and reject a cooling jump before looking up terrain. Keep the selected first landing loaded during transit.",
+    "Use the same open-air test for distance milestones and the first signal while swimming. Stage a temporary chunk ticket near the first Koz landing as the ship finishes charging.",
     "Show the Warp converter limit per second and contextual pearl, recharge time and return guidance in the flight checklist. Localize route dimension IDs on the Turkish HUD.",
     "Keep survey exits within one step of the physical doorway height. Refuse blocked exits instead of following a mined shaft or creating a new landing pad.",
     "Commission a galley, infirmary and rinse station with the stock bridge. Use the suit lesson for access and teach the installed equipment without research.",

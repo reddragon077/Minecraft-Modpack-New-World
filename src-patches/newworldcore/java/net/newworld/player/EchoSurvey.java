@@ -14,9 +14,11 @@ final class EchoSurvey {
     void update(ServerPlayer p){field.tick(p);}
     private static final String MARK="echo11Site", ORDER="echo11Order", STEP="echo11Step";
     private static final int[][] SHUFFLES={{1,0,2},{2,1,0},{2,0,1},{0,2,1},{1,2,0}};
-    private static boolean surface(ServerPlayer p){
-        return p.isAlive()&&!p.isSpectator()&&p.serverLevel()==p.server.overworld()
-                &&p.serverLevel().canSeeSky(p.blockPosition());
+    static boolean surface(ServerPlayer p){
+        if(!p.isAlive()||p.isSpectator()||p.serverLevel()!=p.server.overworld()||p.isUnderWater())return false;
+        // The heightmap includes water. A swimmer can see the sky while their feet cannot.
+        var point=p.isInWater()?BlockPos.containing(p.getEyePosition()):p.blockPosition();
+        return p.serverLevel().canSeeSky(point);
     }
     private static BlockPos base(ServerPlayer p){
         var ship=Expedition.owner(p);

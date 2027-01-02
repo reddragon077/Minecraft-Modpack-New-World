@@ -94,7 +94,7 @@ final class Helm {
             default -> idle&&v.getBoolean("flight");
         };
     }
-    private static long cooldown(TardisSystemFlight flight,long tick){
+    static long cooldown(TardisSystemFlight flight,long tick){
         // The bridge accessor is synthetic and cannot be referenced directly by javac.
         try{return Math.max(0,(long)PlayerOverview0670.call(flight,"newWorld$getCooldownUntil")-tick);}
         catch(Exception ignored){return 0;} // Flight.init still checks the gate.

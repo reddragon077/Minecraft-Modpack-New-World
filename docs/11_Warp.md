@@ -6,6 +6,8 @@ Durum: DoctorWhoMod fork + NewWorldCore üzerinde deneysel alpha
 
 Seyir arşivi çipi bir kez okur. **N → Sefer** ile hedefe uçunca geminin dış konumu değişir. **Dış kapıdan in** bu konumun yanına çıkarır. Gemiye dönmek gezegen değiştirmez. Köz’den dönüş için **N → Sefer → Köz hazırlığı → Yeryüzü’ne dön** yolunu izle.
 
+İlk Köz rotası açık, motor uygun ve depoda en az 990 WE varsa gemi, motorun soğumasının son 10 saniyesinden itibaren hedef çevresini kısa süreliğine yükleyebilir. Bu hazırlık enerji harcamaz. 1.000 WE dolsa bile motorun soğuması bitene kadar bekle. Uçuşu **N → Sefer** üzerinden onayla. Hazırlık süresi dolduysa ilk iniş sırasında kısa bir bekleme yaşayabilirsin.
+
 | Rota | Gereken sürücü ve enerji |
 |---|---|
 | Aynı gezegende hareket | Normal motor, menzil ve mesafeye bağlı WE. İlk çipten önce açık. |

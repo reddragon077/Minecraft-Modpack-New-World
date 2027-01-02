@@ -2,7 +2,9 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.116.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.117.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+
+**.116 → .117** Oyun kapalıyken profilini yedekle. Tek NewWorldCore JAR’ını, iki görev dilini (`config/ftbquests/quests/lang`) ve `kubejs/data/newworldcore/advancement/chapter1/locker.json` dosyasını birlikte güncelle. Mevcut dünyada bekleyen **Acil durum deposu** için yapı aletini çantana alıp geri koy.
 
 **.115 → .116** Oyun kapalıyken profilini yedekle. Yalnızca NewWorldCore dosyasını değiştir. `mods` içinde tek NewWorldCore kalsın. Eski geminde **N → Sefer → Köz hazırlığı** ekranını kontrol et. Araştırmalar ve yüklü inci kredisi korunur.
 

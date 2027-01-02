@@ -2,13 +2,21 @@
 
 Son kayıt 2 Ocak 2027
 
+## İlk iniş ve yeni dünya • .117
+
+- [x] [Kontrollü uçuşta](../.codex/conversations/2027-01-02_desktop_approach.md) daha önce üretilmemiş Köz bölgesine aynı gemi ve koordinatlarla varış kaydı 34,95 sn’den 22,94 sn’ye indi. İnişten sonra geçici yüklü bölge sayısı sıfıra düştü. Bu tek ölçüm yalnızca ilk uçuşu kapsıyor.
+- [x] Yeni Normal hayatta kalma kaydında ilk öğün, su, revir, arındırma, dış görev izni, ilk dönüş ve yankı verisi doğrulandı. [Sandviç hazırlama](Gemi_Mutfagi.md) için gerçek oyun ekranı eklendi.
+- [x] Gemide ölümden sonra Tanık doğru katı ve konumu bildirdi. Aynı kayıtta eşyalar geri alındı. İsimsiz Scarlet Persecutor için gemi içi engeli yüklemede ve sekiz koşulda denendi.
+- [x] Metalürji kaldığı yerden tamamlandı. 41 ateş tuğlasıyla yedi parça üretildi. Yapı aleti kurdu ve külçe kalıbı masaya takıldı. Kayıttaki 24 görev Minecraft ve FTB tarafında karşılaştırıldı.
+- [~] Aynı kayıtta ilk döküm, elektronik, dönüş erzağı, koruma ve Köz uçuşuna kadar doğal ilerleyiş sürüyor. Ayrı uçuş denemesi bu zinciri tamamlamıyor. Araştırma ve sefer süreleri sabit. Aşama 12’nin bağımsız sunucu kontrolü açık.
+
 ## İlk sıçrama • Köz
 
 - [x] [Ayrı hayatta kalma kaydında](../.codex/conversations/2027-01-02_desktop_roundtrip.md) Warp kararlılığı, Gezegensel motor ve Köz hesabı 15, 20 ve 30 dakika sürdü. Sürücü kalıcı işlendi. Tek çip kaydı ve 1.000 WE ile Köz’e gidildi. İlk sıçramada sunucu iki kez geride kaldı.
 - [x] .116 [Warp panelinde](11_Warp.md#enerji-ve-stabilizasyon) üretim birimi ve inci uyarısı düzeltildi. 459 WE ile kalan 541 kredi için en az 9 dakika 1 saniye gösterildi. Gemide 60 saniyede 60 WE üretildi.
 - [x] [Köz saha kaydı](21_Tanik_Sefer.md#közde-ilk-numune) için 45 blokta yapılan denemede ve 98 bloktaki mağarada kum tüketilmedi. Açık havada 100 blokta bir mühürlü numune ve iki alev tozu alındı. Kurulu Replikasyon cihazları kullanıldığında bekleyen görevler açıldı.
 - [x] Köz’de 1.000 WE dolduğunda **Yeryüzü’ne dön** ile aynı gemi başlangıç koordinatına döndü. Enerji sıfıra indi ve yeniden üretilmeye başladı. Kapıdan çıkıp girildi. Numune ve iki alev tozu korundu.
-- [~] Ayrı tohumda kesintisiz başlangıç, gemi yemeğiyle tam hazırlık, ilk inişin performansı ve bağımsız sunucuda Aşama 12 kabulü açık.
+- [~] Ayrı tohumda kesintisiz başlangıç, gemi yemeğiyle tam hazırlık, farklı arazilerde ilk iniş performansı ve bağımsız sunucuda Aşama 12 kabulü açık.
 
 ## Yeryüzü • Gemi kapısı ve elektronik
 

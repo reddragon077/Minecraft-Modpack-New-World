@@ -97,7 +97,7 @@
 	quest.157C719682AD3E4E.quest_desc: [ "Sefer ile Overworld yüzeyine çık. Açık gökyüzü altında geminin dış kapısından yatayda 32 blok uzaklaş. Bir saniye bekle. Süreyi kontrol et. Ufuk kaydı için aynı yönde biraz daha ilerle." ]
 	quest.14936037F6234838.title: "Acil durum deposu"
 	quest.14936037F6234838.quest_subtitle: "Tanık • Acil durum deposu"
-	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç (X −4 Y 124 Z −21). Yapı aletini, kalıbı, iki bakım parçasını ve Memory Chip’i gemide bırak. Araştırma ve seyir konsollarını ara kata yerleştir. Bakım parçasını kaybedersen dört ham demir, iki ham bakır, iki cam ve bir kızıltaşla yenileyebilirsin." ]
+	quest.14936037F6234838.quest_desc: [ "Ara kattaki bakım fıçısını aç (X −4 Y 124 Z −21). Saha çantan hazır olunca Multi Builder Tool’u çantana al. Görev tamamlanınca aleti fıçıya geri koy. Kalıp, iki bakım parçası ve Memory Chip de gemide kalsın. Araştırma ve seyir konsollarını ara kata yerleştir. Bakım parçasını kaybedersen dört ham demir, iki ham bakır, iki cam ve bir kızıltaşla yenileyebilirsin." ]
 	quest.1B837BA1E6F24B8F.title: "İki • Ufuk"
 	quest.1B837BA1E6F24B8F.quest_subtitle: "Sinyal gökyüzünden gelmiyor. En parlak iz taşın altında."
 	quest.1B837BA1E6F24B8F.quest_desc: [ "Geminin dış kapısından yatayda 96 blok uzaklaş. Suda yüzüyorsan kıyıya çık. Gökyüzünü doğrudan görebildiğin bir yerde bir saniye bekle. Tanık sinyali yakalayınca N → Sefer → İstasyon 11’i aç." ]

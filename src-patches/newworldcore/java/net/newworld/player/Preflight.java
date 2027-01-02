@@ -24,6 +24,8 @@ final class Preflight {
         int need=ExpeditionStatus.missingPearls(we,credit,pearls,returning);
         boolean stock=need==0;
         boolean drive=PlayerAlerts0720.engineStatus(ship.getId(),1)==0;
+        long cooling=Helm.cooldown(ship.getSystem(net.drgmes.dwm.common.tardis.systems.TardisSystemFlight.class),w.getGameTime());
+        v.putInt("coolingSeconds",(int)((cooling+19)/20));
         boolean food=false;
         for(var meal:GalleyFood.ALL)if(meal.nutrition>0 && p.getInventory().countItem(meal.item())>0){food=true;break;}
         int seconds=v.getInt("left")/SurfaceRules.filterCost(2,v.getBoolean("sealed"));

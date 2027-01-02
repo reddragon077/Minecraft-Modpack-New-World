@@ -24,7 +24,7 @@ JEI’de `@scguns` aramasıyla antralit cevherinin kullanım alanlarına bak. Me
 
 1. **Gemi Tanıtımı** sayfasını aç. **N → Sefer → Kask** ile Quantum donanımına bak. [Gemi turunda](21_Tanik_Sefer.md) madencilikten sonra alt güvertedeki üç matrisi gez. Girişe dönünce dışarı çıkabilirsin. **F6** beceri ağacını, **N → Sefer → Beceri günlüğü** altı sayfadaki puan kaynaklarını gösterir.
 2. **Hayatta Kalma** sayfasındaki çalışma masası, fırın, kazma, meşale ve fıçı kayıtlarını al. **Overworld** izleri için açık havada kapıdan 32 ve 96 blok uzaklaş. [Kurtarma](20_Chapter_1_Kurtarma.md) odaları ve üretimi anlatır.
-3. X −4 Y 124 Z −21 çevresindeki bakım fıçısını aç. Mevcut Powah Starter’ı çalıştır. Cam ürettikten sonra köprü yanına araştırma konsolunu kur. İlk araştırma için odun kömürü kullan.
+3. X −4 Y 124 Z −21 çevresindeki bakım fıçısını aç. **Dışarıdan gelen ses** görevinden sonra Multi Builder Tool’u çantana al. **Acil durum deposu** tamamlanınca aleti fıçıya geri koy. Mevcut Powah Starter’ı çalıştır. Cam ürettikten sonra köprü yanına araştırma konsolunu kur. İlk araştırma için odun kömürü kullan.
 4. [Döküm haznesini](08_Production_Chamber.md) reaktör odasına kur. Ham demiri haznede erit ve soğuyan külçeyi masadan boş elle al. Hazır AE2 ve Replication ağı, Powah ve seyir arşivi [ilk sıçramayı](20_Chapter_1_Kurtarma.md) mümkün kılar.
 
 [Gemi atölyesi](../structures/nw_lab/README.md) Güç araştırmasından sonra açılır. Tek konsolla ilerleyebilir ya da tarayıcı ve tezgâhı ayrı kurabilirsin.

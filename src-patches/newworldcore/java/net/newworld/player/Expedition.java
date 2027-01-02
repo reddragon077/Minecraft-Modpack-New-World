@@ -20,6 +20,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -142,6 +143,19 @@ public final class Expedition {
         }
         return false;
     }
+    private static final ResourceLocation PERSECUTOR=ResourceLocation.parse("born_in_chaos_v1:scarlet_persecutor");
+
+    // Cursed Mark summons directly where it expires, bypassing natural spawn checks.
+    // Also protect an existing save when an unnamed pursuer reloads with the lab.
+    @SubscribeEvent
+    public static void guardInterior(EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel w) || !"dwm".equals(w.dimension().location().getNamespace())) return;
+        var entity=e.getEntity();
+        if (PERSECUTOR.equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()))
+                && !entity.hasCustomName() && net.drgmes.dwm.utils.helpers.TardisHelper.isTardisDimension(w))
+            e.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -285,7 +299,7 @@ public final class Expedition {
             // Real surface evidence. A flat world, an ocean and peaceful difficulty are all valid.
             var ship=owner(p);
             var base=ship==null ? null:ship.getCurrentExteriorPosition();
-            if (base!=null && ship.getExteriorWorld()==p.serverLevel() && p.serverLevel().canSeeSky(p.blockPosition())) {
+            if (base!=null && ship.getExteriorWorld()==p.serverLevel() && EchoSurvey.surface(p)) {
                 double distance=Math.hypot(p.getX()-base.getX(),p.getZ()-base.getZ());
                 if (distance>=32 && !done(p,"trail")) award(p,"trail");
                 else if (distance>=96 && done(p,"trail")) award(p,"horizon");

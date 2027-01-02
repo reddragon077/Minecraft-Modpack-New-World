@@ -45,7 +45,7 @@ Envanterden FTB Quests kitabında **Gemi Tanıtımı** sayfasını aç. **N → 
 
 ![Köz’deki ölüm kaydı. TARDIS dört blok ötedeki iniş için 110 WE istiyor.](gorseller/klon-kurtarma.png)
 
-Köprüde F1 konsolun varsa **Kurtarma** sekmesi de aynı kaydı açar. Tanık gemiyi kendiliğinden hareket ettirmez. Normal uçuş koşulları geçerlidir. Menzil yetmiyorsa önce yaklaş. Kuru zemin yoksa yakında başka bir iniş seç. Gemi zaten yakınsa dış kapıdan in. Gemide öldüysen kayıtlı konuma yürü.
+Köprüde F1 konsolun varsa **Kurtarma** sekmesi de aynı kaydı açar. Tanık gemiyi kendiliğinden hareket ettirmez. Normal uçuş koşulları geçerlidir. Menzil yetmiyorsa önce yaklaş. Kuru zemin yoksa yakında başka bir iniş seç. Gemi zaten yakınsa dış kapıdan in. Gemide öldüysen uçuş planlamana gerek yok. Dışarıda doğduysan önce **Gemiye dön** seçeneğini kullan, sonra Tanık’ın verdiği Y seviyesindeki kayıtlı konuma yürü.
 
 Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 15 dakikadır. Lav, boşluk ve diğer tehlikeler hâlâ eşyayı yok edebilir. Özellikle mağaralarda **son ölüm** yüksekliği ile **iniş** yüksekliğini karıştırma.
 
@@ -57,7 +57,7 @@ Düşen eşyanın normal kaybolma süresi, bulunduğu alan çalışırken en az 
 
 ![Dalış denemesinde 14 dakika 49 saniye sefer süresine rağmen %29 kalan nefes](gorseller/tanik/dalis-nefesi.png)
 
-Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle. Mesafeyi geçmene rağmen görev ilerlemezse kıyıya çık ve üstü açık bir yerde dur.
+Dönüş ödülünden çalışma masası yap. Sekiz kırık taşla fırın kur. Ana elinde Sefer kazmasını veya başka bir kazmayı tut. Meşale ve fıçı kayıtlarından sonra **Overworld** sayfasını aç. Dış kapıdan yatayda önce 32, sonra 96 blok uzaklaş ve açık havada birer saniye bekle. Yüzerken başını suyun üstünde tut. Göz hizandan gökyüzü görünüyorsa hem mesafeyi hem sinyali su yüzeyinde kaydedebilirsin. Dalış sırasında veya bir çıkıntının altında ölçüm yapılmaz.
 
 ### İstasyon 11
 

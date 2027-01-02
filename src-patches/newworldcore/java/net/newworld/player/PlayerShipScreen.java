@@ -258,9 +258,10 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         else if(back)tip=pick("Dönüş enerjisi hazır.","Return energy ready.");
         else tip=pick("İnişte FE ile yeniden doldur. Yedek filtre al.","Recharge with FE on landing. Pack spare filters.");
         put(g,tip,26,254,MUTED,305);
-        boolean can=s.home()&&(back||s.unlocked(0))&&s.air()>=60&&s.induction()==0&&we>=1000&&v.getBoolean("driveReady");
+        int cooling=v.getInt("coolingSeconds");
+        boolean can=cooling==0&&s.home()&&(back||s.unlocked(0))&&s.air()>=60&&s.induction()==0&&we>=1000&&v.getBoolean("driveReady");
         String label=!back&&!s.unlocked(0)?pick("Çip gerekli","Chip needed"):!v.getBoolean("driveReady")?pick("Sürücü gerekli","Drive needed"):
-            we<1000?pick("1000 WE gerekli","1000 WE needed"):!can?pick("Uçuş kapalı","Flight locked"):
+            we<1000?pick("1000 WE gerekli","1000 WE needed"):cooling>0?pick("Soğuma ","Cooldown ")+time(cooling):!can?pick("Uçuş kapalı","Flight locked"):
             back?pick("Yeryüzü’ne dön","Return to Earth"):v.getBoolean("prepared")?pick("Köz’e uç","Fly to Ember"):pick("Eksiklerle uç","Fly anyway");
         button(g,338,238,176,28,label,can?(back?"dunya":"koz"):null,x,y);
     }

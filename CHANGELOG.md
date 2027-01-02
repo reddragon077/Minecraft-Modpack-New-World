@@ -2,6 +2,14 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 2 Ocak 2027 · 0.5.117.0
+
+- Born in Chaos laneti gemide bittiğinde isimsiz Scarlet Persecutor laboratuvarda beliremez. Gezegenlerde karşılaşma devam eder.
+
+- Gemi ilk Köz uçuşuna hazır olduğunda varış bölgesinin yüklenmesi başlar. Uçuşu yine sen onaylarsın. Motor soğuyorsa Sefer ekranı kalan saniyeyi gösterir.
+- İlk keşifte ve yankı ararken açık gökyüzü altında başını suyun üstünde tutabilirsin. Suya dalınca ölçüm durur.
+- İkmal görevi yapı aletini çantana alman gerektiğini açıklıyor. Kontrolden sonra gemiye bırakabilirsin. [İlk öğün](docs/Gemi_Mutfagi.md) için mutfak ekranı eklendi.
+
 ## 2 Ocak 2027 · 0.5.116.0
 
 - [Köz hazırlığı](docs/11_Warp.md) dönüşte inci yüklemen mi, Yakıt Toplama’yı açman mı, yoksa dolumu beklemen mi gerektiğini gösterir. Yeterli krediyle en kısa dolum süresini dakika ve saniye olarak görürsün.

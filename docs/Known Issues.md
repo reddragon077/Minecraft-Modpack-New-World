@@ -1,5 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.117 • İlk iniş ve keşif
+
+- [Aynı kaydın iki kopyasında](../.codex/conversations/2027-01-02_desktop_approach.md) ilk Köz uçuşunda görülen iki uzun duraklama .117 denemesinde tekrarlanmadı. Hazırlık 30 saniyelik geçici bir yükleme kullanıyor. Hemen kalkış, uzun bekleme, farklı arazi ve bağımsız sunucu için sonuç henüz doğrulanmadı.
+- İlk sinyal bir nehre düşebilir. Suyun yüzeyinde kal veya açık bir kıyıya yanaş. Gökyüzünü kapatan bir çatı ölçümü engeller.
+
 ## 0.5.116 • İlk Köz yolculuğu
 
 - [Test kaydında](../.codex/conversations/2027-01-02_desktop_roundtrip.md) Köz’e ilk uçuş sırasında sunucu iki kez geride kaldı. Dış kapı bağlanana kadar gemide bekle. İlk inişteki gecikmenin nedeni henüz belirlenmedi.

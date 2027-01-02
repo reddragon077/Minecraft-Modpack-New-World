@@ -3,6 +3,10 @@
 **Gemi Tanıtımı → İkinci deri** görevinde **N → Sefer → Kask** ekranını incele. Artık araştırma beklemeden mutfağı, reviri ve arındırma kabinini kullanabilirsin. İlk seferden önce uğrayabilir veya turu bitirip dönebilirsin. Yeni gemide üçü de ara katta, Y 124’te.
 
 * **Sefer ocağı** (X −8, Z −1). Çantandaki ekmek, pişmiş somon ve havuçla **Kumanya → Köprü Sandviçi → Hazırla** seç. İlk öğün 450 FE harcar. Beş besin grubunu da %60’a getirmek için öğünlerini çeşitlendir.
+  İlk sandviçi dönüş için ayırabilirsin. Ara kattaki bakım fıçısına (X −4 Y 124 Z −21) bırak. Köz hazırlığını kontrol etmeden önce tekrar çantana al. Panel fıçıdaki yemeği saymaz.
+
+  [![Sefer ocağında Köprü Sandviçi](gorseller/tanik/ilk-ogun-116.png)](gorseller/tanik/ilk-ogun-116.png)
+
 * **Su arıtma evyesi** (X −8, Z 1). Mataranı eline al veya **Su** yuvasına tak. Evyeyi aç, eksikse dört yuduma tamamla. **Gemi Mutfağı → İçme suyu hattı** ödülündeki balı revir için sakla. Matara doluyken bir kova su, cam şişe ve 100 FE ile şişeyi doldurabilirsin.
 * **Revir** (X 8, Z 2). Muayene koltuğundan sağlık durumuna ücretsiz bak. Yaralıysan bir bal şişesi ve 800 FE ile en fazla iki kalp iyileşir.
 * **Arındırma** (X 8, Z −5). Kabin sütunundan giysini kontrol et. Temizlik bir kova su ve 500 FE harcar. Kir, zehir ve yüzey tozu temizlenir, birikmiş radyasyon dozu kalır. **Revir ve Arındırma** sayfasındaki tedavi ve temizlik görevlerini ihtiyaç duyduğunda yap.
