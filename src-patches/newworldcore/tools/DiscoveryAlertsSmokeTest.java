@@ -52,6 +52,13 @@ public class DiscoveryAlertsSmokeTest {
         eq(HudText.translate("DEPOSIT 100.0% 781/781",true),"YATAK 100.0% 781/781");
         eq(HudText.translate("ZINC-RICH DEPOSIT",false),"ZINC-RICH DEPOSIT");
         eq(HudText.translate("kubejs:raw_zinc",true),"kubejs:raw_zinc");
+        eq(HudText.translate("GEMİ sefer:koz",true),"GEMİ Köz");
+        eq(HudText.translate("sefer:kiragi",true),"Kırağı");
+        eq(HudText.translate("sefer:arsiv",true),"Arşiv");
+        eq(HudText.translate("sefer:yarik",true),"Yarık");
+        eq(HudText.translate("ikincievren:yanki",true),"Yankı");
+        eq(HudText.translate("sefer:koz_alt",true),"sefer:koz_alt");
+        eq(HudText.translate("sefer:koz",false),"sefer:koz");
         var registry=PlayerAlerts0720.class.getDeclaredField("SERVER");
         registry.setAccessible(true);
         var map=(Map<Object,ServerState>)registry.get(null);

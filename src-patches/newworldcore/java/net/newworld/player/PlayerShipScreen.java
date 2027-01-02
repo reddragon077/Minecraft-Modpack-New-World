@@ -247,8 +247,17 @@ public final class PlayerShipScreen extends Screen implements HudText.Localizer 
         checkLine(g,280,191,pick("Matara","Canteen"),sips<0?no:sips+" / 4",sips==4);
         checkLine(g,280,209,pick("Gemi yemeği","Ship meal"),v.getBoolean("packed")?ok:no,v.getBoolean("packed"));
         put(g,pick("Her yön 1000 WE. ME ve sandıklar sayılmaz.","1000 WE each way. ME and chests excluded."),26,238,LIGHT,300);
-        put(g,back?pick("İncileri yükle. Yakıt toplamayı açık tut.","Load pearls. Keep fuel harvesting on."):
-            pick("İnişte FE ile yeniden doldur. Yedek filtre al.","Recharge with FE on landing. Pack spare filters."),26,254,MUTED,305);
+        String tip;
+        int seconds=ExpeditionStatus.chargeSeconds(we,v.getInt("warpRate"));
+        if(need>0)tip=pick("Eksik incileri tamamla. Konsoldan yükle.","Gather missing pearls. Load at the console.");
+        else if(ExpeditionStatus.missingPearls(we,v.getInt("pearlWE"),0,back)>0)
+            tip=pick("Çantadaki incileri araştırma konsoluna yükle.","Load carried pearls at the research console.");
+        else if(we<1000&&!v.getBoolean("fuelOn"))tip=pick("Dolum için Yakıt Toplama’yı aç.","Enable fuel harvesting to recharge.");
+        else if(seconds>0)tip=pick("FE yeterliyse en az ","With FE, allow at least ")+time(seconds)+pick(" • dk/sn"," • min/sec");
+        else if(seconds<0)tip=pick("Warp çeviricisini kontrol et.","Check the warp converter.");
+        else if(back)tip=pick("Dönüş enerjisi hazır.","Return energy ready.");
+        else tip=pick("İnişte FE ile yeniden doldur. Yedek filtre al.","Recharge with FE on landing. Pack spare filters.");
+        put(g,tip,26,254,MUTED,305);
         boolean can=s.home()&&(back||s.unlocked(0))&&s.air()>=60&&s.induction()==0&&we>=1000&&v.getBoolean("driveReady");
         String label=!back&&!s.unlocked(0)?pick("Çip gerekli","Chip needed"):!v.getBoolean("driveReady")?pick("Sürücü gerekli","Drive needed"):
             we<1000?pick("1000 WE gerekli","1000 WE needed"):!can?pick("Uçuş kapalı","Flight locked"):

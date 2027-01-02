@@ -160,6 +160,16 @@ Taş, derin kayrak, granit, diyorit, andezit, tüf, kalsit, Nether taşı ve End
 
 Gemiden en az 96 blok uzaklaşıp açık gökyüzü altında yere bas. Saha becerisiyle mesafe 48 bloğa iner. Ana elde yerel malzemeyi tutup **Numune al** düğmesini kullan. Gemiye dönmek için **Gemiye dön**, Dünya’ya uçmak için gemide **Overworld’e uç** seç. Her geçiş için [enerji ve sürücü kurallarını](11_Warp.md) kontrol et.
 
+### Köz’de ilk numune
+
+Kızıl kumu nehir kenarında bulabilirsin. Y 68 ve altında ağır gaz filtreni tüketir. Kumu aldıktan sonra yükseğe çık. **Mesafe yatay ölçülür.** 96 bloğu geçsen de mağara tavanı ölçümü engeller. Başarısız denemede kum elinde kalır.
+
+Açık arazide **N → Sefer → Numune al** ile bir kızıl kumu mühürle. İlk ölçümde numunenin yanında iki alev tozu alırsın. Kırağı çipi için numuneyi sakla. Dönüşte [inci kredisini ve kalan süreyi](11_Warp.md#enerji-ve-stabilizasyon) kontrol et.
+
+![Köz’de gemiden 100 blok uzakta mühürlü numune ve tamamlanan saha görevi](gorseller/tanik/koz-numune-116.png)
+
+### Gezegenlere göre malzemeler
+
 | Hedef | Çipin kaynakları | Sahada alınacak örnek |
 |---|---|---|
 | Köz | İlk hesap ve gemi atölyesi | Kızıl kum |

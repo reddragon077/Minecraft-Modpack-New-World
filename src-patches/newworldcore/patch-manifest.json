@@ -1,9 +1,10 @@
 {
   "baselineVersion": "0.5.57.0-alpha-mekanism-geology-deposits",
   "baselineSha256": "09a140f93824ca37abe85b31a384b9398f4b064c3f7c37534569bfca956351fc",
-  "version": "0.5.115.0-alpha-doorway",
+  "version": "0.5.116.0-alpha-roundtrip",
   "marker": "NewWorldEcho",
   "fixes": [
+    "Show the Warp converter limit per second and contextual pearl, recharge time and return guidance in the flight checklist. Localize route dimension IDs on the Turkish HUD.",
     "Keep survey exits within one step of the physical doorway height. Refuse blocked exits instead of following a mined shaft or creating a new landing pad.",
     "Commission a galley, infirmary and rinse station with the stock bridge. Use the suit lesson for access and teach the installed equipment without research.",
     "Teach ship cooking on the first return, check worn protections and reserve the return trip before Koz without changing expedition or research timers.",

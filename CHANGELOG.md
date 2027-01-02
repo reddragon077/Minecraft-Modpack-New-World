@@ -2,6 +2,11 @@
 
 Bu belge oyuncular için özellik özetidir; tam commit geçmişinin veya test raporlarının yerine geçmez. Proje alpha aşamasındadır.
 
+## 2 Ocak 2027 · 0.5.116.0
+
+- [Köz hazırlığı](docs/11_Warp.md) dönüşte inci yüklemen mi, Yakıt Toplama’yı açman mı, yoksa dolumu beklemen mi gerektiğini gösterir. Yeterli krediyle en kısa dolum süresini dakika ve saniye olarak görürsün.
+- Warp matrisinin üretim hızı artık WE/sn ile gösteriliyor. Tanık’ın Türkçe başlığında `sefer:koz` yerine Köz yazıyor. Üretim hızı, tarifler ve araştırma süreleri aynı kaldı.
+
 ## 2 Ocak 2027 · 0.5.115.0
 
 - [Sefer](docs/21_Tanik_Sefer.md) artık kazıdan sonra kapının yakınında, en fazla bir blok yükseklik farkıyla çıkış bulur. Güvenli zemin yoksa gemide kalırsın.

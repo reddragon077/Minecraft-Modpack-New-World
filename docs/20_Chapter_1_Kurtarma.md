@@ -90,6 +90,18 @@ Köz’e indiğinde aynı panel yalnız dönüşü hesaplar. Yeryüzü’nde tem
 - Powah kablosu, küre ve çubuk kur. X 9 Y 110 Z −29 enerji düğümünü **Çıkış** olarak ayarla. Demir ve altını enerjili çeliğe çevir. Raw Replica ve kızıltaşı aynı kürede işleyebilirsin.
 - Inscriber ile işlemci üret. Güç devresini, ME kartını ve örüntü kartını karıştırma. Tanımladığın cevheri gemiyle kaz. Bir yapının yanında tarama yap. Arşivde kaydı seçip kâğıtla L2 analizi yap.
 
+### Elektronikten ilk sıçramaya
+
+Yoğunlaştırmadan gelen iki faz kristalinin **birini çip için sakla**. Diğerini Elektronik tamamlandıktan sonra araştırma konsoluna ver. Üç araştırma aynı konsolu sırayla kullanır. Sonuçlar çantana gelir.
+
+| Araştırma | Girdi | Süre | Temel FE | Çıktı |
+| --- | --- | ---: | ---: | --- |
+| Warp kararlılığı | 1 faz kristali | 15 dk | 1.000.000 | Warp merceği |
+| Gezegensel motor | Warp merceği | 20 dk | 2.000.000 | Gezegensel sürücü anahtarı |
+| Köz hesabı | Hasarlı seyir kartı | 30 dk | 3.000.000 | Köz • Onarılmış seyir kartı |
+
+Bu üç işlem toplam **65 dakika** sürer. Aradaki üretim ve enerji kesintileri bu süreye eklenir. Konsoldan uzaklaşabilirsin. Motor araştırılırken stabilizatör için dört obsidyen, iki elmas, iki ametist parçası ve bir Warp kapasitörü hazırla. Kapasitöre dört altın, iki kuvars, iki Ender incisi ve bir FE depolama hücresi gider.
+
 Elektronik araştırmasında harcadığın ilk işlemciden sonra aşağıdaki malzemeleri ayır. Kürede üç işlemle altı çelik alabilirsin.
 
 | Parça | Enerjili çelik | Mantık işlemcisi | Fluix kristali | Diğer malzemeler |
@@ -98,10 +110,14 @@ Elektronik araştırmasında harcadığın ilk işlemciden sonra aşağıdaki ma
 | Köz çipi | 2 | 2 | 1 | Örüntü kartı, hesap verisi, faz kristali, otomasyon kartı |
 | **Toplam** | **5** | **4** | **3** | |
 
-- Motor anahtarı ve stabilizatörle gezegensel sürücüyü üret. Motor matrisinde **Yükseltmeler → Gezegensel → boş yuva → Kalıcı işle** yolunu izle ve 1/1 değerini doğrula. Eski oda düzenini kullanıyorsan sürücüyü yerleştir, tara ve bütünleştir.
+- Gezegensel sürücüyü üretip motor matrisinde **Yükseltmeler → Gezegen → boş yuva → Kalıcı işle** yolunu izle. İşlemden sonra [motor ekranında](gorseller/tanik/gezegen-surucusu-115.png) **Gezegensel sürücü** ve **Gezegen 1/1** yazılarını kontrol et. Üstteki yüzde, tüm modül yuvalarının doluluk oranıdır. Eski oda düzenini kullanıyorsan sürücüyü yerleştir, tara ve bütünleştir.
+- Köz hesabı başlamıyorsa L2 yapı analizini, Örüntü araştırmasını, ilk kazımı, ayrıştırıcıyı, ME terminalini ve İstasyon 11’in S4 ısı eğrisini kontrol et. Hasarlı seyir kartını **araştırma konsoluna** ver. Seyir arşivine girecek olan eşya, bu araştırmanın çıktısıyla üreteceğin çip.
+- Çipi kaydettiğin hâlde görev kitabı geride kaldıysa Replikasyon sayfasını kontrol et. Standart köprüde önce terminale (X −12 Y 129 Z −2), sonra açıkta kalan madde borusuna (X −13 Y 128 Z 2), ardından metal tankına (X −9 Y 125 Z 5) sağ tıkla. Daha önce tamamladığın adımlar sırayla işlenir. Yeni cihaz ya da çip üretmen gerekmez.
 - Motor ve Köz araştırmaları sürerken [Warp üretimini](11_Warp.md) kontrol et. Yakıt Toplama açıkken 300 WE’ye kadar FE yeter. 300’den 1.000 WE’ye çıkmak için 7 Ender incisi ve temel verimde 7.000.000 FE gerekir. Bu bedel araştırma bütçesine eklenir. Gemiden ayrılmadan önce WE dolumunu kontrol et.
 - Stabilizatördeki Warp kapasitörü için 2, ilk dolum için 7 inci ayır. Dokuz inciyi alternatif tarifle üretmek için 18 lapis, 18 ametist parçası ve 9 altın külçesi gerekir. Dönüş için 7 inci daha ayır. Toplam 16 inciyi üretmek için 32 lapis, 32 ametist ve 16 altın gerekir. Ark reaktörü yakıtsız çalışır. **Gidiş için dolu bir depo dönüşü karşılamaz.**
 - Köz hesabı bitince [İlk sıçrama hesabı](21_Tanik_Sefer.md) bölümündeki tarifle çipi üretip kaydet. El frenini bırakıp **N → Sefer → Köz** ile uç. Geminin dış kapısı hedefe bağlandığında inebilirsin.
+
+Köz’de doğal çekim 1,25 g, ilk çekim çapasıyla 1,12 g olur. [İlk numune için](21_Tanik_Sefer.md#közde-ilk-numune) kumu aldıktan sonra yüksek ve açık bir yere çık.
 
 ![Köz’de ilk iniş. Vizörde 1,25 g ve iki metre ilerideki gemi görünüyor.](gorseller/tanik/koz-ilk-inis.png)
 

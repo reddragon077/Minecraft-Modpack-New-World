@@ -411,7 +411,7 @@ public enum MatrixBank {
             case WARP -> {
                 amount=WarpEnergySystem.getEnergy(w);
                 capacity=WarpEnergySystem.capacityForController(be);
-                v.putString("line1","Üretim sınırı   "+WarpEnergySystem.maxRateForShip(id)+" WE/t");
+                v.putString("line1","Üretim sınırı   "+WarpEnergySystem.maxRateForShip(id)+" WE/sn");
                 v.putString("line2","Dönüşüm   "+WarpEnergySystem.costForShip(id)+" FE / WE");
                 v.putString("line3",WarpFeed.status(w));
             }

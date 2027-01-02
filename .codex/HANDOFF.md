@@ -1,6 +1,8 @@
 # New World current handoff
 
-Updated 2027-01-02 • REDDRAGON07 • main • Doorway .115 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • Roundtrip .116 • Stage 12 partial
+
+[Warp and Köz](conversations/2027-01-02_desktop_roundtrip.md) · [Field guide](../docs/21_Tanik_Sefer.md#közde-ilk-numune). Bench115 continued from electronics. Drive, one chip, outbound flight on .115, sample and same-ship return on .116 passed. The old interior still needs a ship meal for the optional task. From .115 install only the locked core. No crew or naming. Laptop paused.
 
 [Doorway and electronics](conversations/2027-01-02_desktop_doorway.md) · [First processor](../docs/20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi). Two separate Survival checkpoints. Exit now stays within one level of the exterior door or refuses the trip. Keep .115 with the two quest translations and 14 advancement descriptions. No crew or naming. Laptop paused.
 
@@ -78,8 +80,10 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 ## Current build
 
-- `NewWorldCore-1.21.1-NeoForge-0.5.115.0-alpha-doorway.jar` (9222307 bytes) SHA-256 `4800a38daeee4b979bf010d039f43d59f1465f7c53e7e38a53064f18291243d6`
+- `NewWorldCore-1.21.1-NeoForge-0.5.116.0-alpha-roundtrip.jar` (9223001 bytes) SHA-256 `e4421ed0974ddd309ef8f131475749060ed8eaa6950d0a3ec870f191d5433f89`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
+
+Desktop .116 passed strict verification after CurseForge indexing on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-flight116-20270102-153847` verified 5,404 files. Replaced only the core. All 5,403 hashes for 12 saves and 31 schematics matched. No test driver or test world installed. The local development ZIP is under `dist/playable/voyage115/release`.
 
 Desktop .115 passed strict verification on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-door115-20270102-125148` verified 5,421 files. After replacing the core and 16 text files, all 5,403 hashes across 12 saves and 31 schematics matched. No test save or driver was installed.
 
@@ -227,7 +231,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Continue Bench115 in the isolated desktop profile. Save one phase crystal for the chip and use the other for Warp stability. Three protections are equipped. Get the drive, chip, ship meal and 14 pearls for the current 300 WE and zero credit, then verify flight and return on the same ship. Keep the full [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) open. Add the three life deck tour stops only after the player finishes the interior.
+Run the [second seed test](conversations/2027-01-02_desktop_preflight.md#next-executable-step) without terrain assistance or restoring a backup. Set aside bread, salmon and carrot before the first meal. Verify galley_meal and return_supplies and profile the first Köz landing on fresh terrain. Keep Bench115 separate. Add the three life deck tour stops only after the player finishes the interior.
 
 Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable dedicated server when available. Repeat existing permission checks and compare both histories. Keep the laptop paused.
 

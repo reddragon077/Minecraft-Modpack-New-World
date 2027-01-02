@@ -2,12 +2,20 @@
 
 Son kayıt 2 Ocak 2027
 
+## İlk sıçrama • Köz
+
+- [x] [Ayrı hayatta kalma kaydında](../.codex/conversations/2027-01-02_desktop_roundtrip.md) Warp kararlılığı, Gezegensel motor ve Köz hesabı 15, 20 ve 30 dakika sürdü. Sürücü kalıcı işlendi. Tek çip kaydı ve 1.000 WE ile Köz’e gidildi. İlk sıçramada sunucu iki kez geride kaldı.
+- [x] .116 [Warp panelinde](11_Warp.md#enerji-ve-stabilizasyon) üretim birimi ve inci uyarısı düzeltildi. 459 WE ile kalan 541 kredi için en az 9 dakika 1 saniye gösterildi. Gemide 60 saniyede 60 WE üretildi.
+- [x] [Köz saha kaydı](21_Tanik_Sefer.md#közde-ilk-numune) için 45 blokta yapılan denemede ve 98 bloktaki mağarada kum tüketilmedi. Açık havada 100 blokta bir mühürlü numune ve iki alev tozu alındı. Kurulu Replikasyon cihazları kullanıldığında bekleyen görevler açıldı.
+- [x] Köz’de 1.000 WE dolduğunda **Yeryüzü’ne dön** ile aynı gemi başlangıç koordinatına döndü. Enerji sıfıra indi ve yeniden üretilmeye başladı. Kapıdan çıkıp girildi. Numune ve iki alev tozu korundu.
+- [~] Ayrı tohumda kesintisiz başlangıç, gemi yemeğiyle tam hazırlık, ilk inişin performansı ve bağımsız sunucuda Aşama 12 kabulü açık.
+
 ## Yeryüzü • Gemi kapısı ve elektronik
 
 - [x] [.115 saha kaydı](../.codex/conversations/2027-01-02_desktop_doorway.md). Aynı kapıda .114 çıkışı 57 blok aşağı gönderdi. .115 ile iki kez kapı seviyesine çıkıldı ve gemiye dönüldü. Kullanılabilir zemin yoksa sefer başlamıyor. Yeraltındaki kapılar yüzeye taşınmıyor.
 - [x] Örüntü ve kurulu döküm düzeneği ilk test kaydında denendi. İkinci bir hayatta kalma kaydında Powah küresi, Yoğunlaştırma, ME ağı, dört kurulu ağ bileşeni, [ilk işlemci](20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi) ve Elektronik doğrulandı. 14 görev ipucu güncellendi. Süreler aynı kaldı.
 - [x] Üç koruma gerçek sürelerinde üretildi. Kayıt yeniden açılınca Curios üzerinden takıldı. Üç parça görevi ve Üçlü Kontrol tamamlandı. [Köz hazırlık ekranı](gorseller/tanik/koz-koruma-115.png) yoğun gazda 60 saniye gösterdi.
-- [~] İki kayıt ayrı ilerledi. Kesintisiz başlangıç, Köz'e gidiş dönüş ve bağımsız sunucuda Aşama 12 kabulü açık.
+- [~] İki kayıt ayrı ilerledi. Elektronik kaydının devamı yukarıdaki Köz testinde. Kesintisiz başlangıç ve bağımsız sunucu kabulü açık.
 
 ## Yeryüzü • İlk döküm
 
@@ -462,6 +470,6 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 ## Şu anki çalışma kapısı
 
 1. **Aşama 12** • İki istemciyle yerel test geçti. Bağımsız sunucu testi uygun ortamda yapılacak. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
-2. **Yeryüzü** • [İlk saha gezisinden](21_Tanik_Sefer.md#ilk-saha-gezisi) döküme kadar yedeksiz ilerlemeyi ayrı bir tohumda kontrol et. Mevcut elektronik kaydında sırada Warp kararlılığı var. İki kaydın sürelerini tek oyun gibi toplama.
-3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
+2. **Yeryüzü** • [İlk saha gezisinden](21_Tanik_Sefer.md#ilk-saha-gezisi) döküme kadar yedeksiz ilerlemeyi ayrı bir tohumda kontrol et. İlk öğün için havuç, ekmek ve somonu ayır. Ocak ve kumanya görevlerini bu kayıtta doğrula. İki kaydın sürelerini tek oyun gibi toplama.
+3. **İlk sıçrama** • Yeni kayıtta üç korumayı ve kumanyayı hazırla. İlk kez oluşan Köz arazisine uçarken sunucu gecikmelerini profille. Aynı sürümde dönüşü de ölç.
 4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.

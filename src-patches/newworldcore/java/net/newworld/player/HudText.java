@@ -16,6 +16,11 @@ final class HudText {
             SHIP OVERVIEW=GEMİ DURUMU
             NOMINAL=NORMAL
             minecraft:overworld=Yeryüzü
+            sefer:koz=Köz
+            sefer:kiragi=Kırağı
+            sefer:arsiv=Arşiv
+            sefer:yarik=Yarık
+            ikincievren:yanki=Yankı
             minecraft:the_nether=Nether
             minecraft:the_end=End
             HANDBRAKE RELEASED=EL FRENİ SERBEST

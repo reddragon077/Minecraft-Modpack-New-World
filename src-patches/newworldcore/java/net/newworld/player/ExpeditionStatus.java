@@ -29,6 +29,14 @@ public record ExpeditionStatus(int air, int capacity, int routes, boolean home, 
         int second=returning?0:Math.max(0,1000-Math.max(300,we-1000));
         return Math.max(0,(unpaid+second-credit+99)/100-pearls);
     }
+    // Lower bound in production seconds, independent of FE supply and flight pauses.
+    static int chargeSeconds(int we,int rate) {
+        if(we>=1000)return 0;
+        if(rate<=0)return -1;
+        // The converter stops at 300 even if a faster coil could cross it in one step.
+        int first=we<300?1+(299-we)/rate:0;
+        return first+1+(999-Math.max(300,we))/rate;
+    }
     static int recharge(int air, int capacity, boolean fast) {
         return Math.min(capacity, air + capacity / (fast ? 30 : 60));
     }

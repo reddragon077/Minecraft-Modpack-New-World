@@ -30,6 +30,7 @@ final class Preflight {
         boolean suit=seconds>=60 && v.getBoolean("liner") && v.getInt("anchor")>0;
         boolean full=v.getInt("sips")==ProvisionRules.MAX_SIPS;
         v.putInt("jumpWE",we);v.putInt("pearlWE",credit);v.putInt("pearls",pearls);
+        v.putInt("warpRate",WarpEnergySystem.maxRateForShip(ship.getId()));
         v.putInt("needPearls",need);v.putBoolean("atKoz",returning);
         v.putBoolean("fuelOn",ship.isFuelHarvesting());v.putBoolean("driveReady",drive);
         v.putBoolean("packed",food);v.putInt("gasSeconds",seconds);

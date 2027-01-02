@@ -1,5 +1,10 @@
 # Bilinen sorunlar ve doğrulama listesi
 
+## 0.5.116 • İlk Köz yolculuğu
+
+- [Test kaydında](../.codex/conversations/2027-01-02_desktop_roundtrip.md) Köz’e ilk uçuş sırasında sunucu iki kez geride kaldı. Dış kapı bağlanana kadar gemide bekle. İlk inişteki gecikmenin nedeni henüz belirlenmedi.
+- [Dolum tahmini](11_Warp.md#enerji-ve-stabilizasyon) gemi çalışırken gereken en kısa süredir. Yüzeyde uzaktayken Warp üretimi durabilir. Dönüşte gemide FE ve Yakıt Toplama’yı kontrol et.
+
 ## 0.5.107 • AE2 ile makine bağlantısı
 
 - Her ocağa tek tarif seç. Başka bir örüntü için önce girişleri boşalt. Ocağa bağlı sağlayıcıda seçili tarifin örüntüsünü tut.

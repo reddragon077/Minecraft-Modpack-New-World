@@ -4,7 +4,7 @@ Durum: DoctorWhoMod fork + NewWorldCore üzerinde deneysel alpha
 
 ## Sefer ve motor
 
-Seyir arşivi çipi bir kez okur. **N → Sefer** ile hedefe uçunca geminin dış konumu değişir. **Dış kapıdan in** bu konumun yanına çıkarır. Gemiye dönmek gezegen değiştirmez. Dönüş uçuşunu gemide **Overworld’e uç** ile başlat.
+Seyir arşivi çipi bir kez okur. **N → Sefer** ile hedefe uçunca geminin dış konumu değişir. **Dış kapıdan in** bu konumun yanına çıkarır. Gemiye dönmek gezegen değiştirmez. Köz’den dönüş için **N → Sefer → Köz hazırlığı → Yeryüzü’ne dön** yolunu izle.
 
 | Rota | Gereken sürücü ve enerji |
 |---|---|
@@ -36,7 +36,13 @@ Yakıt Toplama açıkken bağlı, duran gemide dönüştürücü FE tüketir. İ
 
 ## Enerji ve stabilizasyon
 
-Warp üretimi saniyelik döngüyle ele alınır; temel Converter 1 WE/sn üretir. Başarılı seyahat sonrası stabilizasyon/cooldown gemi verisinde kalıcı tutulur. Düşük enerji hesap veya taramayı ilerleme kaybetmeden duraklatmalıdır.
+Warp matrisi her 20 oyun adımında bir üretir. Temel çeviricinin sınırı **1 WE/sn**. Güç ve katalizör yeterliyken 300 WE’den 1.000 WE’ye çıkmak 11 dakika 40 saniye, sıfırdan doldurmak 16 dakika 40 saniye sürer. Dönüşe yedi inci veya 700 WE üretim hakkı ve temel verimde 10 milyon FE ayır. Kredi, FE tüketiminin yerini tutmaz.
+
+**Köz hazırlığı** ekranında eksik inci sayısı sıfırken çantandaki incileri hâlâ yüklemen gerekebilir. Alt satır bunu bildirir. Yeterli kredi yüklüyse ve Yakıt Toplama açıksa panel kalan en kısa dolum süresini gösterir. Çevirici 300 WE eşiğinde bir çevrimi tamamlar. FE kısıtı, duraklama veya uçuş süreyi uzatabilir. İniş sonrası motorun yeniden hazır olmasını bekle.
+
+**Köz’de 459 WE, çantada 0 inci ve 541 WE kredi görüyorsan** yeni inci gerekmez. Gemi çalışırken kalan 541 WE, temel çeviriciyle en az 9 dakika 1 saniye sürer. Uzun bir yüzey gezisinde gemi içi yüklü kalmayabilir. Sayaç ilerlemiyorsa gemiye dön, Yakıt Toplama’yı ve FE kaynağını kontrol et.
+
+![Köz dönüşünde kalan süre ve yüklü kredi](gorseller/tanik/koz-donus-116.png)
 
 ## Navigasyon bağlantısı
 
@@ -58,4 +64,4 @@ Fork; fiziksel starter davranışı, merkezi engine travel kuralları, başlang�
 
 ## Test kapısı
 
-Yerel, gezegensel ve evrensel seyahat ayrı ayrı; enerji düşümü, sürücü gereksinimi, cooldown kalıcılığı, güvenli iniş ve sunucu yeniden başlatma senaryolarıyla doğrulanmalıdır.
+Gemi, sıçramadan sonra motorun yeniden hazır olacağı zamanı saklar. Yerel, gezegensel ve evrensel seyahatleri ayrı dene. Enerji düşümünü, gereken sürücüyü ve güvenli inişi kontrol et. Sunucu yeniden başladığında bekleme süresinin korunduğunu doğrula. Enerji yetersizse hesaplama ve tarama duraklamalı, ilerleme korunmalı.

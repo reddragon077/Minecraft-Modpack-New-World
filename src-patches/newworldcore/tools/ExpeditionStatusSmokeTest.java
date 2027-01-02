@@ -23,6 +23,13 @@ public final class ExpeditionStatusSmokeTest {
             check(ExpeditionStatus.missingPearls(we,1000-we,0,true)==0);
             if(we<1000)check(ExpeditionStatus.missingPearls(we,999-we,0,true)==1);
         }
+        check(ExpeditionStatus.chargeSeconds(0,0)==-1);
+        check(ExpeditionStatus.chargeSeconds(1000,0)==0);
+        check(ExpeditionStatus.chargeSeconds(1100,1)==0);
+        check(ExpeditionStatus.chargeSeconds(299,4)==176);
+        check(ExpeditionStatus.chargeSeconds(299,3)==235);
+        check(ExpeditionStatus.chargeSeconds(300,3)==234);
+        for(int we=0;we<=1000;we++)check(ExpeditionStatus.chargeSeconds(we,1)==1000-we);
         for (int flags=0;flags<8;flags++) {
             int max=ExpeditionStatus.capacity((flags&1)!=0,(flags&2)!=0,(flags&4)!=0);
             check(max==900+300*Integer.bitCount(flags));

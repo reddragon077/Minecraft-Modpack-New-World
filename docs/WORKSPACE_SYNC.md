@@ -5,6 +5,10 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 1. A Git clone used for versioning and collaboration.
 2. A CurseForge instance used to launch and test the pack.
 
+## Return flight in 0.5.116.0
+
+Back up the closed profile. From .115 replace only NewWorldCore with the locked build. Do not copy the test world or test driver. Keep earlier migration steps for older profiles. Check the estimate under **N → Sefer → Köz hazırlığı**. The laptop remains paused.
+
 ## Safe door exits in 0.5.115.0
 
 Keep one locked NewWorldCore JAR. Update both quest language files and the Chapter 1 advancement descriptions. Keep the .114 field update including `kubejs/server_scripts/echo.js`. Back up worlds and schematics first. No world conversion or new bridge template is needed. Laptop sync remains paused.

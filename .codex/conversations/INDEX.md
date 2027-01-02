@@ -4,6 +4,8 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-02 — desktop — Warp and Köz](2027-01-02_desktop_roundtrip.md) — .115 research, drive and outbound flight. .116 recharge estimate, field sample, quest verification and flight home.
+
 - [2027-01-02 — desktop — Doorway and electronics](2027-01-02_desktop_doorway.md) — .115 door height, Powah and ME, AE2 press and field protection.
 
 - [2027-01-02 — desktop — Earth field run](2027-01-02_desktop_field.md) — .114 Survival route, research, recovery recipe and quest notifications. Crew and naming dropped.

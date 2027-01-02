@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## Warp and Köz • 2 January 2027
+
+[.116 test record](conversations/2027-01-02_desktop_roundtrip.md). Preserve active study times of 15, 20 and 30 minutes. Only the WE display and guidance changed. Base production is 1 WE/s when active. In an older ship, interact with the existing Replication terminal, pipe and tank before diagnosing a stalled book. The drive and chip are one-time steps. The first Köz sample needs open sky and the correct horizontal distance. The same ship returned to Earth using 1,000 WE and retained the sample. Profile the first unexplored landing separately. Keep the independent new-seed run and dedicated server acceptance open. Laptop paused.
+
 ## Doorway and electronics • 2 January 2027
 
 [.115 test record](conversations/2027-01-02_desktop_doorway.md). Separate the local door exit from terrain search during a flight. A mined column is never a reason to drop the player into a shaft. Keep the current floor checks and the one-block vertical bound. Distribute the new core with the 16 quest text files. Field114B and Bench115 are independent assisted Survival checkpoints. Preserve real research times and the no-crew decision. Do not touch the laptop.

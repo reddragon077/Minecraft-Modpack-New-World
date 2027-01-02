@@ -2,7 +2,9 @@
 
 [New World](../README.md)  ·  [İlk sefer](21_Tanik_Sefer.md)  ·  [Bilinen sorunlar](Known%20Issues.md)
 
-**Alpha 0.5.115.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+**Alpha 0.5.116.0** · Minecraft Java Edition 1.21.1 · NeoForge 21.1.268 · Java 21
+
+**.115 → .116** Oyun kapalıyken profilini yedekle. Yalnızca NewWorldCore dosyasını değiştir. `mods` içinde tek NewWorldCore kalsın. Eski geminde **N → Sefer → Köz hazırlığı** ekranını kontrol et. Araştırmalar ve yüklü inci kredisi korunur.
 
 **.114 → .115** Oyun kapalıyken profili ve dünyaları yedekle. Eski NewWorldCore dosyasını mods dışına alıp kilitteki tek sürümü kur. `config/ftbquests/quests/lang/` ve `kubejs/data/newworldcore/advancement/chapter1/` içindeki güncel açıklamaları aynı sürümden al. Önceki .114 saha güncellemesini atladıysan `kubejs/server_scripts/echo.js` dosyasını da güncelle. Kişisel dünyalarını, şemalarını ve ayarlarını koru. Kapı düzeltmesi eski kayıtlarla da çalışır.
 
