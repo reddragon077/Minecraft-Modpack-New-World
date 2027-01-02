@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## Local two-player test • 2 January 2027
+
+[.114 test record](conversations/2027-01-02_desktop_two_players.md). The second player received a separate ship. The unfinished tour recalled them to it. In an assisted visit, both motor panels refused a non-owner and a spectator. The owner's warning and recovery stayed on the owner's connection. Preserve this boundary when designing invited crew access. Dedicated-server acceptance and a shared start remain open. No runtime changes. Laptop paused.
+
 ## Life deck • 2 January 2027
 
 [.114 record](conversations/2027-01-02_desktop_lifedeck.md). New standard ships carry a starter kitchen, infirmary and rinse cabin on Y 124. Gate personal access on İkinci deri (suit). Inspections are free, treatment and washing optional. Keep production of extra machines, hydroponics and cooking automation behind Güç. Preserve IDs and previous layouts. Do not add required stops before the player's WorldEdit layout is final. Maintain the existing research times and emergency rules. Laptop paused.

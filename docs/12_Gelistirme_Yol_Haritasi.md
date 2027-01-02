@@ -339,6 +339,9 @@ Beacon iptal edildi. .71.2 chunk kontrol hatası .71.3 ile onarıldı; ayrı Tel
 
 ## Aşama 12 — Ship Alerts
 
+- [x] 2 Ocak • .114 [Yerel iki oyunculu test](18_Ship_Alerts_Runtime_Kabul.md). Motor denetleyicisi ve servis istasyonu sahibine açıldı. Ziyaretçi ve izleyici erişemedi. İlk geminin motor kesintisi ve ikinci geminin eksik sürücü uyarısı kendi tabletlerine düştü. Her tablette ilgili uyarı için tek çözüm kaydı görüldü.
+- [ ] Bağımsız sunucuda izinleri doğrula. Yeni gelen oyuncuya ayrı gemi kuruluyor. Tek gemide davetli mürettebat akışı ayrıca tasarlanacak.
+
 Düşük FE, geçmiş, çözülme, HUD ve GUI yeniden açma temel kabulü geçti. [Toplu kabul](18_Ship_Alerts_Runtime_Kabul.md).
 
 - [~] Düşük Warp Energy
@@ -445,7 +448,7 @@ Kullanıcının kararıyla ilk bölüm, sayısal aşamalardaki çalışan özell
 
 ## Şu anki çalışma kapısı
 
-1. **Aşama 12** • Ayrı sunucuda ikinci oyuncunun yetkileri ve uyarı geçmişi açık. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
+1. **Aşama 12** • İki istemciyle yerel test geçti. Bağımsız sunucu ve tek gemide davetli mürettebat açık. [Kabul listesi](18_Ship_Alerts_Runtime_Kabul.md)
 2. **Yeryüzü** • [İlk saha gezisini](21_Tanik_Sefer.md#ilk-saha-gezisi) normal kapıdan oyna. Kütükle dön, saha çantasını tamamla, 32 ve 96 blok görevlerini sırayla aç. İstasyon 11, Güç, yatak analizi, Metalürji ve ilk lav dökümünü hazır malzeme veya görev vermeden tek kayıtta oyna.
 3. **İlk sıçrama** • Mevcut reaktör, AE2 ve replikasyonu kullanarak araştırma, çip ve motor hazırlığını tamamla. Köz’e gidiş ve dönüşte FE/WE, fren, gemi konumu ve uyarıları ölç. Dünya içi hareketi koru.
 4. **Ayrı kontroller** • Ücretli ARS, F6, matris modülleri, servis noktaları, izinler, eşli oyun ve portal performansı açık. Oyuncunun güverte düzenini koru. Kabul edilen temel akışları yeniden başlatma.

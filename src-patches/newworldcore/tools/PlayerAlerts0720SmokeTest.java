@@ -162,11 +162,21 @@ public final class PlayerAlerts0720SmokeTest {
     public static class MiningData {public Map<String,Object> states=new HashMap<>(Map.of("ship",new Runtime()));public static MiningData get(Object w){return new MiningData();}}
     static Manager manager=new Manager();static Room room=new Room(true,new int[5]);static boolean allowed=true;
     static final List<Integer> sent=new ArrayList<>();
+    public record Crew(Object connection,String ship){}
+    static Crew recipient;
     public static Object room(String id,String type){return room;}
     public static String buffer(Object a,Object b,String c,String d){return "999 ITEMS / 256/256 TYPES";}
-    public static void sendResult(Object p,int code){sent.add(code);}
-    public static PlayerShipLink0680.Resolution resolve(Object p){return new PlayerShipLink0680.Resolution(new PlayerShipLink0680.Ship("ship",manager),
-            new PlayerShipLink0680.Snapshot(allowed?"CONNECTED":"LOST","ship","earth",1,"test",20,120));}
+    public static void sendResult(Object p,int code){
+        if(recipient!=null)check(p==recipient,"alert delivered to another player");
+        sent.add(code);
+    }
+    public static PlayerShipLink0680.Resolution resolve(Object p){
+        String id=p instanceof Crew crew?crew.ship():"ship";
+        if(id.isEmpty())return new PlayerShipLink0680.Resolution(null,
+            new PlayerShipLink0680.Snapshot("LOST","","UNKNOWN",-1,"NO OWNED SHIP",20,120));
+        return new PlayerShipLink0680.Resolution(new PlayerShipLink0680.Ship(id,manager),
+            new PlayerShipLink0680.Snapshot(allowed?"CONNECTED":"LOST",id,"earth",1,"test",20,120));
+    }
     static void adapter()throws Exception{
         String name="net.newworld.player.PlayerAlerts0720";
         ClassLoader loader=new ClassLoader(PlayerAlerts0720SmokeTest.class.getClassLoader()){
@@ -228,10 +238,53 @@ public final class PlayerAlerts0720SmokeTest {
         check(clientSnapshot().events().stream().noneMatch(e->e.kind()==Kind.FE&&e.severity()==0),"production unknown falsely resolved FE");
         FEnergy.energy=100;poll(c,request,p);
         for(Kind k:List.of(Kind.FE,Kind.FE_DATA))check(clientSnapshot().events().stream().anyMatch(e->e.kind()==k&&e.severity()==0),"production recovery lost "+k);
+        twoConnections(c,request);
     }
-    static void poll(Class<?> c,java.lang.reflect.Method request,Object p)throws Exception{
+    static void twoConnections(Class<?> c,java.lang.reflect.Method request)throws Exception{
+        var captain=new Crew(new Object(),"ship");
+        var visitor=new Crew(new Object(),"other");
+        try{
+            Registry.STATS.put("ship:ENGINE",new Room(false,new int[5]));
+            Registry.STATS.put("other:ENGINE",room);
+            Registry.STATS.put("other:FE",room);
+            Registry.STATS.put("other:WARP",new Room(false,new int[5]));
+            var first=readFor(request,captain);
+            eq(first.ship(),"ship");
+            var offline=first.events().stream().filter(e->e.kind()==Kind.ENGINE_MATRIX&&e.severity()>0).findFirst().orElseThrow();
+            check(first.events().stream().noneMatch(e->e.kind()==Kind.WARP_MATRIX),"visitor incident on captain");
+            var second=readFor(request,visitor);
+            eq(second.ship(),"other");
+            check(second.events().stream().anyMatch(e->e.kind()==Kind.WARP_MATRIX&&e.severity()>0),"visitor missing own incident");
+            check(second.events().stream().noneMatch(e->e.kind()==Kind.ENGINE_MATRIX),"captain incident on visitor");
+            Registry.STATS.put("ship:ENGINE",room);
+            // Replacement player object, same connection. Keep its original incident and resolve it once.
+            var next=new Crew(captain.connection(),captain.ship());
+            expire(c,next.connection());
+            var history=readFor(request,next).events().stream().filter(e->e.kind()==Kind.ENGINE_MATRIX).toList();
+            eq(history.size(),2);eq(history.getLast(),offline);eq(history.getFirst().severity(),0);
+            check(history.getFirst().sequence()>offline.sequence(),"recovery sequence");
+            expire(c,visitor.connection());
+            eq(readFor(request,visitor).events(),second.events());
+            expire(c,visitor.connection());
+            var denied=readFor(request,new Crew(visitor.connection(),""));
+            eq(denied.ship(),"");eq(denied.events(),List.of());
+            System.out.println("Two independent ship connections, recipients, recovery and loss of access passed.");
+        }finally{
+            recipient=null;resetClient();Registry.STATS.put("ship:ENGINE",room);
+            Registry.STATS.keySet().removeIf(k->k.startsWith("other:"));
+        }
+    }
+    static Snapshot readFor(java.lang.reflect.Method request,Crew player)throws Exception{
+        recipient=player;sent.clear();resetClient();request.invoke(null,player);
+        for(int code:sent)accept(code);
+        return Objects.requireNonNull(clientSnapshot(),"missing response to player");
+    }
+    static void expire(Class<?> c,Object p)throws Exception{
         var sf=c.getDeclaredField("SERVER");sf.setAccessible(true);Object state=((Map<?,?>)sf.get(null)).get(p);
         var throttle=state.getClass().getDeclaredField("requested");throttle.setAccessible(true);throttle.setLong(state,0);
+    }
+    static void poll(Class<?> c,java.lang.reflect.Method request,Object p)throws Exception{
+        expire(c,p);
         sent.clear();request.invoke(null,p);for(int code:sent)accept(code);
     }
 }

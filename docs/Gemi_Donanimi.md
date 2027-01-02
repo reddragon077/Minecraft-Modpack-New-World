@@ -4,6 +4,8 @@
 
 ## Matris bakımı
 
+Motor matrisini ve servis panelini kendi geminde, izleyici modundan çıkarak kullan. Ziyaretçi başka bir geminin motorunu bakıma alamaz. **N → Özet → Uyarı geçmişi** kendi geminin kayıtlarını gösterir. Bir arkadaşının gemisine geçtiğinde de bağlantın kendi gemine ait kalır.
+
 Güç, motor veya Warp matrisini açıp **Bakım → Kasayı denetle** seç. Panel kasa ve yuvaları kontrol eder. Eksik parça varsa yerinde onar. Güç ve Warp depoları çalışmayı sürdürür.
 
 [![Motor matrisinden kısa süreli bağlantı testi](gorseller/tanik/motor-bakim.png)](gorseller/tanik/motor-bakim.png)

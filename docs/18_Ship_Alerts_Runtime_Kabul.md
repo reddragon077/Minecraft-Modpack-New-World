@@ -1,5 +1,29 @@
 # Tanık • Gemi uyarıları
 
+## 2 Ocak 2027 • .114 iki oyunculu motor ve sürücü testi
+
+New World profilinin iki ayrı kopyasıyla aynı yerel oyuna bağlandık. İkinci oyuncu da kendi gemisiyle başladı. İlk denemede gemi turu tamamlanmadan yapılan ziyaret kesildi. Oyun ziyaretçiyi kendi gemisine geri götürdü. Sonraki iki denemede test aracı ziyaretçiye tur bitiş izni verdi, karakterleri taşıdı ve yalnızca test dünyasına bir servis istasyonu kurdu.
+
+| İşlem | Gemi sahibi | Ziyaretçi |
+|---|---|---|
+| 03.01.56 · Ana motor denetleyicisi | Bakım ekranı açıldı, kasa tam | Panel açılmadı |
+| 03.02.01 · Servis istasyonu | Panel açıldı, kasa tam | Panel açılmadı |
+| 03.02.04 · Onaylı motor kesintisi | 12 saniyelik bakım başladı, uçuş kilitlendi | Paneli açamadı, sahibin açık menüsünden de işlem yapamadı |
+| 03.02.05 · Motor uyarısı | İlk kayıt ve Türkçe HUD bildirimi geldi | Motor uyarısı gelmedi |
+| 03.02.09 · Şimdi bağla | İkinci kayıt ilk arızayı kapattı | Kendi geçmişi boş kaldı |
+
+Sahip izleyici moduna geçince hem denetleyici hem servis paneli kapalı kaldı. Ziyaretçinin tableti kendi gemisine bağlıydı. Sağ tıklamanın işlendiğini bildiren oyun sonucu tek başına yeterli sayılmadı. Sunucuda hangi menünün açıldığı, bakım yetkisi ve iki istemcinin aldığı kayıtlar karşılaştırıldı.
+
+### İki ayrı tablette ne göründü?
+
+Üçüncü denemede motor uyarısı 03.06.58’de, çözümü 03.07.04’te geldi. Ziyaretçi kendi gemisine dönünce test aracı hedefi Nether olarak ayarladı. İkinci tablette 03.07.13’te kritik sürücü uyarısı belirdi. Hedef geminin bulunduğu boyuta dönünce 03.07.21’de uyarı kapandı. Uçuş yapılmadı. 03.07.30’da iki sunucu kaydını karşılaştırdık. Her geçmişte yalnızca ilgili geminin arızası ve çözümü vardı.
+
+| İlk oyuncu · 03.07.07 | İkinci oyuncu · 03.07.23 |
+|---|---|
+| [![Motor matrisinin kesintisi ve çözümü](gorseller/tanik/iki-oyuncu-motor.png)](gorseller/tanik/iki-oyuncu-motor.png) | [![Hedef için eksik sürücü uyarısı ve çözümü](gorseller/tanik/iki-oyuncu-surucu.png)](gorseller/tanik/iki-oyuncu-surucu.png) |
+
+Bu deneme tek bilgisayarda, oyunun yerleşik sunucusunda yapıldı. Ortak mürettebat yetkileriyle tek gemide başlama ve bağımsız sunucu kabulü açık.
+
 ## 1 Ocak 2027 • .111 hedef, bakım ve analiz
 
 [Tek oyunculu test kaydı](../.codex/conversations/2027-01-01_desktop_diagnostics.md) • [Bakım düğmeleri](Gemi_Donanimi.md#matris-bakımı)
@@ -84,7 +108,7 @@ Düşük FE/geçmiş/çözülme ekran kanıtıyla; HUD bildirimi ve GUI yeniden 
 ## Kalan genişletilmiş kontrol
 
 1. Diğer uyarı türleri için doğal oyun durumunda Overview/History eşleşmesini karşılaştır; kabul edilen temel FE/HUD/reopen kontrolünü sırf bu liste için tekrarlama.
-2. Ayrı sunucuda yetkisiz ikinci oyuncunun denetleyiciye ve servis ekranına erişimini dene. İki oyuncunun uyarı geçmişini karşılaştır.
+2. Aynı motor denemelerini bağımsız sunucuda tekrarla. Ziyaretçiyi gemi sahibinden ve ileride davet edilecek mürettebattan ayrı değerlendir.
 3. WE ve toplama eşiğini doğal oyun koşullarında fiziksel terminalle karşılaştır. .111 denemesinde gerçekten uçulmadı. Çalışan sürücüyle tam uçuşu ve yakıtı ayrıca ölç.
 4. [.110 tek oyuncu denemesinde](../.codex/conversations/2027-01-01_desktop_clone.md) aynı bağlantı ve önceki uyarı hem NeoSync klonuna geçiş hem klonsuz yeniden doğuş sonrasında korundu. .109 yeniden giriş ve menzil denemeleri de geçti. Eşli oyun açık.
 
