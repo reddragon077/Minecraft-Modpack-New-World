@@ -4,6 +4,7 @@ Newest records are listed first. `HANDOFF.md` remains the canonical current bato
 
 ## Git-tracked session records
 
+- [2027-01-02 — desktop — First steel](2027-01-02_desktop_steel.md) — .117 starter Powah line, timed ME research, locked and unlocked Charger, two charged crystals and 64 matched objectives.
 - [2027-01-02 — desktop — First pour](2027-01-02_desktop_pour.md) — .117 Survival lava trip, foundry recovery, Powah rods and 51 matched objectives.
 - [2027-01-02 — desktop — First approach](2027-01-02_desktop_approach.md) — .117 first landing comparison, swimming, locker and a fresh Survival start.
 

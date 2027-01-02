@@ -4,7 +4,7 @@
       "text": "İlk dal"
     },
     "description": {
-      "text": "Başlangıç kablosu üret. Powah reaktörünün yanındaki hattan enerji çubuğuna dal çek. Reaktör durduysa gemiden güç almak için Kıvılcım görevindeki düğümü kullan."
+      "text": "Bir kızıltaş bloğu, dört demir külçesi ve iki macunla dört temel kapasitör üret. İkisini dört küçük kapasitöre çevir. Bir küçük kapasitör, altı yatay çubuk ve iki demir parçasıyla 12 kablo yap. Çubuk için iki küçük kapasitör ayır."
     },
     "icon": {
       "id": "powah:energy_cable_starter"

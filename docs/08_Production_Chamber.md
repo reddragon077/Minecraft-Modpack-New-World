@@ -55,7 +55,7 @@ Aşağıdaki çizimde her harf bir blok, nokta boşluktur. İki katın ortası a
 |---|---|
 | [![Soğutma sırasında döküm masası](gorseller/tanik/saha-flowing.png)](gorseller/tanik/saha-flowing.png) | [![İlk külçe ve Demir dökümü](gorseller/tanik/saha-first.png)](gorseller/tanik/saha-first.png) |
 
-**Masada kırmızı bir sıvı kaldıysa** üstteki bilgi kutusunu oku. Örneğin aşağıdaki masada 10 mB et sıvısı demirin akmasını engelliyor. Soğutma bittikten sonra varsa ürünü al. **Boş kovayla eğilip masaya sağ tıkla.** Bu işlem yalnızca 1–10 mB kalıntıyı temizler. Kalıp yerinde kalır. Temizlik mesajından sonra musluğu yeniden aç.
+**Musluğu açtığında külçe gelmiyorsa** üstteki bilgi kutusunu oku. Masa az önce boş olsa bile haznede metalin altında başka bir sıvı kalmış olabilir. Örneğin aşağıdaki masada 10 mB et sıvısı demirin akmasını engelliyor. Soğutma bittikten sonra varsa ürünü al. **Boş kovayla eğilip masaya sağ tıkla.** Bu işlem yalnızca 1–10 mB kalıntıyı temizler. Kalıp yerinde kalır. Temizlik mesajından sonra musluğu yeniden aç.
 
 | Dökümü engelleyen 10 mB kalıntı | Temizlikten sonra aynı kalıp |
 |---|---|

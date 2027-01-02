@@ -1,8 +1,10 @@
 # New World current handoff
 
-Updated 2027-01-02 • REDDRAGON07 • main • First pour .117 • Stage 12 partial
+Updated 2027-01-02 • REDDRAGON07 • main • First steel .117 • Stage 12 partial
 
-[First pour](conversations/2027-01-02_desktop_pour.md) · [Powah guide](../docs/20_Chapter_1_Kurtarma.md#küreye-güç-verme). Voyager116 passed iron and copper casting, residue cleanup and first Powah paste. The solo checker matched 51 objectives, four waiting, zero mismatches. Desktop strict verification passed after the five text changes. Current ZIP is in `dist/playable/pour117/release`. From .116 follow [the combined file list](../docs/WORKSPACE_SYNC.md#approach-in-051170). Laptop stays paused.
+[First steel](conversations/2027-01-02_desktop_steel.md) · [First processor](../docs/20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi). Voyager116 passed metal casting, starter Powah, Density, ME, the Charger lock and charging two Certus crystals. The solo checker matched 64 objectives with four waits and zero mismatches. Latest ZIP in `dist/playable/steel117/release`. See [combined .117 steps](../docs/WORKSPACE_SYNC.md#approach-in-051170) for both quest languages and the five additional descriptions. Laptop stays paused.
+
+[First pour](conversations/2027-01-02_desktop_pour.md) · [Powah guide](../docs/20_Chapter_1_Kurtarma.md#küreye-güç-verme). Voyager116 passed iron and copper casting, residue cleanup and first Powah paste. The solo checker matched 51 objectives, four waiting, zero mismatches. Desktop strict verification passed after the five text changes. The first pour ZIP is in `dist/playable/pour117/release`. From .116 follow [the combined file list](../docs/WORKSPACE_SYNC.md#approach-in-051170). Laptop stays paused.
 
 [First approach](conversations/2027-01-02_desktop_approach.md) · [Warp](../docs/11_Warp.md). .117 uses temporary tickets for the first Köz approach. Compare 34.953 s to 22.944 s in one controlled pair. Fresh Voyager116 is a separate, incomplete Survival run. Preserve the seed and supplies, do not merge test worlds. No crew system or naming. Laptop paused.
 
@@ -86,6 +88,8 @@ In New World - Matrisler .91 [TEST], crouch twice on the lift at X 0 Z −20, re
 
 - `NewWorldCore-1.21.1-NeoForge-0.5.117.0-alpha-approach.jar` (9225133 bytes) SHA-256 `57b05e2abdd4e8897aa7cde4f301412af7a5f41405fde66ba3bd5dbde9b53a3a`
 - `DoctorWhoMod-1.21.1-NeoForge-1.0.16-NewWorld-EngineTravel-v5.8.22-Bridge.jar` (4775735 bytes) SHA-256 `8387bb710118d7d9ed2bf5787bb2d161512817312251d5682568b0291573a048`
+
+Desktop .117 passed strict verification again after the seven quest files were backed up to `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-steel117-20270102-221134` and updated. The isolated restart and solo save comparison passed. No JAR changes.
 
 Desktop .117 passed strict verification on NeoForge 21.1.268 with 320 pins and 312 active JARs. Backup `C:/Users/suley/curseforge/minecraft/Backups/NewWorld-approach117-20270102-172632` verified 5,407 files. Replaced only the core, two quest language files and locker.json. All 5,403 hashes for 12 saves and 31 personal schematics matched after installation. The original .117 ZIP predates the foundry text changes. No test driver or test world installed.
 
@@ -235,7 +239,7 @@ See README, CHANGELOG, docs/19_Oyuncu_Rehberi.md and docs/20_Chapter_1_Kurtarma.
 
 ## Next executable step
 
-Resume [Voyager116](conversations/2027-01-02_desktop_pour.md#next-executable-step) only in the isolated desktop Field115 profile. Collect iron and gold for three casings, the orb, the starter rod and energized steel. The bars and rods are stored in the main barrel. Keep its slot 6 sandwich for return_supplies. Preserve a paste for the thermal liner. Keep the seed, world and research timers intact. No terrain assistance or rollback. Add the three life deck tour stops only after the player finishes the interior.
+Resume [Voyager116](conversations/2027-01-02_desktop_steel.md#next-executable-step) only in the isolated desktop Field115 profile. Get food, wood, redstone and iron. Make the Inscriber with the saved energized steel from the main barrel. Spend two plain Certus crystals on silicon. Verify the first logic processor and start Electronics. Keep the sandwich in slot 6 of the main barrel for return_supplies. Preserve a paste for the thermal liner. Keep the seed, world and research timers intact. No terrain assistance or rollback. Add the three life deck tour stops only after the player finishes the interior.
 
 Continue [Stage 12](../docs/18_Ship_Alerts_Runtime_Kabul.md) on a disposable dedicated server when available. Repeat existing permission checks and compare both histories. Keep the laptop paused.
 

@@ -57,19 +57,44 @@ Köz’e kadar dokuz ana araştırma 98 dakika ve 7.075.000 FE, İstasyon 11’i
 
 İlk dökümden sonra ayırdığın lav kovasını, iki kil topunu ve üç kömürü çalışma masasında birleştir. Dökümhanenin tankındaki lav bu tarifte kullanılamaz.
 
-**24 macunla iki parti çubuk üret.** İlkinde orta sıraya üç demir parmaklık, kalan altı yuvaya macun koy. İkincisinde parmaklıkları orta sütuna diz. Sekiz yatay ve sekiz dikey çubuk çıkar. Kalan 12 macunu sakla.
+**24 macunla üç parti çubuk üret.** Orta sıraya üç demir parmaklık, kalan altı yuvaya macun koy. İki kez yapınca 16 yatay çubuk çıkar. Son partide parmaklıkları orta sütuna dizerek sekiz dikey çubuk üret. Toplam dokuz parmaklık ve 18 macun harcarsın. Altı macun kalır.
+
+| Parça | Yatay çubuk | Dikey çubuk | Diğer malzemeler |
+| --- | ---: | ---: | --- |
+| Üç dielektrik kasa | 6 | 6 | 12 demir külçesi |
+| Enerji küresi | 2 | 0 | Bir kasa, dört cam, bir kızıltaş, bir güç devresi |
+| 12 başlangıç kablosu | 6 | 0 | İki demir parçası, bir küçük kapasitör |
+| Başlangıç enerji çubuğu | 0 | 1 | Bir kasa, bir kuvars, iki küçük kapasitör |
+| Artan | 2 | 1 | Yoğunlaştırma için bir kasa |
+
+**Demir hesabı.** Parmaklıklar hazırsa ve yüksek fırının yoksa 23 külçe ayır. On ikisi kasalara, beşi yüksek fırına, dördü kapasitörlere, biri demir parçalarına, biri de ilk çeliğe gider. Dökümhanede 12 ham demirden 24 külçe alabilirsin. Parmaklıklar da eksikse altı külçe daha gerekir.
+
+**Kapasitörler.** On kızıltaşın dokuzunu blok yap, sonuncusunu küreye ayır. Bloğu dört demir külçesi ve iki macunla işle. Çıkan dört temel kapasitörün ikisini dört küçük kapasitöre çevir. Kablo ve enerji çubuğundan sonra bir küçük kapasitörle dört macun yedekte kalır.
+
+**İlk kuvars.** Bir yapının saha taramasını tamamla. Seyir arşivinde kâğıtla L2 analizi yap ve görev kitabındaki **Saha notları • L2** ödülünü al. Ametisti merkeze, dört kumu köşelere, dört camı kenarlara koy. İki numuneyi yüksek fırında pişir. Çubuk bir kuvars tüketir. L3 için tekrar ametist bulman gerekir. Elinde Nether kuvarsı varsa ödülü saklayabilirsin.
 
 **Üç dielektrik kasa** için 12 demir külçesi, altı yatay ve altı dikey çubuk ayır. Her kasanın dört köşesine demir koy. Üst ve alt sıranın ortasına yatay, kalan iki yana dikey çubuk yerleştir. Ortayı boş bırak. Kasaların birini küreye, birini başlangıç çubuğuna tak. Üçüncüyü araştırma konsoluna ayır. Isıl astar için bir dielektrik macun sakla. Karbon filtresi için gereken dokuz kömürü fırın yakıtından ayrı tut.
 
 Powah çubuğu boşken geminin FE deposu dolu görünüyorsa reaktör odasındaki **X 9 Y 110 Z −29** düğümünün yönünü kontrol et. Giriş modunda reaktör gemiyi besler. Ark reaktöründen güç çekmek için düğümü çıkışa al ve kabloyu çubuğun tabanına bağla. Panelin önünü kablo kapatıyorsa kabloyu söküp ayardan sonra geri tak. Gemiyi bu hattan yeniden beslemek istediğinde giriş moduna dön. Küreye bir demir ve bir altın koy, işlem bitince iki enerjili çeliği al. Biri ME araştırmasına, diğeri baskı makinesine gider.
 
+[![Kürede iki enerjili çelik ve sağda kabloya bağlı çubuk](gorseller/tanik/powah-celik.png)](gorseller/tanik/powah-celik.png)
+
 ### İlk mantık işlemcisi
 
-1. **Önce kasayı, sonra çeliği ver.** Enerjili çeliği çantana aldığında Yoğunlaştırma açılır. Bir kasayla 8 dakikada iki faz kristali, ardından bir çelikle 5 dakikada altı ME kartı al. Kristallerden biri Warp kararlılığına, diğeri Köz çipine gider.
-2. **Baskı makinesini kur.** Inscriber için dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı koy. Ortadaki ikinci enerjili çeliğin iki yanına piston yerleştir. Makineyi FE hattına bağla.
-3. **Silikonu hazırla.** İki kuvars, iki ametist parçası ve bir ME kartından dört Certus kristali çıkar. İki kristali kalıpsız Inscriber’ın orta yuvasında öğüt. Tozu fırında silikona dönüştür.
-4. **Kalıpları ayır.** Göktaşından bulamadığın her kalıp için üç demir ve bir ME kartı gerekir. Merkeze mantık kalıbı için altın, silikon kalıbı için silikon koy. Her kalıpla aynı malzemeden bir tane daha bas. Kalıpları sakla.
-5. **Son baskıyı al.** Kalıbı çıkardıktan sonra üste basılı mantık devresini, ortaya kızıltaşı ve alta basılı silikonu yerleştir. Köprüdeki ME terminalini açıp ilk dökümü tamamladıysan işlemciyi Elektronik araştırmasına ver. On dakika sonra altı otomasyon kartı alırsın. [Çekim çapası](Gezegen_Kosullari.md) için bir pusula ayır.
+1. **Önce kasayı, sonra çeliği ver.** Enerjili çeliği çantana aldığında Yoğunlaştırma açılır. Ayırdığın kasayı konsola ver. Sekiz dakikada iki faz kristali alırsın. Ardından bir çelikle ME ağını araştır. Beş dakika sonra altı ME kartın olur. Kristallerden biri Warp kararlılığına, diğeri Köz çipine gider.
+2. **Ödüllerden ilk Certus kristallerini üret.** ME araştırması tamamlanınca **ME bağlantısı** görevinden iki kuvarsı al. Beş demir ve iki bakırla AE2 şarj cihazını (Charger) yap. Üst ve alt sıraya demir, bakır, demir diz. Ortadaki sırada yalnızca soldaki yuvaya demir koy. **Yüklü kristal** görevinden iki ametist al. Masanın ortasına bir ME kartı, sağına ve soluna ametist, üstüne ve altına kuvars koy. Dört kristal çıkar. İkisini silikon için ayır.
+3. **Baskı makinesini kur.** Inscriber için dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı koy. Ortadaki ikinci enerjili çeliğin iki yanına piston yerleştir. Makineyi FE hattına bağla.
+4. **Silikonu hazırla.** Ayırdığın iki kristali kalıpsız Inscriber’ın orta yuvasında öğüt. Tozu fırında silikona dönüştür.
+5. **Kalıpları ayır.** Göktaşından bulamadığın her kalıp için üç demir ve bir ME kartı gerekir. Merkeze mantık kalıbı için altın, silikon kalıbı için silikon koy. Her kalıpla aynı malzemeden bir tane daha bas. Kalıpları sakla.
+6. **Son baskıyı al.** Kalıbı çıkardıktan sonra üste basılı mantık devresini, ortaya kızıltaşı ve alta basılı silikonu yerleştir. Köprüdeki ME terminalini açıp ilk dökümü tamamladıysan işlemciyi Elektronik araştırmasına ver. On dakika sonra altı otomasyon kartı alırsın. [Çekim çapası](Gezegen_Kosullari.md) için bir pusula ayır.
+
+**Şarj cihazı görünmüyorsa** önce ME ağı araştırmasını bitir. Malzemeler çalışma masasında kaldıysa masayı kapatıp yeniden aç. Cihazı, gemiden güç alan Powah kablosunun üzerine koy. Kristalleri tek tek yerleştir ve boş elle geri al.
+
+| ME araştırması bitmeden | ME araştırması tamamlanınca |
+| --- | --- |
+| [![Beş demir ve iki bakır dizili, sonuç yuvası boş](gorseller/tanik/ae2-chpre.png)](gorseller/tanik/ae2-chpre.png) | [![Aynı dizilimle sonuç yuvasında şarj cihazı](gorseller/tanik/ae2-chpost.png)](gorseller/tanik/ae2-chpost.png) |
+
+**İlk işlemci için sefer hesabı.** Şarj cihazını kurduysan, elinde bir enerjili çelik varsa ve kalıpları kendin yapacaksan sekiz demir külçesiyle dönebilirsin. İkisi pistonlara, dördü baskı makinesine gider. Kalan iki demiri **Baskı makinesi** ödülündeki dört demirle birleştirip kalıplara ayır. Ayrıca bir bakır, iki altın, üç kızıltaş, altı tahta ve sekiz kırık taş gerekir. Certus tarifinden sonra kalan beş ME kartının üçünü kullanırsın.
 
 | Certus'u öğüt | Mantık işlemcisini al |
 | --- | --- |

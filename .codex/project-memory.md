@@ -2,6 +2,10 @@
 
 Last synchronized 2027-01-02
 
+## First steel • 2 January 2027
+
+[Voyager116](conversations/2027-01-02_desktop_steel.md) passed the starter Powah line, eight-minute Density and five-minute ME. A gated Charger became craftable with the same inputs after ME. L2 supplied the sample shard. ME and Charger supplied quartz and amethyst for four Certus crystals. Two charged, two reserved for silicon. Saved evidence matched 64 objectives with four prerequisite waits and no mismatches. Use the first processor budget in [the guide](../docs/20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi). Keep .117, normal timers, the player's layout and the reserved sandwich. Stage 12 partial, laptop paused.
+
 ## First pour • 2 January 2027
 
 [Voyager116](conversations/2027-01-02_desktop_pour.md) reached Powah paste and both dielectric rod orientations at Normal difficulty. The first iron pickup let prior redstone and Patterns count. The 10 mB residue cleared with a bucket and the mold survived. The second seed is still in progress. Resume from the barrels for iron, gold and three casings. Preserve the first sandwich for return_supplies and one paste for protection. The read-only solo check matched 51 objectives, four waiting, zero mismatches. Desktop .117 received two quest language files and three advancement descriptions. Build and timers unchanged. Stage 12 partial, laptop paused.

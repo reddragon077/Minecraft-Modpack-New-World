@@ -63,6 +63,11 @@ def check():
     assert len(ids)==len(set(ids))
     for key in ("kiln","casting"):
         assert uid("reward."+key) in ids and uid("task."+key) in ids
+    # The sample, Certus and first processor budgets in the guide rely on these rewards.
+    rewards={row[0]:row[-1] for row in ROWS}
+    for key,expected in (("map","amethyst_shard 1"),("network","quartz 2"),("charger","amethyst_shard 2"),
+                         ("press","iron_ingot 4")):
+        assert rewards[key]==expected,(key,rewards[key])
     # Stable opening progress across the .77 → .78 page split.
     for name, quest, task in (
         ("aboard","183040ECB7F7D8C1","18D931EFC872DB13"),
@@ -134,6 +139,10 @@ def check():
         assert (adv["criteria"]["verified"]["trigger"]=="minecraft:impossible")==icon.startswith("!")
         assert title.encode() in en and log.encode() in en and helptext.encode() in en
         line=next(line for line in graph.splitlines() if uid("task."+k) in line)
+        if reward:
+            material,amount=reward.split()
+            item=f'item: {{ id: "{full(material)}", count: {int(amount)} }}'
+            assert f'id: "{uid("reward."+k)}", {item}' in line,(k,reward)
         if icon.startswith("!"):
             assert f'advancement: "{NS+node(k)}"' in line
             from workshop import GUIDES
@@ -268,6 +277,14 @@ def audit(folder):
     # do not cover the starter machines or the five jump calculations.
     player=ROOT/"src-patches/newworldcore/java/net/newworld/player"
     restrictions=(player/"ResearchStages.java").read_text("utf8")
+    mods=restrictions.split("String[][] MODS={",1)[1].split("};",1)[0]
+    native={}
+    for record in re.findall(r"\{([^{}]+)\}",mods):
+        stage,*names=re.findall(r'"([^"]+)"',record)
+        for name in names:
+            assert name not in native,name
+            native[name]=stage
+    assert native["powah"]=="grid" and native["ae2"]=="network",native
     custom=restrictions.split("String[][] CUSTOM={",1)[1].split("};",1)[0]
     gates={}
     known={node(k) for k,*_ in ROWS}
@@ -346,9 +363,9 @@ def audit(folder):
                     assert out[:-1]+str(int(out[-1])-1) in slots
     # Only grant genuine field materials, ship supplies and tested machine steps.
     got={"minecraft:"+s for s in ("oak_planks oak_log dark_oak_log coal charcoal andesite cobblestone clay_ball "
-         "redstone amethyst_shard glass sand lapis_lazuli quartz_ore obsidian diamond raw_iron raw_copper raw_gold "
-         "glass_pane bucket lava_bucket stone smooth_stone furnace chest crafting_table piston book string "
-         "observer comparator redstone_block blast_furnace hopper iron_trapdoor wheat_seeds bone_meal").split()}
+         "redstone amethyst_shard glass sand lapis_lazuli obsidian diamond raw_iron raw_copper raw_gold "
+         "glass_pane bucket lava_bucket stone smooth_stone furnace chest crafting_table book string "
+         "observer comparator hopper iron_trapdoor wheat_seeds bone_meal").split()}
     # Lost locker parts must be craftable before the first pour, even without ingots.
     recovery="newworldcore:echo/salvage_recovery"
     assert all(recovery not in ids for ids in gates.values())
@@ -389,13 +406,49 @@ def audit(folder):
          "minecraft:ender_pearl","newworldcore:engine_stabilizer","replication:raw_replica","replication:replica_ingot")
     # The first production line must work before Electronics, even with no meteorite.
     # Verify the actual grids taught in the book, not a later machine with the same output.
+    def workbench(output, rid, slots, kind="minecraft:crafting_shaped"):
+        assert by_type.get(rid)==kind,(rid,by_type.get(rid))
+        expected=[full(it) if it!="_" else "_" for it in slots.split()]
+        if kind=="minecraft:crafting_shapeless":
+            assert any(key==rid and t=="crafting" and sorted(inputs)==sorted(expected)
+                       for key,t,inputs in recipes[output]),(rid,expected)
+        else:
+            assert (rid,"crafting",expected) in recipes[output],(rid,expected)
     def early_grid(output, stage, slots):
         rid="newworldcore:chapter1/"+output.replace(":","/")
         assert rid in gates[stage] and all(rid not in ids for other,ids in gates.items() if other!=stage), rid
-        expected=[full(it) if it!="_" else "_" for it in slots.split()]
-        assert (rid,"crafting",expected) in recipes[output],(output,recipes[output])
+        workbench(output,rid,slots,"kubejs:shaped")
+    # The first rod must be reachable with the L2 reward, without Nether ore.
+    need("minecraft:blast_furnace","kubejs:quartz_sample","minecraft:quartz","minecraft:redstone_block","minecraft:piston")
+    for rid in ("newworldcore:chapter1/kubejs/quartz_sample","newworldcore:chapter1/quartz"):
+        assert all(rid not in ids for ids in gates.values()),rid
+    workbench("minecraft:blast_furnace","minecraft:blast_furnace",
+              "iron_ingot iron_ingot iron_ingot iron_ingot furnace iron_ingot smooth_stone smooth_stone smooth_stone")
+    workbench("kubejs:quartz_sample","newworldcore:chapter1/kubejs/quartz_sample",
+              "sand glass sand glass amethyst_shard glass sand glass sand","kubejs:shaped")
+    workbench("minecraft:iron_bars","minecraft:iron_bars","iron_ingot "*6)
+    workbench("minecraft:iron_nugget","minecraft:iron_nugget","iron_ingot","minecraft:crafting_shapeless")
+    workbench("minecraft:redstone_block","minecraft:redstone_block","redstone "*9)
+    paste="powah:dielectric_paste"
+    h,v="powah:dielectric_rod_horizontal","powah:dielectric_rod"
+    tiny="powah:capacitor_basic_tiny"
+    workbench(paste,"powah:crafting/dielectric_paste","coal coal coal clay_ball clay_ball lava_bucket",
+              "minecraft:crafting_shapeless")
+    workbench(h,"powah:crafting/dielectric_rod_h",f"{paste} "*3+"iron_bars "*3+f"{paste} "*3)
+    workbench(v,"powah:crafting/dielectric_rod",f"{paste} iron_bars {paste} "*3)
+    workbench("powah:dielectric_casing","powah:crafting/dielectric_casing",
+              f"iron_ingot {h} iron_ingot {v} _ {v} iron_ingot {h} iron_ingot")
+    workbench("powah:capacitor_basic","powah:crafting/capacitor_basic",
+              f"_ iron_ingot {paste} iron_ingot redstone_block iron_ingot {paste} iron_ingot _")
+    workbench(tiny,"powah:crafting/capacitor_basic_tiny","powah:capacitor_basic","minecraft:crafting_shapeless")
+    workbench("powah:energy_cable_starter","powah:crafting/cable_starter",
+              f"{h} {h} {h} iron_nugget {tiny} iron_nugget {h} {h} {h}")
+    workbench("powah:energizing_rod_starter","powah:crafting/energizing_rod_starter",
+              f"_ quartz _ {tiny} powah:dielectric_casing {tiny} _ {v} _")
     early_grid("powah:energizing_orb","grid",
                "glass powah:dielectric_casing glass powah:dielectric_rod_horizontal redstone powah:dielectric_rod_horizontal glass kubejs:grid_board glass")
+    workbench("ae2:charger","ae2:network/blocks/crystal_processing_charger",
+              "iron_ingot copper_ingot iron_ingot iron_ingot _ _ iron_ingot copper_ingot iron_ingot")
     early_grid("ae2:inscriber","network",
                "iron_ingot copper_ingot iron_ingot piston powah:steel_energized piston iron_ingot kubejs:network_board iron_ingot")
     early_grid("ae2:certus_quartz_crystal","network",

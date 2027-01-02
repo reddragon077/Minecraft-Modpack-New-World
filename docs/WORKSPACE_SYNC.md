@@ -7,7 +7,7 @@ GitHub `main` is the canonical source for New World. Each computer keeps two loc
 
 ## Approach in 0.5.117.0
 
-With the game closed, back up the profile. From .116 replace the core, both FTB quest language files and four files under `kubejs/data/newworldcore/advancement/chapter1/` (`locker.json`, `clay_mix.json`, `pmw_base.json` and `patterns.json`). From the first .117 installation, only the two language files and the last three JSON files have changed. Preserve the ship, inventory and personal schematics. Verify the active JAR and lock. Never sync the test worlds, local driver or flight recordings. Laptop sync remains paused.
+With the game closed, back up the profile. From .116 replace the core, both FTB quest language files and nine files under `kubejs/data/newworldcore/advancement/chapter1/` (`locker.json`, `clay_mix.json`, `pmw_base.json`, `patterns.json`, `casing_p.json`, `wire_p.json`, `rod.json`, `quartz.json` and `charger.json`). From the first .117 installation, update both quest language files and the eight JSON files after `locker.json`. If the first pour update is already installed, update both languages and only the last five JSON files. Preserve the ship, inventory and personal schematics. Verify the active JAR and lock. Never sync the test worlds, local driver or flight recordings. Laptop sync remains paused.
 
 ## Return flight in 0.5.116.0
 

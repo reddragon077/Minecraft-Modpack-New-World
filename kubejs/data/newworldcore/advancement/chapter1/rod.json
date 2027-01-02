@@ -4,7 +4,7 @@
       "text": "Kıvılcım"
     },
     "description": {
-      "text": "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle. Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön."
+      "text": "Kasanın üstüne kuvars, altına dikey çubuk, iki yanına küçük kapasitör koy. Enerji çubuğunu kürenin yanına kur. Powah kablosunu çubuğun tabanına bağla. Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön."
     },
     "icon": {
       "id": "powah:energizing_rod_starter"

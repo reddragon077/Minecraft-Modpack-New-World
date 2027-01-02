@@ -250,16 +250,16 @@
 	quest.1915356E35628E1D.quest_desc: [ "Enderman avla veya iki ametist, iki lapis ve altından bir inci yap. Bu yol barışçıl dünyalarda da kullanılabilir. İki kapasitör incisine ek olarak gidişe 7, dönüşe 7 inci ayır. 16 inci için toplam 32 ametist, 32 lapis ve 16 altın gerekir." ]
 	quest.1A0BC46D0B0D9568.title: "Sızdırmaz gövde"
 	quest.1A0BC46D0B0D9568.quest_subtitle: "Bir adet edin"
-	quest.1A0BC46D0B0D9568.quest_desc: [ "İlk hat için üç dielektrik kasa hazırla. Biri küreye, biri enerji çubuğuna, biri Yoğunlaştırma araştırmasına gidecek. Yatay ve dikey yalıtım çubuklarını çalışma masasında birbirine çevirebilirsin." ]
+	quest.1A0BC46D0B0D9568.quest_desc: [ "18 macun ve 9 demir parmaklıkla iki parti yatay, bir parti dikey çubuk yap. 12 demir külçesiyle üç kasa üret. Birini küreye, birini enerji çubuğuna kullan. Üçüncüyü Yoğunlaştırma için sakla." ]
 	quest.1B48C2D4A91D175A.title: "İlk dal"
 	quest.1B48C2D4A91D175A.quest_subtitle: "Bir adet edin"
-	quest.1B48C2D4A91D175A.quest_desc: [ "Başlangıç kablosu üret. Powah reaktörünün yanındaki hattan enerji çubuğuna dal çek. Reaktör durduysa gemiden güç almak için Kıvılcım görevindeki düğümü kullan." ]
+	quest.1B48C2D4A91D175A.quest_desc: [ "Bir kızıltaş bloğu, dört demir külçesi ve iki macunla dört temel kapasitör üret. İkisini dört küçük kapasitöre çevir. Bir küçük kapasitör, altı yatay çubuk ve iki demir parçasıyla 12 kablo yap. Çubuk için iki küçük kapasitör ayır." ]
 	quest.1D5D5B01D35A24FB.title: "On Bir Kuyusu"
 	quest.1D5D5B01D35A24FB.quest_subtitle: "Tanık • On Bir Kuyusu"
 	quest.1D5D5B01D35A24FB.quest_desc: [ "İlk inişten en az 384 blok ötede İstasyon 11’den kuyu izini ölç ve aç. Havayı dışarı ver. 3 sn sonra ölçümü başlat. 11 sn boyunca paneli açık tut. İlk yükselişte sondayı çekme." ]
 	quest.1CEE170C8AF64218.title: "Keskin frekans"
 	quest.1CEE170C8AF64218.quest_subtitle: "Sinyalde iki ayrı saat darbesi var."
-	quest.1CEE170C8AF64218.quest_desc: [ "Nether kuvarsı kaz veya Kuvars numunesini yüksek fırında pişir. Karşılaştırıcı ve gözlemci için toplam iki kuvars ayır." ]
+	quest.1CEE170C8AF64218.quest_desc: [ "Saha notları • L2 ödülündeki ametisti dört kum ve dört camla birleştir. İki numuneyi yüksek fırında pişir. Bir kuvarsı Powah çubuğuna ayır. Karşılaştırıcı ve gözlemci için toplam iki kuvars, L3 analizi için yeni bir ametist gerekecek." ]
 	quest.19E114ADA00E10AC.title: "Yedek anahtar"
 	quest.19E114ADA00E10AC.quest_subtitle: "Yan görev • Kilitte henüz bir gemi numarası yok."
 	quest.19E114ADA00E10AC.quest_desc: [ "Altın, iki demir ve kızıltaştan boş anahtar yap. Dışarıda kendi kapsülünle eşleştir. Sefer panelinden anahtarsız dönebilirsin." ]
@@ -286,7 +286,7 @@
 	quest.1A32435BD56DF7AD.quest_desc: [ "Bakım fıçısındaki tek boş Memory Chip’i al. İlk tarama için kullan." ]
 	quest.1DB8C1C55324B4C9.title: "Kıvılcım"
 	quest.1DB8C1C55324B4C9.quest_subtitle: "Tanık • İsteğe bağlı deney"
-	quest.1DB8C1C55324B4C9.quest_desc: [ "Başlangıç düzeyinde bir Energizing Rod yap. Kürenin yakınına koyup FE ver. Halkanın içine bıraktığın malzemenin değişimini izle. Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön." ]
+	quest.1DB8C1C55324B4C9.quest_desc: [ "Kasanın üstüne kuvars, altına dikey çubuk, iki yanına küçük kapasitör koy. Enerji çubuğunu kürenin yanına kur. Powah kablosunu çubuğun tabanına bağla. Çubuk boşsa X 9 Y 110 Z −29 düğümünü Çıkış’a al. Önündeki kablo erişimi kapatıyorsa söküp ayardan sonra geri tak. Reaktörden gemiye güç vermek için Giriş’e dön." ]
 	quest.193922366B7E8DAB.title: "Yedek kapsül • isteğe bağlı"
 	quest.193922366B7E8DAB.quest_subtitle: "Yan görev • Kayıp bir gövde için eski imalat planı."
 	quest.193922366B7E8DAB.quest_desc: [ "Yeni dünyada gemin hazır. Bu yalnızca eski kayıtta gemin yoksa kullanılacak bir yedek. Aktif geminin yanına ikinci kapsül kurma." ]
@@ -310,7 +310,7 @@
 	quest.105197D17E5C9515.quest_desc: [ "Köprüdeki Replication terminalini aç. Analiz ettiğin ham metalin listede olduğunu doğrula. Kurulu bloğa sağ tıkla." ]
 	quest.1D76032351F6EAA6.title: "Yüklü kristal"
 	quest.1D76032351F6EAA6.quest_subtitle: "Bir pusula göktaşı arayabilir. Aynı makine kristalleri de yükler."
-	quest.1D76032351F6EAA6.quest_desc: [ "Charger yap ve FE bağla. Pusulayı şarj edip göktaşı bul. Certus için alternatif olarak kuvars, ametist ve ME kartı kullanabilirsin." ]
+	quest.1D76032351F6EAA6.quest_desc: [ "ME araştırmasından sonra beş demir ve iki bakır külçesiyle Charger yap. Bu görevin iki ametistini ve ME bağlantısı ödülündeki iki kuvarsı bir ME kartıyla birleştir. Dört Certus kristali çıkar. İkisini silikon için sakla. Diğerlerini FE hattına bağlı Charger’da tek tek yükle." ]
 	quest.12388CECF32BF75B.title: "Baskı makinesi"
 	quest.12388CECF32BF75B.quest_subtitle: "Tanık • Baskı makinesi"
 	quest.12388CECF32BF75B.quest_desc: [ "Kalan enerjili çeliği ortaya, iki pistonu yanlarına koy. Dört köşeye demir, üst ortaya bakır, alt ortaya ME kartı yerleştir. Inscriber’ı FE hattına bağla. Kalıpları göktaşında bulabilir veya üretebilirsin." ]

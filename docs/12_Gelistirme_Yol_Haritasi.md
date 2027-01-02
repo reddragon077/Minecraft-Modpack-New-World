@@ -2,12 +2,19 @@
 
 Son kayıt 2 Ocak 2027
 
+## İlk enerjili çelik ve ME ağı • .117
+
+- [x] [Voyager116](../.codex/conversations/2027-01-02_desktop_steel.md) kaydında ikinci maden seferi 7 dk 33 sn sürdü. İki ayrı seferde düşük can nedeniyle erken dönüldü. Saha notları • L2 ödülüyle iki kuvars numunesi üretildi. Yeni yüksek fırında ikisi de işlendi.
+- [x] [Üç kasa, küre, kablo ve çubuk](20_Chapter_1_Kurtarma.md#küreye-güç-verme) üretildi. Gemi çıkışına bağlı kürede bir demir ve bir altın iki enerjili çelik verdi. Araştırma konsolunda sekiz dakikada iki faz kristali ve sonraki beş dakikada altı ME kartı alındı.
+- [x] Aynı dizilimde şarj cihazı [ME araştırmasından önce kilitli, sonra üretilebilir](20_Chapter_1_Kurtarma.md#ilk-mantık-işlemcisi) durumdaydı. İki görev ödülü ve bir ME kartı dört Certus kristali verdi. İkisi şarj edildi. Tek oyunculu kayıtta 64 görev eşleşti. Dördü ön koşul bekliyor, uyuşmazlık yok.
+- [~] Aynı dünyada ilk işlemciyi yap. İki normal kristali silikona ve son enerjili çeliği baskı makinesine ayır. Elektronik, koruma hazırlığı, dönüş erzağı ve Köz uçuşunu bu kayıtla doğrula. Aşama 12 bağımsız sunucu kontrolü açık.
+
 ## İlk döküm ve Powah • .117
 
 - [x] [İkinci dünyada](../.codex/conversations/2027-01-02_desktop_pour.md) normal hızda üçüncü lav seferi yaklaşık 12 dk 8 sn sürdü. İki kovayla gemiye dönüldü. İlki döküm tankını besledi, ikincisiyle 24 dielektrik macun üretildi. Yatay ve dikey yalıtım çubuklarından sekizer tane hazırlandı.
 - [x] İlk demiri masadan alınca döküm görevi tamamlandı. Daha önce alınan kızıltaş ve dışarıdayken biten Örüntü araştırması da sayıldı. Bakır döküldü. Sonraki oturumda [kalıptaki 10 mB kalıntı](08_Production_Chamber.md) boş kovayla temizlendi ve aynı kalıpla dört demir daha döküldü.
 - [x] Tek oyunculu [kayıt denetimi](../tools/chapter1/README.md) 51 görevi doğruladı. Dört kayıt ön koşul bekliyor. Uyuşmazlık yok. Kişisel dünyalar açılmadı.
-- [~] Üç kasa, küre ve enerji çubuğu için demir ile altın topla. Aynı kayıtta Elektronik, koruma, dönüş erzağı ve Köz yolculuğu bekliyor. Aşama 12’nin bağımsız sunucu kontrolü açık.
+- [x] Üç kasa, küre ve enerji çubuğu için gereken demir ve altın toplandı. Üretim sonuçları üstteki kayıtta.
 
 ## İlk iniş ve yeni dünya • .117
 
